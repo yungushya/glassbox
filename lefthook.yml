@@ -1,0 +1,16 @@
+pre-commit:
+  parallel: false
+  commands:
+    lint:
+      glob: '*.{js,mjs,ts,tsx}'
+      run: pnpm exec eslint --fix {staged_files}
+      stage_fixed: true
+    format:
+      glob: '*.{js,mjs,ts,tsx,json,css,md,yml,yaml}'
+      run: pnpm exec prettier --write {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}

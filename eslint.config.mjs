@@ -1,0 +1,65 @@
+import { defineConfig, globalIgnores } from 'eslint/config';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+import simpleImportSort from 'eslint-plugin-simple-import-sort';
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  {
+    plugins: {
+      'simple-import-sort': simpleImportSort
+    },
+    rules: {
+      ...jsxA11y.flatConfigs.recommended.rules,
+      'no-console': ['error', { allow: ['warn', 'error'] }],
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/consistent-type-imports': [
+        'error',
+        { fixStyle: 'separate-type-imports' }
+      ],
+      '@typescript-eslint/naming-convention': [
+        'error',
+        {
+          selector: 'interface',
+          format: ['PascalCase'],
+          custom: { regex: '^I[A-Z]', match: true }
+        }
+      ],
+      'simple-import-sort/imports': [
+        'error',
+        {
+          groups: [
+            ['^react$', '^react/'],
+            ['^next'],
+            [String.raw`^@?\w`],
+            ['^@/contexts'],
+            ['^@/lib'],
+            ['^@/hooks'],
+            ['^@/types'],
+            ['^@/constants'],
+            ['^@/data'],
+            ['^@/messages'],
+            ['^@/modules'],
+            ['^@/components'],
+            ['^@/screens'],
+            ['^@/styles'],
+            [String.raw`^\.`]
+          ]
+        }
+      ],
+      'simple-import-sort/exports': 'error'
+    }
+  },
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'build/**',
+    'next-env.d.ts',
+    'playwright-report/**',
+    'test-results/**'
+  ])
+]);
+
+export default eslintConfig;
