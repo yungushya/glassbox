@@ -31,7 +31,6 @@
     "pnpm test: 1 тест пройден",
     "pnpm build без ошибок",
     "pnpm test:e2e: Playwright и axe на / без нарушений (chromium, ширина по умолчанию 1280)",
-    "commitlint: тип build проходит, revert отклоняется",
     "pnpm lint, typecheck, test, build и e2e повторены в конце этапа после смены версии Next, прошли"
   ],
   "tools": ["Claude Code в VS Code"],
