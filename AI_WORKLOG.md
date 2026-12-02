@@ -40,3 +40,8 @@ Actions (lint, typecheck, test, build).
 
 Ошибки ИИ и правки владельца: см. `worklog/001-project-foundation.json`. Этап
 принят владельцем, `review`: fixed-after-review.
+
+Этап 0 полностью закрыт. Теги: `milestone/0-foundation` (на `7813192`) и
+`milestone/0-foundation-final` (на `e08cb90`, последний коммит этапа). После
+тега коммитом `805bfcc` файл `commitlint.config.mjs` добавлен в игнор ESLint,
+чтобы `pnpm lint` проходил без предупреждения.
