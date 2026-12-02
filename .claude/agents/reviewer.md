@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: Ревью diff в свежем контексте по REVIEW.md перед коммитом. Только чтение и запуск проверок. Использовать перед каждым коммитом задачи.
-model: opus
+model: sonnet
 tools: Read, Grep, Glob, Bash
 ---
 
