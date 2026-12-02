@@ -11,7 +11,7 @@
 ## Этап 0. Основа
 
 Старт: 2026-12-03T02:11:09+06:00. Конец работы над кодом:
-2026-12-03T02:20:40+06:00.
+2026-12-03T02:47:16+06:00.
 
 Что сделано: проект Next.js (App Router, src, Turbopack) на pnpm 10.34.9 с
 `minimumReleaseAge`, TypeScript strict с тремя дополнительными флагами, ESLint,
@@ -23,18 +23,19 @@ Actions (lint, typecheck, test, build).
 
 - pnpm обновлен с 10.13.1 до 10.34.9, потому что старая версия не знает
   `minimumReleaseAge`
-- Next 16.5.0 вышел за несколько часов до установки и не проходил задержку
-  свежих версий, поэтому `next`, `@next/*` и `eslint-config-next` добавлены в
-  `minimumReleaseAgeExclude`
-- scaffold включил `cacheComponents`, `partialPrefetching`, `reactCompiler` и
-  загрузчик `@tailwindcss/turbopack`, они оставлены как есть до решения
-  владельца
+- Next 16.5.0 не проходил задержку свежих версий, по решению владельца взят Next
+  16.4.6 без `minimumReleaseAgeExclude`
+- по решению владельца оставлен `reactCompiler: true`, убраны `cacheComponents`
+  и `partialPrefetching`, вместо `@tailwindcss/turbopack` стоит
+  `@tailwindcss/postcss`
+- глобальный css собран по разделу "Глобальные стили" из CODE_STYLE.md: `@theme`
+  и `@layer base`, токены цвета временные до этапа 1
 - simple-import-sort не ставит `import type` перед значениями внутри группы,
   оставлен порядок по умолчанию; добавлена группа `@/messages` после `@/data`
 - страница `/` временная, текст берется из `src/messages/ru.json`
 
-Проверки: lint, typecheck, test, build и e2e с axe проходят. Публикация на
-Vercel и push в origin не выполнялись, ссылки пока нет.
+Проверки: lint, typecheck, test, build и e2e с axe проходят. Vercel владелец
+подключает сам, ссылки пока нет.
 
 Ошибки ИИ и правки владельца: см. `worklog/001-project-foundation.json`. Поле
-`ownerFixes` пустое до остановки владельца.
+`review` остается пустым до проверки владельцем.
