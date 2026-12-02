@@ -21,7 +21,7 @@
 
 - создать проект Next.js через pnpm (App Router, src, TypeScript, Tailwind, Turbopack, алиас `@/*`). Если папка не пуста из-за md-файлов, создать во временной папке и перенести
 - TS strict: strict, noUncheckedIndexedAccess, noImplicitOverride, verbatimModuleSyntax
-- ESLint (typescript-eslint, react-hooks, jsx-a11y, правило naming-convention для префикса I у интерфейсов), Prettier и prettier-plugin-tailwindcss по правилам из CODE_STYLE.md, simple-import-sort в ESLint, Lefthook (pre-commit: lint и format на измененных файлах, commit-msg: commitlint), commitlint с Conventional Commits
+- ESLint (typescript-eslint, react-hooks, jsx-a11y, правило naming-convention для префикса I у интерфейсов), Prettier и prettier-plugin-tailwindcss по правилам из CODE_STYLE.md, simple-import-sort в ESLint, Lefthook (pre-commit: lint и format на измененных файлах, commit-msg: commitlint), commitlint с конфигом владельца (файл commitlint.config.mjs, текст конфига дает владелец, свой не придумывать)
 - сверить порядок импортов с группами из CODE_STYLE.md на нескольких примерных файлах и показать результат владельцу
 - Vitest, Testing Library, Playwright, axe
 - структура папок из CODE_STYLE.md, алиасы, блок в .gitignore

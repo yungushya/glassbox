@@ -35,7 +35,7 @@ Glassbox - независимый веб-продукт с девизом "Ви�
 ## Стек
 
 - pnpm, поле packageManager в package.json, настройка задержки свежих версий пакетов (minimumReleaseAge, проверить актуальное имя в документации pnpm)
-- Next.js (App Router, src, Turbopack), React, TypeScript strict
+- Next.js (App Router, src, Turbopack по умолчанию, отдельных файлов конфигурации Turbopack не создавать), React с включенным React Compiler (reactCompiler: true), TypeScript strict
 - Tailwind, cva, clsx и tailwind-merge (функция cn), Typography как единая типографика
 - Zustand, React Hook Form, Zod
 - Radix или shadcn: брать только нужные компоненты (Dialog, Popover, Tooltip, Switch, Slider, Tabs, DropdownMenu) и полностью перерабатывать под нашу дизайн-систему
@@ -48,8 +48,8 @@ Glassbox - независимый веб-продукт с девизом "Ви�
 
 ## Git
 
-- Коммиты по конвенции Conventional Commits (feat, fix, refactor, style, test, docs, chore, perf, build, ci), заголовок короткий, на английском
-- Коммитить после каждой завершенной логической задачи, мелко. Не коммитить, если не проходят lint, typecheck, test, build
+- Коммиты по конвенции Conventional Commits. Разрешенные типы: feat, fix, chore, docs, style, refactor, test, perf, ci, revert. Только заголовок, без тела и без приписок (Co-Authored-By и подобных): правило commitlint body-empty запрещает тело. Заголовок на английском, в нижнем регистре, не длиннее 72 символов. Конфиг commitlint задан владельцем и менять его нельзя
+- Коммитить после каждой завершенной логической задачи, мелко. Не коммитить, если не проходят lint и typecheck (lint на коммите проверяет хук Lefthook). Тесты запускать, если менялась логика с тестами. Полный набор lint, typecheck, test и build обязателен в конце этапа перед тегом, а не на каждый коммит. Выводы команд ограничивать (например хвост вывода), не печатать длинные логи успешных запусков
 - В конце каждого этапа ставить тег milestone/<номер>-<название>
 - История git это источник для ленты времени, поэтому сообщения коммитов должны быть осмысленными
 - Не переписывать историю после публикации
