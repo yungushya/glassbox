@@ -34,8 +34,9 @@ Actions (lint, typecheck, test, build).
   оставлен порядок по умолчанию; добавлена группа `@/messages` после `@/data`
 - страница `/` временная, текст берется из `src/messages/ru.json`
 
-Проверки: lint, typecheck, test, build и e2e с axe проходят. Vercel владелец
-подключает сам, ссылки пока нет.
+Проверки: lint, typecheck, test, build и e2e с axe проходят. Деплой на Vercel
+успешен, публичная ссылка: https://glassbox-kappa.vercel.app/ (владелец
+подключил репозиторий и поменял Framework Preset с Other на Next.js).
 
-Ошибки ИИ и правки владельца: см. `worklog/001-project-foundation.json`. Поле
-`review` остается пустым до проверки владельцем.
+Ошибки ИИ и правки владельца: см. `worklog/001-project-foundation.json`. Этап
+принят владельцем, `review`: fixed-after-review.

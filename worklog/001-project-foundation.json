@@ -4,7 +4,7 @@
   "blockIds": [],
   "title": "Основа проекта: Next.js, линтеры, тесты, CI",
   "author": "ai",
-  "review": null,
+  "review": "fixed-after-review",
   "startedAt": "2026-12-03T02:11:09+06:00",
   "endedAt": "2026-12-03T02:47:16+06:00",
   "commits": ["07fd608", "7e9a292", "986b382", "f3798e8", "5f0e185", "4d5c51b"],
@@ -23,7 +23,8 @@
     "Запись журнала worklog/001 была создана и закоммичена с невалидным JSON (неэкранированный обратный слеш), в origin ушла битая версия, исправлено следующим коммитом"
   ],
   "ownerFixes": [
-    "Владелец заменил конфиг commitlint на свой (без типа build, с revert), обновил CLAUDE.md, PLAN.md, CODE_STYLE.md, REVIEW.md и reviewer.md, в том числе раздел про глобальные стили и правила экономии проверок, и решил оставить React Compiler"
+    "Владелец заменил конфиг commitlint на свой (без типа build, с revert), обновил CLAUDE.md, PLAN.md, CODE_STYLE.md, REVIEW.md и reviewer.md, в том числе раздел про глобальные стили и правила экономии проверок, и решил оставить React Compiler",
+    "Владелец потребовал убрать флаги scaffold (cacheComponents, partialPrefetching, @tailwindcss/turbopack), не оставлять minimumReleaseAgeExclude и взять предыдущую версию Next, оставил React Compiler, подключил репозиторий к Vercel и исправил настройку Framework Preset (стояла Other, поставил Next.js)"
   ],
   "checks": [
     "pnpm lint без ошибок",
@@ -31,7 +32,8 @@
     "pnpm test: 1 тест пройден",
     "pnpm build без ошибок",
     "pnpm test:e2e: Playwright и axe на / без нарушений (chromium, ширина по умолчанию 1280)",
-    "pnpm lint, typecheck, test, build и e2e повторены в конце этапа после смены версии Next, прошли"
+    "pnpm lint, typecheck, test, build и e2e повторены в конце этапа после смены версии Next, прошли",
+    "успешный деплой на Vercel, публичная ссылка https://glassbox-kappa.vercel.app/ открывается"
   ],
   "tools": ["Claude Code в VS Code"],
   "tokens": null
