@@ -1,7 +1,13 @@
 {
   "id": "design-foundation",
   "stage": 1,
-  "blockIds": [],
+  "blockIds": [
+    "design-start",
+    "design-tokens",
+    "design-type",
+    "design-ui",
+    "design-glass"
+  ],
   "title": "Основа дизайна: токены, Typography, ui, темы, intl, иконки, страница /design",
   "author": "ai",
   "review": "accepted",

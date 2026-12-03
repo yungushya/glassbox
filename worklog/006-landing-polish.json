@@ -1,7 +1,7 @@
 {
   "id": "landing-polish",
   "stage": 2,
-  "blockIds": [],
+  "blockIds": ["how-order", "how-try", "how-glass"],
   "title": "Доработка этапа 2: метка секции, шаги, удаление блока автора",
   "author": "ai",
   "review": "fixed-after-review",

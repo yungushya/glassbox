@@ -1,7 +1,7 @@
 {
   "id": "landing-fixes",
   "stage": 2,
-  "blockIds": [],
+  "blockIds": ["hero"],
   "title": "Доработка этапа 2, третий круг: метки, ховер кнопок, первый экран, линия",
   "author": "ai",
   "review": "accepted",

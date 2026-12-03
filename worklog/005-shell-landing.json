@@ -1,7 +1,7 @@
 {
   "id": "shell-landing",
   "stage": 2,
-  "blockIds": [],
+  "blockIds": ["hero", "how-order", "how-try", "how-glass"],
   "title": "Каркас сайта и лендинг",
   "author": "ai",
   "review": "fixed-after-review",
