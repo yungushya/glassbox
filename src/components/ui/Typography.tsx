@@ -1,0 +1,75 @@
+import { cva, type VariantProps } from 'class-variance-authority';
+import type { ComponentPropsWithoutRef, ElementType } from 'react';
+
+import { cn } from '@/lib/cn';
+
+const typographyVariants = cva('m-0', {
+  variants: {
+    variant: {
+      h1: 'font-heading text-h1 font-bold text-balance',
+      h2: 'font-heading text-h2 font-semibold text-balance',
+      h3: 'font-heading text-h3 font-semibold text-balance',
+      lead: 'max-w-lead text-lead',
+      body: 'max-w-(--measure) text-body',
+      caption: 'text-caption text-muted',
+      label: 'text-body font-semibold',
+      eyebrow:
+        'font-mono text-caption tracking-eyebrow text-accent-text uppercase tabular-nums',
+      code: 'font-mono text-[0.875em]'
+    },
+    tone: {
+      inherit: '',
+      text: 'text-text',
+      muted: 'text-muted',
+      error: 'text-error',
+      onStatus: 'text-on-status',
+      onAccentFill: 'text-on-accent-fill'
+    },
+    weight: {
+      inherit: '',
+      bold: 'font-bold'
+    }
+  },
+  defaultVariants: {
+    tone: 'inherit',
+    weight: 'inherit'
+  }
+});
+
+type TVariant = NonNullable<VariantProps<typeof typographyVariants>['variant']>;
+
+const DEFAULT_TAGS = {
+  h1: 'h1',
+  h2: 'h2',
+  h3: 'h3',
+  lead: 'p',
+  body: 'p',
+  caption: 'p',
+  label: 'span',
+  eyebrow: 'p',
+  code: 'code'
+} as const satisfies Record<TVariant, ElementType>;
+
+type TTypographyProps<T extends ElementType> = {
+  as?: T;
+  variant: TVariant;
+} & Omit<VariantProps<typeof typographyVariants>, 'variant'> &
+  Omit<ComponentPropsWithoutRef<T>, 'as' | 'variant'>;
+
+export const Typography = <T extends ElementType = 'p'>({
+  as,
+  variant,
+  tone,
+  weight,
+  className,
+  ...props
+}: TTypographyProps<T>) => {
+  const Component: ElementType = as ?? DEFAULT_TAGS[variant];
+
+  return (
+    <Component
+      className={cn(typographyVariants({ variant, tone, weight }), className)}
+      {...props}
+    />
+  );
+};
