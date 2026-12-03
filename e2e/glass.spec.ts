@@ -161,7 +161,7 @@ test.describe('reduced motion', () => {
     await enableGlass(page);
 
     await expect(page.locator(NOTE_SELECTOR)).toHaveCount(4, {
-      timeout: 1_000
+      timeout: SCAN_TIMEOUT_MS
     });
   });
 });
