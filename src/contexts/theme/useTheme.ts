@@ -2,21 +2,16 @@
 
 import { useTheme as useNextTheme } from 'next-themes';
 
+import { getAppliedTheme, getOppositeTheme } from '@/lib/theme';
 import { type IThemeOrigin, runThemeTransition } from '@/lib/themeTransition';
 
-import type { TThemeMode } from '@/constants/theme';
-
 export const useTheme = () => {
-  const { theme, resolvedTheme, setTheme } = useNextTheme();
+  const { setTheme } = useNextTheme();
 
-  const changeTheme = (mode: TThemeMode, origin?: IThemeOrigin) =>
+  const toggleTheme = (origin?: IThemeOrigin) =>
     runThemeTransition(() => {
-      setTheme(mode);
+      setTheme(getOppositeTheme(getAppliedTheme()));
     }, origin);
 
-  return {
-    theme: theme as TThemeMode | undefined,
-    resolvedTheme: resolvedTheme as 'light' | 'dark' | undefined,
-    setTheme: changeTheme
-  };
+  return { toggleTheme };
 };

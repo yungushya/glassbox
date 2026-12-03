@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { IntlText, useIntl } from '@/contexts/intl';
 
-import { ThemeSwitcher } from '@/components/layout';
+import { ThemeToggle } from '@/components/layout';
 import {
   Button,
   Card,
@@ -189,7 +189,7 @@ export const UiSection = () => {
         <Typography variant='body'>
           <IntlText path='design.ui.themeHint' />
         </Typography>
-        <ThemeSwitcher />
+        <ThemeToggle />
       </div>
     </div>
   );

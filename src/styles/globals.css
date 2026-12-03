@@ -49,6 +49,8 @@
   --spacing: 0.25rem;
   --gutter: clamp(1rem, 4vw, 3rem);
   --container: 90rem;
+  --header-height: 3.5rem;
+  --z-header: 10;
   --measure: 68ch;
   --container-lead: 38ch;
   --tracking-eyebrow: 0.08em;
@@ -197,6 +199,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
     scrollbar-color: var(--color-accent) var(--color-bg);
     scrollbar-width: thin;
   }
@@ -285,17 +288,5 @@
 
   ::view-transition-new(root) {
     z-index: 1;
-  }
-
-  ::view-transition-group(theme-switcher) {
-    animation: none;
-  }
-
-  ::view-transition-old(theme-switcher) {
-    display: none;
-  }
-
-  ::view-transition-new(theme-switcher) {
-    animation: none;
   }
 }

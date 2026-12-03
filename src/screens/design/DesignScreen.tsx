@@ -2,7 +2,7 @@
 
 import { IntlText } from '@/contexts/intl';
 
-import { Container, ThemeSwitcher } from '@/components/layout';
+import { Container, Header, ThemeToggle } from '@/components/layout';
 import { Button, Typography } from '@/components/ui';
 
 import { DesignSection } from './components/DesignSection';
@@ -21,19 +21,15 @@ export const DesignScreen = () => {
       ref={rootRef}
       className='min-h-dvh'
     >
-      <Container
-        as='header'
-        className='border-b border-border'
-        innerClassName='flex flex-wrap items-center justify-between gap-4 py-4'
-      >
+      <Header>
         <Typography
           variant='eyebrow'
           tone='muted'
         >
           <IntlText path='design.eyebrow' />
         </Typography>
-        <ThemeSwitcher />
-      </Container>
+        <ThemeToggle />
+      </Header>
 
       <Container
         as='main'
