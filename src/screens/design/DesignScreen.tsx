@@ -2,7 +2,7 @@
 
 import { IntlText } from '@/contexts/intl';
 
-import { ThemeSwitcher } from '@/components/layout';
+import { Container, ThemeSwitcher } from '@/components/layout';
 import { Button, Typography } from '@/components/ui';
 
 import { DesignSection } from './components/DesignSection';
@@ -21,7 +21,11 @@ export const DesignScreen = () => {
       ref={rootRef}
       className='min-h-dvh'
     >
-      <header className='mx-auto flex w-full max-w-(--container) flex-wrap items-center justify-between gap-4 border-b border-border px-(--gutter) py-4'>
+      <Container
+        as='header'
+        className='border-b border-border'
+        innerClassName='flex flex-wrap items-center justify-between gap-4 py-4'
+      >
         <Typography
           variant='eyebrow'
           tone='muted'
@@ -29,9 +33,12 @@ export const DesignScreen = () => {
           <IntlText path='design.eyebrow' />
         </Typography>
         <ThemeSwitcher />
-      </header>
+      </Container>
 
-      <main className='relative mx-auto w-full max-w-(--container) pr-(--gutter) pl-[calc(var(--gutter)+var(--indent))] before:absolute before:inset-y-0 before:left-[calc(var(--gutter)+var(--line-x)-var(--line)/2)] before:w-(--line) before:rounded-pill before:bg-accent before:content-[""]'>
+      <Container
+        as='main'
+        innerClassName='relative pl-(--indent) before:absolute before:inset-y-0 before:left-[calc(var(--line-x)-var(--line)/2)] before:w-(--line) before:rounded-pill before:bg-accent before:content-[""]'
+      >
         <RouteNav activeId={activeId} />
 
         <DesignSection
@@ -99,7 +106,7 @@ export const DesignScreen = () => {
         >
           <GlassDemo />
         </DesignSection>
-      </main>
+      </Container>
     </div>
   );
 };
