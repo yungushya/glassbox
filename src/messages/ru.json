@@ -94,6 +94,9 @@
       "sheetPosition": "Аннотация {number} из {total}",
       "close": "Закрыть"
     },
+    "layer": {
+      "label": "Аннотации Glass mode"
+    },
     "dock": {
       "label": "Управление Glass mode",
       "hide": "Скрыть аннотации",

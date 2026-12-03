@@ -1,3 +1,5 @@
+import { useIntl } from '@/contexts/intl';
+
 import { useGlassOverlay } from '../hooks/useGlassOverlay';
 import type { IAnnotation } from '../types/glass.types';
 import { GlassCard } from './GlassCard';
@@ -25,13 +27,17 @@ export const GlassOverlay = ({ annotations }: IGlassOverlayProps) => {
     areNotesVisible,
     onCardHeight
   } = useGlassOverlay(annotations);
+  const { t } = useIntl();
   const showNotes = isReady && areNotesVisible;
   const orderedBlocks = [...blocks].sort(
     (a, b) => (placements[a.id]?.top ?? 0) - (placements[b.id]?.top ?? 0)
   );
 
   return (
-    <div className='pointer-events-none absolute inset-0 z-(--z-glass)'>
+    <aside
+      aria-label={t('glass.layer.label')}
+      className='pointer-events-none absolute inset-0 z-(--z-glass)'
+    >
       {isScanning && <GlassScanLine lineRef={lineRef} />}
 
       {areNotesVisible &&
@@ -84,6 +90,6 @@ export const GlassOverlay = ({ annotations }: IGlassOverlayProps) => {
         blocks={blocks}
         isDesktop={isDesktop}
       />
-    </div>
+    </aside>
   );
 };

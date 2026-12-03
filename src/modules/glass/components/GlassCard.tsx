@@ -82,7 +82,7 @@ export const GlassCard = ({ block, top, index, onHeight }: IGlassCardProps) => {
 
       <div
         id={bodyId}
-        role='region'
+        role='group'
         tabIndex={0}
         data-lenis-prevent
         hidden={isCollapsed}

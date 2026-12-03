@@ -17,7 +17,7 @@ const eslintConfig = defineConfig([
       ...jsxA11y.flatConfigs.recommended.rules,
       'jsx-a11y/no-noninteractive-tabindex': [
         'error',
-        { roles: ['tabpanel', 'region'] }
+        { roles: ['tabpanel', 'group'] }
       ],
       'react/jsx-newline': [
         'error',
