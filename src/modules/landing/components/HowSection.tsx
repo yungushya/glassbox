@@ -1,9 +1,17 @@
 import { IntlText } from '@/contexts/intl';
 
+import { XRAY_IDS, XRayBlock } from '@/modules/glass';
+
 import { Section } from '@/components/layout';
 import { Typography } from '@/components/ui';
 
 import { HOW_STEPS } from '../constants/how';
+
+const STEP_XRAY_IDS = {
+  order: XRAY_IDS.howOrder,
+  try: XRAY_IDS.howTry,
+  glass: XRAY_IDS.howGlass
+} as const;
 
 interface IHowSectionProps {
   id: string;
@@ -23,7 +31,9 @@ export const HowSection = ({ id, isActive }: IHowSectionProps) => (
 
     <ol className='m-0 grid list-none gap-6 p-0'>
       {HOW_STEPS.map((step, index) => (
-        <li
+        <XRayBlock
+          as='li'
+          id={STEP_XRAY_IDS[step.id]}
           key={step.id}
           data-reveal-target
           className='grid max-w-(--measure) gap-2 border-t border-border pt-6'
@@ -45,7 +55,7 @@ export const HowSection = ({ id, isActive }: IHowSectionProps) => (
           <Typography variant='body'>
             <IntlText path={step.text} />
           </Typography>
-        </li>
+        </XRayBlock>
       ))}
     </ol>
   </Section>

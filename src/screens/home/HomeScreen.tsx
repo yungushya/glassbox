@@ -2,6 +2,7 @@
 
 import { SECTION_IDS } from '@/constants/navigation';
 
+import { XRAY_IDS, XRayBlock } from '@/modules/glass';
 import { HeroSection, HowSection } from '@/modules/landing';
 
 import { RouteMain } from '@/components/layout';
@@ -17,10 +18,12 @@ export const HomeScreen = () => {
       className='flex flex-1 flex-col'
     >
       <RouteMain>
-        <HeroSection
-          id={SECTION_IDS.intro}
-          isActive={activeId === SECTION_IDS.intro}
-        />
+        <XRayBlock id={XRAY_IDS.hero}>
+          <HeroSection
+            id={SECTION_IDS.intro}
+            isActive={activeId === SECTION_IDS.intro}
+          />
+        </XRayBlock>
 
         <HowSection
           id={SECTION_IDS.how}
