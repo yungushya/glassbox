@@ -331,3 +331,33 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
 }
+
+test('sort icon stands to the right of the title in every sortable header', async ({
+  page
+}) => {
+  await openTable(page);
+
+  const buttons = page.locator('thead th button');
+  const count = await buttons.count();
+
+  expect(count).toBeGreaterThan(1);
+
+  for (let index = 0; index < count; index += 1) {
+    const geometry = await buttons.nth(index).evaluate((button) => {
+      const label = document.createRange();
+      const icon = button.querySelector('svg');
+
+      label.selectNodeContents(button.firstChild ?? button);
+
+      return {
+        labelRight: label.getBoundingClientRect().right,
+        iconLeft: icon?.getBoundingClientRect().left ?? null
+      };
+    });
+
+    expect(geometry.iconLeft).not.toBeNull();
+    expect(geometry.iconLeft ?? 0).toBeGreaterThanOrEqual(
+      geometry.labelRight - 1
+    );
+  }
+});
