@@ -7,7 +7,10 @@ export const XRAY_IDS = {
   designTokens: 'design-tokens',
   designType: 'design-type',
   designUi: 'design-ui',
-  designGlass: 'design-glass'
+  designGlass: 'design-glass',
+  ordersList: 'orders-list',
+  orderBrief: 'order-brief',
+  orderForm: 'order-form'
 } as const;
 
 export const BLOCK_LABELS: Record<string, MessagePath> = {
@@ -17,5 +20,8 @@ export const BLOCK_LABELS: Record<string, MessagePath> = {
   [XRAY_IDS.designTokens]: 'glass.blocks.designTokens',
   [XRAY_IDS.designType]: 'glass.blocks.designType',
   [XRAY_IDS.designUi]: 'glass.blocks.designUi',
-  [XRAY_IDS.designGlass]: 'glass.blocks.designGlass'
+  [XRAY_IDS.designGlass]: 'glass.blocks.designGlass',
+  [XRAY_IDS.ordersList]: 'glass.blocks.ordersList',
+  [XRAY_IDS.orderBrief]: 'glass.blocks.orderBrief',
+  [XRAY_IDS.orderForm]: 'glass.blocks.orderForm'
 };

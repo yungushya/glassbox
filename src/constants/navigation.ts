@@ -26,5 +26,6 @@ export const NAV_ITEMS = [
     href: `${ROUTES.home}#${SECTION_IDS.how}`,
     label: 'nav.how'
   },
+  { id: 'orders', href: ROUTES.orders, label: 'nav.orders' },
   { id: 'design', href: ROUTES.design, label: 'nav.design' }
 ] as const satisfies readonly INavItem[];

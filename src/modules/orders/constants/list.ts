@@ -1,0 +1,38 @@
+import type { MessagePath } from '@/types/intl';
+
+import { ROUTES } from '@/constants/routes';
+
+interface IOrderItem {
+  id: string;
+  href: string | null;
+  title: MessagePath;
+  text: MessagePath;
+}
+
+export const ORDER_ITEMS = [
+  {
+    id: 'form',
+    href: ROUTES.orderForm,
+    title: 'orders.items.form.title',
+    text: 'orders.items.form.text'
+  },
+  {
+    id: 'table',
+    href: null,
+    title: 'orders.items.table.title',
+    text: 'orders.items.table.text'
+  },
+  {
+    id: 'dashboard',
+    href: null,
+    title: 'orders.items.dashboard.title',
+    text: 'orders.items.dashboard.text'
+  }
+] as const satisfies readonly IOrderItem[];
+
+export const ORDER_BRIEF_POINTS = [
+  'orders.form.brief.done.errors',
+  'orders.form.brief.done.keyboard',
+  'orders.form.brief.done.states',
+  'orders.form.brief.done.privacy'
+] as const satisfies readonly MessagePath[];

@@ -1,0 +1,102 @@
+import { useEffect, useRef } from 'react';
+
+import { CircleCheck } from 'lucide-react';
+
+import { IntlText, useIntl } from '@/contexts/intl';
+
+import { Button, Card, Typography } from '@/components/ui';
+
+import type { TOrderFormValues } from '../lib/orderFormSchema';
+
+interface IOrderFormSuccessProps {
+  values: TOrderFormValues;
+  onRestart: () => void;
+}
+
+export const OrderFormSuccess = ({
+  values,
+  onRestart
+}: IOrderFormSuccessProps) => {
+  const { t } = useIntl();
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    titleRef.current?.focus();
+  }, []);
+
+  const rows = [
+    { key: 'name', label: t('orders.form.review.name'), value: values.name },
+    { key: 'email', label: t('orders.form.review.email'), value: values.email },
+    {
+      key: 'topic',
+      label: t('orders.form.review.topic'),
+      value: t(`orders.form.topics.${values.topic}`)
+    },
+    {
+      key: 'message',
+      label: t('orders.form.review.message'),
+      value: values.message
+    }
+  ];
+
+  return (
+    <Card
+      aria-labelledby='order-form-success-title'
+      data-testid='order-form-success'
+      className='gap-6'
+    >
+      <Typography
+        ref={titleRef}
+        as='h3'
+        variant='h3'
+        id='order-form-success-title'
+        tabIndex={-1}
+        className='flex items-center gap-3'
+      >
+        <CircleCheck
+          aria-hidden='true'
+          className='size-7 shrink-0 text-accent-text'
+        />
+
+        <IntlText path='orders.form.success.title' />
+      </Typography>
+
+      <Typography variant='body'>
+        <IntlText path='orders.form.success.text' />
+      </Typography>
+
+      <dl className='m-0 grid gap-4'>
+        {rows.map((row) => (
+          <div
+            key={row.key}
+            className='grid gap-1 border-t border-border pt-4'
+          >
+            <Typography
+              as='dt'
+              variant='caption'
+            >
+              {row.label}
+            </Typography>
+
+            <Typography
+              as='dd'
+              variant='body'
+              className='wrap-anywhere whitespace-pre-wrap'
+            >
+              {row.value}
+            </Typography>
+          </div>
+        ))}
+      </dl>
+
+      <div>
+        <Button
+          variant='secondary'
+          onClick={onRestart}
+        >
+          <IntlText path='orders.form.success.again' />
+        </Button>
+      </div>
+    </Card>
+  );
+};
