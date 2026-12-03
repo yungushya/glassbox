@@ -1,0 +1,37 @@
+{
+  "id": "jsx-newline-rule",
+  "stage": 2,
+  "blockIds": [],
+  "title": "Правило кода: пустая строка между JSX-элементами",
+  "author": "ai",
+  "review": "accepted",
+  "startedAt": "2026-12-03T10:21:09+06:00",
+  "endedAt": "2026-12-03T10:24:57+06:00",
+  "commits": ["04185d9", "b0d4b2d", "45ba868", "d4c0477"],
+  "agents": [
+    {
+      "name": "reviewer",
+      "model": "sonnet"
+    }
+  ],
+  "prompts": [
+    "еще напиши ему или запиши как правило кода что в jsx разметке между компонентами и тегами должна быть пустая строка",
+    "без исключений между всеми элементами"
+  ],
+  "aiMistakes": [
+    "Включил react/jsx-newline с prevent: true, как было в задаче, и сразу прогнал eslint --fix, не проверив смысл опции. У этого правила prevent: true запрещает пустые строки, и автофикс удалил 20 существующих. Заметил по diff до коммита, откатил, поставил prevent: false, после чего правило требует пустую строку и расставило 89",
+    "После git checkout файлы вернулись с окончаниями CRLF, и prettier --check показал замечания по четырем файлам без содержательных изменений. Нормализовано prettier --write"
+  ],
+  "ownerFixes": [],
+  "checks": [
+    "pnpm lint, typecheck, test (50), build без ошибок, prettier --check без замечаний",
+    "pnpm test:e2e на production-сборке: 45 тестов, axe и геометрия зеленые после расстановки пустых строк",
+    "git diff без учета окончаний строк: в src только 89 добавленных пустых строк, удалений нет"
+  ],
+  "tools": [
+    "Claude Code в VS Code",
+    "агент reviewer (Sonnet)",
+    "eslint-plugin-react 7.37.5 (только правило react/jsx-newline)"
+  ],
+  "tokens": null
+}
