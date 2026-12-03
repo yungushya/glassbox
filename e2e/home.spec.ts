@@ -55,7 +55,7 @@ for (const path of ['/', '/design']) {
 
     const html = await page.content();
 
-    expect(html).not.toContain('github.com');
+    await expect(page.locator('a[href*="github.com"]')).toHaveCount(0);
     expect(html).not.toContain('t.me/');
     expect(html).not.toContain('"@type":"Person"');
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);

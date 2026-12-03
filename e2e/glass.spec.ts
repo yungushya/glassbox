@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
 import { revealAll } from './helpers/revealAll';
+import { settleAnimations } from './helpers/settleAnimations';
 
 const SCAN_TIMEOUT_MS = 15_000;
 const NOTE_SELECTOR = 'article[id^="glass-note-"]';
@@ -97,6 +98,7 @@ test.describe('desktop', () => {
         await expect(page.locator(NOTE_SELECTOR).first()).toBeVisible({
           timeout: SCAN_TIMEOUT_MS
         });
+        await settleAnimations(page);
 
         const results = await new AxeBuilder({ page }).analyze();
         expect(results.violations).toEqual([]);
@@ -143,6 +145,7 @@ test.describe('mobile', () => {
       .first()
       .click();
     await expect(page.getByRole('dialog')).toBeVisible();
+    await settleAnimations(page);
 
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
