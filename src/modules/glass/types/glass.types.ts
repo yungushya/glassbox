@@ -74,8 +74,16 @@ export interface ILayoutResult {
 
 export type TFrameStatus = TAnnotationStatus | 'none';
 
+export interface IGlassTokens {
+  frameInset: number;
+  gutter: number;
+  cardWidth: number;
+  headerHeight: number;
+}
+
 export interface IBlocksMeasure {
   items: IBlockRect[];
+  tokens: IGlassTokens;
   width: number;
   height: number;
 }
@@ -84,6 +92,28 @@ export interface IOverlayBlock {
   id: string;
   number: number;
   rect: IBlockRect;
-  annotation: IAnnotation | undefined;
   status: TFrameStatus;
+}
+
+export interface ILeaderInput {
+  rect: IRect;
+  cardLeft: number;
+  cardAnchorY: number;
+  gap: number;
+  attachOffset: number;
+}
+
+export interface ILeaderPath {
+  startX: number;
+  startY: number;
+  bendX: number;
+  endX: number;
+  endY: number;
+}
+
+export interface IRect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
 }

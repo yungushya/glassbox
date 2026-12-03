@@ -10,6 +10,7 @@ export interface IGlassState {
   areNotesVisible: boolean;
   collapsedIds: string[];
   sheetId: string | null;
+  noteIds: Record<string, string>;
   activate: () => void;
   deactivate: () => void;
   setActive: (value: boolean) => void;
@@ -21,6 +22,7 @@ export interface IGlassState {
   expandAll: () => void;
   openSheet: (id: string) => void;
   closeSheet: () => void;
+  setNoteIds: (ids: Record<string, string>) => void;
 }
 
 const INITIAL_STATE = {
@@ -31,12 +33,22 @@ const INITIAL_STATE = {
   sheetId: null
 } as const;
 
+const isSameRecord = (a: Record<string, string>, b: Record<string, string>) => {
+  const keys = Object.keys(a);
+
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((key) => a[key] === b[key])
+  );
+};
+
 const creator: StateCreator<IGlassState> = (set, get) => ({
   isActive: INITIAL_STATE.isActive,
   phase: INITIAL_STATE.phase,
   areNotesVisible: INITIAL_STATE.areNotesVisible,
   collapsedIds: [],
   sheetId: INITIAL_STATE.sheetId,
+  noteIds: {},
   activate: () =>
     set({
       isActive: true,
@@ -51,7 +63,8 @@ const creator: StateCreator<IGlassState> = (set, get) => ({
       phase: 'idle',
       areNotesVisible: true,
       collapsedIds: [],
-      sheetId: null
+      sheetId: null,
+      noteIds: {}
     }),
   setActive: (value) => {
     if (value) get().activate();
@@ -80,7 +93,12 @@ const creator: StateCreator<IGlassState> = (set, get) => ({
   collapseAll: (ids) => set({ collapsedIds: [...ids] }),
   expandAll: () => set({ collapsedIds: [] }),
   openSheet: (id) => set({ sheetId: id }),
-  closeSheet: () => set({ sheetId: null })
+  closeSheet: () => set({ sheetId: null }),
+  setNoteIds: (ids) => {
+    if (isSameRecord(get().noteIds, ids)) return;
+
+    set({ noteIds: ids });
+  }
 });
 
 export const createGlassStore = () => createStore<IGlassState>()(creator);

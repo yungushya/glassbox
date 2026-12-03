@@ -1,1 +1,1 @@
-export const DESKTOP_QUERY = '(min-width: 64rem)';
+export const DESKTOP_QUERY = '(min-width: 1100px)';

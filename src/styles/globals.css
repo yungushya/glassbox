@@ -54,8 +54,11 @@
   --z-skip: 20;
   --z-glass: 5;
   --z-sheet: 30;
-  --glass-card-width: 17rem;
-  --glass-margin: 0;
+  --glass-card-width: 23rem;
+  --glass-frame-inset: 0.75rem;
+  --glass-dim: 0.7;
+  --glass-clamp-lines: 6;
+  --glass-clamp-lines-short: 3;
   --measure: 68ch;
   --container-lead: 55ch;
   --tracking-eyebrow: 0.08em;
@@ -102,6 +105,7 @@
   --animate-enter-x: enter-x var(--duration-reveal) var(--ease-reveal) both;
   --animate-sheet-in: sheet-in var(--duration-slow) var(--ease-reveal) both;
   --animate-sheet-out: sheet-out var(--duration-base) var(--ease-base) both;
+  --animate-dim-in: dim-in var(--duration-slow) var(--ease-base) both;
   --animate-row: row var(--duration-base) var(--ease-base) backwards;
 
   @keyframes scan {
@@ -144,6 +148,12 @@
   @keyframes sheet-out {
     to {
       transform: translateY(100%);
+    }
+  }
+
+  @keyframes dim-in {
+    from {
+      opacity: 0;
     }
   }
 
@@ -252,15 +262,8 @@
     }
   }
 
-  @media (min-width: 64rem) {
-    html[data-glass='on'] {
-      --glass-margin: calc(var(--glass-card-width) + 2rem);
-    }
-  }
-
   body {
     position: relative;
-    margin-right: var(--glass-margin);
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-body);
@@ -280,21 +283,6 @@
 }
 
 @layer components {
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: var(--color-scrim);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--duration-slow) var(--ease-base);
-  }
-
-  html[data-glass='on'] body::before {
-    opacity: 1;
-  }
-
   [data-reveal] {
     transition:
       opacity var(--duration-reveal) var(--ease-reveal),

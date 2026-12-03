@@ -8,41 +8,44 @@ import { Button, Typography } from '@/components/ui';
 
 import { useBlockTitle } from '../hooks/useBlockTitle';
 import { useGlassCard } from '../hooks/useGlassCard';
-import { getNoteId } from '../lib/noteId';
-import type { IOverlayBlock } from '../types/glass.types';
+import { useGroupTitle } from '../hooks/useGroupTitle';
+import type { IOverlayGroup } from '../types/group.types';
 import { AnnotationBody } from './AnnotationBody';
 
 interface IGlassCardProps {
-  block: IOverlayBlock;
+  group: IOverlayGroup;
   top: number;
   index: number;
   onHeight: (id: string, height: number) => void;
 }
 
-export const GlassCard = ({ block, top, index, onHeight }: IGlassCardProps) => {
+export const GlassCard = ({ group, top, index, onHeight }: IGlassCardProps) => {
   const { t } = useIntl();
-  const title = useBlockTitle(block.id, block.annotation);
+  const title = useGroupTitle(group.annotation);
+  const firstBlockTitle = useBlockTitle(group.topBlock.id, undefined);
   const { ref, titleId, bodyId, isCollapsed, onToggle, onToBlock } =
-    useGlassCard(block.id, onHeight);
+    useGlassCard(group.id, group.topBlock.id, onHeight);
   const Chevron = isCollapsed ? ChevronDown : ChevronUp;
 
   return (
     <article
       ref={ref}
-      id={getNoteId(block.id)}
+      id={group.noteId}
       aria-labelledby={titleId}
       style={{ top, animationDelay: `${index * DURATION_MS.step}ms` }}
-      className='pointer-events-auto absolute left-full ml-4 grid w-(--glass-card-width) gap-3 border-2 border-accent bg-raised p-4 shadow-annotation motion-safe:animate-enter-x'
+      className='pointer-events-auto absolute right-(--gutter) grid w-(--glass-card-width) gap-3 border-2 border-accent bg-raised p-4 shadow-annotation motion-safe:animate-enter-x'
     >
       <header className='grid gap-2'>
         <div className='flex items-center justify-between gap-2'>
-          <Typography variant='eyebrow'>{block.number}</Typography>
+          <Typography variant='eyebrow'>{group.number}</Typography>
 
           <div className='flex gap-2'>
             <Button
               variant='secondary'
               className='size-11 shrink-0 px-0'
-              aria-label={t('glass.note.toBlockLabel', { title })}
+              aria-label={t('glass.note.toBlockLabel', {
+                title: firstBlockTitle
+              })}
               onClick={onToBlock}
             >
               <Crosshair
@@ -82,14 +85,12 @@ export const GlassCard = ({ block, top, index, onHeight }: IGlassCardProps) => {
 
       <div
         id={bodyId}
-        role='group'
-        tabIndex={0}
-        data-lenis-prevent
         hidden={isCollapsed}
-        aria-label={t('glass.note.body', { title })}
-        className='max-h-48 overflow-y-auto overscroll-contain'
       >
-        <AnnotationBody annotation={block.annotation} />
+        <AnnotationBody
+          annotation={group.annotation}
+          blockIds={group.blockIds}
+        />
       </div>
     </article>
   );

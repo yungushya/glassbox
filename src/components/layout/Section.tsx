@@ -43,7 +43,10 @@ export const Section = ({
       data-reveal-target
       className={cn('relative', TITLE_SIZE[titleVariant])}
     >
-      <div className='pointer-events-none absolute top-0 left-[calc(var(--line-x)-var(--indent)-var(--mark-size)/2)] flex h-[1lh] items-center'>
+      <div
+        data-xray-ignore
+        className='pointer-events-none absolute top-0 left-[calc(var(--line-x)-var(--indent)-var(--mark-size)/2)] flex h-[1lh] items-center'
+      >
         <SectionMark isActive={isActive}>{mark}</SectionMark>
       </div>
 

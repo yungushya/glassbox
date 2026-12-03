@@ -5,11 +5,16 @@ import { Button, Typography } from '@/components/ui';
 import { useGlassStore } from '../store/glassStore';
 
 interface IGlassDockProps {
-  blockIds: string[];
+  groupIds: string[];
+  blocksCount: number;
   isDesktop: boolean;
 }
 
-export const GlassDock = ({ blockIds, isDesktop }: IGlassDockProps) => {
+export const GlassDock = ({
+  groupIds,
+  blocksCount,
+  isDesktop
+}: IGlassDockProps) => {
   const { t } = useIntl();
   const phase = useGlassStore((state) => state.phase);
   const areNotesVisible = useGlassStore((state) => state.areNotesVisible);
@@ -19,7 +24,7 @@ export const GlassDock = ({ blockIds, isDesktop }: IGlassDockProps) => {
   const expandAll = useGlassStore((state) => state.expandAll);
   const isReady = phase === 'ready';
   const isAllCollapsed =
-    blockIds.length > 0 && blockIds.every((id) => collapsedIds.includes(id));
+    groupIds.length > 0 && groupIds.every((id) => collapsedIds.includes(id));
   const canCollapse = isDesktop && isReady && areNotesVisible;
 
   const status = (() => {
@@ -49,7 +54,7 @@ export const GlassDock = ({ blockIds, isDesktop }: IGlassDockProps) => {
           <Button
             variant='secondary'
             onClick={() =>
-              isAllCollapsed ? expandAll() : collapseAll(blockIds)
+              isAllCollapsed ? expandAll() : collapseAll(groupIds)
             }
           >
             <IntlText
@@ -69,7 +74,7 @@ export const GlassDock = ({ blockIds, isDesktop }: IGlassDockProps) => {
         >
           <IntlText
             path={status}
-            values={{ count: blockIds.length }}
+            values={{ count: blocksCount }}
           />
         </Typography>
       </div>

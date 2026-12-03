@@ -8,19 +8,20 @@ import {
   SheetTitle
 } from '@/components/ui';
 
-import { useBlockTitle } from '../hooks/useBlockTitle';
+import { useGroupTitle } from '../hooks/useGroupTitle';
+import { getGroupByBlockId } from '../lib/groupAnnotations';
 import { useGlassStore } from '../store/glassStore';
-import type { IOverlayBlock } from '../types/glass.types';
+import type { IOverlayGroup } from '../types/group.types';
 import { AnnotationBody } from './AnnotationBody';
 
 interface IGlassSheetContentProps {
-  block: IOverlayBlock;
+  group: IOverlayGroup;
   total: number;
 }
 
-const GlassSheetContent = ({ block, total }: IGlassSheetContentProps) => {
+const GlassSheetContent = ({ group, total }: IGlassSheetContentProps) => {
   const { t } = useIntl();
-  const title = useBlockTitle(block.id, block.annotation);
+  const title = useGroupTitle(group.annotation);
 
   return (
     <SheetContent>
@@ -30,40 +31,43 @@ const GlassSheetContent = ({ block, total }: IGlassSheetContentProps) => {
             <SheetTitle>{title}</SheetTitle>
 
             <SheetDescription>
-              {t('glass.note.sheetPosition', { number: block.number, total })}
+              {t('glass.note.sheetPosition', { number: group.number, total })}
             </SheetDescription>
           </div>
 
           <SheetClose label={t('glass.note.close')} />
         </div>
 
-        <AnnotationBody annotation={block.annotation} />
+        <AnnotationBody
+          annotation={group.annotation}
+          blockIds={group.blockIds}
+        />
       </div>
     </SheetContent>
   );
 };
 
 interface IGlassSheetProps {
-  blocks: IOverlayBlock[];
+  groups: IOverlayGroup[];
   isDesktop: boolean;
 }
 
-export const GlassSheet = ({ blocks, isDesktop }: IGlassSheetProps) => {
+export const GlassSheet = ({ groups, isDesktop }: IGlassSheetProps) => {
   const sheetId = useGlassStore((state) => state.sheetId);
   const closeSheet = useGlassStore((state) => state.closeSheet);
-  const block = blocks.find((item) => item.id === sheetId);
+  const group = sheetId ? getGroupByBlockId(groups, sheetId) : undefined;
 
   return (
     <Sheet
-      open={!!block && !isDesktop}
+      open={!!group && !isDesktop}
       onOpenChange={(isOpen) => {
         if (!isOpen) closeSheet();
       }}
     >
-      {block && (
+      {group && (
         <GlassSheetContent
-          block={block}
-          total={blocks.length}
+          group={group}
+          total={groups.length}
         />
       )}
     </Sheet>

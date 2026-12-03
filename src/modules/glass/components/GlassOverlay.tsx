@@ -3,6 +3,7 @@ import { useIntl } from '@/contexts/intl';
 import { useGlassOverlay } from '../hooks/useGlassOverlay';
 import type { IAnnotation } from '../types/glass.types';
 import { GlassCard } from './GlassCard';
+import { GlassDim } from './GlassDim';
 import { GlassDock } from './GlassDock';
 import { GlassDot } from './GlassDot';
 import { GlassFrame } from './GlassFrame';
@@ -17,8 +18,11 @@ interface IGlassOverlayProps {
 export const GlassOverlay = ({ annotations }: IGlassOverlayProps) => {
   const {
     measure,
+    frameInset,
+    cardLeft,
     lineRef,
     blocks,
+    groups,
     placements,
     scannedIds,
     isDesktop,
@@ -29,15 +33,21 @@ export const GlassOverlay = ({ annotations }: IGlassOverlayProps) => {
   } = useGlassOverlay(annotations);
   const { t } = useIntl();
   const showNotes = isReady && areNotesVisible;
-  const orderedBlocks = [...blocks].sort(
-    (a, b) => (placements[a.id]?.top ?? 0) - (placements[b.id]?.top ?? 0)
-  );
 
   return (
     <aside
       aria-label={t('glass.layer.label')}
       className='pointer-events-none absolute inset-0 z-(--z-glass)'
     >
+      {measure && (
+        <GlassDim
+          rects={blocks.map((block) => block.rect)}
+          inset={frameInset}
+          width={measure.width}
+          height={measure.height}
+        />
+      )}
+
       {isScanning && <GlassScanLine lineRef={lineRef} />}
 
       {areNotesVisible &&
@@ -52,20 +62,20 @@ export const GlassOverlay = ({ annotations }: IGlassOverlayProps) => {
 
       {showNotes && isDesktop && measure && (
         <GlassLeaders
-          blocks={blocks}
+          groups={groups}
           placements={placements}
-          width={measure.width}
+          cardLeft={cardLeft}
           height={measure.height}
         />
       )}
 
       {showNotes &&
         isDesktop &&
-        orderedBlocks.map((block, index) => (
+        groups.map((group, index) => (
           <GlassCard
-            key={block.id}
-            block={block}
-            top={placements[block.id]?.top ?? block.rect.top}
+            key={group.id}
+            group={group}
+            top={placements[group.id]?.top ?? group.topBlock.rect.top}
             index={index}
             onHeight={onCardHeight}
           />
@@ -77,17 +87,19 @@ export const GlassOverlay = ({ annotations }: IGlassOverlayProps) => {
           <GlassDot
             key={block.id}
             block={block}
-            total={blocks.length}
+            total={groups.length}
+            pageWidth={measure?.width ?? 0}
           />
         ))}
 
       <GlassDock
-        blockIds={blocks.map((block) => block.id)}
+        groupIds={groups.map((group) => group.id)}
+        blocksCount={blocks.length}
         isDesktop={isDesktop}
       />
 
       <GlassSheet
-        blocks={blocks}
+        groups={groups}
         isDesktop={isDesktop}
       />
     </aside>

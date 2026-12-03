@@ -1,19 +1,34 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 import { DESKTOP_QUERY } from '@/constants/glass';
 
-import { CARD_ESTIMATE_HEIGHT_PX, CARD_GAP_PX } from '../constants/layout';
+import {
+  ATTACH_OFFSET_PX,
+  CARD_ESTIMATE_HEIGHT_PX,
+  CARD_GAP_PX
+} from '../constants/layout';
+import { groupAnnotations } from '../lib/groupAnnotations';
 import { layoutAnnotations } from '../lib/layoutAnnotations';
+import { getNoteId } from '../lib/noteId';
 import { useGlassStore } from '../store/glassStore';
 import type {
   IAnnotation,
+  IGlassTokens,
   ILayoutResult,
   IOverlayBlock
 } from '../types/glass.types';
+import type { IOverlayGroup } from '../types/group.types';
 import { useBlockRects } from './useBlockRects';
 import { useGlassScan } from './useGlassScan';
+
+const EMPTY_TOKENS: IGlassTokens = {
+  frameInset: 0,
+  gutter: 0,
+  cardWidth: 0,
+  headerHeight: 0
+};
 
 export const useGlassOverlay = (annotations: Record<string, IAnnotation>) => {
   const measure = useBlockRects();
@@ -22,6 +37,7 @@ export const useGlassOverlay = (annotations: Record<string, IAnnotation>) => {
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const phase = useGlassStore((state) => state.phase);
   const areNotesVisible = useGlassStore((state) => state.areNotesVisible);
+  const setNoteIds = useGlassStore((state) => state.setNoteIds);
   const [heights, setHeights] = useState<Record<string, number>>({});
 
   const onCardHeight = (id: string, height: number) =>
@@ -29,38 +45,94 @@ export const useGlassOverlay = (annotations: Record<string, IAnnotation>) => {
       prev[id] === height ? prev : { ...prev, [id]: height }
     );
 
-  const blocks: IOverlayBlock[] = (measure?.items ?? []).map((rect, index) => {
-    const annotation = annotations[rect.id];
+  const tokens = measure?.tokens ?? EMPTY_TOKENS;
+  const rects = measure?.items ?? [];
+  const baseGroups = groupAnnotations(
+    rects.map((rect) => ({ id: rect.id, top: rect.top })),
+    annotations
+  );
+  const numberByBlock = new Map<string, number>();
 
-    return {
-      id: rect.id,
-      number: index + 1,
-      rect,
-      annotation,
-      status: annotation?.status ?? 'none'
-    };
+  for (const group of baseGroups) {
+    for (const blockId of group.blockIds)
+      numberByBlock.set(blockId, group.number);
+  }
+
+  const blocks: IOverlayBlock[] = rects.map((rect) => ({
+    id: rect.id,
+    number: numberByBlock.get(rect.id) ?? 0,
+    rect,
+    status: annotations[rect.id]?.status ?? 'none'
+  }));
+
+  const groups: IOverlayGroup[] = baseGroups.flatMap((group) => {
+    const groupBlocks = group.blockIds.flatMap((blockId) =>
+      blocks.filter((block) => block.id === blockId)
+    );
+    const [topBlock] = groupBlocks;
+
+    if (!topBlock) return [];
+
+    return [
+      {
+        ...group,
+        blocks: groupBlocks,
+        topBlock,
+        status: group.annotation?.status ?? 'none',
+        noteId: getNoteId(group.blockIds[0] ?? group.id)
+      }
+    ];
   });
+
+  const noteIds: Record<string, string> = {};
+
+  for (const group of groups) {
+    for (const blockId of group.blockIds) noteIds[blockId] = group.noteId;
+  }
+
+  const noteIdsKey = JSON.stringify(noteIds);
+
+  useEffect(() => {
+    const ids: Record<string, string> = JSON.parse(noteIdsKey);
+
+    setNoteIds(ids);
+  }, [noteIdsKey, setNoteIds]);
+
+  useEffect(() => () => setNoteIds({}), [setNoteIds]);
 
   const placements: Record<string, ILayoutResult> = {};
 
   if (measure) {
     const results = layoutAnnotations(
-      measure.items.map((rect) => ({
-        id: rect.id,
-        blockTop: rect.top,
-        blockHeight: rect.height,
-        height: heights[rect.id] ?? CARD_ESTIMATE_HEIGHT_PX
+      groups.map((group) => ({
+        id: group.id,
+        blockTop: group.topBlock.rect.top,
+        blockHeight: group.topBlock.rect.height,
+        height: heights[group.id] ?? CARD_ESTIMATE_HEIGHT_PX
       })),
-      { gap: CARD_GAP_PX, minTop: 0, maxBottom: measure.height }
+      {
+        gap: CARD_GAP_PX,
+        minTop: tokens.headerHeight + CARD_GAP_PX,
+        maxBottom: measure.height,
+        attachOffset: ATTACH_OFFSET_PX
+      }
     );
 
     for (const result of results) placements[result.id] = result;
   }
 
+  const frameInset = tokens.frameInset;
+  const cardLeft = measure
+    ? Math.max(0, measure.width - tokens.gutter - tokens.cardWidth)
+    : 0;
+
   return {
     measure,
+    frameInset,
+    cardLeft,
     lineRef,
     blocks,
+    groups,
     placements,
     scannedIds,
     isDesktop,

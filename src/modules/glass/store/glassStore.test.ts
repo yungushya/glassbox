@@ -120,3 +120,37 @@ describe('glassStore', () => {
     expect(store.getState().phase).toBe('idle');
   });
 });
+
+describe('glassStore noteIds', () => {
+  it('starts empty and stores the mapping', () => {
+    const store = createGlassStore();
+
+    expect(store.getState().noteIds).toEqual({});
+
+    store.getState().setNoteIds({ a: 'note-1', b: 'note-1' });
+
+    expect(store.getState().noteIds).toEqual({ a: 'note-1', b: 'note-1' });
+  });
+
+  it('keeps the same reference for an equal mapping', () => {
+    const store = createGlassStore();
+
+    store.getState().setNoteIds({ a: 'note-1' });
+
+    const before = store.getState().noteIds;
+
+    store.getState().setNoteIds({ a: 'note-1' });
+
+    expect(store.getState().noteIds).toBe(before);
+  });
+
+  it('is cleared on deactivate', () => {
+    const store = createGlassStore();
+
+    store.getState().activate();
+    store.getState().setNoteIds({ a: 'note-1' });
+    store.getState().deactivate();
+
+    expect(store.getState().noteIds).toEqual({});
+  });
+});

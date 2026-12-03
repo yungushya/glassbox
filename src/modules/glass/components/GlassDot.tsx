@@ -6,6 +6,7 @@ import { Typography } from '@/components/ui';
 
 import { DOT_SIZE_PX } from '../constants/layout';
 import { useBlockTitle } from '../hooks/useBlockTitle';
+import { getDotLeft } from '../lib/getDotLeft';
 import { useGlassStore } from '../store/glassStore';
 import type { IOverlayBlock, TFrameStatus } from '../types/glass.types';
 
@@ -26,11 +27,12 @@ const dotVariants = cva(
 interface IGlassDotProps {
   block: IOverlayBlock;
   total: number;
+  pageWidth: number;
 }
 
-export const GlassDot = ({ block, total }: IGlassDotProps) => {
+export const GlassDot = ({ block, total, pageWidth }: IGlassDotProps) => {
   const { t } = useIntl();
-  const title = useBlockTitle(block.id, block.annotation);
+  const title = useBlockTitle(block.id, undefined);
   const openSheet = useGlassStore((state) => state.openSheet);
 
   return (
@@ -43,7 +45,7 @@ export const GlassDot = ({ block, total }: IGlassDotProps) => {
       })}
       style={{
         top: block.rect.top,
-        left: block.rect.left + block.rect.width - DOT_SIZE_PX
+        left: getDotLeft(block.rect, pageWidth, DOT_SIZE_PX)
       }}
       className='pointer-events-auto absolute grid size-11 cursor-pointer place-items-center'
       onClick={() => openSheet(block.id)}

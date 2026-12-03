@@ -6,7 +6,6 @@ import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 import { DESKTOP_QUERY } from '@/constants/glass';
 
-import { getNoteId } from '../lib/noteId';
 import { useGlassStore } from '../store/glassStore';
 
 interface IXRayBlockProps extends Omit<HTMLAttributes<HTMLElement>, 'id'> {
@@ -21,6 +20,7 @@ export const XRayBlock = ({
   ...props
 }: IXRayBlockProps) => {
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const noteId = useGlassStore((state) => state.noteIds[id]);
   const hasNote = useGlassStore(
     (state) =>
       state.isActive && state.phase === 'ready' && state.areNotesVisible
@@ -30,7 +30,7 @@ export const XRayBlock = ({
     <Tag
       {...props}
       data-xray-id={id}
-      aria-describedby={hasNote && isDesktop ? getNoteId(id) : undefined}
+      aria-describedby={hasNote && isDesktop ? noteId : undefined}
     >
       {children}
     </Tag>

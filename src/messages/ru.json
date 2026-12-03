@@ -69,7 +69,7 @@
     },
     "note": {
       "noData": "Нет данных",
-      "noEntry": "Для этого блока нет записи в журнале",
+      "noEntry": "В журнале нет записи об этом участке страницы",
       "author": "Автор",
       "authors": {
         "ai": "ИИ",
@@ -86,11 +86,15 @@
       "checks": "Проверки",
       "empty": "В журнале не записано",
       "entriesCount": "Записей по блоку в журнале: {count}, показана последняя",
-      "body": "Содержимое аннотации «{title}»",
+      "blocksCount": "Блоки: {count}",
+      "showMore": "Показать полностью",
+      "showLess": "Свернуть",
+      "showMoreLabel": "Показать полностью: {field}",
+      "showLessLabel": "Свернуть: {field}",
       "collapse": "Свернуть аннотацию «{title}»",
       "expand": "Развернуть аннотацию «{title}»",
       "toBlockLabel": "К блоку «{title}»",
-      "dot": "Аннотация {number} из {total}: {title}",
+      "dot": "Аннотация {number} из {total}, блок «{title}»",
       "sheetPosition": "Аннотация {number} из {total}",
       "close": "Закрыть"
     },

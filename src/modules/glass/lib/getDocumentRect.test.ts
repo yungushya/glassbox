@@ -64,6 +64,7 @@ describe('isSameMeasure', () => {
   const base: IBlocksMeasure = {
     width: 800,
     height: 3000,
+    tokens: { frameInset: 12, gutter: 24, cardWidth: 368, headerHeight: 64 },
     items: [{ id: 'a', top: 1, left: 2, width: 3, height: 4 }]
   };
 

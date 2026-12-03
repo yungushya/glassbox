@@ -36,23 +36,29 @@ export const GlassFrame = ({ block }: IGlassFrameProps) => {
   const Icon = FRAME_ICONS[block.status];
 
   return (
-    <BlockFrame
+    <div
       aria-hidden='true'
-      status={block.status}
+      data-glass-content={block.id}
       style={{
         top: block.rect.top,
         left: block.rect.left,
         width: block.rect.width,
         height: block.rect.height
       }}
-      className={cn('pointer-events-none absolute rounded-sm')}
+      className='pointer-events-none absolute'
     >
-      <span className={chipVariants({ status: block.status })}>
-        <Icon
-          aria-hidden='true'
-          className='size-4'
-        />
-      </span>
-    </BlockFrame>
+      <BlockFrame
+        data-glass-frame={block.id}
+        status={block.status}
+        className={cn('absolute -inset-(--glass-frame-inset) rounded-sm')}
+      >
+        <span className={chipVariants({ status: block.status })}>
+          <Icon
+            aria-hidden='true'
+            className='size-4'
+          />
+        </span>
+      </BlockFrame>
+    </div>
   );
 };

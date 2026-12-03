@@ -6,14 +6,15 @@ import { XRAY_SELECTOR } from '../constants/layout';
 import { useGlassStore } from '../store/glassStore';
 
 export const useGlassCard = (
-  blockId: string,
+  groupId: string,
+  firstBlockId: string,
   onHeight: (id: string, height: number) => void
 ) => {
   const ref = useRef<HTMLElement>(null);
   const titleId = useId();
   const bodyId = useId();
   const isCollapsed = useGlassStore((state) =>
-    state.collapsedIds.includes(blockId)
+    state.collapsedIds.includes(groupId)
   );
   const toggleCollapsed = useGlassStore((state) => state.toggleCollapsed);
 
@@ -23,20 +24,20 @@ export const useGlassCard = (
     if (!element) return;
 
     const observer = new ResizeObserver(() =>
-      onHeight(blockId, element.offsetHeight)
+      onHeight(groupId, element.offsetHeight)
     );
 
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, [blockId, onHeight]);
+  }, [groupId, onHeight]);
 
-  const onToggle = () => toggleCollapsed(blockId);
+  const onToggle = () => toggleCollapsed(groupId);
 
   const onToBlock = () => {
     const target = Array.from(
       document.querySelectorAll<HTMLElement>(XRAY_SELECTOR)
-    ).find((element) => element.dataset.xrayId === blockId);
+    ).find((element) => element.dataset.xrayId === firstBlockId);
 
     if (target) scrollToTarget(target);
   };
