@@ -1,3 +1,5 @@
+import type { TAuthor, TReviewValue } from '@/modules/glass/types/glass.types';
+
 export interface IStageStats {
   stage: number;
   entries: number;
@@ -13,6 +15,10 @@ export interface IAgentStats {
   entries: number;
 }
 
+export type TAuthorCounts = Record<TAuthor, number>;
+
+export type TReviewCounts = Record<TReviewValue, number>;
+
 export interface IWorkflowStats {
   entries: number;
   aiMistakes: number;
@@ -21,8 +27,38 @@ export interface IWorkflowStats {
   prompts: number;
   commits: number;
   minutes: number;
+  authors: TAuthorCounts;
+  reviews: TReviewCounts;
   stages: IStageStats[];
   agents: IAgentStats[];
   models: string[];
   tools: string[];
+}
+
+export interface IKeyPrompt {
+  id: string;
+  stage: number;
+  title: string;
+  promptShort: string;
+  prompt: string;
+}
+
+export interface IStageNoteEntry {
+  id: string;
+  title: string;
+  aiMistakes: string[];
+  ownerFixes: string[];
+}
+
+export interface IStageNotes {
+  stage: number;
+  aiMistakes: number;
+  ownerFixes: number;
+  entries: IStageNoteEntry[];
+}
+
+export interface IWorkflowData {
+  stats: IWorkflowStats;
+  keyPrompts: IKeyPrompt[];
+  notes: IStageNotes[];
 }

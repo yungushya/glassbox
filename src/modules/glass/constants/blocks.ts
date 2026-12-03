@@ -24,6 +24,14 @@ export const XRAY_IDS = {
   workflowRules: 'workflow-rules',
   workflowStages: 'workflow-stages',
   workflowTools: 'workflow-tools',
+  workflowIntegrations: 'workflow-integrations',
+  workflowRoles: 'workflow-roles',
+  workflowPrompts: 'workflow-prompts',
+  workflowVerification: 'workflow-verification',
+  workflowMistakes: 'workflow-mistakes',
+  workflowTokens: 'workflow-tokens',
+  workflowEntry: 'workflow-entry',
+  stackAreas: 'stack-areas',
   stackTable: 'stack-table'
 } as const;
 
@@ -51,5 +59,13 @@ export const BLOCK_LABELS: Record<string, MessagePath> = {
   [XRAY_IDS.workflowRules]: 'glass.blocks.workflowRules',
   [XRAY_IDS.workflowStages]: 'glass.blocks.workflowStages',
   [XRAY_IDS.workflowTools]: 'glass.blocks.workflowTools',
+  [XRAY_IDS.workflowIntegrations]: 'glass.blocks.workflowIntegrations',
+  [XRAY_IDS.workflowRoles]: 'glass.blocks.workflowRoles',
+  [XRAY_IDS.workflowPrompts]: 'glass.blocks.workflowPrompts',
+  [XRAY_IDS.workflowVerification]: 'glass.blocks.workflowVerification',
+  [XRAY_IDS.workflowMistakes]: 'glass.blocks.workflowMistakes',
+  [XRAY_IDS.workflowTokens]: 'glass.blocks.workflowTokens',
+  [XRAY_IDS.workflowEntry]: 'glass.blocks.workflowEntry',
+  [XRAY_IDS.stackAreas]: 'glass.blocks.stackAreas',
   [XRAY_IDS.stackTable]: 'glass.blocks.stackTable'
 };

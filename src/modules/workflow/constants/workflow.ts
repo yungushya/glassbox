@@ -59,3 +59,60 @@ export const STAT_KEYS = [
 export const PROOF_STAT_KEYS = ['entries', 'aiMistakes', 'ownerFixes'] as const;
 
 export type TStatKey = (typeof STAT_KEYS)[number];
+
+export const KEY_PROMPT_IDS = [
+  'project-foundation',
+  'design-foundation',
+  'shell-landing',
+  'glass-mode',
+  'orders-list-brief',
+  'order-table-logic',
+  'workflow-stats-logic'
+] as const;
+
+export const COLLOQUIAL_PATTERN =
+  /(?<![\p{L}])(пожалуйста|блин|фигн\p{L}*|ужас\p{L}*|короче|бесит|нахрен|че|чё|капец|жесть|тупо|нафиг|ну|типа|вообще|кринж|убог\p{L}*|естественно)(?![\p{L}])/iu;
+
+export const ROLE_AI_ITEMS = [
+  'workflow.roles.ai.code',
+  'workflow.roles.ai.logic',
+  'workflow.roles.ai.journal',
+  'workflow.roles.ai.checks',
+  'workflow.roles.ai.review'
+] as const satisfies readonly MessagePath[];
+
+export const ROLE_OWNER_ITEMS = [
+  'workflow.roles.owner.tasks',
+  'workflow.roles.owner.decisions',
+  'workflow.roles.owner.review',
+  'workflow.roles.owner.fixes',
+  'workflow.roles.owner.authors'
+] as const satisfies readonly MessagePath[];
+
+export const CONTEXT_ITEMS = [
+  'workflow.context.items.rules',
+  'workflow.context.items.stages',
+  'workflow.context.items.prompt'
+] as const satisfies readonly MessagePath[];
+
+export const PROMPT_FORMAT_ITEMS = [
+  'workflow.context.format.read',
+  'workflow.context.format.scope',
+  'workflow.context.format.time',
+  'workflow.context.format.commits',
+  'workflow.context.format.stop'
+] as const satisfies readonly MessagePath[];
+
+export const VERIFICATION_ITEMS = [
+  'workflow.verification.items.tdd',
+  'workflow.verification.items.commands',
+  'workflow.verification.items.e2e',
+  'workflow.verification.items.reviewer',
+  'workflow.verification.items.owner'
+] as const satisfies readonly MessagePath[];
+
+export const REVIEW_STATUS = {
+  accepted: 'accepted',
+  'fixed-after-review': 'fixed',
+  rewritten: 'rewritten'
+} as const;

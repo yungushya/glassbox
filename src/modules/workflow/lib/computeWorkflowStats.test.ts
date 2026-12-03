@@ -37,10 +37,28 @@ describe('computeWorkflowStats', () => {
       prompts: 0,
       commits: 0,
       minutes: 0,
+      authors: { ai: 0, human: 0, mixed: 0 },
+      reviews: { accepted: 0, 'fixed-after-review': 0, rewritten: 0 },
       stages: [],
       agents: [],
       models: [],
       tools: []
+    });
+  });
+
+  it('counts entries by author and by review value', () => {
+    const stats = computeWorkflowStats([
+      entry({ author: 'ai', review: 'accepted' }),
+      entry({ author: 'ai', review: 'fixed-after-review' }),
+      entry({ author: 'mixed', review: 'fixed-after-review' }),
+      entry({ author: 'human', review: 'rewritten' })
+    ]);
+
+    expect(stats.authors).toEqual({ ai: 2, human: 1, mixed: 1 });
+    expect(stats.reviews).toEqual({
+      accepted: 1,
+      'fixed-after-review': 2,
+      rewritten: 1
     });
   });
 

@@ -3,7 +3,9 @@ import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
 import type {
   IAgentStats,
   IStageStats,
-  IWorkflowStats
+  IWorkflowStats,
+  TAuthorCounts,
+  TReviewCounts
 } from '../types/workflow.types';
 
 const MS_IN_MINUTE = 60000;
@@ -91,6 +93,26 @@ const buildAgents = (entries: readonly IWorklogEntry[]): IAgentStats[] => {
   return [...byKey.values()];
 };
 
+const countAuthors = (entries: readonly IWorklogEntry[]): TAuthorCounts => {
+  const counts: TAuthorCounts = { ai: 0, human: 0, mixed: 0 };
+
+  for (const entry of entries) counts[entry.author] += 1;
+
+  return counts;
+};
+
+const countReviews = (entries: readonly IWorklogEntry[]): TReviewCounts => {
+  const counts: TReviewCounts = {
+    accepted: 0,
+    'fixed-after-review': 0,
+    rewritten: 0
+  };
+
+  for (const entry of entries) counts[entry.review] += 1;
+
+  return counts;
+};
+
 const unique = (values: readonly string[]) => [...new Set(values)];
 
 export function computeWorkflowStats(
@@ -106,6 +128,8 @@ export function computeWorkflowStats(
     prompts: sumBy(entries, (entry) => entry.prompts.length),
     commits: unique(entries.flatMap((entry) => entry.commits)).length,
     minutes: unionMinutes(entries),
+    authors: countAuthors(entries),
+    reviews: countReviews(entries),
     stages: buildStages(entries),
     agents,
     models: unique(agents.map((agent) => agent.model)),

@@ -1,0 +1,53 @@
+{
+  "computedAt": "2026-12-04T05:33:10+06:00",
+  "clearCommands": 5,
+  "toolCalls": {
+    "context7": 33,
+    "playwright": 129,
+    "webSearch": 1,
+    "skills": 0
+  },
+  "total": {
+    "input": 3268,
+    "output": 1598141,
+    "cacheCreation": 4784358,
+    "cacheRead": 232252256,
+    "messages": 1541
+  },
+  "days": [
+    {
+      "date": "2026-12-03",
+      "input": 2574,
+      "output": 1270821,
+      "cacheCreation": 3801791,
+      "cacheRead": 192691128,
+      "messages": 1201
+    },
+    {
+      "date": "2026-12-04",
+      "input": 694,
+      "output": 327320,
+      "cacheCreation": 982567,
+      "cacheRead": 39561128,
+      "messages": 340
+    }
+  ],
+  "models": [
+    {
+      "model": "claude-opus-5-5",
+      "input": 618,
+      "output": 368972,
+      "cacheCreation": 939385,
+      "cacheRead": 55466871,
+      "messages": 283
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "input": 2650,
+      "output": 1229169,
+      "cacheCreation": 3844973,
+      "cacheRead": 176785385,
+      "messages": 1258
+    }
+  ]
+}

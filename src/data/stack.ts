@@ -272,3 +272,15 @@ export const STACK_ITEMS = [
 ] as const satisfies readonly IStackItem[];
 
 export const STACK_IGNORED_PACKAGES = [] as const satisfies readonly string[];
+
+export const STACK_AREAS = [
+  'frontend',
+  'backend',
+  'libraries',
+  'ai',
+  'mcp',
+  'extensions',
+  'hosting',
+  'database',
+  'services'
+] as const;
