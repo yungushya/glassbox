@@ -71,3 +71,19 @@ export interface ILayoutResult {
   cardAnchorY: number;
   blockAnchorY: number;
 }
+
+export type TFrameStatus = TAnnotationStatus | 'none';
+
+export interface IBlocksMeasure {
+  items: IBlockRect[];
+  width: number;
+  height: number;
+}
+
+export interface IOverlayBlock {
+  id: string;
+  number: number;
+  rect: IBlockRect;
+  annotation: IAnnotation | undefined;
+  status: TFrameStatus;
+}
