@@ -18,7 +18,7 @@ const renderText = (ui: React.ReactNode) =>
 
 describe('IntlText', () => {
   it('renders a message by typed path', () => {
-    renderText(<IntlText path='home.motto' />);
+    renderText(<IntlText path='landing.hero.title' />);
 
     expect(screen.getByText('Видно насквозь')).toBeInTheDocument();
   });
