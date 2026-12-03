@@ -1,0 +1,82 @@
+import { create } from 'zustand';
+import type { StateCreator } from 'zustand/vanilla';
+import { createStore } from 'zustand/vanilla';
+
+export type TGlassPhase = 'idle' | 'scanning' | 'ready';
+
+export interface IGlassState {
+  isActive: boolean;
+  phase: TGlassPhase;
+  areNotesVisible: boolean;
+  collapsedIds: string[];
+  sheetId: string | null;
+  activate: () => void;
+  deactivate: () => void;
+  setActive: (value: boolean) => void;
+  finishScan: () => void;
+  toggleNotes: () => void;
+  toggleCollapsed: (id: string) => void;
+  collapseAll: (ids: string[]) => void;
+  expandAll: () => void;
+  openSheet: (id: string) => void;
+  closeSheet: () => void;
+}
+
+const INITIAL_STATE = {
+  isActive: false,
+  phase: 'idle',
+  areNotesVisible: true,
+  collapsedIds: [],
+  sheetId: null
+} as const;
+
+const creator: StateCreator<IGlassState> = (set, get) => ({
+  isActive: INITIAL_STATE.isActive,
+  phase: INITIAL_STATE.phase,
+  areNotesVisible: INITIAL_STATE.areNotesVisible,
+  collapsedIds: [],
+  sheetId: INITIAL_STATE.sheetId,
+  activate: () =>
+    set({
+      isActive: true,
+      phase: 'scanning',
+      areNotesVisible: true,
+      collapsedIds: [],
+      sheetId: null
+    }),
+  deactivate: () =>
+    set({
+      isActive: false,
+      phase: 'idle',
+      areNotesVisible: true,
+      collapsedIds: [],
+      sheetId: null
+    }),
+  setActive: (value) => {
+    if (value) get().activate();
+    else get().deactivate();
+  },
+  finishScan: () => {
+    if (!get().isActive) return;
+
+    set({ phase: 'ready' });
+  },
+  toggleNotes: () => set({ areNotesVisible: !get().areNotesVisible }),
+  toggleCollapsed: (id) => {
+    const { collapsedIds } = get();
+
+    set({
+      collapsedIds: collapsedIds.includes(id)
+        ? collapsedIds.filter((item) => item !== id)
+        : [...collapsedIds, id]
+    });
+  },
+  collapseAll: (ids) => set({ collapsedIds: [...ids] }),
+  expandAll: () => set({ collapsedIds: [] }),
+  openSheet: (id) => set({ sheetId: id }),
+  closeSheet: () => set({ sheetId: null })
+});
+
+export const createGlassStore = () => createStore<IGlassState>()(creator);
+
+export const useGlassStore = create<IGlassState>()(creator);
