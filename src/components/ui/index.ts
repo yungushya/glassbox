@@ -8,6 +8,7 @@ export * from './Input';
 export * from './RouteLink';
 export * from './SectionMark';
 export * from './Segmented';
+export * from './Sheet';
 export * from './StatusBadge';
 export * from './Switch';
 export * from './Tabs';
