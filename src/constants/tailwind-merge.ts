@@ -11,7 +11,7 @@ export const THEME_TOKENS = {
   ],
   radius: ['sm', 'md', 'pill'],
   ease: ['base', 'hard', 'reveal'],
-  animate: ['scan', 'enter', 'enter-x', 'row'],
+  animate: ['scan', 'enter', 'enter-x', 'sheet-in', 'sheet-out', 'row'],
   container: ['lead'],
   tracking: ['eyebrow'],
   font: ['heading', 'body', 'mono']

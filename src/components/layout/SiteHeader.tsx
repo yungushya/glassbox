@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 
+import type { ReactNode } from 'react';
+
 import { useIntl } from '@/contexts/intl';
 
 import { ROUTES } from '@/constants/routes';
@@ -13,7 +15,11 @@ import { Header } from './Header';
 import { SiteNav } from './SiteNav';
 import { ThemeToggle } from './ThemeToggle';
 
-export const SiteHeader = () => {
+interface ISiteHeaderProps {
+  actions?: ReactNode;
+}
+
+export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
   const { t } = useIntl();
 
   return (
@@ -37,6 +43,8 @@ export const SiteHeader = () => {
           className='hidden md:block'
           listClassName='items-center'
         />
+
+        {actions}
 
         <ThemeToggle />
       </div>
