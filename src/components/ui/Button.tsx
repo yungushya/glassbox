@@ -4,16 +4,16 @@ import type { ComponentPropsWithoutRef } from 'react';
 import { cn } from '@/lib/cn';
 
 export const buttonVariants = cva(
-  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-pill border-2 px-6 font-semibold transition-lift enabled:hover:-translate-x-0.5 enabled:hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60',
+  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-pill border-2 px-6 font-semibold transition-lift not-disabled:hover:-translate-x-0.5 not-disabled:hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60',
   {
     variants: {
       variant: {
         primary:
-          'border-transparent bg-accent-fill text-on-accent-fill shadow-hard-echo enabled:hover:shadow-hard-echo-lift enabled:active:translate-x-1 enabled:active:translate-y-1 enabled:active:shadow-none',
+          'border-transparent bg-accent-fill text-on-accent-fill shadow-hard-echo not-disabled:hover:shadow-hard-echo-lift not-disabled:active:translate-x-1 not-disabled:active:translate-y-1 not-disabled:active:shadow-none',
         secondary:
-          'border-border-strong bg-surface text-text enabled:hover:border-accent-text enabled:hover:shadow-hard enabled:active:translate-x-0 enabled:active:translate-y-0 enabled:active:shadow-none',
+          'border-border-strong bg-surface text-text not-disabled:hover:border-accent-text not-disabled:hover:shadow-hard not-disabled:active:translate-x-0 not-disabled:active:translate-y-0 not-disabled:active:shadow-none',
         ghost:
-          'border-transparent bg-transparent text-accent-text underline underline-offset-[0.25em] enabled:hover:border-accent-text enabled:hover:shadow-hard enabled:active:translate-x-0 enabled:active:translate-y-0 enabled:active:shadow-none'
+          'border-transparent bg-transparent text-accent-text underline underline-offset-[0.25em] not-disabled:hover:border-accent-text not-disabled:hover:shadow-hard not-disabled:active:translate-x-0 not-disabled:active:translate-y-0 not-disabled:active:shadow-none'
       }
     },
     defaultVariants: {
