@@ -9,6 +9,9 @@ pre-commit:
       glob: '*.{js,mjs,ts,tsx,json,css,md,yml,yaml}'
       run: pnpm exec prettier --write {staged_files}
       stage_fixed: true
+    privacy:
+      glob: '*.{json,md,ts,tsx,css,svg,txt,mjs}'
+      run: node scripts/check-privacy.mjs {staged_files}
 
 commit-msg:
   commands:
