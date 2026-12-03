@@ -24,7 +24,8 @@ const eslintConfig = defineConfig([
         {
           selector: 'interface',
           format: ['PascalCase'],
-          custom: { regex: '^I[A-Z]', match: true }
+          custom: { regex: '^I[A-Z]', match: true },
+          filter: { regex: '^AppConfig$', match: false }
         }
       ],
       'simple-import-sort/imports': [
