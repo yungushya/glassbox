@@ -48,3 +48,16 @@ test('home page exposes seo basics', async ({ page, request }) => {
     expect(response.ok()).toBe(true);
   }
 });
+
+for (const path of ['/', '/design']) {
+  test(`${path} has no personal links or person markup`, async ({ page }) => {
+    await page.goto(path);
+
+    const html = await page.content();
+
+    expect(html).not.toContain('github.com');
+    expect(html).not.toContain('t.me/');
+    expect(html).not.toContain('"@type":"Person"');
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  });
+}

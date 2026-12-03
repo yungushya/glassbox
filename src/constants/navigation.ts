@@ -6,14 +6,12 @@ export const MAIN_ID = 'main';
 
 export const SECTION_IDS = {
   intro: 'intro',
-  how: 'how',
-  author: 'author'
+  how: 'how'
 } as const;
 
 export const LANDING_SECTION_IDS = [
   SECTION_IDS.intro,
-  SECTION_IDS.how,
-  SECTION_IDS.author
+  SECTION_IDS.how
 ] as const;
 
 interface INavItem {
@@ -27,11 +25,6 @@ export const NAV_ITEMS = [
     id: SECTION_IDS.how,
     href: `${ROUTES.home}#${SECTION_IDS.how}`,
     label: 'nav.how'
-  },
-  {
-    id: SECTION_IDS.author,
-    href: `${ROUTES.home}#${SECTION_IDS.author}`,
-    label: 'nav.author'
   },
   { id: 'design', href: ROUTES.design, label: 'nav.design' }
 ] as const satisfies readonly INavItem[];

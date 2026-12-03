@@ -29,12 +29,6 @@ export const HeroSection = ({ id, isActive }: IHeroSectionProps) => (
       >
         <IntlText path='landing.hero.ctaHow' />
       </ButtonLink>
-      <ButtonLink
-        href={`#${SECTION_IDS.author}`}
-        variant='secondary'
-      >
-        <IntlText path='landing.hero.ctaAuthor' />
-      </ButtonLink>
     </div>
     <Typography
       variant='body'

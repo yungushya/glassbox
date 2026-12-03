@@ -2,7 +2,7 @@
 
 import { MAIN_ID, SECTION_IDS } from '@/constants/navigation';
 
-import { AuthorSection, HeroSection, HowSection } from '@/modules/landing';
+import { HeroSection, HowSection } from '@/modules/landing';
 
 import { Container } from '@/components/layout';
 
@@ -28,10 +28,6 @@ export const HomeScreen = () => {
         <HowSection
           id={SECTION_IDS.how}
           isActive={activeId === SECTION_IDS.how}
-        />
-        <AuthorSection
-          id={SECTION_IDS.author}
-          isActive={activeId === SECTION_IDS.author}
         />
       </Container>
     </div>

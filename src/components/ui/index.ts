@@ -11,5 +11,4 @@ export * from './Segmented';
 export * from './StatusBadge';
 export * from './Switch';
 export * from './Tabs';
-export * from './TextLink';
 export * from './Typography';

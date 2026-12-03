@@ -4,9 +4,7 @@ import { IntlText } from '@/contexts/intl';
 
 import { SITE_NAME } from '@/constants/site';
 
-import { AUTHOR } from '@/data/author';
-
-import { TextLink, Typography } from '@/components/ui';
+import { Typography } from '@/components/ui';
 
 import { Container } from './Container';
 import { SiteNav } from './SiteNav';
@@ -29,11 +27,6 @@ export const SiteFooter = () => (
         tone='muted'
       >
         <IntlText path='layout.footerAbout' />
-      </Typography>
-      <Typography variant='body'>
-        <TextLink href={AUTHOR.repositoryUrl}>
-          <IntlText path='layout.repository' />
-        </TextLink>
       </Typography>
     </div>
     <SiteNav
