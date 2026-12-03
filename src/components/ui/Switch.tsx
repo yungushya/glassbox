@@ -19,10 +19,10 @@ export const Switch = ({ label, className, ...props }: ISwitchProps) => (
     )}
   >
     <SwitchPrimitive.Root
-      className='relative h-6 w-10 shrink-0 cursor-pointer rounded-pill border border-border-strong bg-surface transition-colors duration-(--duration-base) ease-base data-[state=checked]:border-accent-fill data-[state=checked]:bg-accent-fill'
+      className='relative h-6 w-10 shrink-0 cursor-pointer rounded-pill border border-border-strong bg-surface transition-swap data-[state=checked]:border-accent-fill data-[state=checked]:bg-accent-fill'
       {...props}
     >
-      <SwitchPrimitive.Thumb className='block size-4 translate-x-0.75 rounded-full bg-muted transition-[translate,background-color] duration-(--duration-base) ease-base data-[state=checked]:translate-x-4.75 data-[state=checked]:bg-on-accent-fill' />
+      <SwitchPrimitive.Thumb className='block size-4 translate-x-0.75 rounded-full bg-muted transition-swap data-[state=checked]:translate-x-4.75 data-[state=checked]:bg-on-accent-fill' />
     </SwitchPrimitive.Root>
     <Typography
       as='span'

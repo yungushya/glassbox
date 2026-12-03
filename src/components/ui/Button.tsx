@@ -4,7 +4,7 @@ import type { ComponentPropsWithoutRef } from 'react';
 import { cn } from '@/lib/cn';
 
 const buttonVariants = cva(
-  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-pill border-2 px-6 font-semibold transition-[translate,box-shadow,border-color] duration-(--duration-press) ease-hard enabled:hover:-translate-x-0.5 enabled:hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60',
+  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-pill border-2 px-6 font-semibold transition-lift enabled:hover:-translate-x-0.5 enabled:hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60',
   {
     variants: {
       variant: {

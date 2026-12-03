@@ -16,7 +16,7 @@ const STATUS_ICONS = {
 export type TStatus = keyof typeof STATUS_ICONS;
 
 const statusVariants = cva(
-  'inline-flex items-center gap-2 justify-self-start rounded-pill px-3 py-1 font-bold',
+  'inline-flex items-center gap-2 justify-self-start rounded-pill px-3 py-1 font-bold transition-swap',
   {
     variants: {
       status: {
