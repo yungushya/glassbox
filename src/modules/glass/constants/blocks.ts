@@ -17,7 +17,14 @@ export const XRAY_IDS = {
   orderDashboardMetrics: 'order-dashboard-metrics',
   orderDashboardVisits: 'order-dashboard-visits',
   orderDashboardTopics: 'order-dashboard-topics',
-  orderDashboardChannels: 'order-dashboard-channels'
+  orderDashboardChannels: 'order-dashboard-channels',
+  landingProof: 'landing-proof',
+  workflowStats: 'workflow-stats',
+  workflowProcess: 'workflow-process',
+  workflowRules: 'workflow-rules',
+  workflowStages: 'workflow-stages',
+  workflowTools: 'workflow-tools',
+  stackTable: 'stack-table'
 } as const;
 
 export const BLOCK_LABELS: Record<string, MessagePath> = {
@@ -37,5 +44,12 @@ export const BLOCK_LABELS: Record<string, MessagePath> = {
   [XRAY_IDS.orderDashboardMetrics]: 'glass.blocks.orderDashboardMetrics',
   [XRAY_IDS.orderDashboardVisits]: 'glass.blocks.orderDashboardVisits',
   [XRAY_IDS.orderDashboardTopics]: 'glass.blocks.orderDashboardTopics',
-  [XRAY_IDS.orderDashboardChannels]: 'glass.blocks.orderDashboardChannels'
+  [XRAY_IDS.orderDashboardChannels]: 'glass.blocks.orderDashboardChannels',
+  [XRAY_IDS.landingProof]: 'glass.blocks.landingProof',
+  [XRAY_IDS.workflowStats]: 'glass.blocks.workflowStats',
+  [XRAY_IDS.workflowProcess]: 'glass.blocks.workflowProcess',
+  [XRAY_IDS.workflowRules]: 'glass.blocks.workflowRules',
+  [XRAY_IDS.workflowStages]: 'glass.blocks.workflowStages',
+  [XRAY_IDS.workflowTools]: 'glass.blocks.workflowTools',
+  [XRAY_IDS.stackTable]: 'glass.blocks.stackTable'
 };

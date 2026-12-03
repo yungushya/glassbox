@@ -13,6 +13,7 @@ export * from './SelectField';
 export * from './Sheet';
 export * from './StatusBadge';
 export * from './Switch';
+export * from './TableScroll';
 export * from './Tabs';
 export * from './TextareaField';
 export * from './Typography';

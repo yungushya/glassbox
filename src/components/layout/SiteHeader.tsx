@@ -41,6 +41,7 @@ export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
         <SiteNav
           label='nav.label'
           className='hidden md:block'
+          hideSecondaryBelowLg
           listClassName='items-center'
         />
 

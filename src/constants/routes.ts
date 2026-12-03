@@ -4,7 +4,9 @@ export const ROUTES = {
   orders: '/orders',
   orderForm: '/orders/form',
   orderTable: '/orders/table',
-  orderDashboard: '/orders/dashboard'
+  orderDashboard: '/orders/dashboard',
+  workflow: '/ai-workflow',
+  stack: '/stack'
 } as const;
 
 export const SITEMAP_ROUTES = [
@@ -13,5 +15,7 @@ export const SITEMAP_ROUTES = [
   ROUTES.orderForm,
   ROUTES.orderTable,
   ROUTES.orderDashboard,
+  ROUTES.workflow,
+  ROUTES.stack,
   ROUTES.design
 ] as const;
