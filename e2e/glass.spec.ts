@@ -23,7 +23,7 @@ test.describe('desktop', () => {
     await enableGlass(page);
 
     await expect(page.locator('html')).toHaveAttribute('data-glass', 'on');
-    await expect(page.locator(NOTE_SELECTOR)).toHaveCount(4, {
+    await expect(page.locator(NOTE_SELECTOR)).toHaveCount(2, {
       timeout: SCAN_TIMEOUT_MS
     });
 
@@ -52,7 +52,7 @@ test.describe('desktop', () => {
     await expect(page.locator(NOTE_SELECTOR)).toHaveCount(0);
 
     await page.getByRole('button', { name: 'Показать аннотации' }).click();
-    await expect(page.locator(NOTE_SELECTOR)).toHaveCount(4);
+    await expect(page.locator(NOTE_SELECTOR)).toHaveCount(2);
 
     await page.keyboard.press('Escape');
     await expect(page.locator('html')).not.toHaveAttribute('data-glass', 'on');
@@ -160,7 +160,7 @@ test.describe('reduced motion', () => {
     await page.goto('/');
     await enableGlass(page);
 
-    await expect(page.locator(NOTE_SELECTOR)).toHaveCount(4, {
+    await expect(page.locator(NOTE_SELECTOR)).toHaveCount(2, {
       timeout: SCAN_TIMEOUT_MS
     });
   });

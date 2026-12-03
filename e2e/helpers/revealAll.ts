@@ -3,6 +3,17 @@ import { expect, type Page } from '@playwright/test';
 const REVEAL_TIMEOUT_MS = 15_000;
 
 export const revealAll = async (page: Page) => {
+  await page.waitForFunction(() =>
+    Object.keys(document.querySelector('main') ?? {}).some((key) =>
+      key.startsWith('__reactFiber')
+    )
+  );
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      )
+  );
   await expect
     .poll(
       () =>
