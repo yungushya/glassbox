@@ -33,7 +33,11 @@ export const SiteNav = ({ label, className, listClassName }: ISiteNavProps) => {
           <li key={item.id}>
             <Link
               href={item.href}
-              aria-current={item.href === pathname ? 'page' : undefined}
+              aria-current={
+                pathname === item.href || pathname.startsWith(`${item.href}/`)
+                  ? 'page'
+                  : undefined
+              }
               className='inline-flex min-h-11 items-center rounded-pill px-3 text-text no-underline transition-colors duration-(--duration-fast) ease-base hover:text-accent-text aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4'
             >
               <Typography

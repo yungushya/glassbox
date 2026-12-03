@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { ComponentPropsWithoutRef, ElementType } from 'react';
+import type { ComponentProps, ElementType } from 'react';
 
 import { cn } from '@/lib/cn';
 
@@ -54,7 +54,7 @@ type TTypographyProps<T extends ElementType> = {
   as?: T;
   variant: TVariant;
 } & Omit<VariantProps<typeof typographyVariants>, 'variant'> &
-  Omit<ComponentPropsWithoutRef<T>, 'as' | 'variant'>;
+  Omit<ComponentProps<T>, 'as' | 'variant'>;
 
 export const Typography = <T extends ElementType = 'p'>({
   as,
