@@ -33,17 +33,21 @@ export const DesignScreen = () => {
           <Typography variant='lead'>
             <IntlText path='design.lead' />
           </Typography>
+
           <div className='flex flex-wrap gap-4 pb-2'>
             <Button variant='primary'>
               <IntlText path='design.buttons.primary' />
             </Button>
+
             <Button variant='secondary'>
               <IntlText path='design.buttons.secondary' />
             </Button>
+
             <Button variant='ghost'>
               <IntlText path='design.buttons.ghost' />
             </Button>
           </div>
+
           <Typography
             variant='body'
             tone='muted'

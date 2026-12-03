@@ -73,9 +73,13 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         >
           <ThemeProvider>
             <SmoothScroll />
+
             <SkipLink />
+
             <SiteHeader />
+
             {children}
+
             <SiteFooter />
           </ThemeProvider>
         </IntlProvider>

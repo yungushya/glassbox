@@ -24,6 +24,7 @@ export const Switch = ({ label, className, ...props }: ISwitchProps) => (
     >
       <SwitchPrimitive.Thumb className='block size-4 translate-x-0.75 rounded-full bg-muted transition-swap data-[state=checked]:translate-x-4.75 data-[state=checked]:bg-on-accent-fill' />
     </SwitchPrimitive.Root>
+
     <Typography
       as='span'
       variant='caption'

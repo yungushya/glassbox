@@ -29,6 +29,7 @@ export const ThemeToggle = () => {
         aria-hidden='true'
         className='hidden size-5 dark:block'
       />
+
       <Moon
         aria-hidden='true'
         className='size-5 dark:hidden'

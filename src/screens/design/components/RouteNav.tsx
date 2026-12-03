@@ -21,6 +21,7 @@ export const RouteNav = ({ activeId }: IRouteNavProps) => (
     >
       <IntlText path='design.route.label' />
     </Typography>
+
     <ol className='m-0 flex list-none flex-wrap gap-2 p-0'>
       {SECTION_IDS.map((id, index) => (
         <li key={id}>
@@ -34,6 +35,7 @@ export const RouteNav = ({ activeId }: IRouteNavProps) => (
         </li>
       ))}
     </ol>
+
     <Typography variant='caption'>
       <IntlText path='design.route.hint' />
     </Typography>

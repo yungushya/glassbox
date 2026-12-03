@@ -22,6 +22,7 @@ export const RouteLink = ({
     <span className='grid size-7 place-items-center rounded-full bg-inverse text-caption font-bold text-on-inverse tabular-nums'>
       {number}
     </span>
+
     {children}
   </a>
 );

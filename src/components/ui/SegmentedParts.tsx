@@ -71,6 +71,7 @@ export const SegmentedItemContent = ({
 }: ISegmentedItemContentProps) => (
   <>
     {isActive && <SegmentedIndicator />}
+
     <span className='relative inline-flex items-center gap-2'>{children}</span>
   </>
 );

@@ -22,6 +22,7 @@ export const SiteFooter = () => (
       >
         {SITE_NAME}
       </Typography>
+
       <Typography
         variant='body'
         tone='muted'
@@ -29,6 +30,7 @@ export const SiteFooter = () => (
         <IntlText path='layout.footerAbout' />
       </Typography>
     </div>
+
     <SiteNav
       label='nav.footerLabel'
       listClassName='flex-wrap'

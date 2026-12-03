@@ -48,6 +48,7 @@ export const StatusBadge = ({ status, className }: IStatusBadgeProps) => {
         aria-hidden='true'
         className='size-4 shrink-0'
       />
+
       <IntlText path={`glass.status.${status}`} />
     </Typography>
   );

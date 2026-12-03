@@ -35,12 +35,14 @@ export const Field = ({
       >
         {label}
       </Typography>
+
       <Input
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         {...props}
       />
+
       {hint && (
         <Typography
           id={hintId}
@@ -49,6 +51,7 @@ export const Field = ({
           {hint}
         </Typography>
       )}
+
       {error && (
         <Typography
           id={errorId}
@@ -60,6 +63,7 @@ export const Field = ({
             aria-hidden='true'
             className='size-4 shrink-0'
           />
+
           {error}
         </Typography>
       )}

@@ -31,6 +31,7 @@ export default async function HomePage() {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
+
       <HomeScreen />
     </>
   );

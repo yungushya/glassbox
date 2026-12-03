@@ -30,12 +30,14 @@ export const SiteHeader = () => {
           {SITE_NAME}
         </Typography>
       </Link>
+
       <div className='flex items-center gap-2'>
         <SiteNav
           label='nav.label'
           className='hidden md:block'
           listClassName='items-center'
         />
+
         <ThemeToggle />
       </div>
     </Header>

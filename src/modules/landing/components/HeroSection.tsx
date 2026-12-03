@@ -22,6 +22,7 @@ export const HeroSection = ({ id, isActive }: IHeroSectionProps) => (
     <Typography variant='lead'>
       <IntlText path='landing.hero.lead' />
     </Typography>
+
     <div className='flex flex-wrap gap-4 pb-2'>
       <ButtonLink
         href={`#${SECTION_IDS.how}`}
@@ -30,6 +31,7 @@ export const HeroSection = ({ id, isActive }: IHeroSectionProps) => (
         <IntlText path='landing.hero.ctaHow' />
       </ButtonLink>
     </div>
+
     <Typography
       variant='body'
       tone='muted'

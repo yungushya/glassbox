@@ -46,6 +46,7 @@ export const Section = ({
       <div className='pointer-events-none absolute top-0 left-[calc(var(--line-x)-var(--indent)-var(--mark-size)/2)] flex h-[1lh] items-center'>
         <SectionMark isActive={isActive}>{mark}</SectionMark>
       </div>
+
       <Typography
         id={`${id}-title`}
         variant={titleVariant}
@@ -53,6 +54,7 @@ export const Section = ({
         <IntlText path={title} />
       </Typography>
     </div>
+
     {children}
   </section>
 );

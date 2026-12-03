@@ -20,6 +20,7 @@ export const HowSection = ({ id, isActive }: IHowSectionProps) => (
     <Typography variant='lead'>
       <IntlText path='landing.how.lead' />
     </Typography>
+
     <ol className='m-0 grid list-none gap-6 p-0'>
       {HOW_STEPS.map((step, index) => (
         <li
@@ -33,12 +34,14 @@ export const HowSection = ({ id, isActive }: IHowSectionProps) => (
               values={{ number: index + 1 }}
             />
           </Typography>
+
           <Typography
             as='h3'
             variant='h3'
           >
             <IntlText path={step.title} />
           </Typography>
+
           <Typography variant='body'>
             <IntlText path={step.text} />
           </Typography>

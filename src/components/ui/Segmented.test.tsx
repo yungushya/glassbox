@@ -61,9 +61,12 @@ describe('Tabs', () => {
       <Tabs defaultValue='one'>
         <TabsList>
           <TabsTrigger value='one'>Один</TabsTrigger>
+
           <TabsTrigger value='two'>Два</TabsTrigger>
         </TabsList>
+
         <TabsContent value='one'>Текст один</TabsContent>
+
         <TabsContent value='two'>Текст два</TabsContent>
       </Tabs>
     );

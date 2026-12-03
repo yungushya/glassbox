@@ -21,6 +21,7 @@ export const HomeScreen = () => {
           id={SECTION_IDS.intro}
           isActive={activeId === SECTION_IDS.intro}
         />
+
         <HowSection
           id={SECTION_IDS.how}
           isActive={activeId === SECTION_IDS.how}

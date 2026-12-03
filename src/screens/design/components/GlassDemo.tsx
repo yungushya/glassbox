@@ -45,6 +45,7 @@ export const GlassDemo = () => {
         <Typography variant='body'>
           <IntlText path='design.demo.hint' />
         </Typography>
+
         <Switch
           checked={isGlass}
           onCheckedChange={setIsGlass}
@@ -72,6 +73,7 @@ export const GlassDemo = () => {
               className='pointer-events-none absolute inset-0 opacity-0 group-data-[scan=run]/stage:animate-scan'
             >
               <span className='absolute inset-x-0 top-0 h-(--scan-thickness) bg-accent shadow-scan' />
+
               <Typography
                 as='span'
                 variant='caption'
@@ -83,6 +85,7 @@ export const GlassDemo = () => {
               </Typography>
             </span>
           )}
+
           {isGlass && (
             <Typography
               variant='caption'
@@ -93,9 +96,11 @@ export const GlassDemo = () => {
                 aria-hidden='true'
                 className='size-4 shrink-0 text-fixed'
               />
+
               <IntlText path='design.demo.blockLabel' />
             </Typography>
           )}
+
           <Field
             label={t('design.field.label')}
             placeholder={t('design.field.placeholder')}
@@ -108,6 +113,7 @@ export const GlassDemo = () => {
         {isGlass && (
           <aside className='grid content-start gap-3 rounded-md border-2 border-accent bg-raised p-6 shadow-annotation group-data-[scan=run]/stage:invisible group-data-[scan=run]/stage:animate-none group-data-[scan=wait]/stage:invisible group-data-[scan=wait]/stage:animate-none motion-safe:animate-enter md:motion-safe:animate-enter-x'>
             <StatusBadge status='fixed' />
+
             <dl className='m-0 grid'>
               {ROWS.map((row, index) => (
                 <div
@@ -121,6 +127,7 @@ export const GlassDemo = () => {
                   >
                     <IntlText path={row.term} />
                   </Typography>
+
                   <Typography
                     as='dd'
                     variant='caption'
@@ -148,6 +155,7 @@ export const GlassDemo = () => {
         <Typography variant='h3'>
           <IntlText path='design.demo.legend' />
         </Typography>
+
         <ul className='m-0 flex list-none flex-wrap gap-3 p-0'>
           {STATUSES.map((status) => (
             <li key={status}>

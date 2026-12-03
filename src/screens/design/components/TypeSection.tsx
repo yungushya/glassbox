@@ -18,6 +18,7 @@ export const TypeSection = () => (
         >
           {sample.variant}
         </Typography>
+
         <Typography
           as='p'
           variant={sample.variant}
@@ -26,6 +27,7 @@ export const TypeSection = () => (
         </Typography>
       </div>
     ))}
+
     <div
       className='grid gap-3'
       data-reveal-target
@@ -36,11 +38,13 @@ export const TypeSection = () => (
       >
         code
       </Typography>
+
       <pre className='m-0'>
         <CodeBlock>
           <IntlText path='design.type.code' />
         </CodeBlock>
       </pre>
+
       <Typography variant='caption'>
         <IntlText path='design.type.fonts' />
       </Typography>
