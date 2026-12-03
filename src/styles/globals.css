@@ -57,6 +57,8 @@
   --indent: 3rem;
   --mark-size: 2.25rem;
 
+  --border-width-block: 1px;
+  --border-width-segment: 2px;
   --focus-width: 2px;
   --focus-offset: 3px;
 
@@ -130,6 +132,29 @@
       transform: translateY(0.375rem);
     }
   }
+}
+
+@utility frame-block {
+  border-style: solid;
+  border-width: var(--border-width-block);
+}
+
+@utility transition-lift {
+  transition:
+    translate var(--duration-press) var(--ease-hard),
+    box-shadow var(--duration-press) var(--ease-hard),
+    border-color var(--duration-press) var(--ease-hard),
+    background-color var(--duration-base) var(--ease-base),
+    color var(--duration-base) var(--ease-base);
+}
+
+@utility transition-swap {
+  transition:
+    translate var(--duration-base) var(--ease-base),
+    color var(--duration-base) var(--ease-base),
+    background-color var(--duration-base) var(--ease-base),
+    border-color var(--duration-base) var(--ease-base),
+    box-shadow var(--duration-base) var(--ease-base);
 }
 
 @theme inline {
@@ -260,5 +285,17 @@
 
   ::view-transition-new(root) {
     z-index: 1;
+  }
+
+  ::view-transition-group(theme-switcher) {
+    animation: none;
+  }
+
+  ::view-transition-old(theme-switcher) {
+    display: none;
+  }
+
+  ::view-transition-new(theme-switcher) {
+    animation: none;
   }
 }

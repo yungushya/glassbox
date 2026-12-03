@@ -9,11 +9,10 @@ import type { TThemeMode } from '@/constants/theme';
 export const useTheme = () => {
   const { theme, resolvedTheme, setTheme } = useNextTheme();
 
-  const changeTheme = (mode: TThemeMode, origin?: IThemeOrigin) => {
+  const changeTheme = (mode: TThemeMode, origin?: IThemeOrigin) =>
     runThemeTransition(() => {
       setTheme(mode);
     }, origin);
-  };
 
   return {
     theme: theme as TThemeMode | undefined,

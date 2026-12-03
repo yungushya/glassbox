@@ -18,7 +18,7 @@ export const getRevealRadius = (
     Math.max(origin.y, height - origin.y)
   );
 
-export const runThemeTransition = (
+export const runThemeTransition = async (
   update: VoidFunction,
   origin?: IThemeOrigin
 ) => {
@@ -37,7 +37,7 @@ export const runThemeTransition = (
     flushSync(update);
   });
 
-  void transition.ready.then(() => {
+  const reveal = transition.ready.then(() => {
     document.documentElement.animate(
       {
         clipPath: [
@@ -52,4 +52,6 @@ export const runThemeTransition = (
       }
     );
   });
+
+  await Promise.allSettled([reveal, transition.finished]);
 };

@@ -5,6 +5,7 @@ export * from './Field';
 export * from './Input';
 export * from './RouteLink';
 export * from './SectionMark';
+export * from './Segmented';
 export * from './StatusBadge';
 export * from './Switch';
 export * from './Tabs';
