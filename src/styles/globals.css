@@ -1,8 +1,152 @@
 @import 'tailwindcss';
 
-@theme {
-  --color-surface: #ffffff;
-  --color-text: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme static {
+  --color-*: initial;
+  --color-bg: #ececef;
+  --color-surface: #f7f7f9;
+  --color-raised: #ffffff;
+  --color-text: #111114;
+  --color-muted: #4e4d57;
+  --color-border: #c6c6ce;
+  --color-border-strong: #74737e;
+  --color-accent: #c8004c;
+  --color-accent-text: #b80047;
+  --color-accent-fill: #c8004c;
+  --color-on-accent-fill: #ffffff;
+  --color-accent-echo: color-mix(
+    in srgb,
+    var(--color-accent) 55%,
+    var(--color-bg)
+  );
+  --color-focus: #b80047;
+  --color-error: #ba1b0e;
+  --color-accepted: #a8eebb;
+  --color-fixed: #ffb450;
+  --color-rewritten: #84aeff;
+  --color-on-status: #111114;
+  --color-inverse: #111114;
+  --color-on-inverse: #ececef;
+  --color-scrim: rgb(17 17 20 / 0.08);
+
+  --radius-*: initial;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-pill: 999px;
+
+  --shadow-*: initial;
+  --shadow-hard: 0.25rem 0.25rem 0 var(--color-accent-text);
+  --shadow-hard-lift: 0.375rem 0.375rem 0 var(--color-accent-text);
+  --shadow-hard-echo: 0.25rem 0.25rem 0 var(--color-accent-echo);
+  --shadow-hard-echo-lift: 0.375rem 0.375rem 0 var(--color-accent-echo);
+  --shadow-annotation: 0.5rem 0.5rem 0 var(--color-accent);
+  --shadow-scan:
+    0 0 0.1875rem color-mix(in srgb, var(--color-accent) 60%, transparent),
+    0 0 0.5rem color-mix(in srgb, var(--color-accent) 22%, transparent);
+
+  --spacing: 0.25rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --container: 90rem;
+  --measure: 68ch;
+  --line: 0.375rem;
+  --line-x: 1rem;
+  --indent: 3rem;
+  --mark-size: 2.25rem;
+
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --hit: 2.75rem;
+
+  --text-*: initial;
+  --text-caption: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --text-caption--line-height: 1.4;
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-h3: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-h3--line-height: 1.1;
+  --text-h2: clamp(2.5rem, 2rem + 2vw, 4rem);
+  --text-h2--line-height: 0.95;
+  --text-h1: clamp(4.5rem, 2.5rem + 9vw, 11rem);
+  --text-h1--line-height: 0.85;
+
+  --duration-press: 90ms;
+  --duration-fast: 120ms;
+  --duration-base: 240ms;
+  --duration-slow: 360ms;
+  --duration-reveal: 560ms;
+  --duration-scan: 1400ms;
+  --duration-step: 90ms;
+  --reveal-shift: 1rem;
+  --scan-thickness: 2px;
+  --ease-*: initial;
+  --ease-base: cubic-bezier(0.3, 0, 0.1, 1);
+  --ease-hard: cubic-bezier(0.6, 0, 0.1, 1);
+  --ease-reveal: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-scan: scan var(--duration-scan) linear both;
+  --animate-enter: enter var(--duration-reveal) var(--ease-reveal) both;
+  --animate-row: row var(--duration-base) var(--ease-base) backwards;
+
+  @keyframes scan {
+    0% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+
+    8%,
+    92% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(calc(100% - var(--scan-thickness)));
+    }
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--reveal-shift));
+    }
+  }
+
+  @keyframes row {
+    from {
+      opacity: 0;
+      transform: translateY(0.375rem);
+    }
+  }
+}
+
+@theme inline {
+  --font-heading: var(--font-handjet), sans-serif;
+  --font-body: var(--font-overpass), sans-serif;
+  --font-mono: var(--font-overpass-mono), monospace;
+}
+
+.dark {
+  --color-bg: #101012;
+  --color-surface: #18181b;
+  --color-raised: #202024;
+  --color-text: #eeedf0;
+  --color-muted: #a09fa8;
+  --color-border: #2e2e34;
+  --color-border-strong: #75747e;
+  --color-accent: #ff2d6f;
+  --color-accent-text: #ff6c98;
+  --color-accent-fill: #ec004a;
+  --color-focus: #ff6c98;
+  --color-error: #ff4433;
+  --color-inverse: #eeedf0;
+  --color-on-inverse: #101012;
+  --color-scrim: rgb(0 0 0 / 0.35);
+  --shadow-scan:
+    0 0 0.375rem var(--color-accent),
+    0 0 1rem color-mix(in srgb, var(--color-accent) 55%, transparent);
 }
 
 @layer base {
@@ -11,6 +155,31 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    scrollbar-color: var(--color-accent) var(--color-bg);
+    scrollbar-width: thin;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html::-webkit-scrollbar {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    border: 0.1875rem solid var(--color-bg);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent-text);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -20,7 +189,59 @@
   }
 
   body {
-    background-color: var(--color-surface);
+    background-color: var(--color-bg);
     color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  ::selection {
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent-fill);
+  }
+}
+
+@layer components {
+  [data-reveal] {
+    transition:
+      opacity var(--duration-reveal) var(--ease-reveal),
+      transform var(--duration-reveal) var(--ease-reveal);
+  }
+
+  [data-reveal='pending'] {
+    opacity: 0;
+    transform: translateY(var(--reveal-shift));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    [data-reveal='pending'] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 1;
   }
 }
