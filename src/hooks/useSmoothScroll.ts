@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 
 import type Lenis from 'lenis';
 
+import { registerLenis } from '@/lib/smoothScroll';
+
 import { REDUCED_MOTION_QUERY, TOUCH_QUERY } from '@/constants/motion-queries';
 
 const SMOOTH_SCROLL = {
@@ -22,6 +24,7 @@ export const useSmoothScroll = () => {
     const stop = () => {
       lenis?.destroy();
       lenis = null;
+      registerLenis(null);
     };
 
     const start = async () => {
@@ -39,6 +42,7 @@ export const useSmoothScroll = () => {
       if (isDisposed || lenis || !shouldRun()) return;
 
       lenis = new LenisClass({ autoRaf: true, ...SMOOTH_SCROLL });
+      registerLenis(lenis);
     };
 
     const onMediaChange = () => {
