@@ -92,9 +92,9 @@ Actions (lint, typecheck, test, build).
   заливку в обеих темах, поэтому границы блоков Glass mode в светлой теме
   слабые. Статус всегда дополнен иконкой и текстом, но на этапе 11 это стоит
   пересмотреть
-- в тексте аннотации и в Typography есть приведения `as` для данных next-intl и
-  next-themes (`dictionary.default`, theme и resolvedTheme): типы этих библиотек
-  возвращают string
+- приведения `as` есть в getDictionary (`dictionary.default` из динамического
+  импорта типизирован как any) и в useTheme (next-themes отдает theme и
+  resolvedTheme как string)
 - ESLint: из правила naming-convention исключен `AppConfig`, потому что
   next-intl требует именно такого имени интерфейса для типизации сообщений, и
   `tmp/**` добавлен в игнор
