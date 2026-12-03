@@ -1,0 +1,175 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const CSS_PATH = resolve(process.cwd(), 'src/styles/globals.css');
+
+export const AA_TEXT = 4.5;
+export const AA_NON_TEXT = 3;
+
+export const PAIRS = [
+  ['text', 'bg', AA_TEXT],
+  ['text', 'surface', AA_TEXT],
+  ['text', 'raised', AA_TEXT],
+  ['muted', 'bg', AA_TEXT],
+  ['muted', 'surface', AA_TEXT],
+  ['muted', 'raised', AA_TEXT],
+  ['accent-text', 'bg', AA_TEXT],
+  ['accent-text', 'surface', AA_TEXT],
+  ['accent-text', 'raised', AA_TEXT],
+  ['on-accent-fill', 'accent-fill', AA_TEXT],
+  ['on-status', 'accepted', AA_TEXT],
+  ['on-status', 'fixed', AA_TEXT],
+  ['on-status', 'rewritten', AA_TEXT],
+  ['on-inverse', 'inverse', AA_TEXT],
+  ['error', 'bg', AA_TEXT],
+  ['error', 'surface', AA_TEXT],
+  ['error', 'raised', AA_TEXT],
+  ['focus', 'bg', AA_NON_TEXT],
+  ['focus', 'surface', AA_NON_TEXT],
+  ['focus', 'raised', AA_NON_TEXT],
+  ['accent', 'bg', AA_NON_TEXT],
+  ['accent', 'surface', AA_NON_TEXT],
+  ['accent', 'raised', AA_NON_TEXT],
+  ['accent-fill', 'bg', AA_NON_TEXT],
+  ['border-strong', 'bg', AA_NON_TEXT],
+  ['border-strong', 'surface', AA_NON_TEXT],
+  ['border-strong', 'raised', AA_NON_TEXT]
+];
+
+export const SCRIM_PAIRS = [
+  ['text', 'surface', AA_TEXT],
+  ['muted', 'surface', AA_TEXT],
+  ['text', 'raised', AA_TEXT],
+  ['muted', 'raised', AA_TEXT],
+  ['accent-text', 'raised', AA_TEXT]
+];
+
+export const parseColor = (value) => {
+  const hex = /^#([0-9a-f]{6})$/i.exec(value.trim());
+  if (hex) {
+    const n = Number.parseInt(hex[1], 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255, a: 1 };
+  }
+
+  const rgb = /^rgb\(\s*(\d+)\s+(\d+)\s+(\d+)\s*(?:\/\s*([\d.]+))?\s*\)$/i.exec(
+    value.trim()
+  );
+  if (rgb) {
+    return { r: +rgb[1], g: +rgb[2], b: +rgb[3], a: rgb[4] ? +rgb[4] : 1 };
+  }
+
+  throw new Error(`Unsupported color: ${value}`);
+};
+
+export const composite = (top, bottom) => ({
+  r: top.r * top.a + bottom.r * (1 - top.a),
+  g: top.g * top.a + bottom.g * (1 - top.a),
+  b: top.b * top.a + bottom.b * (1 - top.a),
+  a: 1
+});
+
+const channel = (value) => {
+  const s = value / 255;
+  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+};
+
+export const luminance = ({ r, g, b }) =>
+  0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+
+export const contrastRatio = (a, b) => {
+  const la = luminance(a);
+  const lb = luminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+};
+
+const readBlock = (css, opener) => {
+  const start = css.indexOf(opener);
+  if (start === -1) throw new Error(`Block not found: ${opener}`);
+  const open = css.indexOf('{', start);
+  let depth = 0;
+  for (let i = open; i < css.length; i += 1) {
+    if (css[i] === '{') depth += 1;
+    if (css[i] === '}') depth -= 1;
+    if (depth === 0) return css.slice(open + 1, i);
+  }
+  throw new Error(`Unclosed block: ${opener}`);
+};
+
+const readColors = (block) => {
+  const colors = {};
+  for (const match of block.matchAll(/--color-([a-z-]+):\s*([^;]+);/g)) {
+    if (match[2].startsWith('color-mix') || match[2] === 'initial') continue;
+    colors[match[1]] = parseColor(match[2]);
+  }
+  return colors;
+};
+
+export const readThemes = (css) => {
+  const light = readColors(readBlock(css, '@theme static'));
+  const dark = { ...light, ...readColors(readBlock(css, '.dark {')) };
+  return { light, dark };
+};
+
+export const checkTheme = (colors) => {
+  const results = [];
+  const check = (fg, bg, min, label) => {
+    const fgColor = colors[fg];
+    const bgColor = colors[bg];
+    if (!fgColor || !bgColor) throw new Error(`Unknown token: ${fg}/${bg}`);
+    const ratio = contrastRatio(fgColor, bgColor);
+    results.push({ label, fg, bg, min, ratio, ok: ratio >= min });
+  };
+
+  PAIRS.forEach(([fg, bg, min]) => {
+    check(fg, bg, min, 'base');
+  });
+
+  const scrim = colors.scrim;
+  const scrimmed = Object.fromEntries(
+    ['surface', 'raised'].map((name) => [name, composite(scrim, colors[name])])
+  );
+  SCRIM_PAIRS.forEach(([fg, bg, min]) => {
+    const ratio = contrastRatio(colors[fg], scrimmed[bg]);
+    results.push({
+      label: 'glass',
+      fg,
+      bg,
+      min,
+      ratio,
+      ok: ratio >= min
+    });
+  });
+
+  return results;
+};
+
+const print = (line) =>
+  process.stdout.write(`${line}
+`);
+
+const run = () => {
+  const css = readFileSync(CSS_PATH, 'utf8');
+  const themes = readThemes(css);
+  let failed = 0;
+
+  for (const [name, colors] of Object.entries(themes)) {
+    print(`\n${name}`);
+    for (const r of checkTheme(colors)) {
+      if (!r.ok) failed += 1;
+      print(
+        `${r.ok ? 'ok  ' : 'FAIL'} ${r.label.padEnd(5)} ${r.fg} on ${r.bg}: ${r.ratio.toFixed(2)} (min ${r.min})`
+      );
+    }
+  }
+
+  if (failed > 0) {
+    console.error(`\n${failed} pair(s) below threshold`);
+    process.exit(1);
+  }
+
+  print('\nall pairs pass');
+};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  run();
