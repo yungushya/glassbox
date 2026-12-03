@@ -47,6 +47,7 @@ export function buildAnnotations(
       startedAt: entry.startedAt,
       endedAt: entry.endedAt,
       prompt: entry.prompts[0] ?? null,
+      promptShort: entry.promptShort,
       aiMistakes: entry.aiMistakes,
       ownerFixes: entry.ownerFixes,
       checks: entry.checks,

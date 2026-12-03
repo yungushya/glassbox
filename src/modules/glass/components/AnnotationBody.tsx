@@ -8,6 +8,7 @@ import { AnnotationList } from './AnnotationList';
 import { AnnotationRow } from './AnnotationRow';
 import { GroupBlocks } from './GroupBlocks';
 import { NoDataBadge } from './NoDataBadge';
+import { PromptField } from './PromptField';
 
 interface IAnnotationBodyProps {
   annotation: IAnnotation | null;
@@ -54,47 +55,75 @@ export const AnnotationBody = ({
 
       <GroupBlocks blockIds={blockIds} />
 
-      <dl className='m-0 grid'>
-        <AnnotationRow term='glass.note.author'>
-          <IntlText path={`glass.note.authors.${annotation.author}`} />
-        </AnnotationRow>
+      <dl className='m-0 grid grid-cols-2 gap-x-3'>
+        <div className='pb-3'>
+          <Typography
+            as='dt'
+            variant='caption'
+          >
+            <IntlText path='glass.note.author' />
+          </Typography>
 
-        <AnnotationRow
-          term='glass.note.prompt'
-          isClamped
-        >
-          {annotation.prompt ? (
-            <CodeBlock>{annotation.prompt}</CodeBlock>
-          ) : (
-            <IntlText path='glass.note.empty' />
-          )}
-        </AnnotationRow>
+          <Typography
+            as='dd'
+            variant='caption'
+            tone='text'
+            className='m-0 mt-1'
+          >
+            <IntlText path={`glass.note.authors.${annotation.author}`} />
+          </Typography>
+        </div>
 
-        <AnnotationRow term='glass.note.time'>{timeText}</AnnotationRow>
+        <div className='pb-3'>
+          <Typography
+            as='dt'
+            variant='caption'
+          >
+            <IntlText path='glass.note.time' />
+          </Typography>
 
-        <AnnotationRow
+          <Typography
+            as='dd'
+            variant='caption'
+            tone='text'
+            className='m-0 mt-1'
+          >
+            {timeText}
+          </Typography>
+        </div>
+
+        {annotation.promptShort ? (
+          <PromptField
+            short={annotation.promptShort}
+            full={annotation.prompt}
+          />
+        ) : (
+          <AnnotationRow
+            term='glass.note.prompt'
+            isClamped
+          >
+            {annotation.prompt ? (
+              <CodeBlock>{annotation.prompt}</CodeBlock>
+            ) : (
+              <IntlText path='glass.note.empty' />
+            )}
+          </AnnotationRow>
+        )}
+
+        <AnnotationList
           term='glass.note.mistakes'
-          isClamped
-          isShort
-        >
-          <AnnotationList items={annotation.aiMistakes} />
-        </AnnotationRow>
+          items={annotation.aiMistakes}
+        />
 
-        <AnnotationRow
+        <AnnotationList
           term='glass.note.fixes'
-          isClamped
-          isShort
-        >
-          <AnnotationList items={annotation.ownerFixes} />
-        </AnnotationRow>
+          items={annotation.ownerFixes}
+        />
 
-        <AnnotationRow
+        <AnnotationList
           term='glass.note.checks'
-          isClamped
-          isShort
-        >
-          <AnnotationList items={annotation.checks} />
-        </AnnotationRow>
+          items={annotation.checks}
+        />
       </dl>
 
       {annotation.entriesCount > 1 && (

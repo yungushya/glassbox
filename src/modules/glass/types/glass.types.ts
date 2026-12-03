@@ -21,6 +21,7 @@ export interface IWorklogEntry {
   commits: string[];
   agents: IWorklogAgent[];
   prompts: string[];
+  promptShort: string | null;
   aiMistakes: string[];
   ownerFixes: string[];
   checks: string[];
@@ -37,6 +38,7 @@ export interface IAnnotation {
   startedAt: string;
   endedAt: string;
   prompt: string | null;
+  promptShort: string | null;
   aiMistakes: string[];
   ownerFixes: string[];
   checks: string[];
@@ -63,6 +65,12 @@ export interface ILayoutOptions {
   minTop?: number;
   maxBottom?: number;
   attachOffset?: number;
+  obstacles?: ISpan[];
+}
+
+export interface ISpan {
+  top: number;
+  bottom: number;
 }
 
 export interface ILayoutResult {
@@ -86,6 +94,8 @@ export interface IBlocksMeasure {
   tokens: IGlassTokens;
   width: number;
   height: number;
+  contentBottom: number;
+  obstacles: IRect[];
 }
 
 export interface IOverlayBlock {

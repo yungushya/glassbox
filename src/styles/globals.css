@@ -54,11 +54,14 @@
   --z-skip: 20;
   --z-glass: 5;
   --z-sheet: 30;
-  --glass-card-width: 23rem;
+  --glass-card-width: clamp(
+    21.25rem,
+    calc(21.25rem + (100vw - 68.75rem) * 0.244),
+    35rem
+  );
   --glass-frame-inset: 0.75rem;
   --glass-dim: 0.7;
   --glass-clamp-lines: 6;
-  --glass-clamp-lines-short: 3;
   --measure: 68ch;
   --container-lead: 55ch;
   --tracking-eyebrow: 0.08em;

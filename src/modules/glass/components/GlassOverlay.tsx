@@ -29,6 +29,7 @@ export const GlassOverlay = ({ annotations }: IGlassOverlayProps) => {
     isReady,
     isScanning,
     areNotesVisible,
+    cardMaxHeight,
     onCardHeight
   } = useGlassOverlay(annotations);
   const { t } = useIntl();
@@ -76,6 +77,7 @@ export const GlassOverlay = ({ annotations }: IGlassOverlayProps) => {
             key={group.id}
             group={group}
             top={placements[group.id]?.top ?? group.topBlock.rect.top}
+            maxHeight={cardMaxHeight}
             index={index}
             onHeight={onCardHeight}
           />

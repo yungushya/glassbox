@@ -1,16 +1,37 @@
 import type {
   ILayoutItem,
   ILayoutOptions,
-  ILayoutResult
+  ILayoutResult,
+  ISpan
 } from '@/modules/glass/types/glass.types';
 
 const DEFAULT_ATTACH_OFFSET = 20;
+
+const clearObstacles = (
+  top: number,
+  height: number,
+  spans: ISpan[],
+  gap: number
+): number => {
+  let y = top;
+
+  for (let pass = 0; pass <= spans.length; pass += 1) {
+    const hit = spans.find((span) => span.top < y + height && span.bottom > y);
+
+    if (!hit) return y;
+
+    y = hit.bottom + gap;
+  }
+
+  return y;
+};
 
 export function layoutAnnotations(
   items: ILayoutItem[],
   options: ILayoutOptions
 ): ILayoutResult[] {
   const { gap, minTop, maxBottom } = options;
+  const obstacles = options.obstacles ?? [];
   const attachOffset = options.attachOffset ?? DEFAULT_ATTACH_OFFSET;
   const sorted = items
     .map((item, index) => ({ item, index }))
@@ -21,7 +42,12 @@ export function layoutAnnotations(
   let prevBottom = Number.NEGATIVE_INFINITY;
 
   for (const item of sorted) {
-    const top = Math.max(item.blockTop, prevBottom + gap, minTop ?? -Infinity);
+    const base = Math.max(item.blockTop, prevBottom + gap, minTop ?? -Infinity);
+    const cleared = clearObstacles(base, item.height, obstacles, gap);
+    const top =
+      maxBottom !== undefined && cleared + item.height > maxBottom
+        ? base
+        : cleared;
 
     tops.push(top);
     prevBottom = top + item.height;

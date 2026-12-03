@@ -15,6 +15,7 @@ const makeAnnotation = (blockId: string, entryId: string): IAnnotation => ({
   startedAt: '2026-01-01T00:00:00Z',
   endedAt: '2026-01-01T01:00:00Z',
   prompt: null,
+  promptShort: null,
   aiMistakes: [],
   ownerFixes: [],
   checks: [],

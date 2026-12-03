@@ -12,15 +12,10 @@ import { useClampedField } from '../hooks/useClampedField';
 
 interface IClampedFieldProps {
   term: MessagePath;
-  isShort?: boolean;
   children: ReactNode;
 }
 
-export const ClampedField = ({
-  term,
-  isShort = false,
-  children
-}: IClampedFieldProps) => {
+export const ClampedField = ({ term, children }: IClampedFieldProps) => {
   const { t } = useIntl();
   const { ref, bodyId, isExpanded, canToggle, onToggle } = useClampedField();
 
@@ -29,12 +24,11 @@ export const ClampedField = ({
       <div
         ref={ref}
         id={bodyId}
+        data-expanded={isExpanded}
         className={cn(
           'w-full',
           !isExpanded &&
-            (isShort
-              ? 'max-h-[calc(var(--glass-clamp-lines-short)*1lh)] overflow-hidden'
-              : 'max-h-[calc(var(--glass-clamp-lines)*1lh)] overflow-hidden')
+            'max-h-[calc(var(--glass-clamp-lines)*1lh)] overflow-hidden'
         )}
       >
         {children}

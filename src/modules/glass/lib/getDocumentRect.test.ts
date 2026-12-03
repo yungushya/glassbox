@@ -64,6 +64,8 @@ describe('isSameMeasure', () => {
   const base: IBlocksMeasure = {
     width: 800,
     height: 3000,
+    contentBottom: 2800,
+    obstacles: [{ top: 1, left: 2, width: 3, height: 4 }],
     tokens: { frameInset: 12, gutter: 24, cardWidth: 368, headerHeight: 64 },
     items: [{ id: 'a', top: 1, left: 2, width: 3, height: 4 }]
   };
@@ -75,6 +77,7 @@ describe('isSameMeasure', () => {
   it('is false for null or any differing value', () => {
     expect(isSameMeasure(null, base)).toBe(false);
     expect(isSameMeasure(base, { ...base, height: 3001 })).toBe(false);
+    expect(isSameMeasure(base, { ...base, contentBottom: 2700 })).toBe(false);
     expect(
       isSameMeasure(base, {
         ...base,
@@ -82,5 +85,6 @@ describe('isSameMeasure', () => {
       })
     ).toBe(false);
     expect(isSameMeasure(base, { ...base, items: [] })).toBe(false);
+    expect(isSameMeasure(base, { ...base, obstacles: [] })).toBe(false);
   });
 });

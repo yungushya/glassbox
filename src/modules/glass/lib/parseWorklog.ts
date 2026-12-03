@@ -70,6 +70,10 @@ export function parseWorklogEntry(raw: unknown): IWorklogEntry | null {
     commits: toStrings(raw['commits']),
     agents: toAgents(raw['agents']),
     prompts: toStrings(raw['prompts']),
+    promptShort:
+      typeof raw['promptShort'] === 'string' && raw['promptShort'].trim()
+        ? raw['promptShort']
+        : null,
     aiMistakes: toStrings(raw['aiMistakes']),
     ownerFixes: toStrings(raw['ownerFixes']),
     checks: toStrings(raw['checks']),

@@ -7,12 +7,6 @@ import { Typography } from '@/components/ui';
 
 import { HOW_STEPS } from '../constants/how';
 
-const STEP_XRAY_IDS = {
-  order: XRAY_IDS.howOrder,
-  try: XRAY_IDS.howTry,
-  glass: XRAY_IDS.howGlass
-} as const;
-
 interface IHowSectionProps {
   id: string;
   isActive: boolean;
@@ -29,11 +23,13 @@ export const HowSection = ({ id, isActive }: IHowSectionProps) => (
       <IntlText path='landing.how.lead' />
     </Typography>
 
-    <ol className='m-0 grid list-none gap-6 p-0'>
+    <XRayBlock
+      as='ol'
+      id={XRAY_IDS.howSteps}
+      className='m-0 grid list-none gap-6 p-0'
+    >
       {HOW_STEPS.map((step, index) => (
-        <XRayBlock
-          as='li'
-          id={STEP_XRAY_IDS[step.id]}
+        <li
           key={step.id}
           data-reveal-target
           className='grid max-w-(--measure) gap-2 border-t border-border pt-6'
@@ -55,8 +51,8 @@ export const HowSection = ({ id, isActive }: IHowSectionProps) => (
           <Typography variant='body'>
             <IntlText path={step.text} />
           </Typography>
-        </XRayBlock>
+        </li>
       ))}
-    </ol>
+    </XRayBlock>
   </Section>
 );

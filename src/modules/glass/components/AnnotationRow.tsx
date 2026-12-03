@@ -11,22 +11,32 @@ import { ClampedField } from './ClampedField';
 interface IAnnotationRowProps {
   term: MessagePath;
   isClamped?: boolean;
-  isShort?: boolean;
+  isExpanded?: boolean;
+  action?: ReactNode;
   children: ReactNode;
 }
 
 export const AnnotationRow = ({
   term,
   isClamped = false,
-  isShort = false,
+  isExpanded,
+  action,
   children
 }: IAnnotationRowProps) => (
-  <div className='border-t border-border py-3 first:border-t-0 first:pt-0'>
+  <div
+    data-expanded={isExpanded}
+    className='col-span-2 border-t border-border py-2'
+  >
     <Typography
       as='dt'
       variant='caption'
+      className='flex items-center justify-between gap-2'
     >
-      <IntlText path={term} />
+      <span>
+        <IntlText path={term} />
+      </span>
+
+      {action}
     </Typography>
 
     <Typography
@@ -36,12 +46,7 @@ export const AnnotationRow = ({
       className='mt-1'
     >
       {isClamped ? (
-        <ClampedField
-          term={term}
-          isShort={isShort}
-        >
-          {children}
-        </ClampedField>
+        <ClampedField term={term}>{children}</ClampedField>
       ) : (
         children
       )}

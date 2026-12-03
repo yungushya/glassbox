@@ -2,7 +2,8 @@ import { getHeaderHeight } from '@/lib/header';
 
 import { XRAY_SELECTOR } from '../constants/layout';
 import type { IBlocksMeasure } from '../types/glass.types';
-import { getContentRect } from './getContentRect';
+import { getContentRect, getContentRects } from './getContentRect';
+import { getDocumentRect } from './getDocumentRect';
 import { readTokenPx } from './readTokenPx';
 
 export function measureBlocks(body: HTMLElement): IBlocksMeasure {
@@ -16,6 +17,10 @@ export function measureBlocks(body: HTMLElement): IBlocksMeasure {
     return [{ id, ...getContentRect(element, body) }];
   });
 
+  const main = body.querySelector<HTMLElement>('main');
+  const mainRect = main ? getDocumentRect(main, body) : null;
+  const height = body.offsetHeight;
+
   return {
     items,
     tokens: {
@@ -25,6 +30,8 @@ export function measureBlocks(body: HTMLElement): IBlocksMeasure {
       headerHeight: getHeaderHeight()
     },
     width: body.clientWidth,
-    height: body.offsetHeight
+    height,
+    contentBottom: mainRect ? mainRect.top + mainRect.height : height,
+    obstacles: main ? getContentRects(main, body) : []
   };
 }

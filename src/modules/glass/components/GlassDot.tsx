@@ -1,10 +1,9 @@
 import { cva } from 'class-variance-authority';
 
-import { useIntl } from '@/contexts/intl';
+import { IntlText, useIntl } from '@/contexts/intl';
 
 import { Typography } from '@/components/ui';
 
-import { DOT_SIZE_PX } from '../constants/layout';
 import { useBlockTitle } from '../hooks/useBlockTitle';
 import { getDotLeft } from '../lib/getDotLeft';
 import { useGlassStore } from '../store/glassStore';
@@ -45,9 +44,9 @@ export const GlassDot = ({ block, total, pageWidth }: IGlassDotProps) => {
       })}
       style={{
         top: block.rect.top,
-        left: getDotLeft(block.rect, pageWidth, DOT_SIZE_PX)
+        left: getDotLeft(block.rect, pageWidth, 0)
       }}
-      className='pointer-events-auto absolute grid size-11 cursor-pointer place-items-center'
+      className='pointer-events-auto absolute inline-flex min-h-11 -translate-x-full cursor-pointer items-center gap-2 rounded-pill border-2 border-border-strong bg-raised py-1 pr-4 pl-1.5'
       onClick={() => openSheet(block.id)}
     >
       <Typography
@@ -58,6 +57,15 @@ export const GlassDot = ({ block, total, pageWidth }: IGlassDotProps) => {
         className={dotVariants({ status: block.status })}
       >
         {block.number}
+      </Typography>
+
+      <Typography
+        as='span'
+        variant='caption'
+        tone='text'
+        weight='bold'
+      >
+        <IntlText path='glass.note.dotLabel' />
       </Typography>
     </button>
   );

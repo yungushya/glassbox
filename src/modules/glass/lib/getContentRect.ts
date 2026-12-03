@@ -67,21 +67,26 @@ const collect = (element: Element, rects: IRect[]) => {
   });
 };
 
-export function getContentRect(element: HTMLElement, body: HTMLElement): IRect {
+export function getContentRects(
+  element: HTMLElement,
+  body: HTMLElement
+): IRect[] {
   const base = getDocumentRect(element, body);
   const rootRect = element.getBoundingClientRect();
   const rects: IRect[] = [];
 
   collect(element, rects);
 
-  const union = unionRects(
-    rects.map((rect) => ({
-      top: rect.top - rootRect.top + base.top,
-      left: rect.left - rootRect.left + base.left,
-      width: rect.width,
-      height: rect.height
-    }))
-  );
+  return rects.map((rect) => ({
+    top: rect.top - rootRect.top + base.top,
+    left: rect.left - rootRect.left + base.left,
+    width: rect.width,
+    height: rect.height
+  }));
+}
 
-  return union ?? base;
+export function getContentRect(element: HTMLElement, body: HTMLElement): IRect {
+  return (
+    unionRects(getContentRects(element, body)) ?? getDocumentRect(element, body)
+  );
 }

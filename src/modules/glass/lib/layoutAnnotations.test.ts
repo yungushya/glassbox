@@ -166,4 +166,35 @@ describe('layoutAnnotations', () => {
       }
     }
   });
+
+  it('moves a card below obstacles that cover its column', () => {
+    const [result] = layoutAnnotations([item('a', 100, 200)], {
+      gap: 10,
+      obstacles: [{ top: 120, bottom: 180 }]
+    });
+
+    expect(result?.top).toBe(190);
+  });
+
+  it('skips several obstacles in a row', () => {
+    const [result] = layoutAnnotations([item('a', 0, 100)], {
+      gap: 10,
+      obstacles: [
+        { top: 20, bottom: 40 },
+        { top: 60, bottom: 160 }
+      ]
+    });
+
+    expect(result?.top).toBe(170);
+  });
+
+  it('keeps the original place when the shifted card would not fit', () => {
+    const [result] = layoutAnnotations([item('a', 0, 100)], {
+      gap: 10,
+      maxBottom: 150,
+      obstacles: [{ top: 20, bottom: 60 }]
+    });
+
+    expect(result?.top).toBe(0);
+  });
 });

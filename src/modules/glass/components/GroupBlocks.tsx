@@ -1,5 +1,7 @@
 import { IntlText } from '@/contexts/intl';
 
+import { cn } from '@/lib/cn';
+
 import { Typography } from '@/components/ui';
 
 import { useBlockTitle } from '../hooks/useBlockTitle';
@@ -27,7 +29,7 @@ interface IGroupBlocksProps {
 }
 
 export const GroupBlocks = ({ blockIds }: IGroupBlocksProps) => (
-  <div className='grid gap-1'>
+  <div className='flex flex-wrap items-baseline gap-x-2 gap-y-1'>
     <Typography variant='caption'>
       <IntlText
         path='glass.note.blocksCount'
@@ -35,7 +37,12 @@ export const GroupBlocks = ({ blockIds }: IGroupBlocksProps) => (
       />
     </Typography>
 
-    <ul className='m-0 grid list-disc gap-1 pl-4'>
+    <ul
+      className={cn(
+        'm-0 grid gap-1',
+        blockIds.length > 1 ? 'w-full list-disc pl-4' : 'list-none p-0'
+      )}
+    >
       {blockIds.map((blockId) => (
         <GroupBlockName
           key={blockId}

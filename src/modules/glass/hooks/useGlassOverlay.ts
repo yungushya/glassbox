@@ -9,6 +9,8 @@ import {
   CARD_ESTIMATE_HEIGHT_PX,
   CARD_GAP_PX
 } from '../constants/layout';
+import { getCardMaxHeight } from '../lib/getCardMaxHeight';
+import { getObstacleSpans } from '../lib/getObstacleSpans';
 import { groupAnnotations } from '../lib/groupAnnotations';
 import { layoutAnnotations } from '../lib/layoutAnnotations';
 import { getNoteId } from '../lib/noteId';
@@ -100,6 +102,18 @@ export const useGlassOverlay = (annotations: Record<string, IAnnotation>) => {
 
   useEffect(() => () => setNoteIds({}), [setNoteIds]);
 
+  const frameInset = tokens.frameInset;
+  const cardLeft = measure
+    ? Math.max(0, measure.width - tokens.gutter - tokens.cardWidth)
+    : 0;
+  const cardMaxHeight = measure
+    ? getCardMaxHeight({
+        count: groups.length,
+        top: tokens.headerHeight + CARD_GAP_PX,
+        bottom: measure.contentBottom,
+        gap: CARD_GAP_PX
+      })
+    : undefined;
   const placements: Record<string, ILayoutResult> = {};
 
   if (measure) {
@@ -108,23 +122,22 @@ export const useGlassOverlay = (annotations: Record<string, IAnnotation>) => {
         id: group.id,
         blockTop: group.topBlock.rect.top,
         blockHeight: group.topBlock.rect.height,
-        height: heights[group.id] ?? CARD_ESTIMATE_HEIGHT_PX
+        height: Math.min(
+          heights[group.id] ?? CARD_ESTIMATE_HEIGHT_PX,
+          cardMaxHeight ?? Infinity
+        )
       })),
       {
         gap: CARD_GAP_PX,
         minTop: tokens.headerHeight + CARD_GAP_PX,
-        maxBottom: measure.height,
-        attachOffset: ATTACH_OFFSET_PX
+        maxBottom: measure.contentBottom,
+        attachOffset: ATTACH_OFFSET_PX,
+        obstacles: getObstacleSpans(measure.obstacles, cardLeft, CARD_GAP_PX)
       }
     );
 
     for (const result of results) placements[result.id] = result;
   }
-
-  const frameInset = tokens.frameInset;
-  const cardLeft = measure
-    ? Math.max(0, measure.width - tokens.gutter - tokens.cardWidth)
-    : 0;
 
   return {
     measure,
@@ -139,6 +152,7 @@ export const useGlassOverlay = (annotations: Record<string, IAnnotation>) => {
     isReady: phase === 'ready',
     isScanning: phase === 'scanning',
     areNotesVisible,
+    cardMaxHeight,
     onCardHeight
   };
 };

@@ -15,11 +15,18 @@ import { AnnotationBody } from './AnnotationBody';
 interface IGlassCardProps {
   group: IOverlayGroup;
   top: number;
+  maxHeight: number | undefined;
   index: number;
   onHeight: (id: string, height: number) => void;
 }
 
-export const GlassCard = ({ group, top, index, onHeight }: IGlassCardProps) => {
+export const GlassCard = ({
+  group,
+  top,
+  maxHeight,
+  index,
+  onHeight
+}: IGlassCardProps) => {
   const { t } = useIntl();
   const title = useGroupTitle(group.annotation);
   const firstBlockTitle = useBlockTitle(group.topBlock.id, undefined);
@@ -32,10 +39,14 @@ export const GlassCard = ({ group, top, index, onHeight }: IGlassCardProps) => {
       ref={ref}
       id={group.noteId}
       aria-labelledby={titleId}
-      style={{ top, animationDelay: `${index * DURATION_MS.step}ms` }}
-      className='pointer-events-auto absolute right-(--gutter) grid w-(--glass-card-width) gap-3 border-2 border-accent bg-raised p-4 shadow-annotation motion-safe:animate-enter-x'
+      style={{
+        top,
+        maxHeight,
+        animationDelay: `${index * DURATION_MS.step}ms`
+      }}
+      className='group/card pointer-events-auto absolute right-(--gutter) flex w-(--glass-card-width) flex-col gap-3 rounded-md border-2 border-accent bg-raised p-3 shadow-annotation motion-safe:animate-enter-x'
     >
-      <header className='grid gap-2'>
+      <header className='grid shrink-0 gap-2'>
         <div className='flex items-center justify-between gap-2'>
           <Typography variant='eyebrow'>{group.number}</Typography>
 
@@ -86,6 +97,8 @@ export const GlassCard = ({ group, top, index, onHeight }: IGlassCardProps) => {
       <div
         id={bodyId}
         hidden={isCollapsed}
+        data-lenis-prevent
+        className='min-h-0 overflow-y-auto overscroll-contain'
       >
         <AnnotationBody
           annotation={group.annotation}

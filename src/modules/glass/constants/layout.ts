@@ -10,8 +10,6 @@ export const LEADER_GAP_PX = 16;
 
 export const LEADER_DOT_RADIUS_PX = 4;
 
-export const DOT_SIZE_PX = 44;
-
 export const XRAY_IGNORE_ATTRIBUTE = 'data-xray-ignore';
 
 export const VISIBLE_BOX_TAGS = [

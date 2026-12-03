@@ -33,6 +33,16 @@ describe('parseWorklogEntry', () => {
     expect(entry?.tokens).toBeNull();
   });
 
+  it('keeps a non-empty promptShort and nulls the rest', () => {
+    expect(
+      parseWorklogEntry({ ...valid, promptShort: 'Кратко' })?.promptShort
+    ).toBe('Кратко');
+    expect(
+      parseWorklogEntry({ ...valid, promptShort: '  ' })?.promptShort
+    ).toBeNull();
+    expect(parseWorklogEntry(valid)?.promptShort).toBeNull();
+  });
+
   it('returns null for non-objects', () => {
     expect(parseWorklogEntry(null)).toBeNull();
     expect(parseWorklogEntry('x')).toBeNull();

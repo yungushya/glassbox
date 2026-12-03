@@ -10,7 +10,7 @@ import { useGlassStore } from '../store/glassStore';
 
 interface IXRayBlockProps extends Omit<HTMLAttributes<HTMLElement>, 'id'> {
   id: string;
-  as?: 'div' | 'li';
+  as?: 'div' | 'ol';
 }
 
 export const XRayBlock = ({

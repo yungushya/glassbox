@@ -16,6 +16,7 @@ const entry = (over: Partial<IWorklogEntry>): IWorklogEntry => ({
   commits: [],
   agents: [],
   prompts: [],
+  promptShort: null,
   aiMistakes: [],
   ownerFixes: [],
   checks: [],
@@ -40,6 +41,7 @@ describe('buildAnnotations', () => {
         blockIds: ['hero'],
         review: 'fixed-after-review',
         prompts: ['first', 'second'],
+        promptShort: 'short',
         aiMistakes: ['m'],
         ownerFixes: ['f'],
         checks: ['c']
@@ -52,6 +54,7 @@ describe('buildAnnotations', () => {
       entryId: 'a',
       status: 'fixed',
       prompt: 'first',
+      promptShort: 'short',
       aiMistakes: ['m'],
       ownerFixes: ['f'],
       checks: ['c'],
