@@ -9,7 +9,9 @@ const PATHS = [
   '/orders',
   '/orders/form',
   '/orders/table',
-  '/orders/dashboard'
+  '/orders/dashboard',
+  '/ai-workflow',
+  '/stack'
 ] as const;
 const TOLERANCE_PX = 1;
 const MAX_MARK_FONT_PX = 14.5;

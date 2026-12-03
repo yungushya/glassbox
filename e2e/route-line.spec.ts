@@ -9,7 +9,9 @@ const PATHS = [
   '/orders',
   '/orders/form',
   '/orders/table',
-  '/orders/dashboard'
+  '/orders/dashboard',
+  '/ai-workflow',
+  '/stack'
 ] as const;
 const VIEWPORT_HEIGHTS = [900, 4000] as const;
 const TOLERANCE_PX = 1;

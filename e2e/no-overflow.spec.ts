@@ -10,6 +10,8 @@ const PATHS = [
   '/orders/form',
   '/orders/table',
   '/orders/dashboard',
+  '/ai-workflow',
+  '/stack',
   '/design'
 ];
 const WIDTHS = [375, 480, 540, 768, 1100, 1440];
