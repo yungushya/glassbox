@@ -1,10 +1,12 @@
+'use client';
+
 import { IntlText } from '@/contexts/intl';
 
 import { SITE_NAME } from '@/constants/site';
 
 import { AUTHOR } from '@/data/author';
 
-import { Typography } from '@/components/ui';
+import { TextLink, Typography } from '@/components/ui';
 
 import { Container } from './Container';
 import { SiteNav } from './SiteNav';
@@ -29,14 +31,9 @@ export const SiteFooter = () => (
         <IntlText path='layout.footerAbout' />
       </Typography>
       <Typography variant='body'>
-        <a
-          href={AUTHOR.repositoryUrl}
-          rel='noopener noreferrer'
-          target='_blank'
-          className='inline-flex min-h-11 items-center font-semibold text-accent-text underline underline-offset-4'
-        >
+        <TextLink href={AUTHOR.repositoryUrl}>
           <IntlText path='layout.repository' />
-        </a>
+        </TextLink>
       </Typography>
     </div>
     <SiteNav

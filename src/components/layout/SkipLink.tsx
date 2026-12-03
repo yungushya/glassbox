@@ -1,3 +1,5 @@
+'use client';
+
 import { IntlText } from '@/contexts/intl';
 
 import { MAIN_ID } from '@/constants/navigation';
