@@ -14,6 +14,7 @@ export interface IGlassState {
   deactivate: () => void;
   setActive: (value: boolean) => void;
   finishScan: () => void;
+  restartScan: () => void;
   toggleNotes: () => void;
   toggleCollapsed: (id: string) => void;
   collapseAll: (ids: string[]) => void;
@@ -60,6 +61,11 @@ const creator: StateCreator<IGlassState> = (set, get) => ({
     if (!get().isActive) return;
 
     set({ phase: 'ready' });
+  },
+  restartScan: () => {
+    if (!get().isActive) return;
+
+    set({ phase: 'scanning', sheetId: null });
   },
   toggleNotes: () => set({ areNotesVisible: !get().areNotesVisible }),
   toggleCollapsed: (id) => {

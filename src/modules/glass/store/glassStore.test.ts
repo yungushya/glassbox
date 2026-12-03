@@ -98,4 +98,25 @@ describe('glassStore', () => {
     store.getState().closeSheet();
     expect(store.getState().sheetId).toBeNull();
   });
+
+  it('restartScan returns to scanning and keeps collapsed ids', () => {
+    store.getState().activate();
+    store.getState().finishScan();
+    store.getState().collapseAll(['a']);
+    store.getState().openSheet('a');
+    store.getState().restartScan();
+
+    expect(store.getState()).toMatchObject({
+      isActive: true,
+      phase: 'scanning',
+      sheetId: null,
+      collapsedIds: ['a']
+    });
+  });
+
+  it('restartScan does nothing when inactive', () => {
+    store.getState().restartScan();
+
+    expect(store.getState().phase).toBe('idle');
+  });
 });
