@@ -25,20 +25,11 @@ export const OrderList = () => (
           <IntlText path={item.text} />
         </Typography>
 
-        {item.href ? (
-          <div className='pt-2'>
-            <ButtonLink href={item.href}>
-              <IntlText path='orders.open' />
-            </ButtonLink>
-          </div>
-        ) : (
-          <Typography
-            variant='label'
-            tone='muted'
-          >
-            <IntlText path='orders.soon' />
-          </Typography>
-        )}
+        <div className='pt-2'>
+          <ButtonLink href={item.href}>
+            <IntlText path='orders.open' />
+          </ButtonLink>
+        </div>
       </li>
     ))}
   </ul>

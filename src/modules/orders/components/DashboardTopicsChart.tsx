@@ -1,0 +1,135 @@
+'use client';
+
+import {
+  Bar,
+  BarChart,
+  Cell,
+  LabelList,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis
+} from 'recharts';
+
+import { useIntl } from '@/contexts/intl';
+
+import { DURATION_MS } from '@/constants/motion';
+
+import { DASHBOARD_CHART_HEIGHT } from '../constants/dashboard';
+import {
+  CHART_AXIS_STROKE,
+  CHART_MARGIN,
+  CHART_TICK_STRONG
+} from '../constants/dashboardChart';
+import { formatCount } from '../lib/dashboardFormat';
+import {
+  ChartPatterns,
+  ChartTooltipBox,
+  getPatternId,
+  useChartPrefix
+} from './DashboardChartParts';
+
+interface ITopicsPoint {
+  key: string;
+  name: string;
+  shortName: string;
+  value: number;
+}
+
+interface IDashboardTopicsChartProps {
+  rows: readonly ITopicsPoint[];
+  title: string;
+  description: string;
+}
+
+const Y_AXIS_WIDTH = 104;
+
+export const DashboardTopicsChart = ({
+  rows,
+  title,
+  description
+}: IDashboardTopicsChartProps) => {
+  const { t } = useIntl();
+  const prefix = useChartPrefix();
+
+  return (
+    <ResponsiveContainer
+      width='100%'
+      height={DASHBOARD_CHART_HEIGHT}
+    >
+      <BarChart
+        data={[...rows]}
+        layout='vertical'
+        margin={CHART_MARGIN}
+        title={title}
+        desc={description}
+      >
+        <defs>
+          <ChartPatterns prefix={prefix} />
+        </defs>
+
+        <XAxis
+          type='number'
+          hide
+        />
+
+        <YAxis
+          type='category'
+          dataKey='shortName'
+          width={Y_AXIS_WIDTH}
+          tick={CHART_TICK_STRONG}
+          tickLine={false}
+          axisLine={{ stroke: CHART_AXIS_STROKE }}
+        />
+
+        <Tooltip
+          isAnimationActive={false}
+          cursor={{ fill: 'var(--color-scrim)' }}
+          content={({ active, payload }) => {
+            const point = payload?.[0]?.payload as ITopicsPoint | undefined;
+
+            if (!active || !point) return null;
+
+            const index = rows.findIndex((row) => row.key === point.key);
+
+            return (
+              <ChartTooltipBox
+                title={point.name}
+                rows={[
+                  {
+                    index,
+                    label: t('orders.dashboard.metrics.orders'),
+                    value: formatCount(point.value)
+                  }
+                ]}
+              />
+            );
+          }}
+        />
+
+        <Bar
+          dataKey='value'
+          barSize={32}
+          stroke='var(--color-text)'
+          strokeWidth={1}
+          animationDuration={DURATION_MS.slow}
+        >
+          {rows.map((row, index) => (
+            <Cell
+              key={row.key}
+              fill={`url(#${getPatternId(prefix, index)})`}
+            />
+          ))}
+
+          <LabelList
+            dataKey='value'
+            position='right'
+            fill='var(--color-text)'
+            style={{ fontSize: 'var(--text-caption)', fontWeight: 700 }}
+            formatter={(value) => formatCount(Number(value))}
+          />
+        </Bar>
+      </BarChart>
+    </ResponsiveContainer>
+  );
+};

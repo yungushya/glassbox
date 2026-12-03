@@ -12,7 +12,12 @@ export const XRAY_IDS = {
   orderBrief: 'order-brief',
   orderForm: 'order-form',
   orderTableBrief: 'order-table-brief',
-  orderTableWork: 'order-table-work'
+  orderTableWork: 'order-table-work',
+  orderDashboardBrief: 'order-dashboard-brief',
+  orderDashboardMetrics: 'order-dashboard-metrics',
+  orderDashboardVisits: 'order-dashboard-visits',
+  orderDashboardTopics: 'order-dashboard-topics',
+  orderDashboardChannels: 'order-dashboard-channels'
 } as const;
 
 export const BLOCK_LABELS: Record<string, MessagePath> = {
@@ -27,5 +32,10 @@ export const BLOCK_LABELS: Record<string, MessagePath> = {
   [XRAY_IDS.orderBrief]: 'glass.blocks.orderBrief',
   [XRAY_IDS.orderForm]: 'glass.blocks.orderForm',
   [XRAY_IDS.orderTableBrief]: 'glass.blocks.orderTableBrief',
-  [XRAY_IDS.orderTableWork]: 'glass.blocks.orderTableWork'
+  [XRAY_IDS.orderTableWork]: 'glass.blocks.orderTableWork',
+  [XRAY_IDS.orderDashboardBrief]: 'glass.blocks.orderDashboardBrief',
+  [XRAY_IDS.orderDashboardMetrics]: 'glass.blocks.orderDashboardMetrics',
+  [XRAY_IDS.orderDashboardVisits]: 'glass.blocks.orderDashboardVisits',
+  [XRAY_IDS.orderDashboardTopics]: 'glass.blocks.orderDashboardTopics',
+  [XRAY_IDS.orderDashboardChannels]: 'glass.blocks.orderDashboardChannels'
 };

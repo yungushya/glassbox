@@ -31,12 +31,5 @@ export const HeroSection = ({ id, isActive }: IHeroSectionProps) => (
         <IntlText path='landing.hero.ctaHow' />
       </ButtonLink>
     </div>
-
-    <Typography
-      variant='body'
-      tone='muted'
-    >
-      <IntlText path='landing.hero.status' />
-    </Typography>
   </Section>
 );

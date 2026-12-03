@@ -4,7 +4,7 @@ import { ROUTES } from '@/constants/routes';
 
 interface IOrderItem {
   id: string;
-  href: string | null;
+  href: string;
   title: MessagePath;
   text: MessagePath;
 }
@@ -24,7 +24,7 @@ export const ORDER_ITEMS = [
   },
   {
     id: 'dashboard',
-    href: null,
+    href: ROUTES.orderDashboard,
     title: 'orders.items.dashboard.title',
     text: 'orders.items.dashboard.text'
   }

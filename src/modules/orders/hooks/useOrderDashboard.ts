@@ -1,0 +1,152 @@
+import { useState } from 'react';
+
+import { useIntl } from '@/contexts/intl';
+
+import { DASHBOARD_DAYS } from '@/data/dashboard';
+
+import { DASHBOARD_DEFAULT_PERIOD } from '../constants/dashboard';
+import { formatShortDate, getDashboardView, getDelta } from '../lib/dashboard';
+import {
+  formatConversion,
+  formatCount,
+  formatDeltaSize,
+  formatRevenue,
+  formatShare,
+  getDeltaTrend
+} from '../lib/dashboardFormat';
+import type {
+  TDashboardMetricKey,
+  TDashboardPeriod
+} from '../types/dashboard.types';
+
+const getRangeLabel = (start: string, end: string) =>
+  start === end
+    ? formatShortDate(start)
+    : `${formatShortDate(start)} - ${formatShortDate(end)}`;
+
+export const useOrderDashboard = () => {
+  const { t } = useIntl();
+  const [period, setPeriod] = useState<TDashboardPeriod>(
+    DASHBOARD_DEFAULT_PERIOD
+  );
+
+  const view = getDashboardView(DASHBOARD_DAYS, period);
+  const { totals, previous } = view;
+
+  const rawMetrics: {
+    key: TDashboardMetricKey;
+    value: string;
+    delta: number | null;
+  }[] = [
+    {
+      key: 'visits',
+      value: formatCount(totals.visits),
+      delta: getDelta(totals.visits, previous.visits)
+    },
+    {
+      key: 'orders',
+      value: formatCount(totals.orders),
+      delta: getDelta(totals.orders, previous.orders)
+    },
+    {
+      key: 'revenue',
+      value: formatRevenue(totals.revenue),
+      delta: getDelta(totals.revenue, previous.revenue)
+    },
+    {
+      key: 'conversion',
+      value: formatConversion(totals.conversion),
+      delta: getDelta(totals.conversion, previous.conversion)
+    },
+    {
+      key: 'averageCheck',
+      value: formatRevenue(totals.averageCheck),
+      delta: getDelta(totals.averageCheck, previous.averageCheck)
+    }
+  ];
+
+  const metrics = rawMetrics.map((metric) => {
+    const trend = getDeltaTrend(metric.delta);
+
+    return {
+      key: metric.key,
+      value: metric.value,
+      trend,
+      deltaText:
+        trend === 'up' || trend === 'down'
+          ? t(`orders.dashboard.delta.${trend}`, {
+              value: formatDeltaSize(metric.delta ?? 0),
+              days: period
+            })
+          : t(`orders.dashboard.delta.${trend}`, { days: period })
+    };
+  });
+
+  const bucketRows = view.buckets.map((bucket) => ({
+    label: formatShortDate(bucket.start),
+    range: getRangeLabel(bucket.start, bucket.end),
+    visits: bucket.visits
+  }));
+
+  const peak = bucketRows.reduce((best, row) =>
+    row.visits > best.visits ? row : best
+  );
+  const low = bucketRows.reduce((best, row) =>
+    row.visits < best.visits ? row : best
+  );
+  const topTopic = view.topics.reduce((best, item) =>
+    item.value > best.value ? item : best
+  );
+  const topChannel = view.channels.reduce((best, item) =>
+    item.value > best.value ? item : best
+  );
+
+  const topics = view.topics.map((item) => ({
+    ...item,
+    name: t(`orders.form.topics.${item.key}`),
+    shortName: t(`orders.dashboard.topicsShort.${item.key}`)
+  }));
+
+  const channels = view.channels.map((item) => ({
+    ...item,
+    name: t(`orders.dashboard.channels.${item.key}`)
+  }));
+
+  return {
+    period,
+    onPeriodChange: setPeriod,
+    status: t('orders.dashboard.period.status', {
+      days: period,
+      visits: formatCount(totals.visits),
+      orders: formatCount(totals.orders)
+    }),
+    metrics,
+    visits: {
+      rows: bucketRows,
+      description: t('orders.dashboard.charts.visits.desc', {
+        total: formatCount(totals.visits),
+        peak: formatCount(peak.visits),
+        peakLabel: peak.range,
+        low: formatCount(low.visits),
+        lowLabel: low.range
+      })
+    },
+    topics: {
+      rows: topics,
+      description: t('orders.dashboard.charts.topics.desc', {
+        total: formatCount(totals.orders),
+        top: t(`orders.form.topics.${topTopic.key}`),
+        value: formatCount(topTopic.value)
+      })
+    },
+    channels: {
+      rows: channels,
+      total: totals.visits,
+      description: t('orders.dashboard.charts.channels.desc', {
+        total: formatCount(totals.visits),
+        top: t(`orders.dashboard.channels.${topChannel.key}`),
+        share: formatShare(topChannel.share)
+      })
+    }
+  };
+};
