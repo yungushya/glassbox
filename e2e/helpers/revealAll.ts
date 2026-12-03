@@ -1,23 +1,31 @@
 import { expect, type Page } from '@playwright/test';
 
+const REVEAL_TIMEOUT_MS = 15_000;
+
 export const revealAll = async (page: Page) => {
-  await page.evaluate(async () => {
-    const step = Math.max(window.innerHeight / 2, 200);
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const pending = document.querySelector('[data-reveal="pending"]');
 
-    for (
-      let top = 0;
-      top <= document.documentElement.scrollHeight;
-      top += step
-    ) {
-      window.scrollTo({ top });
-      await new Promise((resolve) => setTimeout(resolve, 60));
-    }
+          pending?.scrollIntoView({ block: 'center', behavior: 'instant' });
 
-    window.scrollTo({ top: document.documentElement.scrollHeight });
-  });
-  await expect(page.locator('[data-reveal="pending"]')).toHaveCount(0);
+          return document.querySelectorAll('[data-reveal="pending"]').length;
+        }),
+      { timeout: REVEAL_TIMEOUT_MS }
+    )
+    .toBe(0);
   await page.evaluate(() =>
-    Promise.all(document.getAnimations().map((animation) => animation.finished))
+    Promise.allSettled(
+      document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation.effect?.getComputedTiming().iterations !== Infinity
+        )
+        .map((animation) => animation.finished)
+    )
   );
-  await page.evaluate(() => window.scrollTo({ top: 0 }));
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 };
