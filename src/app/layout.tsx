@@ -66,7 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
       className={cn(FONT_VARIABLES)}
     >
-      <body>
+      <body className='flex min-h-dvh flex-col'>
         <IntlProvider
           locale={DEFAULT_LOCALE}
           messages={messages}

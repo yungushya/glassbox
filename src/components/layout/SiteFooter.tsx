@@ -12,7 +12,7 @@ import { SiteNav } from './SiteNav';
 export const SiteFooter = () => (
   <Container
     as='footer'
-    className='mt-16 border-t border-border bg-surface py-10'
+    className='border-t border-border bg-surface py-10'
     innerClassName='grid gap-8 md:grid-cols-[1fr_auto] md:items-end'
   >
     <div className='grid gap-3'>

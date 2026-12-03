@@ -1,5 +1,6 @@
 export * from './Container';
 export * from './Header';
+export * from './RouteMain';
 export * from './Section';
 export * from './SiteFooter';
 export * from './SiteHeader';

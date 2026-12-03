@@ -2,9 +2,7 @@
 
 import { IntlText } from '@/contexts/intl';
 
-import { MAIN_ID } from '@/constants/navigation';
-
-import { Container, Section } from '@/components/layout';
+import { RouteMain, Section } from '@/components/layout';
 import { Button, Typography } from '@/components/ui';
 
 import { GlassDemo } from './components/GlassDemo';
@@ -20,13 +18,9 @@ export const DesignScreen = () => {
   return (
     <div
       ref={rootRef}
-      className='min-h-dvh'
+      className='flex flex-1 flex-col'
     >
-      <Container
-        as='main'
-        id={MAIN_ID}
-        innerClassName='relative pl-(--indent) before:absolute before:inset-y-0 before:left-[calc(var(--line-x)-var(--line)/2)] before:w-(--line) before:rounded-pill before:bg-accent before:content-[""]'
-      >
+      <RouteMain>
         <RouteNav activeId={activeId} />
 
         <Section
@@ -94,7 +88,7 @@ export const DesignScreen = () => {
         >
           <GlassDemo />
         </Section>
-      </Container>
+      </RouteMain>
     </div>
   );
 };
