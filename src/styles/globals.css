@@ -51,6 +51,7 @@
   --container: 90rem;
   --header-height: 3.5rem;
   --z-header: 10;
+  --z-skip: 20;
   --measure: 68ch;
   --container-lead: 38ch;
   --tracking-eyebrow: 0.08em;

@@ -8,7 +8,7 @@ import type { MessagePath } from '@/types/intl';
 
 import { SectionMark, Typography } from '@/components/ui';
 
-interface IDesignSectionProps {
+interface ISectionProps {
   id: string;
   mark: number;
   title: MessagePath;
@@ -18,7 +18,7 @@ interface IDesignSectionProps {
   className?: string;
 }
 
-export const DesignSection = ({
+export const Section = ({
   id,
   mark,
   title,
@@ -26,7 +26,7 @@ export const DesignSection = ({
   isActive,
   children,
   className
-}: IDesignSectionProps) => (
+}: ISectionProps) => (
   <section
     id={id}
     aria-labelledby={`${id}-title`}

@@ -2,10 +2,11 @@
 
 import { IntlText } from '@/contexts/intl';
 
-import { Container, Header, ThemeToggle } from '@/components/layout';
+import { MAIN_ID } from '@/constants/navigation';
+
+import { Container, Section } from '@/components/layout';
 import { Button, Typography } from '@/components/ui';
 
-import { DesignSection } from './components/DesignSection';
 import { GlassDemo } from './components/GlassDemo';
 import { RouteNav } from './components/RouteNav';
 import { TokensSection } from './components/TokensSection';
@@ -21,23 +22,14 @@ export const DesignScreen = () => {
       ref={rootRef}
       className='min-h-dvh'
     >
-      <Header>
-        <Typography
-          variant='eyebrow'
-          tone='muted'
-        >
-          <IntlText path='design.eyebrow' />
-        </Typography>
-        <ThemeToggle />
-      </Header>
-
       <Container
         as='main'
+        id={MAIN_ID}
         innerClassName='relative pl-(--indent) before:absolute before:inset-y-0 before:left-[calc(var(--line-x)-var(--line)/2)] before:w-(--line) before:rounded-pill before:bg-accent before:content-[""]'
       >
         <RouteNav activeId={activeId} />
 
-        <DesignSection
+        <Section
           id='design-start'
           mark={1}
           title='design.title'
@@ -65,43 +57,43 @@ export const DesignScreen = () => {
           >
             <IntlText path='design.mood' />
           </Typography>
-        </DesignSection>
+        </Section>
 
-        <DesignSection
+        <Section
           id='design-tokens'
           mark={2}
           title='design.sections.tokens'
           isActive={activeId === 'design-tokens'}
         >
           <TokensSection />
-        </DesignSection>
+        </Section>
 
-        <DesignSection
+        <Section
           id='design-type'
           mark={3}
           title='design.sections.type'
           isActive={activeId === 'design-type'}
         >
           <TypeSection />
-        </DesignSection>
+        </Section>
 
-        <DesignSection
+        <Section
           id='design-ui'
           mark={4}
           title='design.sections.ui'
           isActive={activeId === 'design-ui'}
         >
           <UiSection />
-        </DesignSection>
+        </Section>
 
-        <DesignSection
+        <Section
           id='design-glass'
           mark={5}
           title='design.sections.glass'
           isActive={activeId === 'design-glass'}
         >
           <GlassDemo />
-        </DesignSection>
+        </Section>
       </Container>
     </div>
   );

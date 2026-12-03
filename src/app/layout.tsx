@@ -11,7 +11,12 @@ import { SITE_URL } from '@/lib/siteUrl';
 import { DEFAULT_LOCALE } from '@/constants/intl';
 import { OG_IMAGE, SITE_NAME } from '@/constants/site';
 
-import { SmoothScroll } from '@/components/layout';
+import {
+  SiteFooter,
+  SiteHeader,
+  SkipLink,
+  SmoothScroll
+} from '@/components/layout';
 
 import '@/styles/globals.css';
 import 'lenis/dist/lenis.css';
@@ -68,7 +73,10 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         >
           <ThemeProvider>
             <SmoothScroll />
+            <SkipLink />
+            <SiteHeader />
             {children}
+            <SiteFooter />
           </ThemeProvider>
         </IntlProvider>
       </body>
