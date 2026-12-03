@@ -51,6 +51,14 @@ const SortHeader = ({ header }: { header: TOrderHeader }) => {
   );
 };
 
+const getAriaSort = (header: TOrderHeader) => {
+  if (!header.column.getCanSort()) return undefined;
+
+  const sorted = header.column.getIsSorted();
+
+  return sorted ? ARIA_SORT[sorted] : 'none';
+};
+
 export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
   const { t } = useIntl();
 
@@ -67,34 +75,24 @@ export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
         <thead>
           {table.getHeaderGroups().map((group) => (
             <tr key={group.id}>
-              {group.headers.map((header) => {
-                const sorted = header.column.getIsSorted();
-
-                return (
-                  <th
-                    key={header.id}
-                    scope='col'
-                    aria-sort={
-                      header.column.getCanSort()
-                        ? sorted
-                          ? ARIA_SORT[sorted]
-                          : 'none'
-                        : undefined
-                    }
-                    className={cn(
-                      'border-b border-border-strong bg-surface px-4 py-1 align-middle whitespace-nowrap',
-                      NUMERIC_COLUMNS.includes(header.column.id) && 'text-right'
-                    )}
+              {group.headers.map((header) => (
+                <th
+                  key={header.id}
+                  scope='col'
+                  aria-sort={getAriaSort(header)}
+                  className={cn(
+                    'border-b border-border-strong bg-surface px-4 py-1 align-middle whitespace-nowrap',
+                    NUMERIC_COLUMNS.includes(header.column.id) && 'text-right'
+                  )}
+                >
+                  <Typography
+                    as='span'
+                    variant='label'
                   >
-                    <Typography
-                      as='span'
-                      variant='label'
-                    >
-                      <SortHeader header={header} />
-                    </Typography>
-                  </th>
-                );
-              })}
+                    <SortHeader header={header} />
+                  </Typography>
+                </th>
+              ))}
             </tr>
           ))}
         </thead>
