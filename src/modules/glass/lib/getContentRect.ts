@@ -57,9 +57,10 @@ const collect = (element: Element, rects: IRect[], clip: IRect | null) => {
     if (visible) rects.push(visible);
   }
 
-  const childClip = clipsContent(style) ? clipRect(own, clip) : clip;
+  const clips = clipsContent(style);
+  const childClip = clips ? clipRect(own, clip) : clip;
 
-  if (clipsContent(style) && !childClip) return;
+  if (clips && !childClip) return;
 
   if (element.tagName.toLowerCase() === 'svg') return;
 
