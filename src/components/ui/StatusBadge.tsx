@@ -1,5 +1,12 @@
 import { cva } from 'class-variance-authority';
-import { Check, Pencil, RefreshCw } from 'lucide-react';
+import {
+  Check,
+  CircleCheck,
+  CircleDot,
+  Clock,
+  Pencil,
+  RefreshCw
+} from 'lucide-react';
 
 import { IntlText } from '@/contexts/intl';
 
@@ -10,10 +17,17 @@ import { Typography } from './Typography';
 const STATUS_ICONS = {
   accepted: Check,
   fixed: Pencil,
-  rewritten: RefreshCw
+  rewritten: RefreshCw,
+  new: CircleDot,
+  progress: Clock,
+  done: CircleCheck
 } as const;
 
 export type TStatus = keyof typeof STATUS_ICONS;
+
+export type TGlassStatus = 'accepted' | 'fixed' | 'rewritten';
+
+export type TRowStatus = Exclude<TStatus, TGlassStatus>;
 
 const statusVariants = cva(
   'inline-flex items-center gap-2 justify-self-start rounded-pill px-3 py-1 font-bold transition-swap',
@@ -22,18 +36,25 @@ const statusVariants = cva(
       status: {
         accepted: 'bg-accepted',
         fixed: 'bg-fixed',
-        rewritten: 'bg-rewritten'
+        rewritten: 'bg-rewritten',
+        new: 'bg-rewritten',
+        progress: 'bg-fixed',
+        done: 'bg-accepted'
       }
     }
   }
 );
 
-interface IStatusBadgeProps {
-  status: TStatus;
-  className?: string;
-}
+type TStatusBadgeProps = { className?: string } & (
+  | { status: TGlassStatus; label?: undefined }
+  | { status: TRowStatus; label: string }
+);
 
-export const StatusBadge = ({ status, className }: IStatusBadgeProps) => {
+export const StatusBadge = ({
+  status,
+  label,
+  className
+}: TStatusBadgeProps) => {
   const Icon = STATUS_ICONS[status];
 
   return (
@@ -49,7 +70,7 @@ export const StatusBadge = ({ status, className }: IStatusBadgeProps) => {
         className='size-4 shrink-0'
       />
 
-      <IntlText path={`glass.status.${status}`} />
+      {label ?? <IntlText path={`glass.status.${status as TGlassStatus}`} />}
     </Typography>
   );
 };
