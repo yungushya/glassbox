@@ -1,5 +1,6 @@
 import { VISIBLE_BOX_TAGS, XRAY_IGNORE_ATTRIBUTE } from '../constants/layout';
 import type { IRect } from '../types/glass.types';
+import { clipRect } from './clipRect';
 import { getDocumentRect } from './getDocumentRect';
 import { unionRects } from './unionRects';
 
@@ -38,22 +39,33 @@ const toRect = (rect: DOMRect): IRect => ({
   height: rect.height
 });
 
-const collect = (element: Element, rects: IRect[]) => {
+const clipsContent = (style: CSSStyleDeclaration) =>
+  style.overflowX !== 'visible' || style.overflowY !== 'visible';
+
+const collect = (element: Element, rects: IRect[], clip: IRect | null) => {
   if (element.hasAttribute(XRAY_IGNORE_ATTRIBUTE)) return;
 
   const style = getComputedStyle(element);
 
   if (style.display === 'none' || style.visibility === 'hidden') return;
 
+  const own = toRect(element.getBoundingClientRect());
+
   if (hasOwnBox(element, style)) {
-    rects.push(toRect(element.getBoundingClientRect()));
+    const visible = clipRect(own, clip);
+
+    if (visible) rects.push(visible);
   }
+
+  const childClip = clipsContent(style) ? clipRect(own, clip) : clip;
+
+  if (clipsContent(style) && !childClip) return;
 
   if (element.tagName.toLowerCase() === 'svg') return;
 
   element.childNodes.forEach((node) => {
     if (node instanceof Element) {
-      collect(node, rects);
+      collect(node, rects, childClip);
 
       return;
     }
@@ -63,7 +75,9 @@ const collect = (element: Element, rects: IRect[]) => {
     const range = document.createRange();
 
     range.selectNodeContents(node);
-    rects.push(toRect(range.getBoundingClientRect()));
+    const visible = clipRect(toRect(range.getBoundingClientRect()), childClip);
+
+    if (visible) rects.push(visible);
   });
 };
 
@@ -75,7 +89,7 @@ export function getContentRects(
   const rootRect = element.getBoundingClientRect();
   const rects: IRect[] = [];
 
-  collect(element, rects);
+  collect(element, rects, null);
 
   return rects.map((rect) => ({
     top: rect.top - rootRect.top + base.top,
