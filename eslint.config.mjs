@@ -59,7 +59,8 @@ const eslintConfig = defineConfig([
     'next-env.d.ts',
     'commitlint.config.mjs',
     'playwright-report/**',
-    'test-results/**'
+    'test-results/**',
+    'tmp/**'
   ])
 ]);
 
