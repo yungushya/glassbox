@@ -2,6 +2,8 @@ import { useLayoutEffect } from 'react';
 
 import type { RefObject } from 'react';
 
+import { getHeaderHeight } from '@/lib/header';
+
 import { REDUCED_MOTION_QUERY } from '@/constants/motion-queries';
 
 export const useScanSequence = (
@@ -41,7 +43,7 @@ export const useScanSequence = (
           () => {
             stage.dataset.scan = 'run';
           },
-          { amount: 0.6 }
+          { amount: 0.6, margin: `${-getHeaderHeight()}px 0px 0px 0px` }
         );
       } catch {
         finish();

@@ -1,6 +1,15 @@
 import { useEffect, useState } from 'react';
 
-const TOP_THIRD_MARGIN = '-33% 0px -66% 0px';
+import { getActiveLine, getHeaderHeight } from '@/lib/header';
+
+import { HEADER_SELECTOR } from '@/constants/header';
+
+const buildMargin = () => {
+  const viewportHeight = window.innerHeight;
+  const line = getActiveLine(getHeaderHeight(), viewportHeight);
+
+  return `-${line}px 0px -${Math.max(viewportHeight - line - 1, 0)}px 0px`;
+};
 
 export const useActiveSection = (ids: readonly string[]) => {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -14,26 +23,54 @@ export const useActiveSection = (ids: readonly string[]) => {
     if (!firstSection) return;
 
     const crossing = new Set<string>();
+    let observer: IntersectionObserver | null = null;
+    let margin = '';
+    let frame = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) crossing.add(entry.target.id);
-          else crossing.delete(entry.target.id);
-        });
+    const observe = () => {
+      frame = 0;
+      const nextMargin = buildMargin();
 
-        const active = sections.find((el) => crossing.has(el.id));
-        setActiveId(active?.id ?? firstSection.id);
-      },
-      { rootMargin: TOP_THIRD_MARGIN }
-    );
+      if (observer && nextMargin === margin) return;
 
-    sections.forEach((el) => {
-      observer.observe(el);
-    });
+      margin = nextMargin;
+      observer?.disconnect();
+      crossing.clear();
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) crossing.add(entry.target.id);
+            else crossing.delete(entry.target.id);
+          });
+
+          const active = sections.find((el) => crossing.has(el.id));
+          setActiveId(active?.id ?? firstSection.id);
+        },
+        { rootMargin: margin }
+      );
+
+      sections.forEach((el) => {
+        observer?.observe(el);
+      });
+    };
+
+    const schedule = () => {
+      if (frame === 0) frame = requestAnimationFrame(observe);
+    };
+
+    const header = document.querySelector(HEADER_SELECTOR);
+    const resizeObserver = new ResizeObserver(schedule);
+
+    observe();
+    if (header) resizeObserver.observe(header);
+    window.addEventListener('resize', schedule, { passive: true });
 
     return () => {
-      observer.disconnect();
+      window.removeEventListener('resize', schedule);
+      resizeObserver.disconnect();
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
     };
   }, [ids]);
 
