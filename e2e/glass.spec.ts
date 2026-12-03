@@ -82,7 +82,7 @@ test.describe('desktop', () => {
 
     await expect(note).toBeVisible({ timeout: SCAN_TIMEOUT_MS });
     await expect(note).toContainText('Автор');
-    await expect(note).toContainText('Промпт');
+    await expect(note).toContainText('Кратко');
     await expect(note).not.toContainText('Коммит');
   });
 
@@ -114,9 +114,12 @@ test.describe('mobile', () => {
     await page.goto('/');
     await enableGlass(page);
 
-    const dots = page.getByRole('button', { name: /Аннотация/ });
+    const dots = page.getByRole('button', { name: /Как сделано/ });
 
-    await expect(dots).toHaveCount(4, { timeout: SCAN_TIMEOUT_MS });
+    const blocksCount = await page.locator('[data-xray-id]').count();
+
+    expect(blocksCount).toBeGreaterThan(0);
+    await expect(dots).toHaveCount(blocksCount, { timeout: SCAN_TIMEOUT_MS });
     await expect(page.locator(NOTE_SELECTOR)).toHaveCount(0);
 
     await dots.first().click();
@@ -124,7 +127,7 @@ test.describe('mobile', () => {
     const sheet = page.getByRole('dialog');
 
     await expect(sheet).toBeVisible();
-    await expect(sheet).toContainText('Промпт');
+    await expect(sheet).toContainText(/Кратко|Промпт/);
 
     await page.keyboard.press('Escape');
     await expect(sheet).toHaveCount(0);
@@ -141,7 +144,7 @@ test.describe('mobile', () => {
     await page.goto('/');
     await enableGlass(page);
     await page
-      .getByRole('button', { name: /Аннотация/ })
+      .getByRole('button', { name: /Как сделано/ })
       .first()
       .click();
     await expect(page.getByRole('dialog')).toBeVisible();

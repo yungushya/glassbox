@@ -6,6 +6,7 @@ import { settleAnimations } from './helpers/settleAnimations';
 const SCAN_TIMEOUT_MS = 15_000;
 const NOTE_SELECTOR = 'article[id^="glass-note-"]';
 const TOLERANCE_PX = 1;
+const TEXT_CLEAR_MIN_WIDTH = 1600;
 const LAYOUT_SELECTORS = [
   '[data-site-header]',
   'main',
@@ -189,8 +190,10 @@ for (const width of [1440, 1920]) {
   }
 }
 
-test('annotation cards have no inner scroll', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+test('collapsed cards have no inner scroll when they fit the page', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto('/');
   await enableGlass(page);
 
@@ -198,16 +201,11 @@ test('annotation cards have no inner scroll', async ({ page }) => {
     const result: string[] = [];
 
     document.querySelectorAll<HTMLElement>(selector).forEach((card) => {
-      if (card.scrollHeight > card.clientHeight)
-        result.push(`${card.id} content`);
-
-      card.querySelectorAll<HTMLElement>('*').forEach((element) => {
-        const { overflowY } = getComputedStyle(element);
-
-        if (overflowY === 'auto' || overflowY === 'scroll') {
-          result.push(`${card.id} ${element.tagName}`);
-        }
-      });
+      card
+        .querySelectorAll<HTMLElement>('[data-lenis-prevent]')
+        .forEach((body) => {
+          if (body.scrollHeight > body.clientHeight + 1) result.push(card.id);
+        });
     });
 
     return result;
@@ -227,16 +225,20 @@ test('long fields can be expanded and cards stay apart', async ({ page }) => {
 
   await expect(toggle).toBeVisible();
 
-  const before = await page.locator(NOTE_SELECTOR).first().boundingBox();
+  const readContent = () =>
+    page
+      .locator(NOTE_SELECTOR)
+      .first()
+      .locator('[data-lenis-prevent]')
+      .evaluate((node) => node.scrollHeight);
+  const before = await readContent();
 
   await toggle.click();
   await expect(
     page.getByRole('button', { name: 'Свернуть' }).first()
   ).toBeVisible();
 
-  const after = await page.locator(NOTE_SELECTOR).first().boundingBox();
-
-  expect(after?.height ?? 0).toBeGreaterThan(before?.height ?? 0);
+  expect(await readContent()).toBeGreaterThan(before);
 
   const boxes = await page.locator(NOTE_SELECTOR).evaluateAll((cards) =>
     cards
@@ -250,27 +252,251 @@ test('long fields can be expanded and cards stay apart', async ({ page }) => {
   });
 });
 
-test('one journal record for several blocks gives one card', async ({
+test('one journal record gives one card with a matching block count', async ({
   page
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await enableGlass(page);
 
-  const describedBy = await page
-    .locator('[data-xray-id^="how-"]')
-    .evaluateAll((blocks) =>
-      blocks.map((block) => block.getAttribute('aria-describedby'))
+  const cards = await page.locator(NOTE_SELECTOR).evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      id: node.id,
+      text: node.textContent ?? '',
+      linked: document.querySelectorAll(
+        `[data-xray-id][aria-describedby="${node.id}"]`
+      ).length
+    }))
+  );
+
+  expect(cards.length).toBeGreaterThan(0);
+
+  for (const card of cards) {
+    expect(card.linked, card.id).toBeGreaterThan(0);
+    expect(card.text, card.id).toContain(`Блоки: ${card.linked}`);
+  }
+});
+
+test('adjacent steps of one record are a single block', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await enableGlass(page);
+
+  await expect(page.locator('#how [data-xray-id]')).toHaveCount(1);
+  await expect(page.locator('#how li[data-xray-id]')).toHaveCount(0);
+  await expect(page.locator('[data-glass-frame]')).toHaveCount(
+    await page.locator('[data-xray-id]').count()
+  );
+});
+
+for (const width of [1100, 1280, 1440, 1600, 1920, 2560]) {
+  test(`cards keep the page layout and stay clear of content at ${width}px`, async ({
+    page
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await revealAll(page);
+
+    const before = await readLayout(page);
+
+    await enableGlass(page);
+
+    const after = await readLayout(page);
+
+    expect(after.boxes).toEqual(before.boxes);
+    expect(after.scrollWidth).toBeLessThanOrEqual(after.innerWidth);
+
+    const result = await page.evaluate((selector) => {
+      const cards = [...document.querySelectorAll<HTMLElement>(selector)];
+      const frames: DOMRect[] = [];
+      const walker = document.createTreeWalker(
+        document.querySelector('main') ?? document.body,
+        NodeFilter.SHOW_TEXT
+      );
+
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+
+        if (!node.textContent?.trim()) continue;
+        if (node.parentElement?.closest('h1')) continue;
+
+        const range = document.createRange();
+
+        range.selectNodeContents(node);
+        frames.push(range.getBoundingClientRect());
+      }
+
+      return {
+        widths: cards.map((card) => card.getBoundingClientRect().width),
+        overlaps: cards.flatMap((card) => {
+          const box = card.getBoundingClientRect();
+
+          return frames
+            .filter(
+              (frame) =>
+                frame.right > box.left &&
+                frame.left < box.right &&
+                frame.bottom > box.top &&
+                frame.top < box.bottom
+            )
+            .map(() => card.id);
+        }),
+        token: getComputedStyle(document.documentElement)
+          .getPropertyValue('--glass-card-width')
+          .trim()
+      };
+    }, NOTE_SELECTOR);
+
+    if (width >= TEXT_CLEAR_MIN_WIDTH) expect(result.overlaps).toEqual([]);
+
+    const expected = Math.min(560, Math.max(340, 340 + (width - 1100) * 0.244));
+
+    for (const cardWidth of result.widths) {
+      expect(Math.abs(cardWidth - expected)).toBeLessThanOrEqual(2);
+    }
+  });
+}
+
+test('cards are wider on large screens than near the desktop threshold', async ({
+  page
+}) => {
+  const widths: number[] = [];
+
+  for (const width of [1100, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await enableGlass(page);
+
+    const box = await page.locator(NOTE_SELECTOR).first().boundingBox();
+
+    widths.push(box?.width ?? 0);
+  }
+
+  expect(widths[0]).toBeLessThanOrEqual(345);
+  expect(widths[1]).toBeGreaterThanOrEqual(520);
+  expect(widths[1]).toBeLessThanOrEqual(565);
+});
+
+for (const [width, height] of [
+  [1100, 700],
+  [1440, 900],
+  [1920, 1080]
+] as const) {
+  test(`expanding every field never grows the document or enters the footer at ${width}px`, async ({
+    page
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await revealAll(page);
+    await enableGlass(page);
+
+    const before = await page.evaluate(
+      () => document.documentElement.scrollHeight
+    );
+    const toggles = page.locator(
+      `${NOTE_SELECTOR} button[aria-expanded="false"]`
     );
 
-  expect(new Set(describedBy).size).toBe(1);
-  expect(describedBy[0]).toBeTruthy();
+    for (let guard = 0; guard < 40 && (await toggles.count()) > 0; guard += 1) {
+      await toggles.first().click();
+    }
 
-  const card = page.locator(`#${describedBy[0]}`);
+    await expect(toggles).toHaveCount(0);
+    await settleAnimations(page);
 
-  await expect(card).toHaveCount(1);
-  await expect(card).toContainText('Блоки: 3');
-  await expect(page.locator(NOTE_SELECTOR)).toHaveCount(2);
+    const result = await page.evaluate((selector) => {
+      const main = document.querySelector('main')?.getBoundingClientRect();
+      const footer = document.querySelector('footer')?.getBoundingClientRect();
+
+      return {
+        scrollHeight: document.documentElement.scrollHeight,
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight,
+        mainBottom: (main?.bottom ?? 0) + window.scrollY,
+        footerTop: (footer?.top ?? 0) + window.scrollY,
+        cards: [...document.querySelectorAll<HTMLElement>(selector)].map(
+          (card) => {
+            const box = card.getBoundingClientRect();
+
+            return {
+              id: card.id,
+              bottom: box.bottom + window.scrollY,
+              height: box.height
+            };
+          }
+        )
+      };
+    }, NOTE_SELECTOR);
+
+    expect(result.scrollHeight).toBe(before);
+    expect(result.scrollWidth).toBeLessThanOrEqual(result.innerWidth);
+
+    for (const card of result.cards) {
+      expect(card.bottom, card.id).toBeLessThanOrEqual(result.mainBottom + 1);
+      expect(card.bottom, card.id).toBeLessThanOrEqual(result.footerTop + 1);
+    }
+  });
+}
+
+test('an expanded card scrolls inside itself and stays within the page', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await enableGlass(page);
+
+  const card = page.locator(NOTE_SELECTOR).first();
+  const toggles = card.locator('button[aria-expanded="false"]');
+
+  for (let guard = 0; guard < 20 && (await toggles.count()) > 0; guard += 1) {
+    await toggles.first().click();
+  }
+
+  const result = await card.evaluate((node) => {
+    const body = node.querySelector<HTMLElement>('[data-lenis-prevent]');
+    const main = document.querySelector('main')?.getBoundingClientRect();
+    const box = node.getBoundingClientRect();
+
+    return {
+      overflow: body ? body.scrollHeight - body.clientHeight : 0,
+      overflowY: body ? getComputedStyle(body).overflowY : '',
+      bottom: box.bottom + window.scrollY,
+      mainBottom: (main?.bottom ?? 0) + window.scrollY
+    };
+  });
+
+  expect(result.overflowY).toBe('auto');
+  expect(result.overflow).toBeGreaterThan(0);
+  expect(result.bottom).toBeLessThanOrEqual(result.mainBottom + 1);
+});
+
+test('cards, frames and the sheet use the radius token', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await enableGlass(page);
+
+  const radii = await page.evaluate((selector) => {
+    const probe = document.createElement('div');
+
+    probe.className = 'rounded-md';
+    document.body.append(probe);
+
+    const token = getComputedStyle(probe).borderTopLeftRadius;
+
+    probe.remove();
+
+    return {
+      token,
+      cards: [...document.querySelectorAll<HTMLElement>(selector)].map(
+        (card) => getComputedStyle(card).borderTopLeftRadius
+      )
+    };
+  }, NOTE_SELECTOR);
+
+  expect(radii.token).not.toBe('0px');
+
+  for (const radius of radii.cards) expect(radius).toBe(radii.token);
 });
 
 test('the dim layer covers text outside blocks and leaves blocks open', async ({
@@ -333,9 +559,52 @@ test('below 1100px cards are replaced by dots', async ({ page }) => {
   await page.getByRole('switch', { name: 'Glass mode' }).first().click();
 
   await expect(
-    page.getByRole('button', { name: /Аннотация/ }).first()
+    page.getByRole('button', { name: /Как сделано/ }).first()
   ).toBeVisible({
     timeout: SCAN_TIMEOUT_MS
   });
   await expect(page.locator(NOTE_SELECTOR)).toHaveCount(0);
+});
+
+test('below 1100px the note button is a labelled 44px target', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 1099, height: 900 });
+  await page.goto('/');
+  await page.getByRole('switch', { name: 'Glass mode' }).first().click();
+
+  const button = page.getByRole('button', { name: /Как сделано/ }).first();
+
+  await expect(button).toBeVisible({ timeout: SCAN_TIMEOUT_MS });
+  await expect(button).toContainText('Как сделано');
+  await expect(button).toHaveAccessibleName(/блок «.+»/);
+
+  const box = await button.boundingBox();
+
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+
+  await page.keyboard.press('Shift');
+  await button.focus();
+
+  const outline = await button.evaluate((node) => {
+    const style = getComputedStyle(node);
+
+    return { style: style.outlineStyle, width: parseFloat(style.outlineWidth) };
+  });
+
+  expect(outline.style).not.toBe('none');
+  expect(outline.width).toBeGreaterThan(0);
+
+  await button.click();
+
+  const sheet = page.getByRole('dialog');
+
+  await expect(sheet).toBeVisible();
+
+  const sheetRadius = await sheet.evaluate(
+    (node) => getComputedStyle(node).borderTopLeftRadius
+  );
+
+  expect(sheetRadius).not.toBe('0px');
 });
