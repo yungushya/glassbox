@@ -1,13 +1,19 @@
 import { IntlText } from '@/contexts/intl';
 
+import type { MessagePath } from '@/types/intl';
+
 import { Typography } from '@/components/ui';
 
-import { ORDER_BRIEF_POINTS } from '../constants/list';
+interface IOrderBriefProps {
+  lead: MessagePath;
+  goal: MessagePath;
+  points: readonly MessagePath[];
+}
 
-export const OrderBrief = () => (
+export const OrderBrief = ({ lead, goal, points }: IOrderBriefProps) => (
   <div className='grid gap-6'>
     <Typography variant='lead'>
-      <IntlText path='orders.form.lead' />
+      <IntlText path={lead} />
     </Typography>
 
     <div className='grid gap-2'>
@@ -19,7 +25,7 @@ export const OrderBrief = () => (
       </Typography>
 
       <Typography variant='body'>
-        <IntlText path='orders.form.brief.goal' />
+        <IntlText path={goal} />
       </Typography>
     </div>
 
@@ -32,7 +38,7 @@ export const OrderBrief = () => (
       </Typography>
 
       <ul className='m-0 grid max-w-(--measure) list-disc gap-2 pl-6 marker:text-accent-text'>
-        {ORDER_BRIEF_POINTS.map((point) => (
+        {points.map((point) => (
           <li key={point}>
             <Typography
               as='span'

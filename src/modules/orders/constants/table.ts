@@ -1,3 +1,5 @@
+import { rowSortingFeature, tableFeatures } from '@tanstack/react-table';
+
 import type { IOrderTableState } from '../types/orderTable.types';
 
 export const ORDER_STATUSES = ['new', 'progress', 'done'] as const;
@@ -31,9 +33,4 @@ export const ORDER_TABLE_PARAMS = {
   page: 'page'
 } as const;
 
-export const ORDER_TABLE_BRIEF_POINTS = [
-  'orders.table.brief.done.search',
-  'orders.table.brief.done.sort',
-  'orders.table.brief.done.url',
-  'orders.table.brief.done.narrow'
-] as const;
+export const ORDER_TABLE_FEATURES = tableFeatures({ rowSortingFeature });

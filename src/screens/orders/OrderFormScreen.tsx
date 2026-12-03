@@ -5,7 +5,7 @@ import { IntlText } from '@/contexts/intl';
 import { ROUTES } from '@/constants/routes';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
-import { OrderBrief, OrderForm } from '@/modules/orders';
+import { ORDER_BRIEF_POINTS, OrderBrief, OrderForm } from '@/modules/orders';
 
 import { RouteMain, Section } from '@/components/layout';
 import { ButtonLink } from '@/components/ui';
@@ -32,7 +32,11 @@ export const OrderFormScreen = () => {
             isActive={activeId === 'order-brief'}
             className='pt-16 md:pt-24'
           >
-            <OrderBrief />
+            <OrderBrief
+              lead='orders.form.lead'
+              goal='orders.form.brief.goal'
+              points={ORDER_BRIEF_POINTS}
+            />
 
             <div>
               <ButtonLink

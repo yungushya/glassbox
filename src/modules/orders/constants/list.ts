@@ -18,7 +18,7 @@ export const ORDER_ITEMS = [
   },
   {
     id: 'table',
-    href: null,
+    href: ROUTES.orderTable,
     title: 'orders.items.table.title',
     text: 'orders.items.table.text'
   },
@@ -35,4 +35,11 @@ export const ORDER_BRIEF_POINTS = [
   'orders.form.brief.done.keyboard',
   'orders.form.brief.done.states',
   'orders.form.brief.done.privacy'
+] as const satisfies readonly MessagePath[];
+
+export const ORDER_TABLE_BRIEF_POINTS = [
+  'orders.table.brief.done.search',
+  'orders.table.brief.done.sort',
+  'orders.table.brief.done.url',
+  'orders.table.brief.done.narrow'
 ] as const satisfies readonly MessagePath[];

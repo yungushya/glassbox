@@ -1,0 +1,92 @@
+'use client';
+
+import { SearchX } from 'lucide-react';
+
+import { useIntl } from '@/contexts/intl';
+
+import { Button, Card, Typography } from '@/components/ui';
+
+import { useOrderTable } from '../hooks/useOrderTable';
+import { OrderTableControls } from './OrderTableControls';
+import { OrderTableGrid } from './OrderTableGrid';
+import { OrderTablePager } from './OrderTablePager';
+
+export const OrderTable = () => {
+  const { t } = useIntl();
+  const {
+    table,
+    state,
+    view,
+    hasFilters,
+    resultsText,
+    onQueryChange,
+    onStatusChange,
+    onTopicChange,
+    onReset,
+    onPageChange
+  } = useOrderTable();
+
+  return (
+    <div
+      className='grid min-w-0 gap-6'
+      data-testid='order-table'
+    >
+      <OrderTableControls
+        state={state}
+        hasFilters={hasFilters}
+        onQueryChange={onQueryChange}
+        onStatusChange={onStatusChange}
+        onTopicChange={onTopicChange}
+        onReset={onReset}
+      />
+
+      <Typography
+        variant='caption'
+        role='status'
+        data-testid='order-table-results'
+      >
+        {resultsText}
+      </Typography>
+
+      {view.total === 0 ? (
+        <Card
+          aria-labelledby='order-table-empty-title'
+          data-testid='order-table-empty'
+          className='justify-items-start gap-4'
+        >
+          <SearchX
+            aria-hidden='true'
+            className='size-8 text-accent-text'
+          />
+
+          <Typography
+            as='h3'
+            variant='h3'
+            id='order-table-empty-title'
+          >
+            {t('orders.table.empty.title')}
+          </Typography>
+
+          <Typography variant='body'>{t('orders.table.empty.text')}</Typography>
+
+          <Button
+            variant='secondary'
+            onClick={onReset}
+          >
+            {t('orders.table.reset')}
+          </Button>
+        </Card>
+      ) : (
+        <>
+          <OrderTableGrid table={table} />
+
+          <OrderTablePager
+            page={view.page}
+            pageCount={view.pageCount}
+            onPageChange={onPageChange}
+          />
+        </>
+      )}
+    </div>
+  );
+};

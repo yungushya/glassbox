@@ -3,354 +3,354 @@ import type { IOrderRow } from '@/modules/orders/types/orderTable.types';
 export const ORDER_ROWS: readonly IOrderRow[] = [
   {
     id: 1001,
-    client: 'Мастерская «Кедр»',
-    topic: 'site',
-    status: 'new',
-    due: '2026-12-08',
-    budget: 316000
+    client: 'Артель «Кедр»',
+    topic: 'redesign',
+    status: 'done',
+    due: '2026-11-03',
+    budget: 226000
   },
   {
-    id: 1006,
+    id: 1004,
     client: 'Лаборатория «Маяк»',
-    topic: 'site',
-    status: 'new',
-    due: '2026-12-28',
-    budget: 60000
+    topic: 'redesign',
+    status: 'done',
+    due: '2026-12-27',
+    budget: 111000
   },
   {
     id: 1008,
     client: 'Мастерская «Причал»',
-    topic: 'site',
-    status: 'new',
-    due: '2026-12-20',
-    budget: 200000
+    topic: 'app',
+    status: 'done',
+    due: '2027-02-01',
+    budget: 285000
   },
   {
-    id: 1011,
-    client: 'Мастерская «Лунный сад»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-01-13',
-    budget: 112000
+    id: 1012,
+    client: 'Студия «Лунный сад»',
+    topic: 'other',
+    status: 'progress',
+    due: '2026-12-07',
+    budget: 106000
   },
   {
     id: 1013,
-    client: 'Мастерская «Северный ветер»',
-    topic: 'site',
+    client: 'Лаборатория «Северный ветер»',
+    topic: 'other',
     status: 'new',
-    due: '2027-02-06',
-    budget: 180000
+    due: '2026-11-20',
+    budget: 459000
   },
   {
-    id: 1018,
-    client: 'Артель «Тихая гавань»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-01-05',
-    budget: 232000
+    id: 1017,
+    client: 'Бюро «Тихая гавань»',
+    topic: 'other',
+    status: 'done',
+    due: '2027-01-07',
+    budget: 463000
   },
   {
-    id: 1021,
-    client: 'Артель «Янтарь»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-01-21',
-    budget: 368000
+    id: 1019,
+    client: 'Мастерская «Янтарь»',
+    topic: 'app',
+    status: 'progress',
+    due: '2027-02-09',
+    budget: 49000
   },
   {
-    id: 1023,
-    client: 'Бюро «Малахит»',
-    topic: 'site',
-    status: 'new',
-    due: '2026-11-02',
-    budget: 448000
+    id: 1024,
+    client: 'Студия «Малахит»',
+    topic: 'app',
+    status: 'progress',
+    due: '2026-11-12',
+    budget: 475000
   },
   {
-    id: 1025,
-    client: 'Лаборатория «Левада»',
-    topic: 'site',
-    status: 'new',
-    due: '2026-11-10',
-    budget: 232000
+    id: 1027,
+    client: 'Студия «Левада»',
+    topic: 'app',
+    status: 'progress',
+    due: '2027-01-25',
+    budget: 101000
   },
   {
     id: 1028,
     client: 'Мастерская «Полярис»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-01-13',
-    budget: 380000
+    topic: 'redesign',
+    status: 'done',
+    due: '2027-02-19',
+    budget: 60000
   },
   {
-    id: 1032,
-    client: 'Мастерская «Тропа»',
-    topic: 'site',
+    id: 1033,
+    client: 'Лаборатория «Тропа»',
+    topic: 'other',
     status: 'new',
-    due: '2027-01-13',
-    budget: 492000
+    due: '2027-01-23',
+    budget: 463000
   },
   {
-    id: 1036,
+    id: 1035,
     client: 'Бюро «Светлица»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-02-22',
-    budget: 204000
+    topic: 'other',
+    status: 'progress',
+    due: '2026-11-16',
+    budget: 425000
   },
   {
-    id: 1037,
-    client: 'Мастерская «Ольха»',
-    topic: 'site',
-    status: 'new',
-    due: '2026-12-04',
-    budget: 300000
+    id: 1039,
+    client: 'Артель «Ольха»',
+    topic: 'redesign',
+    status: 'done',
+    due: '2027-01-12',
+    budget: 42000
   },
   {
     id: 1040,
-    client: 'Артель «Горизонт»',
-    topic: 'site',
-    status: 'progress',
-    due: '2026-11-18',
-    budget: 456000
+    client: 'Бюро «Горизонт»',
+    topic: 'redesign',
+    status: 'done',
+    due: '2027-01-02',
+    budget: 489000
   },
   {
-    id: 1043,
-    client: 'Бюро «Весы»',
-    topic: 'site',
+    id: 1045,
+    client: 'Лаборатория «Весы»',
+    topic: 'redesign',
     status: 'new',
-    due: '2027-01-05',
-    budget: 476000
+    due: '2027-01-07',
+    budget: 293000
   },
   {
     id: 1046,
-    client: 'Лаборатория «Рябина»',
+    client: 'Мастерская «Рябина»',
     topic: 'site',
-    status: 'new',
-    due: '2026-12-04',
-    budget: 256000
+    status: 'progress',
+    due: '2026-12-09',
+    budget: 423000
   },
   {
-    id: 1051,
+    id: 1049,
     client: 'Бюро «Бирюза»',
-    topic: 'site',
+    topic: 'redesign',
     status: 'new',
-    due: '2026-11-02',
-    budget: 368000
+    due: '2027-01-16',
+    budget: 497000
   },
   {
-    id: 1052,
-    client: 'Лаборатория «Сосновый бор»',
-    topic: 'app',
-    status: 'new',
-    due: '2027-02-14',
-    budget: 84000
+    id: 1054,
+    client: 'Бюро «Сосновый бор»',
+    topic: 'other',
+    status: 'done',
+    due: '2026-12-05',
+    budget: 421000
   },
   {
-    id: 1056,
-    client: 'Студия «Фарватер»',
-    topic: 'site',
-    status: 'new',
+    id: 1057,
+    client: 'Лаборатория «Фарватер»',
+    topic: 'redesign',
+    status: 'progress',
     due: '2026-11-18',
-    budget: 456000
+    budget: 222000
   },
   {
-    id: 1059,
-    client: 'Бюро «Лазурит»',
-    topic: 'site',
+    id: 1060,
+    client: 'Артель «Лазурит»',
+    topic: 'redesign',
     status: 'new',
-    due: '2027-02-06',
-    budget: 216000
+    due: '2026-11-27',
+    budget: 495000
   },
   {
     id: 1063,
-    client: 'Мастерская «Мельница»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-02-14',
-    budget: 416000
+    client: 'Артель «Мельница»',
+    topic: 'app',
+    status: 'progress',
+    due: '2027-01-14',
+    budget: 308000
   },
   {
-    id: 1064,
-    client: 'Студия «Перекресток»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-02-14',
-    budget: 64000
+    id: 1066,
+    client: 'Мастерская «Перекресток»',
+    topic: 'redesign',
+    status: 'progress',
+    due: '2027-02-05',
+    budget: 281000
   },
   {
     id: 1067,
-    client: 'Бюро «Звонница»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-01-21',
-    budget: 460000
+    client: 'Лаборатория «Звонница»',
+    topic: 'app',
+    status: 'progress',
+    due: '2026-11-23',
+    budget: 41000
   },
   {
-    id: 1072,
-    client: 'Артель «Ковчег»',
-    topic: 'site',
-    status: 'new',
-    due: '2026-12-12',
-    budget: 136000
+    id: 1070,
+    client: 'Мастерская «Ковчег»',
+    topic: 'other',
+    status: 'progress',
+    due: '2026-11-22',
+    budget: 67000
   },
   {
     id: 1074,
-    client: 'Мастерская «Сад камней»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-02-22',
-    budget: 360000
+    client: 'Лаборатория «Сад камней»',
+    topic: 'redesign',
+    status: 'done',
+    due: '2026-11-22',
+    budget: 205000
   },
   {
-    id: 1076,
+    id: 1078,
     client: 'Артель «Ладья»',
-    topic: 'site',
-    status: 'new',
-    due: '2026-12-20',
-    budget: 124000
+    topic: 'redesign',
+    status: 'done',
+    due: '2027-02-04',
+    budget: 229000
   },
   {
-    id: 1081,
-    client: 'Мастерская «Родник»',
-    topic: 'site',
+    id: 1079,
+    client: 'Лаборатория «Родник»',
+    topic: 'other',
     status: 'new',
-    due: '2027-02-14',
-    budget: 324000
+    due: '2027-01-08',
+    budget: 156000
   },
   {
     id: 1084,
-    client: 'Студия «Ясень»',
-    topic: 'site',
-    status: 'new',
-    due: '2026-12-28',
-    budget: 64000
+    client: 'Бюро «Ясень»',
+    topic: 'app',
+    status: 'done',
+    due: '2027-02-09',
+    budget: 463000
   },
   {
     id: 1086,
-    client: 'Бюро «Кристалл»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-02-22',
-    budget: 168000
+    client: 'Лаборатория «Кристалл»',
+    topic: 'other',
+    status: 'progress',
+    due: '2026-12-02',
+    budget: 488000
   },
   {
     id: 1089,
-    client: 'Артель «Прибой»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-02-14',
-    budget: 276000
+    client: 'Студия «Прибой»',
+    topic: 'redesign',
+    status: 'done',
+    due: '2027-01-07',
+    budget: 446000
   },
   {
-    id: 1091,
+    id: 1093,
     client: 'Артель «Зарница»',
-    topic: 'site',
-    status: 'new',
-    due: '2026-12-20',
-    budget: 468000
+    topic: 'app',
+    status: 'progress',
+    due: '2027-01-09',
+    budget: 360000
   },
   {
-    id: 1094,
+    id: 1095,
     client: 'Бюро «Дубрава»',
     topic: 'site',
     status: 'new',
-    due: '2026-11-10',
-    budget: 420000
+    due: '2027-02-21',
+    budget: 219000
   },
   {
     id: 1099,
     client: 'Студия «Опушка»',
-    topic: 'site',
+    topic: 'app',
     status: 'new',
-    due: '2026-12-20',
-    budget: 68000
+    due: '2027-01-14',
+    budget: 354000
   },
   {
     id: 1102,
-    client: 'Лаборатория «Каравелла»',
-    topic: 'site',
+    client: 'Студия «Каравелла»',
+    topic: 'app',
     status: 'new',
-    due: '2026-11-10',
-    budget: 444000
+    due: '2027-01-28',
+    budget: 371000
   },
   {
     id: 1105,
-    client: 'Лаборатория «Пристань»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-02-14',
-    budget: 236000
+    client: 'Артель «Пристань»',
+    topic: 'other',
+    status: 'progress',
+    due: '2027-02-21',
+    budget: 490000
   },
   {
-    id: 1108,
+    id: 1107,
     client: 'Студия «Лагуна»',
-    topic: 'site',
-    status: 'new',
+    topic: 'redesign',
+    status: 'done',
     due: '2026-12-05',
-    budget: 216000
+    budget: 326000
   },
   {
     id: 1110,
     client: 'Лаборатория «Утес»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-01-05',
-    budget: 292000
+    topic: 'app',
+    status: 'done',
+    due: '2027-01-28',
+    budget: 261000
   },
   {
-    id: 1113,
-    client: 'Мастерская «Верста»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-01-13',
-    budget: 360000
+    id: 1114,
+    client: 'Лаборатория «Верста»',
+    topic: 'redesign',
+    status: 'done',
+    due: '2026-11-18',
+    budget: 448000
   },
   {
-    id: 1116,
-    client: 'Бюро «Липа»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-01-21',
-    budget: 216000
+    id: 1115,
+    client: 'Мастерская «Липа»',
+    topic: 'app',
+    status: 'done',
+    due: '2027-02-24',
+    budget: 220000
   },
   {
     id: 1120,
-    client: 'Мастерская «Бриз»',
-    topic: 'site',
-    status: 'new',
-    due: '2026-12-12',
-    budget: 92000
+    client: 'Лаборатория «Бриз»',
+    topic: 'other',
+    status: 'done',
+    due: '2027-02-19',
+    budget: 266000
   },
   {
-    id: 1122,
+    id: 1123,
     client: 'Бюро «Зенит»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-01-13',
-    budget: 252000
+    topic: 'app',
+    status: 'progress',
+    due: '2027-02-21',
+    budget: 486000
   },
   {
-    id: 1126,
-    client: 'Лаборатория «Пион»',
-    topic: 'site',
+    id: 1124,
+    client: 'Мастерская «Пион»',
+    topic: 'other',
     status: 'new',
-    due: '2026-12-12',
-    budget: 444000
+    due: '2027-02-11',
+    budget: 77000
   },
   {
-    id: 1129,
-    client: 'Студия «Ясная поляна»',
-    topic: 'site',
-    status: 'new',
-    due: '2027-02-14',
-    budget: 308000
+    id: 1127,
+    client: 'Лаборатория «Ясная поляна»',
+    topic: 'app',
+    status: 'done',
+    due: '2027-02-19',
+    budget: 371000
   },
   {
     id: 1131,
-    client: 'Мастерская «Огниво»',
+    client: 'Артель «Огниво»',
     topic: 'site',
     status: 'new',
-    due: '2027-02-06',
-    budget: 464000
+    due: '2026-11-08',
+    budget: 215000
   }
 ];
