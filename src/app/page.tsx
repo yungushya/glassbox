@@ -9,6 +9,9 @@ import { DEFAULT_LOCALE } from '@/constants/intl';
 import { ROUTES } from '@/constants/routes';
 import { SITE_NAME } from '@/constants/site';
 
+import { readAllWorklogEntries } from '@/modules/glass/lib/readWorklog';
+import { computeWorkflowStats } from '@/modules/workflow/lib/computeWorkflowStats';
+
 import { HomeScreen } from '@/screens';
 
 export const metadata: Metadata = {
@@ -17,6 +20,8 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const messages = await getDictionary(DEFAULT_LOCALE);
+
+  const stats = computeWorkflowStats(await readAllWorklogEntries());
 
   const jsonLd = buildWebSiteJsonLd({
     siteUrl: SITE_URL,
@@ -32,7 +37,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <HomeScreen />
+      <HomeScreen stats={stats} />
     </>
   );
 }
