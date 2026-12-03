@@ -47,6 +47,9 @@
     "toggle": "Переключить тему"
   },
   "glass": {
+    "switch": {
+      "label": "Glass mode"
+    },
     "status": {
       "accepted": "Принято без правок",
       "fixed": "Исправлено после замечания",

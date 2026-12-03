@@ -11,6 +11,8 @@ import { SITE_URL } from '@/lib/siteUrl';
 import { DEFAULT_LOCALE } from '@/constants/intl';
 import { OG_IMAGE, SITE_NAME } from '@/constants/site';
 
+import { GlassRoot, GlassSwitch } from '@/modules/glass';
+
 import {
   SiteFooter,
   SiteHeader,
@@ -74,9 +76,11 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
           <ThemeProvider>
             <SmoothScroll />
 
+            <GlassRoot />
+
             <SkipLink />
 
-            <SiteHeader />
+            <SiteHeader actions={<GlassSwitch />} />
 
             {children}
 
