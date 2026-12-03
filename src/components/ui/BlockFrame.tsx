@@ -3,13 +3,13 @@ import type { ComponentProps } from 'react';
 
 import { cn } from '@/lib/cn';
 
-const blockFrameVariants = cva('frame-block', {
+const blockFrameVariants = cva('', {
   variants: {
     status: {
-      none: 'border-border',
-      accepted: 'border-accepted',
-      fixed: 'border-fixed',
-      rewritten: 'border-rewritten'
+      none: 'frame-block border-border',
+      accepted: 'border-2 border-solid border-accepted',
+      fixed: 'border-2 border-dashed border-fixed',
+      rewritten: 'border-4 border-double border-rewritten'
     }
   },
   defaultVariants: {

@@ -11,7 +11,13 @@ import { SITE_URL } from '@/lib/siteUrl';
 import { DEFAULT_LOCALE } from '@/constants/intl';
 import { OG_IMAGE, SITE_NAME } from '@/constants/site';
 
-import { GlassRoot, GlassSwitch } from '@/modules/glass';
+import {
+  buildAnnotations,
+  GlassLayer,
+  GlassRoot,
+  GlassSwitch
+} from '@/modules/glass';
+import { readWorklogEntries } from '@/modules/glass/lib/readWorklog';
 
 import {
   SiteFooter,
@@ -61,6 +67,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const messages = await getDictionary(DEFAULT_LOCALE);
+  const annotations = buildAnnotations(await readWorklogEntries());
 
   return (
     <html
@@ -83,6 +90,8 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
             <SiteHeader actions={<GlassSwitch />} />
 
             {children}
+
+            <GlassLayer annotations={annotations} />
 
             <SiteFooter />
           </ThemeProvider>

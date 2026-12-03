@@ -1,0 +1,58 @@
+import { cva } from 'class-variance-authority';
+import { Check, Info, Pencil, RefreshCw } from 'lucide-react';
+
+import { cn } from '@/lib/cn';
+
+import { BlockFrame } from '@/components/ui';
+
+import type { IOverlayBlock, TFrameStatus } from '../types/glass.types';
+
+const FRAME_ICONS = {
+  none: Info,
+  accepted: Check,
+  fixed: Pencil,
+  rewritten: RefreshCw
+} as const;
+
+const chipVariants = cva(
+  'absolute top-0 left-2 grid size-6 -translate-y-1/2 place-items-center rounded-pill',
+  {
+    variants: {
+      status: {
+        none: 'border border-border-strong bg-surface text-text',
+        accepted: 'bg-accepted text-on-status',
+        fixed: 'bg-fixed text-on-status',
+        rewritten: 'bg-rewritten text-on-status'
+      } satisfies Record<TFrameStatus, string>
+    }
+  }
+);
+
+interface IGlassFrameProps {
+  block: IOverlayBlock;
+}
+
+export const GlassFrame = ({ block }: IGlassFrameProps) => {
+  const Icon = FRAME_ICONS[block.status];
+
+  return (
+    <BlockFrame
+      aria-hidden='true'
+      status={block.status}
+      style={{
+        top: block.rect.top,
+        left: block.rect.left,
+        width: block.rect.width,
+        height: block.rect.height
+      }}
+      className={cn('pointer-events-none absolute rounded-sm')}
+    >
+      <span className={chipVariants({ status: block.status })}>
+        <Icon
+          aria-hidden='true'
+          className='size-4'
+        />
+      </span>
+    </BlockFrame>
+  );
+};

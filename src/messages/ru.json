@@ -55,7 +55,55 @@
       "fixed": "Исправлено после замечания",
       "rewritten": "Переписано"
     },
-    "scan": "Сканирование"
+    "scan": "Сканирование",
+    "blocks": {
+      "hero": "Первый экран",
+      "howOrder": "Шаг «Выбрали заказ»",
+      "howTry": "Шаг «Потрогали результат»",
+      "howGlass": "Шаг «Включили Glass mode»",
+      "designStart": "Дизайн-система: начало",
+      "designTokens": "Дизайн-система: токены",
+      "designType": "Дизайн-система: типографика",
+      "designUi": "Дизайн-система: компоненты",
+      "designGlass": "Дизайн-система: Glass mode"
+    },
+    "note": {
+      "noData": "Нет данных",
+      "noEntry": "Для этого блока нет записи в журнале",
+      "author": "Автор",
+      "authors": {
+        "ai": "ИИ",
+        "human": "Человек",
+        "mixed": "ИИ и человек"
+      },
+      "prompt": "Промпт",
+      "time": "Время",
+      "timeValue": "{date}, {start} до {end}, {minutes} мин",
+      "timeValueSpan": "{date} {start} до {endDate} {end}, {minutes} мин",
+      "noTime": "нет данных",
+      "mistakes": "Ошибки ИИ",
+      "fixes": "Что проверил и исправил владелец",
+      "checks": "Проверки",
+      "empty": "В журнале не записано",
+      "entriesCount": "Записей по блоку в журнале: {count}, показана последняя",
+      "body": "Содержимое аннотации «{title}»",
+      "collapse": "Свернуть аннотацию «{title}»",
+      "expand": "Развернуть аннотацию «{title}»",
+      "toBlockLabel": "К блоку «{title}»",
+      "dot": "Аннотация {number} из {total}: {title}",
+      "sheetPosition": "Аннотация {number} из {total}",
+      "close": "Закрыть"
+    },
+    "dock": {
+      "label": "Управление Glass mode",
+      "hide": "Скрыть аннотации",
+      "show": "Показать аннотации",
+      "collapseAll": "Свернуть все",
+      "expandAll": "Развернуть все",
+      "scanning": "Идет сканирование страницы",
+      "ready": "Glass mode включен, блоков на странице: {count}",
+      "hidden": "Аннотации скрыты"
+    }
   },
   "design": {
     "title": "Видно насквозь",
