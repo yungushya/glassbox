@@ -1,10 +1,18 @@
 import type { MetadataRoute } from 'next';
 
-export default function manifest(): MetadataRoute.Manifest {
+import { getDictionary } from '@/contexts/intl/helpers/getDictionary';
+
+import { DEFAULT_LOCALE } from '@/constants/intl';
+import { SITE_NAME } from '@/constants/site';
+
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const messages = await getDictionary(DEFAULT_LOCALE);
+
   return {
-    name: 'Glassbox',
-    short_name: 'Glassbox',
-    lang: 'ru',
+    name: SITE_NAME,
+    short_name: SITE_NAME,
+    description: messages.meta.description,
+    lang: DEFAULT_LOCALE,
     start_url: '/',
     display: 'standalone',
     background_color: '#101012',

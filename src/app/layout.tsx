@@ -6,8 +6,10 @@ import { ThemeProvider } from '@/contexts/theme';
 
 import { cn } from '@/lib/cn';
 import { FONT_VARIABLES } from '@/lib/fonts';
+import { SITE_URL } from '@/lib/siteUrl';
 
 import { DEFAULT_LOCALE } from '@/constants/intl';
+import { OG_IMAGE, SITE_NAME } from '@/constants/site';
 
 import { SmoothScroll } from '@/components/layout';
 
@@ -16,10 +18,37 @@ import 'lenis/dist/lenis.css';
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const messages = await getDictionary(DEFAULT_LOCALE);
+  const images = [
+    {
+      url: OG_IMAGE.path,
+      width: OG_IMAGE.width,
+      height: OG_IMAGE.height,
+      alt: messages.meta.ogAlt
+    }
+  ];
 
   return {
-    title: messages.meta.title,
-    description: messages.meta.description
+    metadataBase: new URL(SITE_URL),
+    applicationName: SITE_NAME,
+    title: {
+      default: messages.meta.title,
+      template: `%s | ${SITE_NAME}`
+    },
+    description: messages.meta.description,
+    openGraph: {
+      type: 'website',
+      siteName: SITE_NAME,
+      locale: 'ru_RU',
+      title: messages.meta.title,
+      description: messages.meta.description,
+      images
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: messages.meta.title,
+      description: messages.meta.description,
+      images
+    }
   };
 };
 
