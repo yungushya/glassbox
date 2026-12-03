@@ -1,7 +1,5 @@
 import type { ComponentPropsWithoutRef } from 'react';
 
-import { cn } from '@/lib/cn';
-
 import { FieldFrame } from './FieldFrame';
 
 interface ITextareaFieldProps extends Omit<
@@ -31,9 +29,7 @@ export const TextareaField = ({
         id={id}
         aria-invalid={invalid}
         aria-describedby={describedBy}
-        className={cn(
-          'min-h-32 resize-y rounded-sm border border-border-strong bg-raised px-3 py-2 text-text placeholder:text-muted aria-invalid:border-error'
-        )}
+        className='min-h-32 resize-y rounded-sm border border-border-strong bg-raised px-3 py-2 text-text placeholder:text-muted aria-invalid:border-error'
         {...props}
       />
     )}

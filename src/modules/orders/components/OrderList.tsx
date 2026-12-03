@@ -15,7 +15,7 @@ export const OrderList = () => (
         <Typography variant='eyebrow'>{index + 1}</Typography>
 
         <Typography
-          as='h3'
+          as='h2'
           variant='h3'
         >
           <IntlText path={item.title} />

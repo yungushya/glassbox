@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { revealAll } from './helpers/revealAll';
 
 const WIDTHS = [375, 768, 1440, 1920] as const;
-const PATHS = ['/', '/design'] as const;
+const PATHS = ['/', '/design', '/orders', '/orders/form'] as const;
 const VIEWPORT_HEIGHTS = [900, 4000] as const;
 const TOLERANCE_PX = 1;
 

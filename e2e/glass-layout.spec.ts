@@ -44,7 +44,7 @@ const readLayout = (page: Page) =>
     };
   }, LAYOUT_SELECTORS);
 
-for (const path of ['/', '/design']) {
+for (const path of ['/', '/design', '/orders', '/orders/form']) {
   test(`glass mode does not shift the layout on ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
@@ -75,7 +75,7 @@ for (const path of ['/', '/design']) {
 }
 
 for (const width of [1440, 1920]) {
-  for (const path of ['/', '/design']) {
+  for (const path of ['/', '/design', '/orders', '/orders/form']) {
     test(`block frames keep equal padding on ${path} at ${width}px`, async ({
       page
     }) => {

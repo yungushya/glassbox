@@ -49,7 +49,7 @@ test('home page exposes seo basics', async ({ page, request }) => {
   }
 });
 
-for (const path of ['/', '/design']) {
+for (const path of ['/', '/design', '/orders', '/orders/form']) {
   test(`${path} has no personal links or person markup`, async ({ page }) => {
     await page.goto(path);
 

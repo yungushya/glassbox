@@ -12,7 +12,7 @@ export const OrderBrief = () => (
 
     <div className='grid gap-2'>
       <Typography
-        as='h3'
+        as='h2'
         variant='h3'
       >
         <IntlText path='orders.form.brief.goalTitle' />
@@ -25,7 +25,7 @@ export const OrderBrief = () => (
 
     <div className='grid gap-2'>
       <Typography
-        as='h3'
+        as='h2'
         variant='h3'
       >
         <IntlText path='orders.form.brief.doneTitle' />

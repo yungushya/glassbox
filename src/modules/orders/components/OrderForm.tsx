@@ -108,7 +108,6 @@ export const OrderForm = () => {
             variant='caption'
             tone='error'
             role='status'
-            aria-live='polite'
           >
             {hasAttempted && errorCount > 0 && (
               <IntlText
@@ -122,13 +121,8 @@ export const OrderForm = () => {
             <Button
               type='submit'
               disabled={isSubmitting}
-              aria-busy={isSubmitting}
             >
-              <IntlText
-                path={
-                  isSubmitting ? 'orders.form.submitting' : 'orders.form.submit'
-                }
-              />
+              <IntlText path='orders.form.submit' />
             </Button>
           </div>
         </div>
