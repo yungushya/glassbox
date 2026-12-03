@@ -54,7 +54,8 @@ for (const path of [
   '/design',
   '/orders',
   '/orders/form',
-  '/orders/table'
+  '/orders/table',
+  '/orders/dashboard'
 ]) {
   test(`${path} has no personal links or person markup`, async ({ page }) => {
     await page.goto(path);

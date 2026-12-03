@@ -8,7 +8,8 @@ const PATHS = [
   '/design',
   '/orders',
   '/orders/form',
-  '/orders/table'
+  '/orders/table',
+  '/orders/dashboard'
 ] as const;
 const VIEWPORT_HEIGHTS = [900, 4000] as const;
 const TOLERANCE_PX = 1;

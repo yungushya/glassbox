@@ -49,7 +49,8 @@ for (const path of [
   '/design',
   '/orders',
   '/orders/form',
-  '/orders/table'
+  '/orders/table',
+  '/orders/dashboard'
 ]) {
   test(`glass mode does not shift the layout on ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -86,7 +87,8 @@ for (const width of [1440, 1920]) {
     '/design',
     '/orders',
     '/orders/form',
-    '/orders/table'
+    '/orders/table',
+    '/orders/dashboard'
   ]) {
     test(`block frames keep equal padding on ${path} at ${width}px`, async ({
       page

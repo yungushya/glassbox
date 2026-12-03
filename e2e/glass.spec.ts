@@ -91,7 +91,8 @@ test.describe('desktop', () => {
     '/design',
     '/orders',
     '/orders/form',
-    '/orders/table'
+    '/orders/table',
+    '/orders/dashboard'
   ]) {
     for (const colorScheme of ['light', 'dark'] as const) {
       test(`${path} has no axe violations with glass mode in ${colorScheme} theme`, async ({

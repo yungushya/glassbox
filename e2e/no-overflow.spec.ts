@@ -4,7 +4,14 @@ import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
 
 const SCAN_TIMEOUT_MS = 15_000;
-const PATHS = ['/', '/orders', '/orders/form', '/orders/table', '/design'];
+const PATHS = [
+  '/',
+  '/orders',
+  '/orders/form',
+  '/orders/table',
+  '/orders/dashboard',
+  '/design'
+];
 const WIDTHS = [375, 480, 540, 768, 1100, 1440];
 
 const enableGlass = async (page: Page) => {

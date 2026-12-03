@@ -8,7 +8,8 @@ const PATHS = [
   '/design',
   '/orders',
   '/orders/form',
-  '/orders/table'
+  '/orders/table',
+  '/orders/dashboard'
 ] as const;
 const TOLERANCE_PX = 1;
 const MAX_MARK_FONT_PX = 14.5;

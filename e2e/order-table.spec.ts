@@ -27,7 +27,7 @@ const readBudgets = async (page: Page) =>
 test('orders page leads to the table order', async ({ page }) => {
   await page.goto('/orders');
 
-  await page.getByRole('link', { name: 'Открыть заказ' }).last().click();
+  await page.getByRole('link', { name: 'Открыть заказ' }).nth(1).click();
 
   await expect(page).toHaveURL(TABLE_PATH);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
