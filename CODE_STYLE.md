@@ -116,7 +116,7 @@ worklog/          записи журнала
 
 ## ESLint
 
-typescript-eslint, react-hooks, jsx-a11y, eslint-plugin-react только с правилом react/jsx-newline (prevent: true, allowMultilines: false), naming-convention (интерфейсы с I), no-console (разрешены warn и error). Порядок импортов задает eslint-plugin-simple-import-sort (правила imports и exports) по группам из раздела выше. Исправляется командой `eslint --fix` и при сохранении в VS Code.
+typescript-eslint, react-hooks, jsx-a11y, eslint-plugin-react только с правилом react/jsx-newline (prevent: false, allowMultilines: false), naming-convention (интерфейсы с I), no-console (разрешены warn и error). Порядок импортов задает eslint-plugin-simple-import-sort (правила imports и exports) по группам из раздела выше. Исправляется командой `eslint --fix` и при сохранении в VS Code.
 
 ## Тесты
 
