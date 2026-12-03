@@ -51,7 +51,7 @@ export const DesignScreen = () => {
           <Typography
             variant='body'
             tone='muted'
-            className='max-w-lead border-accent border-l-(--line) pl-4'
+            className='max-w-lead'
           >
             <IntlText path='design.mood' />
           </Typography>
