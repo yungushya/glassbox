@@ -4,8 +4,7 @@ import { useIntl } from '@/contexts/intl';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
 
-import { Typography } from '@/components/ui';
-import { SegmentedControl } from '@/components/ui';
+import { SegmentedControl, Typography } from '@/components/ui';
 
 import { DASHBOARD_PERIODS } from '../constants/dashboard';
 import { useOrderDashboard } from '../hooks/useOrderDashboard';

@@ -18,8 +18,10 @@ import { DURATION_MS } from '@/constants/motion';
 import { DASHBOARD_CHART_HEIGHT } from '../constants/dashboard';
 import {
   CHART_AXIS_STROKE,
+  CHART_BAR_SIZE,
   CHART_MARGIN,
-  CHART_TICK_STRONG
+  CHART_TICK_STRONG,
+  CHART_Y_AXIS_WIDTH
 } from '../constants/dashboardChart';
 import { formatCount } from '../lib/dashboardFormat';
 import {
@@ -41,8 +43,6 @@ interface IDashboardTopicsChartProps {
   title: string;
   description: string;
 }
-
-const Y_AXIS_WIDTH = 104;
 
 export const DashboardTopicsChart = ({
   rows,
@@ -76,7 +76,7 @@ export const DashboardTopicsChart = ({
         <YAxis
           type='category'
           dataKey='shortName'
-          width={Y_AXIS_WIDTH}
+          width={CHART_Y_AXIS_WIDTH}
           tick={CHART_TICK_STRONG}
           tickLine={false}
           axisLine={{ stroke: CHART_AXIS_STROKE }}
@@ -109,7 +109,7 @@ export const DashboardTopicsChart = ({
 
         <Bar
           dataKey='value'
-          barSize={32}
+          barSize={CHART_BAR_SIZE}
           stroke='var(--color-text)'
           strokeWidth={1}
           animationDuration={DURATION_MS.slow}

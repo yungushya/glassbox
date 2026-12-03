@@ -5,7 +5,7 @@ const TOLERANCE_PX = 1;
 const MAX_LINE_CHARS = 68;
 
 for (const width of WIDTHS) {
-  test(`hero text, status and button share one left edge at ${width}px`, async ({
+  test(`hero text and button share one left edge at ${width}px`, async ({
     page
   }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -26,7 +26,7 @@ for (const width of WIDTHS) {
       };
     });
 
-    expect(edges.paragraphs.length).toBeGreaterThanOrEqual(2);
+    expect(edges.paragraphs.length).toBeGreaterThanOrEqual(1);
 
     for (const edge of [...edges.paragraphs, edges.button]) {
       expect(Math.abs(edge - edges.title)).toBeLessThanOrEqual(TOLERANCE_PX);

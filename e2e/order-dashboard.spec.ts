@@ -313,3 +313,24 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect(results.violations).toEqual([]);
   });
 }
+
+test('bar and donut charts expose values from the keyboard', async ({
+  page
+}) => {
+  await openDashboard(page);
+
+  for (const testId of ['dashboard-chart-topics', 'dashboard-chart-channels']) {
+    const chart = page.getByTestId(testId).locator('svg[role="application"]');
+
+    await chart.focus();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+
+    await expect(
+      page
+        .getByTestId(testId)
+        .getByText(/(Заказы|Посетители): \d/)
+        .first()
+    ).toBeVisible();
+  }
+});

@@ -16,10 +16,13 @@ import { DURATION_MS } from '@/constants/motion';
 
 import { DASHBOARD_CHART_HEIGHT } from '../constants/dashboard';
 import {
+  CHART_ACTIVE_DOT,
   CHART_AXIS_STROKE,
+  CHART_DOT,
   CHART_GRID_STROKE,
   CHART_MARGIN,
-  CHART_TICK
+  CHART_TICK,
+  CHART_X_PADDING
 } from '../constants/dashboardChart';
 import { formatCount } from '../lib/dashboardFormat';
 import {
@@ -73,7 +76,7 @@ export const DashboardVisitsChart = ({
           tick={CHART_TICK}
           tickLine={false}
           axisLine={{ stroke: CHART_AXIS_STROKE }}
-          padding={{ left: 20, right: 20 }}
+          padding={CHART_X_PADDING}
           interval='preserveStartEnd'
           minTickGap={12}
         />
@@ -115,18 +118,8 @@ export const DashboardVisitsChart = ({
           strokeWidth={2}
           fill={`url(#${prefix}-area)`}
           fillOpacity={1}
-          dot={{
-            r: 4,
-            stroke: 'var(--color-accent)',
-            strokeWidth: 2,
-            fill: 'var(--color-raised)'
-          }}
-          activeDot={{
-            r: 6,
-            stroke: 'var(--color-accent)',
-            strokeWidth: 2,
-            fill: 'var(--color-raised)'
-          }}
+          dot={CHART_DOT}
+          activeDot={CHART_ACTIVE_DOT}
           animationDuration={DURATION_MS.slow}
         />
       </AreaChart>
