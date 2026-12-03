@@ -56,6 +56,7 @@ worklog/          записи журнала
 - Пропсы-обработчики `onSomething`, внутренние тоже `onSubmit`
 - Ранние возвраты: `if (!trimmed) return;`
 - Между логическими блоками внутри функции пустая строка
+- В JSX между всеми соседними элементами и компонентами (тегами одного уровня) пустая строка, без исключений, в том числе у однострочных. Одиночный дочерний элемент и текст пустых строк не требуют
 - Классы Tailwind склеивать утилитой `cn`, условные передавать аргументами, без шаблонных строк. Компоненты, принимающие `className`, тоже собирают класс через `cn`
 - Варианты компонентов через cva. Все стили из дизайн-системы, ничего одноразового. Текст только через компонент Typography
 - Нативные элементы: `form`, `input`, `button`, `ul` и `li`
@@ -115,7 +116,7 @@ worklog/          записи журнала
 
 ## ESLint
 
-typescript-eslint, react-hooks, jsx-a11y, naming-convention (интерфейсы с I), no-console (разрешены warn и error). Порядок импортов задает eslint-plugin-simple-import-sort (правила imports и exports) по группам из раздела выше. Исправляется командой `eslint --fix` и при сохранении в VS Code.
+typescript-eslint, react-hooks, jsx-a11y, eslint-plugin-react только с правилом react/jsx-newline (prevent: true, allowMultilines: false), naming-convention (интерфейсы с I), no-console (разрешены warn и error). Порядок импортов задает eslint-plugin-simple-import-sort (правила imports и exports) по группам из раздела выше. Исправляется командой `eslint --fix` и при сохранении в VS Code.
 
 ## Тесты
 
