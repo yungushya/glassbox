@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { registerLenis, scrollToTarget } from '@/lib/smoothScroll';
+import { registerLenis, scrollToTarget, scrollToTop } from '@/lib/smoothScroll';
 
 const mountHeader = (height: number) => {
   const header = document.createElement('header');
@@ -25,5 +25,20 @@ describe('scrollToTarget', () => {
     scrollToTarget(target);
 
     expect(scrollTo).toHaveBeenCalledWith(target, { offset: -56 });
+  });
+});
+
+describe('scrollToTop', () => {
+  it('jumps to the top through lenis without animation', () => {
+    const scrollTo = vi.fn();
+
+    registerLenis({ scrollTo } as never);
+    scrollToTop();
+
+    expect(scrollTo).toHaveBeenCalledWith(0, { immediate: true, force: true });
+  });
+
+  it('does nothing when lenis is not running', () => {
+    expect(() => scrollToTop()).not.toThrow();
   });
 });

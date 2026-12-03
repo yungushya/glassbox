@@ -73,6 +73,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang={DEFAULT_LOCALE}
       suppressHydrationWarning
+      data-scroll-behavior='smooth'
       className={cn(FONT_VARIABLES)}
     >
       <body className='flex min-h-dvh flex-col'>
