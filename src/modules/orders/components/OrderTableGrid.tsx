@@ -36,10 +36,7 @@ const SortHeader = ({ header }: { header: TOrderHeader }) => {
     <button
       type='button'
       onClick={header.column.getToggleSortingHandler()}
-      className={cn(
-        '-mx-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm px-2 font-semibold text-text hover:text-accent-text',
-        NUMERIC_COLUMNS.includes(header.column.id) && 'flex-row-reverse'
-      )}
+      className='-mx-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm px-2 font-semibold text-text hover:text-accent-text'
     >
       <FlexRender header={header} />
 
