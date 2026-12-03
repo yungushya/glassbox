@@ -20,12 +20,12 @@ export const HowSection = ({ id, isActive }: IHowSectionProps) => (
     <Typography variant='lead'>
       <IntlText path='landing.how.lead' />
     </Typography>
-    <ol className='m-0 grid list-none gap-8 p-0'>
+    <ol className='m-0 grid list-none gap-6 p-0'>
       {HOW_STEPS.map((step, index) => (
         <li
           key={step.id}
           data-reveal-target
-          className='grid max-w-(--measure) gap-2 border-accent border-l-(--line) pl-4'
+          className='grid max-w-(--measure) gap-2 border-t border-border pt-6'
         >
           <Typography variant='eyebrow'>
             <IntlText
