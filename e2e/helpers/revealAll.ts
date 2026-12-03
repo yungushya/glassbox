@@ -24,7 +24,7 @@ export const revealAll = async (page: Page) => {
 
           return document.querySelectorAll('[data-reveal="pending"]').length;
         }),
-      { timeout: REVEAL_TIMEOUT_MS }
+      { timeout: REVEAL_TIMEOUT_MS, intervals: [100] }
     )
     .toBe(0);
   await page.evaluate(() =>
