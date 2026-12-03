@@ -5,4 +5,5 @@ export * from './orders/OrderFormScreen';
 export * from './orders/OrdersScreen';
 export * from './orders/OrderTableScreen';
 export * from './stack/StackScreen';
+export * from './workflow/WorkflowEntryScreen';
 export * from './workflow/WorkflowScreen';

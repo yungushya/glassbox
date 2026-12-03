@@ -6,6 +6,7 @@ export const ROUTES = {
   orderTable: '/orders/table',
   orderDashboard: '/orders/dashboard',
   workflow: '/ai-workflow',
+  workflowEntries: '/ai-workflow/entries',
   stack: '/stack'
 } as const;
 

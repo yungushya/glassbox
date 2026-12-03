@@ -5,8 +5,13 @@ import { getDictionary } from '@/contexts/intl/helpers/getDictionary';
 import { DEFAULT_LOCALE } from '@/constants/intl';
 import { ROUTES } from '@/constants/routes';
 
+import { USAGE_STATS } from '@/data/usage';
+
 import { readAllWorklogEntries } from '@/modules/glass/lib/readWorklog';
+import { KEY_PROMPT_IDS } from '@/modules/workflow/constants/workflow';
 import { computeWorkflowStats } from '@/modules/workflow/lib/computeWorkflowStats';
+import { groupNotesByStage } from '@/modules/workflow/lib/groupNotesByStage';
+import { selectKeyPrompts } from '@/modules/workflow/lib/selectKeyPrompts';
 
 import { WorkflowScreen } from '@/screens';
 
@@ -21,7 +26,16 @@ export const generateMetadata = async (): Promise<Metadata> => {
 };
 
 export default async function WorkflowPage() {
-  const stats = computeWorkflowStats(await readAllWorklogEntries());
+  const entries = await readAllWorklogEntries();
 
-  return <WorkflowScreen stats={stats} />;
+  return (
+    <WorkflowScreen
+      data={{
+        stats: computeWorkflowStats(entries),
+        keyPrompts: selectKeyPrompts(entries, KEY_PROMPT_IDS),
+        notes: groupNotesByStage(entries)
+      }}
+      usage={USAGE_STATS}
+    />
+  );
 }
