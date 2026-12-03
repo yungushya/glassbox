@@ -24,7 +24,7 @@ const openForm = async (page: Page) => {
 test('orders page leads to the form order', async ({ page }) => {
   await page.goto('/orders');
 
-  await page.getByRole('link', { name: 'Открыть заказ' }).click();
+  await page.getByRole('link', { name: 'Открыть заказ' }).first().click();
 
   await expect(page).toHaveURL(FORM_PATH);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

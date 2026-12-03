@@ -86,7 +86,13 @@ test.describe('desktop', () => {
     await expect(note).not.toContainText('Коммит');
   });
 
-  for (const path of ['/', '/design', '/orders', '/orders/form']) {
+  for (const path of [
+    '/',
+    '/design',
+    '/orders',
+    '/orders/form',
+    '/orders/table'
+  ]) {
     for (const colorScheme of ['light', 'dark'] as const) {
       test(`${path} has no axe violations with glass mode in ${colorScheme} theme`, async ({
         page

@@ -1,0 +1,333 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, type Page, test } from '@playwright/test';
+
+import { revealAll } from './helpers/revealAll';
+
+const TABLE_PATH = '/orders/table';
+
+const openTable = async (page: Page, query = '') => {
+  await page.goto(`${TABLE_PATH}${query}`);
+  await revealAll(page);
+};
+
+const searchBox = (page: Page) =>
+  page.getByRole('searchbox', { name: 'Поиск' });
+
+const bodyRows = (page: Page) => page.locator('tbody tr');
+
+const columnTexts = async (page: Page, index: number) =>
+  page.locator(`tbody tr td:nth-child(${index})`).allInnerTexts();
+
+const readNumbers = async (page: Page) =>
+  (await columnTexts(page, 1)).map((text) => Number(text.replace(/\D/g, '')));
+
+const readBudgets = async (page: Page) =>
+  (await columnTexts(page, 6)).map((text) => Number(text.replace(/\D/g, '')));
+
+test('orders page leads to the table order', async ({ page }) => {
+  await page.goto('/orders');
+
+  await page.getByRole('link', { name: 'Открыть заказ' }).last().click();
+
+  await expect(page).toHaveURL(TABLE_PATH);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+test('table shows a page of rows with named columns', async ({ page }) => {
+  await openTable(page);
+
+  await expect(bodyRows(page)).toHaveCount(10);
+  await expect(
+    page.getByRole('columnheader', { name: 'Заказчик' })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('columnheader', { name: 'Бюджет' })
+  ).toBeVisible();
+  await expect(page.getByRole('table')).toHaveAccessibleName(
+    /номер, заказчик, тип, статус, срок и бюджет/
+  );
+});
+
+test('search narrows rows and is written to the address bar', async ({
+  page
+}) => {
+  await openTable(page);
+
+  await searchBox(page).fill('кедр');
+
+  await expect(bodyRows(page)).toHaveCount(1);
+  await expect(bodyRows(page).first()).toContainText('Кедр');
+  await expect(page).toHaveURL(/[?&]q=/);
+
+  await searchBox(page).fill('');
+  await expect(bodyRows(page)).toHaveCount(10);
+  await expect(page).not.toHaveURL(/[?&]q=/);
+});
+
+test('status filter keeps only matching rows', async ({ page }) => {
+  await openTable(page);
+
+  await page.getByLabel('Статус').selectOption({ label: 'Готова' });
+
+  await expect(page).toHaveURL(/status=done/);
+
+  await expect
+    .poll(async () => {
+      const statuses = await columnTexts(page, 4);
+
+      return (
+        statuses.length > 0 && statuses.every((text) => text.includes('Готова'))
+      );
+    })
+    .toBe(true);
+});
+
+test('type filter combines with the status filter', async ({ page }) => {
+  await openTable(page);
+
+  await page.getByLabel('Тип задачи').selectOption({ label: 'Новый сайт' });
+
+  await expect
+    .poll(async () => {
+      const types = await columnTexts(page, 3);
+
+      return types.length > 0 && types.every((text) => text === 'Новый сайт');
+    })
+    .toBe(true);
+
+  await page.getByLabel('Статус').selectOption({ label: 'Новая' });
+  await expect(page).toHaveURL(/topic=site/);
+  await expect(page).toHaveURL(/status=new/);
+});
+
+test('sorting by budget toggles direction and sets aria-sort', async ({
+  page
+}) => {
+  await openTable(page);
+
+  const header = page.getByRole('columnheader', { name: 'Бюджет' });
+
+  await header.getByRole('button').click();
+  await expect(header).toHaveAttribute('aria-sort', 'ascending');
+
+  const asc = await readBudgets(page);
+
+  expect(asc).toEqual([...asc].sort((a, b) => a - b));
+
+  await header.getByRole('button').click();
+  await expect(header).toHaveAttribute('aria-sort', 'descending');
+
+  const desc = await readBudgets(page);
+
+  expect(desc).toEqual([...desc].sort((a, b) => b - a));
+  await expect(page).toHaveURL(/sort=budget/);
+  await expect(page).toHaveURL(/dir=desc/);
+  await expect(
+    page.getByRole('columnheader', { name: 'Заказчик' })
+  ).toHaveAttribute('aria-sort', 'none');
+});
+
+test('sorting works from the keyboard', async ({ page }) => {
+  await openTable(page);
+
+  const header = page.getByRole('columnheader', { name: 'Заказчик' });
+
+  await header.getByRole('button').focus();
+  await expect(header.getByRole('button')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(header).toHaveAttribute('aria-sort', 'ascending');
+
+  await page.keyboard.press('Space');
+  await expect(header).toHaveAttribute('aria-sort', 'descending');
+});
+
+test('pager moves between pages and disables at the edges', async ({
+  page
+}) => {
+  await openTable(page);
+
+  const prev = page.getByRole('button', { name: 'Назад' });
+  const next = page.getByRole('button', { name: 'Вперед' });
+
+  await expect(prev).toBeDisabled();
+
+  const first = await readNumbers(page);
+
+  await next.click();
+  await expect(page).toHaveURL(/page=2/);
+  await expect(page.getByTestId('order-table-results')).toContainText(
+    'Страница 2 из'
+  );
+
+  const second = await readNumbers(page);
+
+  expect(second).not.toEqual(first);
+  await expect(prev).toBeEnabled();
+
+  await prev.click();
+  await expect(page).not.toHaveURL(/page=/);
+});
+
+test('empty result explains itself and reset brings rows back', async ({
+  page
+}) => {
+  await openTable(page);
+
+  await searchBox(page).fill('такого заказчика нет');
+
+  const empty = page.getByTestId('order-table-empty');
+
+  await expect(empty).toBeVisible();
+  await expect(empty).toContainText('Ничего не найдено');
+  await expect(page.getByRole('table')).toHaveCount(0);
+
+  await empty.getByRole('button', { name: 'Сбросить фильтры' }).click();
+
+  await expect(page.getByTestId('order-table-empty')).toHaveCount(0);
+  await expect(bodyRows(page)).toHaveCount(10);
+  await expect(searchBox(page)).toHaveValue('');
+  await expect(page).not.toHaveURL(/[?&]q=/);
+});
+
+test('reset button appears with filters and clears them', async ({ page }) => {
+  await openTable(page);
+
+  const reset = page.getByRole('search').getByRole('button', {
+    name: 'Сбросить фильтры'
+  });
+
+  await expect(reset).toHaveCount(0);
+
+  await page.getByLabel('Статус').selectOption({ label: 'Готова' });
+  await expect(reset).toBeVisible();
+
+  await reset.click();
+  await expect(page.getByLabel('Статус')).toHaveValue('all');
+  await expect(reset).toHaveCount(0);
+});
+
+test('state in the address bar restores the table and survives reload', async ({
+  page
+}) => {
+  await openTable(page, '?status=done&sort=budget&dir=desc&page=1');
+
+  await expect(page.getByLabel('Статус')).toHaveValue('done');
+  await expect(
+    page.getByRole('columnheader', { name: 'Бюджет' })
+  ).toHaveAttribute('aria-sort', 'descending');
+
+  const budgets = await readBudgets(page);
+
+  expect(budgets).toEqual([...budgets].sort((a, b) => b - a));
+
+  await page.reload();
+  await expect(page.getByLabel('Статус')).toHaveValue('done');
+});
+
+test('broken address parameters fall back to defaults', async ({ page }) => {
+  await openTable(page, '?status=zzz&sort=nope&dir=up&page=9999');
+
+  await expect(bodyRows(page).first()).toBeVisible();
+  await expect(page.getByLabel('Статус')).toHaveValue('all');
+});
+
+test('the table can be reached and used with the keyboard only', async ({
+  page
+}) => {
+  await openTable(page);
+
+  await searchBox(page).focus();
+  await page.keyboard.type('студия');
+  await expect(page).toHaveURL(/q=/);
+
+  await page.keyboard.press('Tab');
+  await expect(page.getByLabel('Статус')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByLabel('Тип задачи')).toBeFocused();
+});
+
+test('no request leaves the browser while using the table', async ({
+  page
+}) => {
+  const requests: string[] = [];
+
+  await openTable(page);
+  page.on('request', (request) => {
+    if (request.method() !== 'GET' || /\/api\//.test(request.url())) {
+      requests.push(request.url());
+    }
+  });
+
+  await searchBox(page).fill('маяк');
+  await page.getByLabel('Статус').selectOption({ label: 'Новая' });
+  await searchBox(page).fill('');
+
+  expect(requests).toEqual([]);
+});
+
+for (const width of [375, 768, 1100, 1440, 1920]) {
+  test(`table page has no horizontal scroll at ${width}px`, async ({
+    page
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await openTable(page);
+
+    const measure = () =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth
+      );
+
+    expect(await measure()).toBe(true);
+
+    await searchBox(page).fill('нет такого');
+    await expect(page.getByTestId('order-table-empty')).toBeVisible();
+    expect(await measure()).toBe(true);
+
+    await searchBox(page).fill('');
+    await expect(bodyRows(page)).toHaveCount(10);
+
+    await expect(
+      page.getByRole('columnheader', { name: 'Номер' })
+    ).toBeVisible();
+    expect(await measure()).toBe(true);
+  });
+}
+
+test('on a narrow screen the table scrolls inside its own frame', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await openTable(page);
+
+  const region = page.getByRole('region', { name: /прокручивается/ });
+  const overflows = await region.evaluate(
+    (element) => element.scrollWidth > element.clientWidth
+  );
+
+  expect(overflows).toBe(true);
+
+  await region.focus();
+  await expect(region).toBeFocused();
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`table page has no axe violations in ${colorScheme} theme`, async ({
+    page
+  }) => {
+    await page.emulateMedia({ colorScheme });
+    await openTable(page);
+
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+    await page.getByLabel('Статус').selectOption({ label: 'Готова' });
+    await page
+      .getByRole('columnheader', { name: 'Бюджет' })
+      .getByRole('button')
+      .click();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+    await searchBox(page).fill('такого заказчика нет');
+    await expect(page.getByTestId('order-table-empty')).toBeVisible();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  });
+}
