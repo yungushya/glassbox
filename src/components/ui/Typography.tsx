@@ -9,7 +9,7 @@ const typographyVariants = cva('m-0', {
       h1: 'font-heading text-h1 font-bold text-balance',
       h2: 'font-heading text-h2 font-semibold text-balance',
       h3: 'font-heading text-h3 font-semibold text-balance',
-      lead: 'max-w-lead text-lead',
+      lead: 'max-w-lead text-lead text-pretty',
       body: 'max-w-(--measure) text-body',
       caption: 'text-caption text-muted',
       label: 'text-body font-semibold',
