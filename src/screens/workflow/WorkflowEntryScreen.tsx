@@ -21,7 +21,7 @@ export const WorkflowEntryScreen = ({ entry }: IWorkflowEntryScreenProps) => (
       <XRayBlock id={XRAY_IDS.workflowEntry}>
         <section
           aria-labelledby='workflow-entry-title'
-          className='relative grid gap-8 py-12 pt-16 md:pt-24'
+          className='relative grid gap-8 pt-16 pb-12 md:pt-24'
         >
           <div className='grid gap-4'>
             <ButtonLink

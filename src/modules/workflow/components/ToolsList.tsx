@@ -13,8 +13,7 @@ interface IToolsListProps {
   usage: IUsageStats | null;
 }
 
-const LIST_CLASS =
-  'm-0 grid max-w-(--measure) list-none gap-4 p-0 marker:text-accent-text';
+const LIST_CLASS = 'm-0 grid max-w-(--measure) list-none gap-4 p-0';
 
 export const ToolsList = ({ stats, usage }: IToolsListProps) => (
   <div className='grid gap-8'>

@@ -12,12 +12,6 @@ interface IIntegrationsListProps {
   usage: IUsageStats | null;
 }
 
-const CALLS = {
-  context7: 'context7',
-  playwright: 'playwright',
-  webSearch: 'webSearch'
-} as const;
-
 export const IntegrationsList = ({ usage }: IIntegrationsListProps) => (
   <div className='grid gap-8'>
     <div className='grid gap-3'>
@@ -58,7 +52,7 @@ export const IntegrationsList = ({ usage }: IIntegrationsListProps) => (
               <Typography variant='caption'>
                 <IntlText
                   path='workflow.integrations.callsLine'
-                  values={{ calls: usage.toolCalls[CALLS[item.id]] }}
+                  values={{ calls: usage.toolCalls[item.id] }}
                 />
               </Typography>
             ) : null}

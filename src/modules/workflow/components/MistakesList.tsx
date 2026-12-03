@@ -32,7 +32,7 @@ export const MistakesList = ({ notes }: IMistakesListProps) => {
         <details
           key={stage.stage}
           data-notes-stage={stage.stage}
-          className='group rounded-sm border border-border bg-surface'
+          className='rounded-sm border border-border bg-surface'
         >
           <summary className='flex min-h-11 cursor-pointer items-center px-4 py-2'>
             <Typography
