@@ -2,6 +2,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
+import react from 'eslint-plugin-react';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 
 const eslintConfig = defineConfig([
@@ -9,10 +10,15 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     plugins: {
+      react,
       'simple-import-sort': simpleImportSort
     },
     rules: {
       ...jsxA11y.flatConfigs.recommended.rules,
+      'react/jsx-newline': [
+        'error',
+        { prevent: false, allowMultilines: false }
+      ],
       'no-console': ['error', { allow: ['warn', 'error'] }],
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/consistent-type-imports': [
