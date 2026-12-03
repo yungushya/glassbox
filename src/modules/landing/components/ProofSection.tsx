@@ -12,6 +12,13 @@ import {
 import { Section } from '@/components/layout';
 import { ButtonLink, Typography } from '@/components/ui';
 
+const PROOF_NOTES = [
+  'landing.proof.notes.mistakes',
+  'landing.proof.notes.owner',
+  'landing.proof.notes.time',
+  'landing.proof.notes.build'
+] as const;
+
 interface IProofSectionProps {
   id: string;
   isActive: boolean;
@@ -30,10 +37,25 @@ export const ProofSection = ({ id, isActive, stats }: IProofSectionProps) => (
         <IntlText path='landing.proof.lead' />
       </Typography>
 
-      <StatList
-        stats={stats}
-        keys={PROOF_STAT_KEYS}
-      />
+      <div className='max-w-(--measure)'>
+        <StatList
+          stats={stats}
+          keys={PROOF_STAT_KEYS}
+        />
+      </div>
+
+      <ul className='m-0 grid max-w-(--measure) list-disc gap-2 pl-6 marker:text-accent-text'>
+        {PROOF_NOTES.map((note) => (
+          <li key={note}>
+            <Typography
+              as='span'
+              variant='body'
+            >
+              <IntlText path={note} />
+            </Typography>
+          </li>
+        ))}
+      </ul>
 
       <div className='flex flex-wrap gap-3'>
         <ButtonLink href={ROUTES.workflow}>
