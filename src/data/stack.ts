@@ -1,4 +1,4 @@
-import type { IStackItem } from '@/modules/stack/types/stack.types';
+import type { IStackItem } from '@/types/stack.types';
 
 export const STACK_GROUPS = [
   'framework',

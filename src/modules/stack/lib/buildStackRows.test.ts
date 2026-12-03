@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { IStackItem } from '@/types/stack.types';
+
 import {
   STACK_GROUPS,
   STACK_IGNORED_PACKAGES,
@@ -7,7 +9,7 @@ import {
 } from '@/data/stack';
 
 import manifest from '../../../../package.json';
-import type { IPackageManifest, IStackItem } from '../types/stack.types';
+import type { IPackageManifest } from '../types/stack.types';
 import {
   buildStackRows,
   cleanVersion,
