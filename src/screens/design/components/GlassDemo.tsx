@@ -11,6 +11,7 @@ import { useScanSequence } from '@/hooks/useScanSequence';
 import { DURATION_MS } from '@/constants/motion';
 
 import {
+  BlockFrame,
   CodeBlock,
   Field,
   StatusBadge,
@@ -59,12 +60,10 @@ export const GlassDemo = () => {
           isGlass && 'bg-scrim'
         )}
       >
-        <div
+        <BlockFrame
           data-scan-block
-          className={cn(
-            'relative grid content-start gap-2 overflow-hidden rounded-md border-2 border-border bg-surface p-6',
-            isGlass && 'border-dashed border-fixed'
-          )}
+          status={isGlass ? 'fixed' : 'none'}
+          className='relative grid content-start gap-2 overflow-hidden rounded-md bg-surface p-6'
         >
           {isGlass && (
             <span
@@ -104,7 +103,7 @@ export const GlassDemo = () => {
             error={t('design.field.error')}
             type='email'
           />
-        </div>
+        </BlockFrame>
 
         {isGlass && (
           <aside className='grid content-start gap-3 rounded-md border-2 border-accent bg-raised p-6 shadow-annotation group-data-[scan=run]/stage:invisible group-data-[scan=run]/stage:animate-none group-data-[scan=wait]/stage:invisible group-data-[scan=wait]/stage:animate-none motion-safe:animate-enter md:motion-safe:animate-enter-x'>
