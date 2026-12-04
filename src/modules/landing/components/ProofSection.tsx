@@ -64,7 +64,7 @@ export const ProofSection = ({
         ))}
       </ul>
 
-      <div className='grid min-w-0 gap-4'>
+      <div className='grid max-w-(--measure) min-w-0 gap-4'>
         <Typography variant='body'>
           <IntlText path='timeline.compactLead' />
         </Typography>

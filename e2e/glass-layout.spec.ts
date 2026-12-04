@@ -139,9 +139,55 @@ for (const width of [1440, 1920]) {
           return hasBorder || hasBackground;
         };
 
+        interface IBox {
+          left: number;
+          top: number;
+          right: number;
+          bottom: number;
+          width: number;
+          height: number;
+        }
+
+        const clipToScrollers = (
+          start: Element | null,
+          rect: DOMRect,
+          root: Element
+        ): IBox | null => {
+          let { left, top, right, bottom } = rect;
+
+          for (
+            let node = start;
+            node && root.contains(node);
+            node = node.parentElement
+          ) {
+            const style = getComputedStyle(node);
+
+            if (style.overflowX === 'visible' && style.overflowY === 'visible')
+              continue;
+
+            const box = node.getBoundingClientRect();
+
+            left = Math.max(left, box.left);
+            top = Math.max(top, box.top);
+            right = Math.min(right, box.right);
+            bottom = Math.min(bottom, box.bottom);
+          }
+
+          if (right <= left || bottom <= top) return null;
+
+          return {
+            left,
+            top,
+            right,
+            bottom,
+            width: right - left,
+            height: bottom - top
+          };
+        };
+
         return [...document.querySelectorAll('[data-xray-id]')].map((root) => {
           const id = root.getAttribute('data-xray-id') ?? '';
-          const rects: DOMRect[] = [];
+          const rects: IBox[] = [];
           const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
 
           while (walker.nextNode()) {
@@ -159,14 +205,27 @@ for (const width of [1440, 1920]) {
             const range = document.createRange();
 
             range.selectNodeContents(node);
-            rects.push(range.getBoundingClientRect());
+
+            const clipped = clipToScrollers(
+              node.parentElement,
+              range.getBoundingClientRect(),
+              root
+            );
+
+            if (clipped) rects.push(clipped);
           }
 
           [root, ...root.querySelectorAll('*')].forEach((element) => {
             if (element.closest('[data-xray-ignore]')) return;
             if (!isVisibleBox(element)) return;
 
-            rects.push(element.getBoundingClientRect());
+            const clipped = clipToScrollers(
+              element === root ? null : element.parentElement,
+              element.getBoundingClientRect(),
+              root
+            );
+
+            if (clipped) rects.push(clipped);
           });
 
           const sized = rects.filter(
@@ -347,7 +406,33 @@ for (const width of [1100, 1280, 1440, 1600, 1920, 2560]) {
         const range = document.createRange();
 
         range.selectNodeContents(node);
-        frames.push(range.getBoundingClientRect());
+
+        const rect = range.getBoundingClientRect();
+        let isClipped = false;
+
+        for (
+          let parent = node.parentElement;
+          parent && parent.tagName !== 'MAIN';
+          parent = parent.parentElement
+        ) {
+          const style = getComputedStyle(parent);
+
+          if (style.overflowX === 'visible' && style.overflowY === 'visible')
+            continue;
+
+          const box = parent.getBoundingClientRect();
+
+          if (
+            rect.right <= box.left ||
+            rect.left >= box.right ||
+            rect.bottom <= box.top ||
+            rect.top >= box.bottom
+          ) {
+            isClipped = true;
+          }
+        }
+
+        if (!isClipped) frames.push(rect);
       }
 
       return {
