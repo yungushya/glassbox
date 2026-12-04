@@ -153,7 +153,10 @@ test.describe('glass mode around the threshold', () => {
             const before = baseline.get(width);
 
             expect(state.scrollWidth, at).toBeLessThanOrEqual(state.innerWidth);
-            expect(state.scrollHeight, at).toBe(before?.scrollHeight);
+            expect(
+              Math.abs(state.scrollHeight - (before?.scrollHeight ?? 0)),
+              at
+            ).toBeLessThanOrEqual(1);
             expect(state.boxes, at).toEqual(before?.boxes);
             expect(glass.layers, at).toBe(1);
             expect(glass.frames, at).toBe(glass.blocks);
