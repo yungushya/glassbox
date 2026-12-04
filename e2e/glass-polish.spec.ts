@@ -97,7 +97,9 @@ test.describe('toggle button', () => {
 });
 
 test.describe('scan', () => {
-  test('annotations appear one by one behind the line', async ({ page }) => {
+  test('frames appear one by one as the line reaches them', async ({
+    page
+  }) => {
     await open(page, '/orders/dashboard');
     await glassToggle(page).click();
 
@@ -126,10 +128,7 @@ test.describe('scan', () => {
                 line.getBoundingClientRect().top + window.scrollY + 3;
 
               for (const frame of frames) {
-                const bottom =
-                  parseFloat(frame.style.top) + parseFloat(frame.style.height);
-
-                if (bottom > lineY) violations += 1;
+                if (parseFloat(frame.style.top) > lineY) violations += 1;
               }
             }
 

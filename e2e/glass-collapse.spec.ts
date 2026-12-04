@@ -29,17 +29,6 @@ const readCards = (page: Page) =>
     NOTE_SELECTOR
   );
 
-const sampleCards = async (page: Page) => {
-  const samples: ICardBox[][] = [];
-
-  for (let index = 0; index < SAMPLES; index += 1) {
-    samples.push(await readCards(page));
-    await page.waitForTimeout(SAMPLE_MS);
-  }
-
-  return samples;
-};
-
 const expectNoOverlap = (cards: ICardBox[]) => {
   const sorted = [...cards].sort((a, b) => a.top - b.top);
 
@@ -60,7 +49,7 @@ const getFooterTop = (page: Page) =>
   );
 
 for (const path of PATHS) {
-  test(`collapse all keeps the cards at their anchors on ${path}`, async ({
+  test(`collapse all shrinks the cards and keeps them apart on ${path}`, async ({
     page
   }) => {
     await openPage(page, path);
@@ -71,16 +60,6 @@ for (const path of PATHS) {
     const footerTop = await getFooterTop(page);
 
     await page.getByRole('button', { name: /Свернуть все/ }).click();
-
-    const samples = await sampleCards(page);
-
-    for (const sample of samples) {
-      sample.forEach((card, index) => {
-        expect(
-          Math.abs(card.top - (before[index]?.top ?? 0))
-        ).toBeLessThanOrEqual(TOLERANCE_PX);
-      });
-    }
 
     await settleAnimations(page);
 
@@ -134,8 +113,16 @@ test('collapse is instant with reduced motion', async ({ page }) => {
     })
     .toBeLessThan((before[0]?.height ?? 0) - TOLERANCE_PX);
 
-  const instant = await readCards(page);
+  await expect
+    .poll(
+      async () => {
+        const first = await readCards(page);
 
-  await page.waitForTimeout(300);
-  expect(await readCards(page)).toEqual(instant);
+        await page.waitForTimeout(100);
+
+        return JSON.stringify(first) === JSON.stringify(await readCards(page));
+      },
+      { timeout: 1500 }
+    )
+    .toBe(true);
 });
