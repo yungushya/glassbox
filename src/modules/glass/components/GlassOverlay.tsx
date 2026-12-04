@@ -30,7 +30,8 @@ export const GlassOverlay = ({
     blocks,
     groups,
     placements,
-    scannedIds,
+    reachedIds,
+    passedIds,
     isDesktop,
     isScanning,
     areNotesVisible,
@@ -38,7 +39,8 @@ export const GlassOverlay = ({
     onCardHeight
   } = useGlassOverlay(annotations, isLeaving);
   const { t } = useIntl();
-  const scannedBlocks = blocks.filter((block) => scannedIds.includes(block.id));
+  const reachedBlocks = blocks.filter((block) => reachedIds.includes(block.id));
+  const passedBlocks = blocks.filter((block) => passedIds.includes(block.id));
 
   return (
     <aside
@@ -53,7 +55,7 @@ export const GlassOverlay = ({
     >
       {measure && (
         <GlassDim
-          rects={scannedBlocks.map((block) => block.rect)}
+          rects={reachedBlocks.map((block) => block.rect)}
           inset={frameInset}
           width={measure.width}
           height={measure.height}
@@ -63,7 +65,7 @@ export const GlassOverlay = ({
       {isScanning && <GlassScanLine lineRef={lineRef} />}
 
       {areNotesVisible &&
-        scannedBlocks.map((block) => (
+        reachedBlocks.map((block) => (
           <GlassFrame
             key={block.id}
             block={block}
@@ -73,7 +75,7 @@ export const GlassOverlay = ({
       {areNotesVisible && isDesktop && measure && (
         <GlassLeaders
           groups={groups}
-          scannedIds={scannedIds}
+          passedIds={passedIds}
           placements={placements}
           cardLeft={cardLeft}
           height={measure.height}
@@ -88,14 +90,14 @@ export const GlassOverlay = ({
             group={group}
             top={placements[group.id]?.top ?? group.topBlock.rect.top}
             maxHeight={cardMaxHeight}
-            isVisible={scannedIds.includes(group.topBlock.id)}
+            isVisible={passedIds.includes(group.topBlock.id)}
             onHeight={onCardHeight}
           />
         ))}
 
       {areNotesVisible &&
         !isDesktop &&
-        scannedBlocks.map((block) => (
+        passedBlocks.map((block) => (
           <GlassDot
             key={block.id}
             block={block}

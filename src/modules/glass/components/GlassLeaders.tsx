@@ -9,7 +9,7 @@ import type { IOverlayGroup } from '../types/group.types';
 
 interface IGlassLeadersProps {
   groups: IOverlayGroup[];
-  scannedIds: string[];
+  passedIds: string[];
   placements: Record<string, ILayoutResult>;
   cardLeft: number;
   height: number;
@@ -17,7 +17,7 @@ interface IGlassLeadersProps {
 
 export const GlassLeaders = ({
   groups,
-  scannedIds,
+  passedIds,
   placements,
   cardLeft,
   height
@@ -36,7 +36,7 @@ export const GlassLeaders = ({
       return (
         <g key={group.id}>
           {group.blocks
-            .filter((block) => scannedIds.includes(block.id))
+            .filter((block) => passedIds.includes(block.id))
             .map((block) => {
               const path = getLeaderPath({
                 rect: block.rect,

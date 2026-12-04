@@ -1,14 +1,18 @@
-import { renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { IBlockRect } from '../types/glass.types';
 
 const gsapLoaded = vi.hoisted(() => vi.fn());
+const ticker = vi.hoisted(() => ({
+  add: vi.fn(),
+  remove: vi.fn()
+}));
 
 vi.mock('gsap', () => {
   gsapLoaded();
 
-  return { gsap: { to: vi.fn() } };
+  return { gsap: { ticker } };
 });
 
 import { useGlassStore } from '../store/glassStore';
@@ -45,7 +49,8 @@ describe('useGlassScan', () => {
     );
 
     expect(useGlassStore.getState().phase).toBe('ready');
-    expect(result.current).toEqual(['a', 'b']);
+    expect(result.current.reachedIds).toEqual(['a', 'b']);
+    expect(result.current.passedIds).toEqual(['a', 'b']);
     expect(gsapLoaded).not.toHaveBeenCalled();
   });
 
@@ -64,5 +69,40 @@ describe('useGlassScan', () => {
     renderHook(() => useGlassScan(null, { current: null }, false));
 
     expect(useGlassStore.getState().phase).toBe('scanning');
+  });
+
+  it('shows nothing at the start and reveals frames before annotations', async () => {
+    mockReducedMotion(false);
+    ticker.add.mockClear();
+
+    const { result } = renderHook(() =>
+      useGlassScan(RECTS, { current: null }, false)
+    );
+
+    expect(result.current.reachedIds).toEqual([]);
+    expect(result.current.passedIds).toEqual([]);
+
+    await waitFor(() => expect(ticker.add).toHaveBeenCalled());
+
+    const tick = ticker.add.mock.calls[0]?.[0] as (
+      time: number,
+      delta: number
+    ) => void;
+
+    act(() => tick(0, 50));
+    expect(result.current.reachedIds).toEqual(['a']);
+    expect(result.current.passedIds).toEqual([]);
+
+    act(() => tick(0, 50));
+    expect(result.current.reachedIds).toEqual(['a']);
+    expect(result.current.passedIds).toEqual(['a']);
+
+    act(() => tick(0, 70));
+    expect(result.current.reachedIds).toEqual(['a', 'b']);
+    expect(result.current.passedIds).toEqual(['a']);
+
+    act(() => tick(0, 500));
+    expect(result.current.passedIds).toEqual(['a', 'b']);
+    expect(useGlassStore.getState().phase).toBe('ready');
   });
 });

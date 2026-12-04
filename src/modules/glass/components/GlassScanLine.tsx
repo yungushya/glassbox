@@ -19,10 +19,11 @@ export const GlassScanLine = ({ lineRef }: IGlassScanLineProps) => (
 
     <Typography
       as='span'
+      data-glass-scan-label=''
       variant='caption'
       tone='onAccentFill'
       weight='bold'
-      className='absolute top-2 right-4 rounded-pill bg-accent-fill px-3 leading-relaxed text-on-accent-fill'
+      className='absolute top-2 left-(--gutter) rounded-pill bg-accent-fill px-3 leading-relaxed text-on-accent-fill'
     >
       <IntlText path='glass.scan' />
     </Typography>

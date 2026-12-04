@@ -4,20 +4,38 @@ import type { RefObject } from 'react';
 
 import { REDUCED_MOTION_QUERY } from '@/constants/motion-queries';
 
-import { getScanDuration, getScannedIds } from '../lib/scanTiming';
+import { syncScanLabel } from '../lib/scanLabel';
+import { getPassedIds, getReachedIds, getScanStep } from '../lib/scanTiming';
 import { useGlassStore } from '../store/glassStore';
 import type { IBlockRect } from '../types/glass.types';
+
+interface IScanProgress {
+  reachedIds: string[];
+  passedIds: string[];
+}
+
+const EMPTY_PROGRESS: IScanProgress = { reachedIds: [], passedIds: [] };
+
+const isSameIds = (a: string[], b: string[]) =>
+  a.length === b.length && a.every((id, index) => id === b[index]);
 
 export const useGlassScan = (
   items: IBlockRect[] | null,
   lineRef: RefObject<HTMLElement | null>,
   isLeaving: boolean
-): string[] => {
+): IScanProgress => {
   const phase = useGlassStore((state) => state.phase);
   const finishScan = useGlassStore((state) => state.finishScan);
-  const [scannedIds, setScannedIds] = useState<string[]>([]);
+  const [progress, setProgress] = useState<IScanProgress>(EMPTY_PROGRESS);
   const itemsRef = useRef(items);
   const isMeasured = items !== null;
+  const runKey = `${phase}:${isLeaving}`;
+  const [prevRunKey, setPrevRunKey] = useState(runKey);
+
+  if (prevRunKey !== runKey) {
+    setPrevRunKey(runKey);
+    setProgress(EMPTY_PROGRESS);
+  }
 
   useEffect(() => {
     itemsRef.current = items;
@@ -26,10 +44,10 @@ export const useGlassScan = (
   useEffect(() => {
     if (phase !== 'scanning' || !isMeasured || isLeaving) return;
 
-    const blocks = itemsRef.current ?? [];
+    const initial = itemsRef.current ?? [];
 
     if (
-      blocks.length === 0 ||
+      initial.length === 0 ||
       window.matchMedia(REDUCED_MOTION_QUERY).matches
     ) {
       finishScan();
@@ -39,45 +57,60 @@ export const useGlassScan = (
     let isDisposed = false;
     let stop: VoidFunction | null = null;
 
-    const start = Math.min(...blocks.map((block) => block.top));
-    const end = Math.max(...blocks.map((block) => block.top + block.height));
-
-    const place = (y: number) => {
-      const line = lineRef.current;
-
-      if (line) line.style.transform = `translateY(${y}px)`;
-    };
-
     const run = async () => {
       const { gsap } = await import('gsap');
 
       if (isDisposed) return;
 
-      const proxy = { y: start };
+      let y = Math.min(...initial.map((block) => block.top));
 
-      place(start);
-      setScannedIds([]);
+      const place = () => {
+        const line = lineRef.current;
 
-      const tween = gsap.to(proxy, {
-        y: end,
-        ease: 'none',
-        duration: getScanDuration(end - start),
-        onUpdate: () => {
-          place(proxy.y);
+        if (!line) return;
 
-          const next = getScannedIds(blocks, proxy.y);
+        line.style.transform = `translateY(${y}px)`;
+        syncScanLabel(line);
+      };
 
-          setScannedIds((prev) => (prev.length === next.length ? prev : next));
-        },
-        onComplete: () => {
-          if (isDisposed) return;
+      const tick = (_time: number, deltaMs: number) => {
+        const blocks = itemsRef.current ?? [];
+        const end = Math.max(
+          ...blocks.map((block) => block.top + block.height)
+        );
 
+        y += getScanStep(deltaMs);
+
+        if (blocks.length === 0 || y >= end) {
+          y = Math.max(y, end);
+          place();
+          setProgress({
+            reachedIds: getReachedIds(blocks, y),
+            passedIds: getPassedIds(blocks, y)
+          });
           finishScan();
+          return;
         }
-      });
+
+        place();
+
+        const reachedIds = getReachedIds(blocks, y);
+        const passedIds = getPassedIds(blocks, y);
+
+        setProgress((prev) =>
+          isSameIds(prev.reachedIds, reachedIds) &&
+          isSameIds(prev.passedIds, passedIds)
+            ? prev
+            : { reachedIds, passedIds }
+        );
+      };
+
+      place();
+      setProgress(EMPTY_PROGRESS);
+      gsap.ticker.add(tick);
 
       stop = () => {
-        tween.kill();
+        gsap.ticker.remove(tick);
       };
     };
 
@@ -89,7 +122,13 @@ export const useGlassScan = (
     };
   }, [phase, isMeasured, isLeaving, finishScan, lineRef]);
 
-  if (phase === 'ready') return (items ?? []).map((item) => item.id);
+  if (phase === 'ready') {
+    const ids = (items ?? []).map((item) => item.id);
 
-  return scannedIds;
+    return { reachedIds: ids, passedIds: ids };
+  }
+
+  if (phase !== 'scanning') return EMPTY_PROGRESS;
+
+  return progress;
 };
