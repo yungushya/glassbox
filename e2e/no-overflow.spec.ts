@@ -14,7 +14,7 @@ const PATHS = [
   '/stack',
   '/design'
 ];
-const WIDTHS = [375, 480, 540, 768, 1100, 1440];
+const WIDTHS = [375, 480, 540, 768, 1100, 1440, 1920];
 
 const enableGlass = async (page: Page) => {
   await page.getByRole('switch', { name: 'Glass mode' }).first().click();
