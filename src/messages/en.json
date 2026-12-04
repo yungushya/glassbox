@@ -859,7 +859,7 @@
       "title": "Context and task setting",
       "lead": "How the AI gets context and how tasks are phrased.",
       "items": {
-        "rules": "Rule files in the project root: CLAUDE.md (read at the start of every session), CODE_STYLE.md, PLAN.md with the stages, PRODUCT.md, DESIGN.md, WORKLOG.md with the journal protocol and REVIEW.md. Most files are read on demand to save the usage limit.",
+        "rules": "Rule files: CLAUDE.md in the project root (read at the start of every session) and documents in the docs/ folder: CODE_STYLE.md, PLAN.md with the stages, PRODUCT.md, DESIGN.md, WORKLOG.md with the journal protocol and REVIEW.md. Most files are read on demand to save the usage limit.",
         "stages": "Work goes by the stages in PLAN.md. After each stage there is a stop, an owner check and only then the next stage.",
         "prompt": "Context is reset with the /clear command, and a new session starts by reading the rule files. According to local Claude Code logs the command was run {count} times, and the journal did not record the moment of the reset."
       },

@@ -6,9 +6,9 @@ test-results
 next-env.d.ts
 .claude
 CLAUDE.md
-CODE_STYLE.md
-DESIGN.md
-PLAN.md
-PRODUCT.md
-REVIEW.md
+docs/CODE_STYLE.md
+docs/DESIGN.md
+docs/PLAN.md
+docs/PRODUCT.md
+docs/REVIEW.md
 commitlint.config.mjs
