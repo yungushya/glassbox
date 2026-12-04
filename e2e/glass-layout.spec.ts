@@ -324,6 +324,8 @@ test('long fields can be expanded and cards stay apart', async ({ page }) => {
 
   expect(await readContent()).toBeGreaterThan(before);
 
+  await settleAnimations(page);
+
   const boxes = await page.locator(NOTE_SELECTOR).evaluateAll((cards) =>
     cards
       .map((card) => card.getBoundingClientRect())
