@@ -1,12 +1,12 @@
 import { expect, type Page, test } from '@playwright/test';
 
+import { CARDS_PX, DESKTOP_MIN_PX, waitScanDone } from './helpers/glassPolish';
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
 
 const SCAN_TIMEOUT_MS = 15_000;
 const NOTE_SELECTOR = 'article[id^="glass-note-"]';
 const TOLERANCE_PX = 1;
-const TEXT_CLEAR_MIN_WIDTH = 1600;
 const LAYOUT_SELECTORS = [
   '[data-site-header]',
   'main',
@@ -19,9 +19,7 @@ const enableGlass = async (page: Page) => {
     .getByRole('button', { name: 'Glass mode', exact: true })
     .first()
     .click();
-  await expect(page.locator(NOTE_SELECTOR).first()).toBeVisible({
-    timeout: SCAN_TIMEOUT_MS
-  });
+  await waitScanDone(page);
   await settleAnimations(page);
 };
 
@@ -58,7 +56,7 @@ for (const path of [
   '/stack'
 ]) {
   test(`glass mode does not shift the layout on ${path}`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.setViewportSize({ width: CARDS_PX, height: 900 });
     await page.goto(path);
     await revealAll(page);
 
@@ -86,7 +84,7 @@ for (const path of [
   });
 }
 
-for (const width of [1440, 1920]) {
+for (const width of [DESKTOP_MIN_PX, 2560]) {
   for (const path of [
     '/',
     '/design',
@@ -279,7 +277,7 @@ for (const width of [1440, 1920]) {
 test('collapsed cards have no inner scroll when they fit the page', async ({
   page
 }) => {
-  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.setViewportSize({ width: CARDS_PX, height: 1080 });
   await page.goto('/');
   await enableGlass(page);
 
@@ -301,7 +299,7 @@ test('collapsed cards have no inner scroll when they fit the page', async ({
 });
 
 test('long fields can be expanded and cards stay apart', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: CARDS_PX, height: 900 });
   await page.goto('/');
   await enableGlass(page);
 
@@ -341,7 +339,7 @@ test('long fields can be expanded and cards stay apart', async ({ page }) => {
 test('one journal record gives one card with a matching block count', async ({
   page
 }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: CARDS_PX, height: 900 });
   await page.goto('/');
   await enableGlass(page);
 
@@ -364,7 +362,7 @@ test('one journal record gives one card with a matching block count', async ({
 });
 
 test('adjacent steps of one record are a single block', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: CARDS_PX, height: 900 });
   await page.goto('/');
   await enableGlass(page);
 
@@ -375,7 +373,7 @@ test('adjacent steps of one record are a single block', async ({ page }) => {
   );
 });
 
-for (const width of [1100, 1280, 1440, 1600, 1920, 2560]) {
+for (const width of [DESKTOP_MIN_PX, CARDS_PX, 2560]) {
   test(`cards keep the page layout and stay clear of content at ${width}px`, async ({
     page
   }) => {
@@ -459,9 +457,9 @@ for (const width of [1100, 1280, 1440, 1600, 1920, 2560]) {
       };
     }, NOTE_SELECTOR);
 
-    if (width >= TEXT_CLEAR_MIN_WIDTH) expect(result.overlaps).toEqual([]);
+    expect(result.overlaps).toEqual([]);
 
-    const expected = Math.min(560, Math.max(340, 340 + (width - 1100) * 0.244));
+    const expected = Math.min(560, Math.max(340, (width - 1440) / 2 - 48 - 24));
 
     for (const cardWidth of result.widths) {
       expect(Math.abs(cardWidth - expected)).toBeLessThanOrEqual(2);
@@ -474,7 +472,7 @@ test('cards are wider on large screens than near the desktop threshold', async (
 }) => {
   const widths: number[] = [];
 
-  for (const width of [1100, 1920]) {
+  for (const width of [DESKTOP_MIN_PX, 2560]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await enableGlass(page);
@@ -485,14 +483,14 @@ test('cards are wider on large screens than near the desktop threshold', async (
   }
 
   expect(widths[0]).toBeLessThanOrEqual(345);
-  expect(widths[1]).toBeGreaterThanOrEqual(520);
-  expect(widths[1]).toBeLessThanOrEqual(565);
+  expect(widths[1]).toBeGreaterThanOrEqual(470);
+  expect(widths[1]).toBeLessThanOrEqual(500);
 });
 
 for (const [width, height] of [
-  [1100, 700],
-  [1440, 900],
-  [1920, 1080]
+  [DESKTOP_MIN_PX, 900],
+  [CARDS_PX, 1000],
+  [2560, 1080]
 ] as const) {
   test(`expanding every field never grows the document or enters the footer at ${width}px`, async ({
     page
@@ -554,7 +552,7 @@ for (const [width, height] of [
 test('an expanded card scrolls inside itself and stays within the page', async ({
   page
 }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: CARDS_PX, height: 900 });
   await page.goto('/');
   await enableGlass(page);
 
@@ -584,7 +582,7 @@ test('an expanded card scrolls inside itself and stays within the page', async (
 });
 
 test('cards, frames and the sheet use the radius token', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: CARDS_PX, height: 900 });
   await page.goto('/');
   await enableGlass(page);
 
@@ -614,7 +612,7 @@ test('cards, frames and the sheet use the radius token', async ({ page }) => {
 test('the dim layer covers text outside blocks and leaves blocks open', async ({
   page
 }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: CARDS_PX, height: 900 });
   await page.goto('/');
   await revealAll(page);
   await enableGlass(page);
@@ -665,8 +663,10 @@ test('the dim layer covers text outside blocks and leaves blocks open', async ({
   expect(result?.pointerEvents).toBe('none');
 });
 
-test('below 1100px cards are replaced by dots', async ({ page }) => {
-  await page.setViewportSize({ width: 1099, height: 900 });
+test('below the desktop threshold cards are replaced by dots', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: DESKTOP_MIN_PX - 1, height: 900 });
   await page.goto('/');
   await page
     .getByRole('button', { name: 'Glass mode', exact: true })
@@ -681,10 +681,10 @@ test('below 1100px cards are replaced by dots', async ({ page }) => {
   await expect(page.locator(NOTE_SELECTOR)).toHaveCount(0);
 });
 
-test('below 1100px the note button is a labelled 44px target', async ({
+test('below the desktop threshold the note button is a labelled 44px target', async ({
   page
 }) => {
-  await page.setViewportSize({ width: 1099, height: 900 });
+  await page.setViewportSize({ width: DESKTOP_MIN_PX - 1, height: 900 });
   await page.goto('/');
   await page
     .getByRole('button', { name: 'Glass mode', exact: true })

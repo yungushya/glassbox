@@ -6,6 +6,7 @@ import {
   openPage,
   WORKFLOW_PATH
 } from './helpers/glass';
+import { CARDS_PX } from './helpers/glassPolish';
 import { settleAnimations } from './helpers/settleAnimations';
 
 const TOLERANCE_PX = 1;
@@ -19,7 +20,7 @@ const STATIC_PATHS = [
   WORKFLOW_PATH,
   '/stack'
 ] as const;
-const WIDTHS = [768, 1440] as const;
+const WIDTHS = [768, CARDS_PX] as const;
 
 const expectFramesInsideMain = async (page: Page) => {
   const overflow = await page.evaluate((tolerance) => {

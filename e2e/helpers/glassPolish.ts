@@ -4,6 +4,8 @@ import { DESKTOP_QUERY } from '../../src/constants/glass';
 
 export const DESKTOP_MIN_PX = Number(/\d+/.exec(DESKTOP_QUERY)?.[0]);
 
+export const CARDS_PX = DESKTOP_MIN_PX + 160;
+
 export const glassToggle = (page: Page) =>
   page
     .locator('[data-site-header]')

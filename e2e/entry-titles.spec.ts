@@ -6,9 +6,10 @@ import { ROUTES } from '../src/constants/routes';
 import { replaceIsoDates } from '../src/lib/formatDateTime';
 import { MAX_TITLE_LENGTH } from '../src/modules/glass/constants/title';
 import { enableGlass, openPage } from './helpers/glass';
+import { CARDS_PX } from './helpers/glassPolish';
 
 const ENTRY_WIDTHS = [320, 375, 1440, 2560] as const;
-const CARD_WIDTHS = [1440, 1920] as const;
+const CARD_WIDTHS = [CARDS_PX, 2560] as const;
 const MAX_LINES = 2;
 const NOTE_WAIT_MS = 5000;
 const OVERHANG_RATIO = 0.25;

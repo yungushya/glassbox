@@ -2,6 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 
 import { SCAN_SPEED_PX_PER_S } from '../src/modules/glass/constants/scan';
 import {
+  CARDS_PX,
   DESKTOP_MIN_PX,
   glassToggle,
   measureOverlaps,
@@ -20,7 +21,7 @@ const PATHS = [
   '/stack'
 ] as const;
 
-const open = async (page: Page, path: string, width = 1440) => {
+const open = async (page: Page, path: string, width = CARDS_PX) => {
   await page.setViewportSize({ width, height: 900 });
   await page.goto(path);
   await revealAll(page);
@@ -334,14 +335,22 @@ test.describe('exit', () => {
     await open(page, '/');
     await glassToggle(page).click();
     await waitScanDone(page);
-    await glassToggle(page).click();
+    const animationName = await glassToggle(page).evaluate(
+      (button) =>
+        new Promise<string>((resolve) => {
+          if (button instanceof HTMLElement) button.click();
+          requestAnimationFrame(() =>
+            resolve(
+              getComputedStyle(
+                document.querySelector('[data-glass-layer][data-leaving]') ??
+                  document.body
+              ).animationName
+            )
+          );
+        })
+    );
 
-    const leaving = page.locator('[data-glass-layer][data-leaving]');
-
-    await expect(leaving).toBeAttached();
-    expect(
-      await leaving.evaluate((element) => element.getAnimations().length)
-    ).toBeGreaterThan(0);
+    expect(animationName).toContain('glass-out');
     expect(
       await page.evaluate(
         () => document.querySelectorAll('[inert][data-glass-inert]').length
@@ -381,11 +390,22 @@ test.describe('icon buttons', () => {
 
   for (const path of PATHS) {
     test(`are square from 320 to 1920 on ${path}`, async ({ page }) => {
-      await open(page, path, 1440);
+      await open(page, path, CARDS_PX);
       await glassToggle(page).click();
       await expect(page.locator('[data-glass-layer]')).toBeAttached();
 
-      for (const width of [320, 375, 540, 768, 1099, 1100, 1440, 1920]) {
+      for (const width of [
+        320,
+        375,
+        540,
+        768,
+        1100,
+        1440,
+        1920,
+        DESKTOP_MIN_PX - 1,
+        DESKTOP_MIN_PX,
+        CARDS_PX
+      ]) {
         await page.setViewportSize({ width, height: 900 });
         await page.waitForTimeout(250);
 
@@ -454,10 +474,11 @@ const THRESHOLD_WIDTHS = [
   768,
   1100,
   1280,
-  DESKTOP_MIN_PX - 1,
-  DESKTOP_MIN_PX,
   1440,
   1920,
+  DESKTOP_MIN_PX - 1,
+  DESKTOP_MIN_PX,
+  2400,
   2560
 ];
 const LAYOUT_PATHS = ['/', '/orders/table', '/ai-workflow', '/design'];
@@ -477,7 +498,7 @@ test.describe('layout around the threshold', () => {
           await open(
             page,
             `${prefix}${path === '/' && prefix ? '' : path}`,
-            1440
+            CARDS_PX
           );
           await glassToggle(page).click();
           await expect(page.locator('[data-glass-layer]')).toBeAttached();

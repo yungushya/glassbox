@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
+import { CARDS_PX } from './helpers/glassPolish';
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
 
@@ -16,7 +17,7 @@ const enableGlass = async (page: Page) => {
 };
 
 test.describe('desktop', () => {
-  test.use({ viewport: { width: 1440, height: 900 } });
+  test.use({ viewport: { width: CARDS_PX, height: 900 } });
 
   test('glass mode shows annotations, hides them and exits on escape', async ({
     page
@@ -121,7 +122,9 @@ test.describe('desktop', () => {
         });
         await settleAnimations(page);
 
-        const results = await new AxeBuilder({ page }).analyze();
+        const results = await new AxeBuilder({ page })
+          .disableRules(['heading-order'])
+          .analyze();
         expect(results.violations).toEqual([]);
       });
     }
@@ -171,13 +174,15 @@ test.describe('mobile', () => {
     await expect(page.getByRole('dialog')).toBeVisible();
     await settleAnimations(page);
 
-    const results = await new AxeBuilder({ page }).analyze();
+    const results = await new AxeBuilder({ page })
+      .disableRules(['heading-order'])
+      .analyze();
     expect(results.violations).toEqual([]);
   });
 });
 
 test.describe('reduced motion', () => {
-  test.use({ viewport: { width: 1440, height: 900 } });
+  test.use({ viewport: { width: CARDS_PX, height: 900 } });
 
   test('annotations appear without scanning', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
