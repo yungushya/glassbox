@@ -1,4 +1,4 @@
-import type { ICommit, ITimelineSummary } from '../types/timeline.types';
+import type { ICommit, ICommitSummary } from '../types/workflow.types';
 import { dayKeyToMs, MOSCOW_MS_IN_DAY, moscowDayKey } from './moscowDay';
 
 const byTime = (a: ICommit, b: ICommit) =>
@@ -11,7 +11,7 @@ export const sortCommits = (commits: readonly ICommit[]): ICommit[] =>
 
 export const summarizeCommits = (
   commits: readonly ICommit[]
-): ITimelineSummary => {
+): ICommitSummary => {
   const sorted = sortCommits(commits);
   const first = sorted[0];
   const last = sorted[sorted.length - 1];

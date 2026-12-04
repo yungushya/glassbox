@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { toCommits } from './toCommits';
 
 describe('toCommits', () => {
-  it('keeps valid records and drops unknown fields', () => {
+  it('keeps hash and time and drops other fields', () => {
     expect(
       toCommits([
         {
@@ -14,20 +14,11 @@ describe('toCommits', () => {
           author: 'nobody'
         }
       ])
-    ).toEqual([
-      {
-        hash: 'abcdef0',
-        time: '2026-12-01T10:00:00+03:00',
-        type: 'fix',
-        scope: 'x'
-      }
-    ]);
+    ).toEqual([{ hash: 'abcdef0', time: '2026-12-01T10:00:00+03:00' }]);
   });
 
   it('skips broken records and non-arrays', () => {
     expect(toCommits({})).toEqual([]);
-    expect(
-      toCommits([null, { hash: 1 }, { hash: 'a', time: 'b', type: 'wip' }])
-    ).toEqual([]);
+    expect(toCommits([null, { hash: 1 }, { hash: 'a' }])).toEqual([]);
   });
 });

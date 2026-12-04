@@ -2,18 +2,16 @@ import { IntlText } from '@/contexts/intl';
 
 import { formatMoscowDateTime } from '@/lib/formatDateTime';
 
-import type { ITimelineSummary } from '@/modules/timeline';
-
 import { Typography } from '@/components/ui';
 
 import type { TStatKey } from '../constants/workflow';
 import { useStatList } from '../hooks/useStatList';
-import type { IWorkflowStats } from '../types/workflow.types';
+import type { ICommitSummary, IWorkflowStats } from '../types/workflow.types';
 
 interface IStatListProps {
   stats: IWorkflowStats;
   keys: readonly TStatKey[];
-  period?: ITimelineSummary;
+  period?: ICommitSummary;
 }
 
 export const StatList = ({ stats, keys, period }: IStatListProps) => {
@@ -50,7 +48,7 @@ export const StatList = ({ stats, keys, period }: IStatListProps) => {
               data-stat-period
             >
               <IntlText
-                path='timeline.period.range'
+                path='workflow.stats.period.range'
                 values={{
                   from: formatMoscowDateTime(period.firstTime ?? '') ?? '',
                   to: formatMoscowDateTime(period.lastTime ?? '') ?? ''
@@ -60,7 +58,7 @@ export const StatList = ({ stats, keys, period }: IStatListProps) => {
               <br />
 
               <IntlText
-                path='timeline.period.days'
+                path='workflow.stats.period.days'
                 values={{ count: period.activeDays }}
               />
             </Typography>

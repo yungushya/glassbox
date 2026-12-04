@@ -15,4 +15,6 @@ export * from './constants/workflow';
 export * from './lib/computeWorkflowStats';
 export * from './lib/groupNotesByStage';
 export * from './lib/selectKeyPrompts';
+export * from './lib/summarizeCommits';
+export * from './lib/toCommits';
 export * from './types/workflow.types';

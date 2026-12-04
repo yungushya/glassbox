@@ -1,4 +1,4 @@
-import { type ICommit, toCommits } from '@/modules/timeline';
+import { type ICommit, toCommits } from '@/modules/workflow';
 
 import raw from './commits.json';
 

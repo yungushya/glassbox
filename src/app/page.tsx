@@ -9,8 +9,6 @@ import { DEFAULT_LOCALE } from '@/constants/intl';
 import { ROUTES } from '@/constants/routes';
 import { SITE_NAME } from '@/constants/site';
 
-import { COMMITS } from '@/data/commits';
-
 import { readAllWorklogEntries } from '@/modules/glass/lib/readWorklog';
 import { computeWorkflowStats } from '@/modules/workflow/lib/computeWorkflowStats';
 
@@ -39,10 +37,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <HomeScreen
-        stats={stats}
-        commits={COMMITS}
-      />
+      <HomeScreen stats={stats} />
     </>
   );
 }

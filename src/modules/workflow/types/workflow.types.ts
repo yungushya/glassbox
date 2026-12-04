@@ -62,3 +62,16 @@ export interface IWorkflowData {
   keyPrompts: IKeyPrompt[];
   notes: IStageNotes[];
 }
+
+export interface ICommit {
+  hash: string;
+  time: string;
+}
+
+export interface ICommitSummary {
+  total: number;
+  activeDays: number;
+  firstTime: string | null;
+  lastTime: string | null;
+  periodDays: number;
+}

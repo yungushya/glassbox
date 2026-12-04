@@ -13,6 +13,7 @@ import { KEY_PROMPT_IDS } from '@/modules/workflow/constants/workflow';
 import { computeWorkflowStats } from '@/modules/workflow/lib/computeWorkflowStats';
 import { groupNotesByStage } from '@/modules/workflow/lib/groupNotesByStage';
 import { selectKeyPrompts } from '@/modules/workflow/lib/selectKeyPrompts';
+import { summarizeCommits } from '@/modules/workflow/lib/summarizeCommits';
 
 import { WorkflowScreen } from '@/screens';
 
@@ -37,7 +38,7 @@ export default async function WorkflowPage() {
         notes: groupNotesByStage(entries)
       }}
       usage={USAGE_STATS}
-      commits={COMMITS}
+      period={summarizeCommits(COMMITS)}
     />
   );
 }

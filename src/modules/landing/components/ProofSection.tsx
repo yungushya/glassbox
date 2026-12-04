@@ -3,7 +3,6 @@ import { IntlText } from '@/contexts/intl';
 import { ROUTES } from '@/constants/routes';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
-import { CommitTimeline, type ICommit } from '@/modules/timeline';
 import {
   type IWorkflowStats,
   PROOF_STAT_KEYS,
@@ -24,15 +23,9 @@ interface IProofSectionProps {
   id: string;
   isActive: boolean;
   stats: IWorkflowStats;
-  commits: readonly ICommit[];
 }
 
-export const ProofSection = ({
-  id,
-  isActive,
-  stats,
-  commits
-}: IProofSectionProps) => (
+export const ProofSection = ({ id, isActive, stats }: IProofSectionProps) => (
   <XRayBlock id={XRAY_IDS.landingProof}>
     <Section
       id={id}
@@ -63,17 +56,6 @@ export const ProofSection = ({
           </li>
         ))}
       </ul>
-
-      <div className='grid max-w-(--measure) min-w-0 gap-4'>
-        <Typography variant='body'>
-          <IntlText path='timeline.compactLead' />
-        </Typography>
-
-        <CommitTimeline
-          commits={commits}
-          scale='compact'
-        />
-      </div>
 
       <div className='flex flex-wrap gap-3'>
         <ButtonLink href={ROUTES.workflow}>
