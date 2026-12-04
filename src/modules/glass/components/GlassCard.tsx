@@ -4,7 +4,7 @@ import { useIntl } from '@/contexts/intl';
 
 import { DURATION_MS } from '@/constants/motion';
 
-import { Button, Typography } from '@/components/ui';
+import { Button, Collapse, Typography } from '@/components/ui';
 
 import { useBlockTitle } from '../hooks/useBlockTitle';
 import { useGlassCard } from '../hooks/useGlassCard';
@@ -30,7 +30,7 @@ export const GlassCard = ({
   const { t } = useIntl();
   const title = useGroupTitle(group.annotation);
   const firstBlockTitle = useBlockTitle(group.topBlock.id, undefined);
-  const { ref, titleId, bodyId, isCollapsed, onToggle, onToBlock } =
+  const { ref, scrollRef, titleId, bodyId, isCollapsed, onToggle, onToBlock } =
     useGlassCard(group.id, group.topBlock.id, onHeight);
   const Chevron = isCollapsed ? ChevronDown : ChevronUp;
 
@@ -44,7 +44,7 @@ export const GlassCard = ({
         maxHeight,
         animationDelay: `${index * DURATION_MS.step}ms`
       }}
-      className='group/card pointer-events-auto absolute right-(--gutter) flex w-(--glass-card-width) flex-col gap-3 rounded-md border-2 border-accent bg-raised p-3 shadow-annotation motion-safe:animate-enter-x'
+      className='group/card pointer-events-auto absolute right-(--gutter) flex w-(--glass-card-width) flex-col rounded-md border-2 border-accent bg-raised p-3 shadow-annotation motion-safe:animate-enter-x'
     >
       <header className='grid shrink-0 gap-2'>
         <div className='flex items-center justify-between gap-2'>
@@ -94,17 +94,23 @@ export const GlassCard = ({
         </Typography>
       </header>
 
-      <div
+      <Collapse
         id={bodyId}
-        hidden={isCollapsed}
-        data-lenis-prevent
-        className='min-h-0 overflow-y-auto overscroll-contain'
+        isOpen={!isCollapsed}
+        className='min-h-0'
+        innerClassName='flex flex-col'
       >
-        <AnnotationBody
-          annotation={group.annotation}
-          blockIds={group.blockIds}
-        />
-      </div>
+        <div
+          ref={scrollRef}
+          data-lenis-prevent
+          className='min-h-0 overflow-y-auto overscroll-contain pt-3'
+        >
+          <AnnotationBody
+            annotation={group.annotation}
+            blockIds={group.blockIds}
+          />
+        </div>
+      </Collapse>
     </article>
   );
 };

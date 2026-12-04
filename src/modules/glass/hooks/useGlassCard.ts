@@ -11,6 +11,7 @@ export const useGlassCard = (
   onHeight: (id: string, height: number) => void
 ) => {
   const ref = useRef<HTMLElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const bodyId = useId();
   const isCollapsed = useGlassStore((state) =>
@@ -23,13 +24,28 @@ export const useGlassCard = (
 
     if (!element) return;
 
-    const observer = new ResizeObserver(() =>
-      onHeight(groupId, element.offsetHeight)
-    );
+    const scroller = scrollRef.current;
+
+    const report = () => {
+      if (!scroller) return;
+
+      onHeight(
+        groupId,
+        element.offsetHeight - scroller.clientHeight + scroller.scrollHeight
+      );
+    };
+
+    const observer = new ResizeObserver(report);
 
     observer.observe(element);
 
-    return () => observer.disconnect();
+    if (scroller) observer.observe(scroller);
+    element.addEventListener('transitionend', report);
+
+    return () => {
+      observer.disconnect();
+      element.removeEventListener('transitionend', report);
+    };
   }, [groupId, onHeight]);
 
   const onToggle = () => toggleCollapsed(groupId);
@@ -42,5 +58,5 @@ export const useGlassCard = (
     if (target) scrollToTarget(target);
   };
 
-  return { ref, titleId, bodyId, isCollapsed, onToggle, onToBlock };
+  return { ref, scrollRef, titleId, bodyId, isCollapsed, onToggle, onToBlock };
 };
