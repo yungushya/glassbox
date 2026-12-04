@@ -138,6 +138,28 @@ for (const width of HEADER_WIDTHS) {
   });
 }
 
+test('stack page headings go h1, h2 sections, h3 area cards', async ({
+  page
+}) => {
+  await page.goto(STACK_PATH);
+  await revealAll(page);
+
+  const levels = await readHeadingLevels(page);
+
+  expect(levels[0]).toBe(1);
+  expect(levels.filter((level) => level === 1)).toHaveLength(1);
+  levels.slice(1).forEach((level, index) => {
+    expect(level).toBeLessThanOrEqual((levels[index] ?? 0) + 1);
+  });
+
+  const areaLevels = await page
+    .locator('[data-stack-area] h1, [data-stack-area] h2, [data-stack-area] h3')
+    .evaluateAll((nodes) => nodes.map((node) => node.tagName));
+
+  expect(areaLevels.length).toBeGreaterThan(0);
+  expect(new Set(areaLevels)).toEqual(new Set(['H3']));
+});
+
 test('workflow page has ordered headings and all sections', async ({
   page
 }) => {
