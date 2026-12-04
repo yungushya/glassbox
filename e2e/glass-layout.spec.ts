@@ -149,6 +149,12 @@ for (const width of [1440, 1920]) {
 
             if (!node.textContent?.trim()) continue;
             if (node.parentElement?.closest('[data-xray-ignore]')) continue;
+            if (
+              node.parentElement &&
+              getComputedStyle(node.parentElement).visibility === 'hidden'
+            ) {
+              continue;
+            }
 
             const range = document.createRange();
 

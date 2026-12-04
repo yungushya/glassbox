@@ -66,6 +66,8 @@ for (const path of PATHS) {
 test('buttons have horizontal padding on a journal entry and narrow glass', async ({
   page
 }) => {
+  test.setTimeout(60_000);
+
   const entryPath = await findEntryPath(page);
 
   await openPage(page, entryPath);

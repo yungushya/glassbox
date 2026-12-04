@@ -55,7 +55,7 @@ export const AnnotationBody = ({
 
       <GroupBlocks blockIds={blockIds} />
 
-      <dl className='m-0 grid grid-cols-2 gap-x-3'>
+      <dl className='m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6'>
         <div className='pb-3'>
           <Typography
             as='dt'
