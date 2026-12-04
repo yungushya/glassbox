@@ -39,6 +39,8 @@ export const isSafeText = (text, extraStopWords = []) => {
   return !extraStopWords.some((word) => lower.includes(word));
 };
 
+const toUtc = (iso) => new Date(iso).toISOString().replace('.000Z', 'Z');
+
 export const parseCommitLine = (line, extraStopWords = []) => {
   const [fullHash, time, rawSubject = ''] = line.split(FIELD_SEPARATOR);
 
@@ -55,7 +57,7 @@ export const parseCommitLine = (line, extraStopWords = []) => {
   const rawScope = match?.[2]?.trim();
   const body = match ? (match[4] ?? '') : subject;
 
-  const commit = { hash, time: time.trim(), type };
+  const commit = { hash, time: toUtc(time.trim()), type };
 
   if (
     rawScope &&

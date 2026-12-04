@@ -12,12 +12,13 @@ const line = (hash, time, subject) =>
   [hash, time, subject].join(FIELD_SEPARATOR);
 
 const HASH = 'f2ec554b3a05e75b16fc34706aee4a1edf59ec5d';
-const TIME = '2026-12-04T07:57:48+06:00';
+const RAW_TIME = '2026-12-04T07:57:48+06:00';
+const TIME = '2026-12-04T01:57:48Z';
 
 describe('parseCommitLine', () => {
   it('parses type, scope and subject and shortens the hash', () => {
     expect(
-      parseCommitLine(line(HASH, TIME, 'feat(timeline): add commit axis'))
+      parseCommitLine(line(HASH, RAW_TIME, 'feat(timeline): add commit axis'))
     ).toEqual({
       hash: 'f2ec554',
       time: TIME,
@@ -28,7 +29,9 @@ describe('parseCommitLine', () => {
   });
 
   it('omits scope when there is none', () => {
-    const commit = parseCommitLine(line(HASH, TIME, 'fix: restore padding'));
+    const commit = parseCommitLine(
+      line(HASH, RAW_TIME, 'fix: restore padding')
+    );
 
     expect(commit).toEqual({
       hash: 'f2ec554',
@@ -40,15 +43,21 @@ describe('parseCommitLine', () => {
   });
 
   it('maps unknown types and plain subjects to other', () => {
-    expect(parseCommitLine(line(HASH, TIME, 'wip: draft'))?.type).toBe('other');
-    expect(parseCommitLine(line(HASH, TIME, 'initial commit'))).toMatchObject({
+    expect(parseCommitLine(line(HASH, RAW_TIME, 'wip: draft'))?.type).toBe(
+      'other'
+    );
+    expect(
+      parseCommitLine(line(HASH, RAW_TIME, 'initial commit'))
+    ).toMatchObject({
       type: 'other',
       subject: 'initial commit'
     });
   });
 
   it('accepts the breaking change marker', () => {
-    expect(parseCommitLine(line(HASH, TIME, 'feat!: new axis'))).toMatchObject({
+    expect(
+      parseCommitLine(line(HASH, RAW_TIME, 'feat!: new axis'))
+    ).toMatchObject({
       type: 'feat',
       subject: 'new axis'
     });
@@ -56,7 +65,7 @@ describe('parseCommitLine', () => {
 
   it('drops the subject when it has a forbidden phrase', () => {
     const commit = parseCommitLine(
-      line(HASH, TIME, 'docs: это тестовое задание')
+      line(HASH, RAW_TIME, 'docs: это тестовое задание')
     );
 
     expect(commit).toEqual({ hash: 'f2ec554', time: TIME, type: 'docs' });
@@ -71,7 +80,7 @@ describe('parseCommitLine', () => {
     ];
 
     for (const subject of subjects) {
-      expect(parseCommitLine(line(HASH, TIME, subject))).not.toHaveProperty(
+      expect(parseCommitLine(line(HASH, RAW_TIME, subject))).not.toHaveProperty(
         'subject'
       );
     }
@@ -79,7 +88,7 @@ describe('parseCommitLine', () => {
 
   it('drops the subject and scope with a nick from the extra stop words', () => {
     const commit = parseCommitLine(
-      line(HASH, TIME, 'fix(somenick): patch somenick config'),
+      line(HASH, RAW_TIME, 'fix(somenick): patch somenick config'),
       ['somenick']
     );
 
@@ -88,7 +97,9 @@ describe('parseCommitLine', () => {
 
   it('never copies author, email or trailer text', () => {
     const commit = parseCommitLine(
-      [HASH, TIME, 'feat: add axis', 'Author', 'a@b.test'].join(FIELD_SEPARATOR)
+      [HASH, RAW_TIME, 'feat: add axis', 'Author', 'a@b.test'].join(
+        FIELD_SEPARATOR
+      )
     );
 
     expect(Object.keys(commit ?? {}).sort()).toEqual([
@@ -107,7 +118,7 @@ describe('parseCommitLine', () => {
 
   it('drops a scope that does not fit the format', () => {
     expect(
-      parseCommitLine(line(HASH, TIME, 'fix(Some Scope): x'))
+      parseCommitLine(line(HASH, RAW_TIME, 'fix(Some Scope): x'))
     ).not.toHaveProperty('scope');
   });
 });
@@ -115,9 +126,9 @@ describe('parseCommitLine', () => {
 describe('parseCommitLog', () => {
   it('parses many lines and ignores blanks and carriage returns', () => {
     const log = [
-      line(HASH, TIME, 'feat: one'),
+      line(HASH, RAW_TIME, 'feat: one'),
       '',
-      `${line('a1b2c3d4e5', TIME, 'fix: two')}\r`
+      `${line('a1b2c3d4e5', RAW_TIME, 'fix: two')}\r`
     ].join('\n');
 
     expect(parseCommitLog(log).map((commit) => commit.hash)).toEqual([

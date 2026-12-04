@@ -213,7 +213,13 @@ export const CommitTimeline = ({
                       data-kind={marker.kind}
                       aria-label={text.label}
                       tabIndex={index === tabIndexAt ? 0 : -1}
-                      className='block size-full cursor-pointer rounded-sm p-0 motion-safe:transition-transform motion-safe:duration-(--duration-fast) motion-safe:ease-base motion-safe:hover:scale-125'
+                      className={cn(
+                        'relative block size-full cursor-pointer after:absolute after:content-[""]',
+                        scale === 'full'
+                          ? 'after:-inset-1'
+                          : 'after:-inset-1.5',
+                        'rounded-sm p-0 motion-safe:transition-transform motion-safe:duration-(--duration-fast) motion-safe:ease-base motion-safe:hover:scale-125'
+                      )}
                       onMouseEnter={() => onHover(marker.commit.hash)}
                       onMouseLeave={() => onHover(null)}
                       onFocus={() => onFocusMarker(marker.commit.hash, index)}

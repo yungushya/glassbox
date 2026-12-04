@@ -1,5 +1,4 @@
-import { toCommits } from '@/modules/timeline/lib/toCommits';
-import type { ICommit } from '@/modules/timeline/types/timeline.types';
+import { type ICommit, toCommits } from '@/modules/timeline';
 
 import raw from './commits.json';
 
