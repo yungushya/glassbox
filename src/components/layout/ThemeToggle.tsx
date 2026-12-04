@@ -5,17 +5,15 @@ import { Moon, Sun } from 'lucide-react';
 import { useIntl } from '@/contexts/intl';
 import { useTheme } from '@/contexts/theme';
 
-import { Button } from '@/components/ui';
+import { IconButton } from '@/components/ui';
 
 export const ThemeToggle = () => {
   const { t } = useIntl();
   const { toggleTheme } = useTheme();
 
   return (
-    <Button
-      variant='secondary'
+    <IconButton
       aria-label={t('theme.toggle')}
-      className='size-11 shrink-0 px-0'
       onClick={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
 
@@ -34,6 +32,6 @@ export const ThemeToggle = () => {
         aria-hidden='true'
         className='size-5 dark:hidden'
       />
-    </Button>
+    </IconButton>
   );
 };

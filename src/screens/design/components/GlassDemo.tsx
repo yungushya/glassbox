@@ -8,9 +8,9 @@ import { cn } from '@/lib/cn';
 
 import { useScanSequence } from '@/hooks/useScanSequence';
 
-import { DURATION_MS } from '@/constants/motion';
-
 import {
+  AnnotationCard,
+  AnnotationRow,
   BlockFrame,
   CodeBlock,
   Field,
@@ -111,40 +111,28 @@ export const GlassDemo = () => {
         </BlockFrame>
 
         {isGlass && (
-          <aside className='grid content-start gap-3 rounded-md border-2 border-accent bg-raised p-6 shadow-annotation group-data-[scan=run]/stage:invisible group-data-[scan=run]/stage:animate-none group-data-[scan=wait]/stage:invisible group-data-[scan=wait]/stage:animate-none motion-safe:animate-enter md:motion-safe:animate-enter-x'>
+          <AnnotationCard className='group-data-[scan=run]/stage:invisible group-data-[scan=run]/stage:animate-none group-data-[scan=wait]/stage:invisible group-data-[scan=wait]/stage:animate-none'>
             <StatusBadge status='fixed' />
 
             <dl className='m-0 grid'>
               {ROWS.map((row, index) => (
-                <div
+                <AnnotationRow
                   key={row.term}
-                  style={{ animationDelay: `${index * DURATION_MS.step}ms` }}
-                  className='border-t border-border py-3 group-data-[scan=run]/stage:animate-none group-data-[scan=wait]/stage:animate-none first:border-t-0 motion-safe:animate-row'
+                  term={<IntlText path={row.term} />}
+                  index={index}
+                  className='group-data-[scan=run]/stage:animate-none group-data-[scan=wait]/stage:animate-none'
                 >
-                  <Typography
-                    as='dt'
-                    variant='caption'
-                  >
-                    <IntlText path={row.term} />
-                  </Typography>
-
-                  <Typography
-                    as='dd'
-                    variant='caption'
-                    tone='text'
-                  >
-                    {'isCode' in row ? (
-                      <CodeBlock>
-                        <IntlText path={row.value} />
-                      </CodeBlock>
-                    ) : (
+                  {'isCode' in row ? (
+                    <CodeBlock>
                       <IntlText path={row.value} />
-                    )}
-                  </Typography>
-                </div>
+                    </CodeBlock>
+                  ) : (
+                    <IntlText path={row.value} />
+                  )}
+                </AnnotationRow>
               ))}
             </dl>
-          </aside>
+          </AnnotationCard>
         )}
       </div>
 

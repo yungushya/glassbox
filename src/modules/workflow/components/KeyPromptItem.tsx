@@ -60,7 +60,7 @@ export const KeyPromptItem = ({ item }: IKeyPromptItemProps) => {
         </Button>
 
         <ButtonLink
-          variant='ghost'
+          variant='link'
           href={`${ROUTES.workflowEntries}/${item.id}`}
         >
           <IntlText path='workflow.prompts.entryLink' />

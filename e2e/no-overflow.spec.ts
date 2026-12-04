@@ -18,10 +18,13 @@ const LOCALE_PREFIXES = ['', '/en'] as const;
 const WIDTHS = [375, 480, 540, 768, 1100, 1440, 1920];
 
 const enableGlass = async (page: Page) => {
-  await page.getByRole('switch', { name: 'Glass mode' }).first().click();
+  await page
+    .getByRole('button', { name: 'Glass mode', exact: true })
+    .first()
+    .click();
   await expect(
-    page.getByRole('switch', { name: 'Glass mode' }).first()
-  ).toBeChecked();
+    page.getByRole('button', { name: 'Glass mode', exact: true }).first()
+  ).toHaveAttribute('aria-pressed', 'true');
   await expect
     .poll(
       () =>

@@ -46,8 +46,8 @@ export const DesignScreen = () => {
                 <IntlText path='design.buttons.secondary' />
               </Button>
 
-              <Button variant='ghost'>
-                <IntlText path='design.buttons.ghost' />
+              <Button variant='link'>
+                <IntlText path='design.buttons.link' />
               </Button>
             </div>
 

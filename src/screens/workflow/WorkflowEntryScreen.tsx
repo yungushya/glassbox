@@ -26,7 +26,7 @@ export const WorkflowEntryScreen = ({ entry }: IWorkflowEntryScreenProps) => (
         >
           <div className='grid gap-4'>
             <ButtonLink
-              variant='ghost'
+              variant='link'
               href={`${ROUTES.workflow}#workflow-prompts`}
               className='justify-self-start'
             >

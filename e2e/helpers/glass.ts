@@ -8,7 +8,10 @@ export const SCAN_TIMEOUT_MS = 15_000;
 export const WORKFLOW_PATH = '/ai-workflow';
 
 export const enableGlass = async (page: Page) => {
-  await page.getByRole('switch', { name: 'Glass mode' }).first().click();
+  await page
+    .getByRole('button', { name: 'Glass mode', exact: true })
+    .first()
+    .click();
   await expect
     .poll(
       () =>

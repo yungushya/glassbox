@@ -13,7 +13,7 @@ import {
   buildAnnotations,
   GlassLayer,
   GlassRoot,
-  GlassSwitch
+  GlassToggle
 } from '@/modules/glass';
 import { readWorklogEntries } from '@/modules/glass/lib/readWorklog';
 
@@ -55,7 +55,7 @@ export const RootShell = async ({ locale, children }: IRootShellProps) => {
 
             <SkipLink />
 
-            <SiteHeader actions={<GlassSwitch />} />
+            <SiteHeader actions={<GlassToggle />} />
 
             {children}
 

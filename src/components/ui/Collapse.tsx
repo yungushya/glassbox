@@ -1,8 +1,8 @@
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentProps } from 'react';
 
 import { cn } from '@/lib/cn';
 
-interface ICollapseProps extends ComponentPropsWithoutRef<'div'> {
+interface ICollapseProps extends ComponentProps<'div'> {
   isOpen: boolean;
   innerClassName?: string;
 }
@@ -18,8 +18,10 @@ export const Collapse = ({
     inert={!isOpen}
     data-collapse={isOpen ? 'open' : 'closed'}
     className={cn(
-      'grid transition-[grid-template-rows,visibility] duration-(--duration-base) ease-base',
-      isOpen ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]',
+      'grid transition-[grid-template-rows,opacity,visibility] duration-(--duration-base) ease-base',
+      isOpen
+        ? 'visible grid-rows-[1fr] opacity-100'
+        : 'invisible grid-rows-[0fr] opacity-0',
       className
     )}
     {...props}

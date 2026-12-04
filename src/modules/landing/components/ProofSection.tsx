@@ -64,7 +64,7 @@ export const ProofSection = ({ id, isActive, stats }: IProofSectionProps) => (
 
         <ButtonLink
           href={ROUTES.orders}
-          variant='ghost'
+          variant='link'
         >
           <IntlText path='landing.proof.orders' />
         </ButtonLink>

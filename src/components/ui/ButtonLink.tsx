@@ -26,7 +26,11 @@ export const ButtonLink = ({
 
   return (
     <Link
-      className={cn(buttonVariants({ variant }), 'no-underline', className)}
+      className={cn(
+        buttonVariants({ variant }),
+        variant !== 'link' && 'no-underline',
+        className
+      )}
       href={typeof href === 'string' ? localize(href) : href}
       {...props}
     />

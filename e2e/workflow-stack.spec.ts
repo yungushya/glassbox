@@ -50,7 +50,10 @@ const FIRST_ENTRY_ID = readJournal()[0]?.id ?? '';
 const ENTRY_PATH = `/ai-workflow/entries/${FIRST_ENTRY_ID}`;
 
 const enableGlass = async (page: Page) => {
-  await page.getByRole('switch', { name: 'Glass mode' }).first().click();
+  await page
+    .getByRole('button', { name: 'Glass mode', exact: true })
+    .first()
+    .click();
   await expect
     .poll(
       () =>
@@ -114,7 +117,7 @@ for (const width of HEADER_WIDTHS) {
       const lefts = links.map((link) => link.getBoundingClientRect().left);
       const rights = links.map((link) => link.getBoundingClientRect().right);
       const switchRect = document
-        .querySelector('[data-site-header] [role="switch"]')
+        .querySelector('[data-site-header] [aria-pressed]')
         ?.getBoundingClientRect();
 
       return {

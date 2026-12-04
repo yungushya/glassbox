@@ -12,8 +12,7 @@ export const buttonVariants = cva(
           'border-transparent bg-accent-fill text-on-accent-fill shadow-hard-echo not-disabled:hover:shadow-hard-echo-lift not-disabled:active:translate-x-1 not-disabled:active:translate-y-1 not-disabled:active:shadow-none',
         secondary:
           'border-border-strong bg-surface text-text not-disabled:hover:border-accent-text not-disabled:hover:shadow-hard not-disabled:active:translate-x-0 not-disabled:active:translate-y-0 not-disabled:active:shadow-none',
-        ghost:
-          'border-transparent bg-transparent text-accent-text underline underline-offset-[0.25em] not-disabled:hover:border-accent-text not-disabled:hover:shadow-hard not-disabled:active:translate-x-0 not-disabled:active:translate-y-0 not-disabled:active:shadow-none'
+        link: 'min-h-6 border-transparent bg-transparent px-1.5 font-semibold text-accent-text underline decoration-1 underline-offset-[0.25em] not-disabled:hover:translate-x-0 not-disabled:hover:translate-y-0 not-disabled:hover:text-text not-disabled:hover:decoration-3 not-disabled:active:text-text'
       }
     },
     defaultVariants: {

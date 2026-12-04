@@ -18,6 +18,7 @@ export const THEME_TOKENS = {
     'sheet-in',
     'sheet-out',
     'dim-in',
+    'glass-out',
     'row'
   ],
   container: ['lead'],

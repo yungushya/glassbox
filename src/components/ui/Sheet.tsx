@@ -6,6 +6,8 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
 
+import { buttonVariants } from './Button';
+import { iconButtonClassName } from './IconButton';
 import { Typography } from './Typography';
 
 export const Sheet = DialogPrimitive.Root;
@@ -22,7 +24,7 @@ export const SheetContent = ({
   ...props
 }: ISheetContentProps) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className='fixed inset-0 z-(--z-sheet) bg-scrim' />
+    <DialogPrimitive.Overlay className='fixed inset-0 z-(--z-sheet) bg-scrim data-[state=closed]:animate-glass-out data-[state=open]:animate-dim-in' />
 
     <DialogPrimitive.Content
       className={cn(
@@ -90,8 +92,10 @@ export const SheetClose = ({
 }: ISheetCloseProps) => (
   <DialogPrimitive.Close
     aria-label={label}
+    data-icon-button=''
     className={cn(
-      'inline-flex size-11 cursor-pointer items-center justify-center rounded-pill border border-border-strong bg-surface text-text transition-swap hover:border-accent hover:text-accent-text',
+      buttonVariants({ variant: 'secondary' }),
+      iconButtonClassName,
       className
     )}
     {...props}

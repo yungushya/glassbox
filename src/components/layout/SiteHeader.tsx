@@ -47,11 +47,11 @@ export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
           listClassName='items-center'
         />
 
-        {actions}
-
         <LanguageSwitch />
 
         <ThemeToggle />
+
+        {actions}
       </div>
     </Header>
   );

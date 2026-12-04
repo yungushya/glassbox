@@ -1,4 +1,5 @@
 export * from './Accordion';
+export * from './Annotation';
 export * from './BlockFrame';
 export * from './Button';
 export * from './ButtonLink';
@@ -7,6 +8,7 @@ export * from './CheckboxField';
 export * from './CodeBlock';
 export * from './Collapse';
 export * from './Field';
+export * from './IconButton';
 export * from './Input';
 export * from './JournalNote';
 export * from './RouteLink';

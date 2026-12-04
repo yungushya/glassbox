@@ -1,13 +1,14 @@
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentProps } from 'react';
 
 import { cn } from '@/lib/cn';
 
 import { Typography } from './Typography';
 
-type TCodeBlockProps = ComponentPropsWithoutRef<'code'>;
+type TCodeBlockProps = ComponentProps<'code'>;
 
 export const CodeBlock = ({ className, ...props }: TCodeBlockProps) => (
   <Typography
+    as='code'
     variant='code'
     tone='text'
     className={cn(

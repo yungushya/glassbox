@@ -59,6 +59,8 @@
     calc(21.25rem + (100vw - 68.75rem) * 0.244),
     35rem
   );
+  --glass-card-gap: 1.5rem;
+  --glass-reserve: 0px;
   --glass-frame-inset: 0.75rem;
   --glass-dim: 0.7;
   --glass-clamp-lines: 6;
@@ -110,6 +112,7 @@
   --animate-sheet-in: sheet-in var(--duration-slow) var(--ease-reveal) both;
   --animate-sheet-out: sheet-out var(--duration-base) var(--ease-base) both;
   --animate-dim-in: dim-in var(--duration-slow) var(--ease-base) both;
+  --animate-glass-out: glass-out var(--duration-slow) var(--ease-base) both;
   --animate-row: row var(--duration-base) var(--ease-base) backwards;
 
   @keyframes scan {
@@ -151,7 +154,14 @@
 
   @keyframes sheet-out {
     to {
+      opacity: 0;
       transform: translateY(100%);
+    }
+  }
+
+  @keyframes glass-out {
+    to {
+      opacity: 0;
     }
   }
 
@@ -181,6 +191,15 @@
     border-color var(--duration-press) var(--ease-hard),
     background-color var(--duration-base) var(--ease-base),
     color var(--duration-base) var(--ease-base);
+}
+
+@utility glass-pending {
+  visibility: hidden;
+
+  &,
+  & * {
+    animation-play-state: paused;
+  }
 }
 
 @utility transition-swap {
@@ -278,6 +297,21 @@
   :focus-visible {
     outline: var(--focus-width) solid var(--color-focus);
     outline-offset: var(--focus-offset);
+  }
+
+  html[data-glass='on'][data-glass-cards] {
+    --glass-reserve: max(
+      0px,
+      calc(
+        var(--glass-card-width) + var(--glass-card-gap) + var(--gutter) -
+          max(var(--gutter), (100vw - var(--container)) / 2)
+      )
+    );
+  }
+
+  [data-glass-inert] {
+    pointer-events: none;
+    user-select: none;
   }
 
   ::selection {

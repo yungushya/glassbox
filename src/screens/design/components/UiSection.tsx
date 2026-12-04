@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import { ChevronDown, ScanLine, X } from 'lucide-react';
+
 import { IntlText, useIntl } from '@/contexts/intl';
 
 import { ThemeToggle } from '@/components/layout';
@@ -7,6 +9,7 @@ import {
   Button,
   Card,
   Field,
+  IconButton,
   SectionMark,
   StatusBadge,
   Switch,
@@ -22,6 +25,7 @@ import { STATUSES } from '../constants';
 export const UiSection = () => {
   const { t } = useIntl();
   const [isOn, setIsOn] = useState(true);
+  const [isPressed, setIsPressed] = useState(false);
 
   return (
     <div className='grid gap-12'>
@@ -37,6 +41,10 @@ export const UiSection = () => {
           <IntlText path='design.ui.buttonsHint' />
         </Typography>
 
+        <Typography variant='body'>
+          <IntlText path='design.ui.linkHint' />
+        </Typography>
+
         <div className='flex flex-wrap gap-4 pb-2'>
           <Button variant='primary'>
             <IntlText path='design.buttons.primary' />
@@ -46,8 +54,8 @@ export const UiSection = () => {
             <IntlText path='design.buttons.secondary' />
           </Button>
 
-          <Button variant='ghost'>
-            <IntlText path='design.buttons.ghost' />
+          <Button variant='link'>
+            <IntlText path='design.buttons.link' />
           </Button>
 
           <Button
@@ -56,6 +64,46 @@ export const UiSection = () => {
           >
             <IntlText path='design.buttons.disabled' />
           </Button>
+        </div>
+      </div>
+
+      <div
+        className='grid justify-items-start gap-4'
+        data-reveal-target
+      >
+        <Typography variant='h3'>
+          <IntlText path='design.ui.iconButtonsTitle' />
+        </Typography>
+
+        <Typography variant='body'>
+          <IntlText path='design.ui.iconButtonsHint' />
+        </Typography>
+
+        <div className='flex flex-wrap gap-4 pb-2'>
+          <IconButton aria-label={t('design.ui.iconDefault')}>
+            <X
+              aria-hidden='true'
+              className='size-5'
+            />
+          </IconButton>
+
+          <IconButton aria-label={t('design.ui.iconExpand')}>
+            <ChevronDown
+              aria-hidden='true'
+              className='size-5'
+            />
+          </IconButton>
+
+          <IconButton
+            aria-label={t('design.ui.iconPressed')}
+            isPressed={isPressed}
+            onClick={() => setIsPressed((prev) => !prev)}
+          >
+            <ScanLine
+              aria-hidden='true'
+              className='size-5'
+            />
+          </IconButton>
         </div>
       </div>
 

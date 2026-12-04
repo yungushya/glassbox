@@ -45,7 +45,7 @@ export const OrderDashboardScreen = () => {
             <div>
               <ButtonLink
                 href={ROUTES.orders}
-                variant='ghost'
+                variant='link'
               >
                 <IntlText path='orders.back' />
               </ButtonLink>

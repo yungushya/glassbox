@@ -190,7 +190,7 @@
     "buttons": {
       "primary": "Open the demo",
       "secondary": "How it works",
-      "ghost": "Journal",
+      "link": "Journal",
       "disabled": "Unavailable"
     },
     "tokens": {
@@ -242,6 +242,12 @@
       "title": "Components",
       "buttonsTitle": "Buttons",
       "buttonsHint": "Hover the cursor: the button rises by 2 pixels and casts a hard shadow in 90 milliseconds. On press it sinks into the shadow.",
+      "linkHint": "Text button: underlined text, the underline gets thicker on hover, the size does not change.",
+      "iconButtonsTitle": "Round buttons",
+      "iconButtonsHint": "A square 44 by 44 pixel target, the circle keeps its shape at any width. The pressed state is filled.",
+      "iconDefault": "Close",
+      "iconExpand": "Expand",
+      "iconPressed": "Turn the mode on",
       "fieldsTitle": "Fields",
       "switchTitle": "Switch",
       "switchLabel": "Show the annotation",
