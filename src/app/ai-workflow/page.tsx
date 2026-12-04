@@ -5,6 +5,7 @@ import { getDictionary } from '@/contexts/intl/helpers/getDictionary';
 import { DEFAULT_LOCALE } from '@/constants/intl';
 import { ROUTES } from '@/constants/routes';
 
+import { COMMITS } from '@/data/commits';
 import { USAGE_STATS } from '@/data/usage';
 
 import { readAllWorklogEntries } from '@/modules/glass/lib/readWorklog';
@@ -36,6 +37,7 @@ export default async function WorkflowPage() {
         notes: groupNotesByStage(entries)
       }}
       usage={USAGE_STATS}
+      commits={COMMITS}
     />
   );
 }

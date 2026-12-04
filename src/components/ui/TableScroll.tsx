@@ -1,16 +1,26 @@
 import type { ReactNode } from 'react';
 
+import { cn } from '@/lib/cn';
+
 interface ITableScrollProps {
   label: string;
+  className?: string;
   children: ReactNode;
 }
 
-export const TableScroll = ({ label, children }: ITableScrollProps) => (
+export const TableScroll = ({
+  label,
+  className,
+  children
+}: ITableScrollProps) => (
   <div
     role='region'
     tabIndex={0}
     aria-label={label}
-    className='max-w-full min-w-0 overflow-x-auto rounded-sm border border-border bg-raised'
+    className={cn(
+      'max-w-full min-w-0 overflow-x-auto rounded-sm border border-border bg-raised',
+      className
+    )}
   >
     {children}
   </div>

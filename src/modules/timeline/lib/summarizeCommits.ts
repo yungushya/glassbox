@@ -1,5 +1,5 @@
 import type { ICommit, ITimelineSummary } from '../types/timeline.types';
-import { dayKeyToMs, MOSCOW_MS_IN_DAY,moscowDayKey } from './moscowDay';
+import { dayKeyToMs, MOSCOW_MS_IN_DAY, moscowDayKey } from './moscowDay';
 
 const byTime = (a: ICommit, b: ICommit) =>
   Date.parse(a.time) - Date.parse(b.time);

@@ -7,6 +7,11 @@ import type { IUsageStats } from '@/types/usage.types';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
 import {
+  CommitTimeline,
+  type ICommit,
+  summarizeCommits
+} from '@/modules/timeline';
+import {
   ContextBlock,
   IntegrationsList,
   type IWorkflowData,
@@ -39,12 +44,14 @@ const SECTION_IDS = [
   'workflow-verification',
   'workflow-mistakes',
   'workflow-stages',
+  'workflow-timeline',
   'workflow-tokens'
 ] as const;
 
 interface IWorkflowScreenProps {
   data: IWorkflowData;
   usage: IUsageStats | null;
+  commits: readonly ICommit[];
 }
 
 interface ISectionSpec {
@@ -110,6 +117,12 @@ const SECTIONS: readonly ISectionSpec[] = [
     lead: 'workflow.stages.lead'
   },
   {
+    id: 'workflow-timeline',
+    xray: XRAY_IDS.workflowTimeline,
+    title: 'timeline.title',
+    lead: 'timeline.lead'
+  },
+  {
     id: 'workflow-tokens',
     xray: XRAY_IDS.workflowTokens,
     title: 'workflow.tokens.title',
@@ -117,9 +130,14 @@ const SECTIONS: readonly ISectionSpec[] = [
   }
 ];
 
-export const WorkflowScreen = ({ data, usage }: IWorkflowScreenProps) => {
+export const WorkflowScreen = ({
+  data,
+  usage,
+  commits
+}: IWorkflowScreenProps) => {
   const { rootRef, activeId } = useOrdersScreen(SECTION_IDS);
   const { stats, keyPrompts, notes } = data;
+  const period = summarizeCommits(commits);
 
   const bodies = {
     'workflow-tools': (
@@ -142,6 +160,12 @@ export const WorkflowScreen = ({ data, usage }: IWorkflowScreenProps) => {
     'workflow-verification': <VerificationBlock stats={stats} />,
     'workflow-mistakes': <MistakesList notes={notes} />,
     'workflow-stages': <StageTable stages={stats.stages} />,
+    'workflow-timeline': (
+      <CommitTimeline
+        commits={commits}
+        withTable
+      />
+    ),
     'workflow-tokens': <UsageTables usage={usage} />
   } as const;
 
@@ -167,6 +191,7 @@ export const WorkflowScreen = ({ data, usage }: IWorkflowScreenProps) => {
             <StatList
               stats={stats}
               keys={STAT_KEYS}
+              period={period}
             />
 
             <Typography

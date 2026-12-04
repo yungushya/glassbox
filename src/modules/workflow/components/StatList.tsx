@@ -1,5 +1,9 @@
 import { IntlText } from '@/contexts/intl';
 
+import { formatMoscowDateTime } from '@/lib/formatDateTime';
+
+import type { ITimelineSummary } from '@/modules/timeline';
+
 import { Typography } from '@/components/ui';
 
 import type { TStatKey } from '../constants/workflow';
@@ -9,9 +13,10 @@ import type { IWorkflowStats } from '../types/workflow.types';
 interface IStatListProps {
   stats: IWorkflowStats;
   keys: readonly TStatKey[];
+  period?: ITimelineSummary;
 }
 
-export const StatList = ({ stats, keys }: IStatListProps) => {
+export const StatList = ({ stats, keys, period }: IStatListProps) => {
   const items = useStatList(stats, keys);
 
   return (
@@ -37,6 +42,29 @@ export const StatList = ({ stats, keys }: IStatListProps) => {
           >
             {item.value}
           </Typography>
+
+          {item.key === 'time' && period && period.total > 0 ? (
+            <Typography
+              as='dd'
+              variant='caption'
+              data-stat-period
+            >
+              <IntlText
+                path='timeline.period.range'
+                values={{
+                  from: formatMoscowDateTime(period.firstTime ?? '') ?? '',
+                  to: formatMoscowDateTime(period.lastTime ?? '') ?? ''
+                }}
+              />
+
+              <br />
+
+              <IntlText
+                path='timeline.period.days'
+                values={{ count: period.activeDays }}
+              />
+            </Typography>
+          ) : null}
         </div>
       ))}
     </dl>

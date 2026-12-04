@@ -4,6 +4,7 @@ import { SECTION_IDS } from '@/constants/navigation';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
 import { HeroSection, HowSection, ProofSection } from '@/modules/landing';
+import type { ICommit } from '@/modules/timeline';
 import type { IWorkflowStats } from '@/modules/workflow';
 
 import { RouteMain } from '@/components/layout';
@@ -12,9 +13,10 @@ import { useHomeScreen } from './hooks/useHomeScreen';
 
 interface IHomeScreenProps {
   stats: IWorkflowStats;
+  commits: readonly ICommit[];
 }
 
-export const HomeScreen = ({ stats }: IHomeScreenProps) => {
+export const HomeScreen = ({ stats, commits }: IHomeScreenProps) => {
   const { rootRef, activeId } = useHomeScreen();
 
   return (
@@ -39,6 +41,7 @@ export const HomeScreen = ({ stats }: IHomeScreenProps) => {
           id={SECTION_IDS.proof}
           isActive={activeId === SECTION_IDS.proof}
           stats={stats}
+          commits={commits}
         />
       </RouteMain>
     </div>
