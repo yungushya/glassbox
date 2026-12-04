@@ -47,7 +47,7 @@
       "orders": "Open the orders",
       "notes": {
         "mistakes": "An AI mistake goes into the journal as soon as it is found.",
-        "owner": "Owner fixes are written only in the owner's own words. Until there are any, the number stays at zero.",
+        "owner": "Owner fixes reflect the owner's remarks, worded neutrally. Until there are any, the number stays at zero.",
         "build": "The figures are recalculated on every build and never edited by hand.",
         "time": "Time in the entries is counted by intervals, and overlapping intervals are counted once."
       }
@@ -765,7 +765,7 @@
         "time": "Time is taken with the date -Iseconds command. It is never written by eye or after the fact.",
         "prompts": "Prompts are recorded in the journal during the work. For display they are shortened, personal data is hidden, and the meaning does not change.",
         "mistakes": "AI mistakes are recorded as soon as they are found. If there were none, the list is empty.",
-        "owner": "The owner fixes field is filled only with the owner's own words. Until the owner has looked at the result, it stays empty.",
+        "owner": "The owner fixes field is filled only from the owner's remarks, with the meaning kept. Until the owner has looked at the result, it stays empty.",
         "author": "The default author is ai. The values human and mixed are set only after the owner confirms.",
         "checks": "Only checks that were actually run go into the journal."
       }
@@ -837,7 +837,7 @@
         "tasks": "Sets tasks by stage and gives feedback after each stage.",
         "decisions": "Makes decisions: design direction, dependency versions, stack composition.",
         "review": "Opens the result on a computer and on a phone.",
-        "fixes": "Writes what was found wrong in their own words. Their words go into the journal as they are.",
+        "fixes": "Writes what was found wrong. The remarks go into the journal worded neutrally, with the meaning kept.",
         "authors": "Confirms the author values human and mixed. Without confirmation the entry stays ai."
       },
       "distribution": {
