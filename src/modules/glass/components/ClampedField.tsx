@@ -37,7 +37,6 @@ export const ClampedField = ({ term, children }: IClampedFieldProps) => {
       {canToggle && (
         <Button
           variant='ghost'
-          className='px-0'
           aria-label={t(
             isExpanded
               ? 'glass.note.showLessLabel'

@@ -1,5 +1,7 @@
 import { IntlText } from '@/contexts/intl';
 
+import { formatMoscowDateTime } from '@/lib/formatDateTime';
+
 import type { MessagePath } from '@/types/intl';
 
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
@@ -73,12 +75,12 @@ const FIELDS: readonly IField[] = [
   {
     key: 'started',
     label: 'workflow.entry.started',
-    pick: (entry) => entry.startedAt
+    pick: (entry) => formatMoscowDateTime(entry.startedAt) ?? entry.startedAt
   },
   {
     key: 'finished',
     label: 'workflow.entry.finished',
-    pick: (entry) => entry.endedAt
+    pick: (entry) => formatMoscowDateTime(entry.endedAt) ?? entry.endedAt
   },
   {
     key: 'time',

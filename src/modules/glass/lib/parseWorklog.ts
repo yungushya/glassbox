@@ -1,3 +1,5 @@
+import { replaceIsoDates } from '@/lib/formatDateTime';
+
 import type {
   IWorklogAgent,
   IWorklogEntry,
@@ -19,6 +21,9 @@ const toStrings = (value: unknown): string[] =>
   Array.isArray(value)
     ? value.filter((item): item is string => typeof item === 'string')
     : [];
+
+const toDisplayStrings = (value: unknown): string[] =>
+  toStrings(value).map(replaceIsoDates);
 
 const toAgents = (value: unknown): IWorklogAgent[] => {
   if (!Array.isArray(value)) return [];
@@ -62,22 +67,22 @@ export function parseWorklogEntry(raw: unknown): IWorklogEntry | null {
     id,
     stage,
     blockIds: toStrings(raw['blockIds']),
-    title,
+    title: replaceIsoDates(title),
     author: parsedAuthor,
     review: parsedReview,
     startedAt,
     endedAt,
     commits: toStrings(raw['commits']),
     agents: toAgents(raw['agents']),
-    prompts: toStrings(raw['prompts']),
+    prompts: toDisplayStrings(raw['prompts']),
     promptShort:
       typeof raw['promptShort'] === 'string' && raw['promptShort'].trim()
-        ? raw['promptShort']
+        ? replaceIsoDates(raw['promptShort'])
         : null,
-    aiMistakes: toStrings(raw['aiMistakes']),
-    ownerFixes: toStrings(raw['ownerFixes']),
-    checks: toStrings(raw['checks']),
-    tools: toStrings(raw['tools']),
+    aiMistakes: toDisplayStrings(raw['aiMistakes']),
+    ownerFixes: toDisplayStrings(raw['ownerFixes']),
+    checks: toDisplayStrings(raw['checks']),
+    tools: toDisplayStrings(raw['tools']),
     tokens: typeof tokens === 'number' ? tokens : null
   };
 }

@@ -27,7 +27,7 @@ export const WorkflowEntryScreen = ({ entry }: IWorkflowEntryScreenProps) => (
             <ButtonLink
               variant='ghost'
               href={`${ROUTES.workflow}#workflow-prompts`}
-              className='justify-self-start px-0'
+              className='justify-self-start'
             >
               <IntlText path='workflow.entry.back' />
             </ButtonLink>

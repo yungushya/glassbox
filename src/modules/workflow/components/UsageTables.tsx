@@ -1,5 +1,7 @@
 import { IntlText, useIntl } from '@/contexts/intl';
 
+import { formatMoscowDateTime } from '@/lib/formatDateTime';
+
 import type { MessagePath } from '@/types/intl';
 import type { IUsageStats, IUsageTotals } from '@/types/usage.types';
 
@@ -152,8 +154,6 @@ const modelName = (id: string) =>
   AI_MODELS.find((model) => model.id === id)?.name ?? id;
 
 export const UsageTables = ({ usage }: IUsageTablesProps) => {
-  const { locale } = useIntl();
-
   if (!usage) {
     return (
       <div
@@ -171,11 +171,7 @@ export const UsageTables = ({ usage }: IUsageTablesProps) => {
     );
   }
 
-  const date = new Intl.DateTimeFormat(locale, {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  }).format(new Date(usage.computedAt));
+  const date = formatMoscowDateTime(usage.computedAt) ?? usage.computedAt;
 
   return (
     <div className='grid gap-8'>
