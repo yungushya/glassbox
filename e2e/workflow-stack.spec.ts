@@ -3,6 +3,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { replaceIsoDates } from '../src/lib/formatDateTime';
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
 
@@ -297,7 +298,7 @@ test('key prompts expand to the verbatim journal text and link to the entry', as
     ).toHaveAttribute('aria-expanded', 'true');
     await expect(full).toBeVisible();
     expect(await full.evaluate((node) => node.textContent)).toBe(
-      entry?.prompts[0]
+      replaceIsoDates(entry?.prompts[0] ?? '')
     );
     await expect(
       item.getByRole('link', { name: 'Запись журнала' })
@@ -321,7 +322,9 @@ test('a journal entry page shows the entry and leads back', async ({
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.locator('[data-entry-block="mistakes"]')).toBeVisible();
   await expect(
-    page.getByText(entry?.prompts[0]?.slice(0, 40) ?? '', { exact: false })
+    page.getByText(replaceIsoDates(entry?.prompts[0] ?? '').slice(0, 40), {
+      exact: false
+    })
   ).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'К разделу AI Workflow' })
@@ -352,7 +355,7 @@ test('mistakes block totals match the journal fields', async ({ page }) => {
   const sumOf = (pick: (entry: IJournalFile) => string[] | undefined) =>
     journal.reduce((acc, entry) => acc + (pick(entry)?.length ?? 0), 0);
   const summaries = await page
-    .locator('[data-notes-stage] summary')
+    .locator('[data-notes-stage] > button')
     .allInnerTexts();
   const numbers = summaries.map((text) =>
     (text.match(/\d+/g) ?? []).map(Number)
@@ -367,7 +370,7 @@ test('mistakes block totals match the journal fields', async ({ page }) => {
 
   const first = page.locator('[data-notes-stage]').first();
 
-  await first.locator('summary').click();
+  await first.locator(':scope > button').click();
   await expect(first.locator('li').first()).toBeVisible();
 });
 

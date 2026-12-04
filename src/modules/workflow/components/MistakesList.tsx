@@ -1,6 +1,6 @@
 import { IntlText } from '@/contexts/intl';
 
-import { Typography } from '@/components/ui';
+import { Accordion, AccordionItem, Typography } from '@/components/ui';
 
 import type { IStageNotes } from '../types/workflow.types';
 
@@ -24,17 +24,12 @@ export const MistakesList = ({ notes }: IMistakesListProps) => {
   }
 
   return (
-    <div
-      data-notes
-      className='grid gap-3'
-    >
+    <Accordion data-notes>
       {notes.map((stage) => (
-        <details
+        <AccordionItem
           key={stage.stage}
           data-notes-stage={stage.stage}
-          className='rounded-sm border border-border bg-surface'
-        >
-          <summary className='flex min-h-11 cursor-pointer items-center px-4 py-2'>
+          summary={
             <Typography
               as='span'
               variant='label'
@@ -48,8 +43,8 @@ export const MistakesList = ({ notes }: IMistakesListProps) => {
                 }}
               />
             </Typography>
-          </summary>
-
+          }
+        >
           <div className='grid gap-6 border-t border-border p-4'>
             {stage.entries.map((entry) => (
               <div
@@ -107,8 +102,8 @@ export const MistakesList = ({ notes }: IMistakesListProps) => {
               </div>
             ))}
           </div>
-        </details>
+        </AccordionItem>
       ))}
-    </div>
+    </Accordion>
   );
 };

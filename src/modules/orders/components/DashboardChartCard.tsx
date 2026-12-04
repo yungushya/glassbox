@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 
 import { useIntl } from '@/contexts/intl';
 
-import { Button, Card, Typography } from '@/components/ui';
+import { Button, Card, Collapse, Typography } from '@/components/ui';
 
 import { useDashboardChartCard } from '../hooks/useDashboardChartCard';
 import { DashboardDataTable } from './DashboardDataTable';
@@ -68,18 +68,17 @@ export const DashboardChartCard = ({
             : t('orders.dashboard.data.show')}
         </Button>
 
-        <div
+        <Collapse
           id={`${id}-data`}
+          isOpen={isOpen}
           className='w-full min-w-0'
         >
-          {isOpen ? (
-            <DashboardDataTable
-              caption={caption}
-              columns={columns}
-              rows={rows}
-            />
-          ) : null}
-        </div>
+          <DashboardDataTable
+            caption={caption}
+            columns={columns}
+            rows={rows}
+          />
+        </Collapse>
       </div>
     </Card>
   );

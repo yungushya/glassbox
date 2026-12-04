@@ -6,7 +6,13 @@ import { IntlText } from '@/contexts/intl';
 
 import { ROUTES } from '@/constants/routes';
 
-import { Button, ButtonLink, CodeBlock, Typography } from '@/components/ui';
+import {
+  Button,
+  ButtonLink,
+  CodeBlock,
+  Collapse,
+  Typography
+} from '@/components/ui';
 
 import type { IKeyPrompt } from '../types/workflow.types';
 
@@ -55,17 +61,18 @@ export const KeyPromptItem = ({ item }: IKeyPromptItemProps) => {
         </ButtonLink>
       </div>
 
-      <div
+      <Collapse
         id={bodyId}
-        hidden={!isOpen}
-        className='grid gap-2'
+        isOpen={isOpen}
       >
-        <Typography variant='caption'>
-          <IntlText path='workflow.prompts.original' />
-        </Typography>
+        <div className='grid gap-2'>
+          <Typography variant='caption'>
+            <IntlText path='workflow.prompts.original' />
+          </Typography>
 
-        <CodeBlock data-prompt-full>{item.prompt}</CodeBlock>
-      </div>
+          <CodeBlock data-prompt-full>{item.prompt}</CodeBlock>
+        </div>
+      </Collapse>
     </li>
   );
 };
