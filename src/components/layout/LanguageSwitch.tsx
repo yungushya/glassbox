@@ -21,6 +21,9 @@ export const LanguageSwitch = () => {
     <a
       href={target.href}
       hrefLang={target.locale}
+      onClick={(event) => {
+        event.currentTarget.hash = window.location.hash;
+      }}
       aria-label={t(
         target.locale === 'en'
           ? 'layout.language.switchToEn'
