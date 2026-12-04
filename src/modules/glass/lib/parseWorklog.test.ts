@@ -22,6 +22,16 @@ const valid = {
 };
 
 describe('parseWorklogEntry', () => {
+  it('uses shortTitle when given and falls back to title', () => {
+    expect(
+      parseWorklogEntry({ ...valid, shortTitle: 'Коротко' })?.shortTitle
+    ).toBe('Коротко');
+    expect(parseWorklogEntry(valid)?.shortTitle).toBe('Каркас');
+    expect(parseWorklogEntry({ ...valid, shortTitle: '  ' })?.shortTitle).toBe(
+      'Каркас'
+    );
+  });
+
   it('parses a valid entry and filters non-strings', () => {
     const entry = parseWorklogEntry(valid);
 

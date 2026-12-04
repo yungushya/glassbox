@@ -74,7 +74,7 @@
         "ru": "RU"
       }
     },
-    "journalNote": "The journal is kept in the original language (Russian) and is shown here unchanged."
+    "journalNote": "The journal is kept in the original language (Russian). Texts are shortened and neutralized for display."
   },
   "theme": {
     "toggle": "Toggle theme"
@@ -736,7 +736,7 @@
         },
         "prompt": {
           "title": "Prompt",
-          "text": "The task is set with a prompt. It goes into the journal word for word."
+          "text": "The task is set with a prompt. Its substance is recorded in the journal."
         },
         "build": {
           "title": "Implementation",
@@ -759,9 +759,10 @@
     "rules": {
       "title": "Journal rules",
       "lead": "The journal shows the real process, so entries follow six rules.",
+      "displayNote": "Journal texts are shortened and neutralized for display; the full versions are kept in the development history.",
       "items": {
         "time": "Time is taken with the date -Iseconds command. It is never written by eye or after the fact.",
-        "prompts": "Prompts are recorded word for word. Personal data is replaced with a placeholder mark, and the meaning does not change.",
+        "prompts": "Prompts are recorded in the journal during the work. For display they are shortened, personal data is hidden, and the meaning does not change.",
         "mistakes": "AI mistakes are recorded as soon as they are found. If there were none, the list is empty.",
         "owner": "The owner fixes field is filled only with the owner's own words. Until the owner has looked at the result, it stays empty.",
         "author": "The default author is ai. The values human and mixed are set only after the owner confirms.",
@@ -935,6 +936,7 @@
       "started": "Start",
       "finished": "End",
       "time": "Time",
+      "fullTitle": "Full title",
       "promptsTitle": "Prompts",
       "mistakesTitle": "AI mistakes",
       "fixesTitle": "Owner fixes",

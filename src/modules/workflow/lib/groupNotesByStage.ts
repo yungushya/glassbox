@@ -22,7 +22,7 @@ export function groupNotesByStage(
     current.ownerFixes += entry.ownerFixes.length;
     current.entries.push({
       id: entry.id,
-      title: entry.title,
+      title: entry.shortTitle,
       aiMistakes: entry.aiMistakes,
       ownerFixes: entry.ownerFixes
     });

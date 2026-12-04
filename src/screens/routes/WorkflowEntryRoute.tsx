@@ -33,7 +33,7 @@ export const buildWorkflowEntryMetadata = async (
 
   const title =
     locale === 'ru'
-      ? (entry?.title ?? messages.meta.workflowTitle)
+      ? (entry?.shortTitle ?? messages.meta.workflowTitle)
       : `${messages.meta.workflowEntryTitle}: ${id}`;
 
   return buildPageMetadata({

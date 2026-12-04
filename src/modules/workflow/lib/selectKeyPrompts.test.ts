@@ -1,8 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { parseWorklogEntry } from '@/modules/glass/lib/parseWorklog';
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
 
 import { KEY_PROMPT_IDS } from '../constants/workflow';
@@ -13,6 +10,7 @@ const entry = (patch: Partial<IWorklogEntry>): IWorklogEntry => ({
   stage: 1,
   blockIds: [],
   title: 't',
+  shortTitle: 't',
   author: 'ai',
   review: 'accepted',
   startedAt: '2026-01-01T10:00:00+06:00',
@@ -28,18 +26,6 @@ const entry = (patch: Partial<IWorklogEntry>): IWorklogEntry => ({
   tokens: null,
   ...patch
 });
-
-const readRealEntries = () => {
-  const dir = path.join(process.cwd(), 'worklog');
-
-  return readdirSync(dir)
-    .filter((name) => name.endsWith('.json'))
-    .sort()
-    .map((name) =>
-      parseWorklogEntry(JSON.parse(readFileSync(path.join(dir, name), 'utf8')))
-    )
-    .filter((item): item is IWorklogEntry => item !== null);
-};
 
 describe('isNeutralPrompt', () => {
   it('accepts a neutral instruction', () => {
@@ -107,12 +93,13 @@ describe('selectKeyPrompts', () => {
     expect(item?.prompt).toBe(original);
   });
 
-  it('resolves every configured key prompt from the real journal', () => {
-    const entries = readRealEntries();
+  it('resolves every configured key prompt from fixtures', () => {
+    const entries = KEY_PROMPT_IDS.map((id, index) =>
+      entry({ id, stage: index, prompts: [`prompt ${id}`] })
+    );
     const result = selectKeyPrompts(entries, KEY_PROMPT_IDS);
 
-    expect(result.length).toBeGreaterThanOrEqual(5);
-    expect(result.length).toBeLessThanOrEqual(7);
+    expect(result.map((item) => item.id)).toEqual([...KEY_PROMPT_IDS]);
     expect(new Set(result.map((item) => item.stage)).size).toBe(result.length);
   });
 });

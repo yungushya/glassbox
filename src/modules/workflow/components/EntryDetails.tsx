@@ -147,6 +147,26 @@ export const EntryDetails = ({ entry }: IEntryDetailsProps) => {
             </Typography>
           </div>
         ))}
+
+        {entry.title !== entry.shortTitle ? (
+          <div className='col-span-full grid content-start gap-1 border-t border-border-strong pt-4'>
+            <Typography
+              as='dt'
+              variant='caption'
+            >
+              <IntlText path='workflow.entry.fullTitle' />
+            </Typography>
+
+            <Typography
+              as='dd'
+              variant='caption'
+              tone='muted'
+              {...JOURNAL_ORIGINAL}
+            >
+              {entry.title}
+            </Typography>
+          </div>
+        ) : null}
       </dl>
 
       <div className='grid content-start gap-3'>

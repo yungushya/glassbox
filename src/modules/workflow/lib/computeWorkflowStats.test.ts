@@ -9,6 +9,7 @@ const entry = (patch: Partial<IWorklogEntry>): IWorklogEntry => ({
   stage: 1,
   blockIds: [],
   title: 't',
+  shortTitle: 't',
   author: 'ai',
   review: 'accepted',
   startedAt: '2026-01-01T10:00:00+06:00',

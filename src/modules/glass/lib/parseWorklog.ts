@@ -68,6 +68,11 @@ export function parseWorklogEntry(raw: unknown): IWorklogEntry | null {
     stage,
     blockIds: toStrings(raw['blockIds']),
     title: replaceIsoDates(title),
+    shortTitle: replaceIsoDates(
+      typeof raw['shortTitle'] === 'string' && raw['shortTitle'].trim()
+        ? raw['shortTitle']
+        : title
+    ),
     author: parsedAuthor,
     review: parsedReview,
     startedAt,

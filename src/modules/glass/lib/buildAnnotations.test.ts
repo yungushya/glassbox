@@ -9,6 +9,7 @@ const entry = (over: Partial<IWorklogEntry>): IWorklogEntry => ({
   stage: 1,
   blockIds: [],
   title: 't',
+  shortTitle: 't',
   author: 'ai',
   review: 'accepted',
   startedAt: '2026-12-03T07:00:00+06:00',

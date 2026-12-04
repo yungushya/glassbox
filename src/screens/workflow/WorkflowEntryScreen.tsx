@@ -37,9 +37,10 @@ export const WorkflowEntryScreen = ({ entry }: IWorkflowEntryScreenProps) => (
               id='workflow-entry-title'
               as='h1'
               variant='h1'
+              className='line-clamp-3'
               {...JOURNAL_ORIGINAL}
             >
-              {entry.title}
+              {entry.shortTitle}
             </Typography>
           </div>
 

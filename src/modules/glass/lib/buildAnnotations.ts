@@ -41,7 +41,7 @@ export function buildAnnotations(
     result[blockId] = {
       blockId,
       entryId: entry.id,
-      title: entry.title,
+      title: entry.shortTitle,
       author: entry.author,
       status: STATUS_BY_REVIEW[entry.review],
       startedAt: entry.startedAt,

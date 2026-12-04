@@ -24,7 +24,7 @@ export function selectKeyPrompts(
     result.push({
       id: entry.id,
       stage: entry.stage,
-      title: entry.title,
+      title: entry.shortTitle,
       promptShort: entry.promptShort,
       prompt: entry.prompts[0] ?? prompt
     });

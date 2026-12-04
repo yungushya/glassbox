@@ -14,6 +14,7 @@ export interface IWorklogEntry {
   stage: number;
   blockIds: string[];
   title: string;
+  shortTitle: string;
   author: TAuthor;
   review: TReviewValue;
   startedAt: string;
