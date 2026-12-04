@@ -1,6 +1,6 @@
 {
   "id": "timeline-min",
-  "blockIds": ["workflow-timeline", "landing-proof"],
+  "blockIds": ["workflow-stages"],
   "stage": 8,
   "author": "ai",
   "review": "accepted",
