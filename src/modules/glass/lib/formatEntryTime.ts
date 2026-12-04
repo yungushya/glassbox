@@ -1,4 +1,4 @@
-import { getMoscowParts } from '@/lib/formatDateTime';
+import { getMoscowParts, toDate } from '@/lib/formatDateTime';
 
 export interface IEntryTime {
   date: string;
@@ -16,8 +16,8 @@ export function getEntryTime(
 ): IEntryTime | null {
   const start = getMoscowParts(startedAt);
   const end = getMoscowParts(endedAt);
-  const startMs = Date.parse(startedAt);
-  const endMs = Date.parse(endedAt);
+  const startMs = toDate(startedAt)?.getTime() ?? Number.NaN;
+  const endMs = toDate(endedAt)?.getTime() ?? Number.NaN;
 
   if (!start || !end || Number.isNaN(startMs) || Number.isNaN(endMs)) {
     return null;

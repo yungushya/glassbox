@@ -13,8 +13,8 @@ import { scrollToTop } from '@/lib/smoothScroll';
 const PENDING_RESET_MS = 1500;
 
 const isRestoreNavigation = () => {
-  const [entry] = performance.getEntriesByType('navigation') as
-    PerformanceNavigationTiming[] | [];
+  const entry = performance.getEntriesByType('navigation')[0] as
+    PerformanceNavigationTiming | undefined;
 
   return entry?.type === 'reload' || entry?.type === 'back_forward';
 };
