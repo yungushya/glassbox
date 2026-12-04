@@ -19,9 +19,9 @@ export const BulletList = ({ items, values, className }: IBulletListProps) => (
       className
     )}
   >
-    {items.map((item) => (
+    {items.map((item, index) => (
       <li
-        key={item}
+        key={`${index}-${item}`}
         data-reveal-target
       >
         <Typography

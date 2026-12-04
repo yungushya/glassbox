@@ -65,8 +65,8 @@ export const MistakesList = ({ notes }: IMistakesListProps) => {
                     </Typography>
 
                     <ul className={LIST_CLASS}>
-                      {entry.aiMistakes.map((text) => (
-                        <li key={text}>
+                      {entry.aiMistakes.map((text, index) => (
+                        <li key={`${index}-${text}`}>
                           <Typography
                             as='span'
                             variant='body'
@@ -86,8 +86,8 @@ export const MistakesList = ({ notes }: IMistakesListProps) => {
                     </Typography>
 
                     <ul className={LIST_CLASS}>
-                      {entry.ownerFixes.map((text) => (
-                        <li key={text}>
+                      {entry.ownerFixes.map((text, index) => (
+                        <li key={`${index}-${text}`}>
                           <Typography
                             as='span'
                             variant='body'
