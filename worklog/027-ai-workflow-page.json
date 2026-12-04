@@ -22,7 +22,7 @@
   "ownerFixes": [],
   "tools": ["Claude Code в VS Code", "агент reviewer на Sonnet"],
   "title": "Страница /ai-workflow: цифры из журнала, шесть шагов процесса, правила журнала, этапы, инструменты и модели",
-  "shortTitle": "Страница /ai-workflow: цифры из журнала, шаги процесса, этапы, инструменты",
+  "shortTitle": "AI Workflow",
   "commits": ["9fdd39f", "74a9c27"],
   "promptShort": "Этап 7: раздел AI Workflow из журнала, шаги процесса и правила честности журнала.",
   "prompts": [

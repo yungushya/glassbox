@@ -3,6 +3,7 @@
   "stage": 2,
   "blockIds": ["hero", "how-steps"],
   "title": "Каркас сайта и лендинг",
+  "shortTitle": "Каркас и лендинг",
   "author": "ai",
   "review": "fixed-after-review",
   "startedAt": "2026-12-03T07:48:39+06:00",

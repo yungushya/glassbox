@@ -2,6 +2,7 @@
   "id": "order-dashboard-metrics",
   "blockIds": ["order-dashboard-metrics"],
   "title": "Дашборд: переключатель периода и пять карточек с цифрами",
+  "shortTitle": "Метрики дашборда",
   "commits": ["d40490b", "f3c96c8"],
   "promptShort": "Этап 6: период 7, 30, 90 дней и пять метрик из одного набора данных с изменением к прошлому периоду.",
   "stage": 6,

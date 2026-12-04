@@ -16,6 +16,7 @@
   "ownerFixes": [],
   "tools": ["Claude Code в VS Code", "агент reviewer на Sonnet"],
   "title": "Страница /stack: таблица технологий с версиями из package.json",
+  "shortTitle": "Страница /stack",
   "commits": ["58da98e", "9fdd39f", "04c57d2"],
   "promptShort": "Этап 7: раздел «Стек» из реальных зависимостей, версии кодом, список проверяется тестом.",
   "prompts": [

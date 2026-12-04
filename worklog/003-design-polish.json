@@ -3,6 +3,7 @@
   "stage": 1,
   "blockIds": [],
   "title": "Доработка этапа 1: плавный переключатель, переходы, рамка блока, Container",
+  "shortTitle": "Переходы и рамка",
   "author": "ai",
   "review": "accepted",
   "startedAt": "2026-12-03T07:23:46+06:00",

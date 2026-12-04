@@ -16,7 +16,7 @@
   "ownerFixes": [],
   "tools": ["Claude Code в VS Code", "агент reviewer на Sonnet"],
   "title": "Расчет цифр AI Workflow из записей журнала: счетчики, время без двойного счета, этапы, агенты",
-  "shortTitle": "Расчет цифр AI Workflow из записей журнала: счетчики, время, этапы, агенты",
+  "shortTitle": "Цифры журнала",
   "commits": ["4f83aba"],
   "promptShort": "Этап 7: цифры AI Workflow считаются кодом из всех записей журнала, а не пишутся руками.",
   "prompts": [

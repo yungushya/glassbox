@@ -3,7 +3,7 @@
   "stage": 3,
   "blockIds": [],
   "title": "Доработка этапа 3: Glass mode без сдвига раскладки, затемнение, рамка по контенту, карточки по записям",
-  "shortTitle": "Доработка этапа 3: Glass mode без сдвига раскладки и с новым затемнением",
+  "shortTitle": "Glass без сдвига",
   "author": "ai",
   "review": "fixed-after-review",
   "startedAt": "2026-12-03T11:47:34+06:00",

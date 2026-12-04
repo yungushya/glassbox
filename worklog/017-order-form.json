@@ -3,6 +3,7 @@
   "stage": 4,
   "blockIds": ["order-form"],
   "title": "Форма заявки: поля, валидация Zod, ошибки у полей, успех",
+  "shortTitle": "Форма заявки",
   "author": "ai",
   "review": "accepted",
   "startedAt": "2026-12-04T00:28:31+06:00",

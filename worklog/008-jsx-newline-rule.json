@@ -3,6 +3,7 @@
   "stage": 2,
   "blockIds": [],
   "title": "Правило кода: пустая строка между JSX-элементами",
+  "shortTitle": "Пробелы в JSX",
   "author": "ai",
   "review": "accepted",
   "startedAt": "2026-12-03T10:21:09+06:00",

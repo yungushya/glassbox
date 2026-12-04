@@ -3,6 +3,7 @@
   "stage": 0,
   "blockIds": [],
   "title": "Основа проекта: Next.js, линтеры, тесты, CI",
+  "shortTitle": "Основа проекта",
   "author": "ai",
   "review": "fixed-after-review",
   "startedAt": "2026-12-03T02:11:09+06:00",

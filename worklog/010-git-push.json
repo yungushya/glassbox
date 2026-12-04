@@ -3,6 +3,7 @@
   "stage": 2,
   "blockIds": [],
   "title": "Отправка коммитов на GitHub и правило про push",
+  "shortTitle": "Пуш на GitHub",
   "author": "ai",
   "review": "accepted",
   "startedAt": "2026-12-03T10:35:28+06:00",

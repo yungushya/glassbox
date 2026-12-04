@@ -3,6 +3,7 @@
   "stage": 4,
   "blockIds": ["orders-list", "order-brief"],
   "title": "Страница заказов и бриф заказа «Форма заявки»",
+  "shortTitle": "Заказы и бриф",
   "author": "ai",
   "review": "accepted",
   "startedAt": "2026-12-04T00:28:31+06:00",

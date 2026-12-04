@@ -3,6 +3,7 @@
   "stage": 2,
   "blockIds": ["how-steps"],
   "title": "Доработка этапа 2: метка секции, шаги, удаление блока автора",
+  "shortTitle": "Метки и шаги",
   "author": "ai",
   "review": "fixed-after-review",
   "startedAt": "2026-12-03T08:20:05+06:00",

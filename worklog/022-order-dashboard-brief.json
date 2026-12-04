@@ -2,6 +2,7 @@
   "id": "order-dashboard-brief",
   "blockIds": ["order-dashboard-brief"],
   "title": "Страница «Мини-дашборд»: бриф и маршрут, заказ открывается из списка",
+  "shortTitle": "Бриф дашборда",
   "commits": ["d40490b"],
   "promptShort": "Этап 6: страница заказа с брифом, маршрут /orders/dashboard, статус в списке заказов.",
   "stage": 6,

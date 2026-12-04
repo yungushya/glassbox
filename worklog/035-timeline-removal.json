@@ -3,6 +3,7 @@
   "blockIds": ["workflow-stages"],
   "stage": 8,
   "title": "Этап 8, доработка: лента времени убрана по решению владельца",
+  "shortTitle": "Лента убрана",
   "author": "ai",
   "review": "accepted",
   "startedAt": "2026-12-04T15:26:21+06:00",

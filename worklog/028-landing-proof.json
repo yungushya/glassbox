@@ -16,6 +16,7 @@
   "ownerFixes": [],
   "tools": ["Claude Code в VS Code", "агент reviewer на Sonnet"],
   "title": "Лендинг: блок доказательств с цифрами из журнала и ссылкой на AI Workflow",
+  "shortTitle": "Блок цифр",
   "commits": ["13555c8", "6eb4525", "74a9c27"],
   "promptShort": "Этап 7 по PLAN.md: на лендинге вместо блока про автора цифры из журнала.",
   "prompts": [
