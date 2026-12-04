@@ -3,6 +3,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { extname, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { validateCommits } from './commits-lib.mjs';
+
+const COMMITS_FILE = 'src/data/commits.json';
+
 const SCOPE_DIRS = ['worklog/', 'src/', 'public/'];
 const SCOPE_FILES = ['AI_WORKLOG.md', 'README.md'];
 const SKIPPED_EXTENSIONS = new Set([
@@ -84,6 +88,22 @@ const listTrackedFiles = () =>
     .split('\0')
     .filter(Boolean);
 
+const checkCommits = () => {
+  if (!existsSync(COMMITS_FILE)) return 0;
+
+  let problems;
+
+  try {
+    problems = validateCommits(JSON.parse(readFileSync(COMMITS_FILE, 'utf8')));
+  } catch {
+    problems = [`${COMMITS_FILE}: не читается как JSON`];
+  }
+
+  problems.forEach((problem) => console.error(problem));
+
+  return problems.length;
+};
+
 const run = (files) => {
   const targets = files.filter((file) => isInScope(file) && existsSync(file));
   let total = 0;
@@ -96,6 +116,10 @@ const run = (files) => {
       console.error(`${file}:${issue.line} [${issue.rule}] ${issue.match}`);
     });
   });
+
+  const normalized = files.map((file) => file.split(sep).join('/'));
+
+  if (normalized.includes(COMMITS_FILE)) total += checkCommits();
 
   if (total > 0) {
     console.error(`check:privacy: найдено совпадений: ${total}`);
