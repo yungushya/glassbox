@@ -958,7 +958,7 @@
       "lighthouseMethod": "Median of three runs, {tool}, address {url}, measured {date}. Runs came from a local machine through the Chromium bundled with Playwright, so the performance score depends on the connection and load and varies between runs.",
       "bundleTitle": "JavaScript size by route",
       "bundleCaption": "JavaScript loaded when a page opens: file count and size after gzip",
-      "bundleMethod": "Build with pnpm build, served with pnpm start, Chromium, every script until the network goes idle is counted, size after gzip, measured {date}. A shared set of 12 files is needed by every page. Recharts loads only on the dashboard page: the main library file weighs {recharts} KB after gzip ({rechartsRaw} KB uncompressed).",
+      "bundleMethod": "Build with pnpm build, served with pnpm start, Chromium, every script until the network goes idle is counted, size after gzip, measured {date}. A shared set of {files} files is needed by every page. Recharts loads only on the dashboard page: the main library file weighs {recharts} KB after gzip ({rechartsRaw} KB uncompressed).",
       "mobile": "mobile mode",
       "desktop": "desktop mode",
       "columns": {

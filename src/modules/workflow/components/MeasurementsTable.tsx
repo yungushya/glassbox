@@ -247,7 +247,8 @@ export const MeasurementsTable = ({
             values={{
               date: bundleDate,
               recharts: number.format(bundle.rechartsChunkGzipKb),
-              rechartsRaw: number.format(bundle.rechartsChunkKb)
+              rechartsRaw: number.format(bundle.rechartsChunkKb),
+              files: bundle.routes[0]?.files ?? 0
             }}
           />
         </Typography>
