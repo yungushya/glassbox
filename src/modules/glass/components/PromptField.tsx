@@ -1,12 +1,13 @@
 import { useId, useState } from 'react';
 
+import { IntlText } from '@/contexts/intl';
+
 import type { MessagePath } from '@/types/intl';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
-import { CodeBlock, Typography } from '@/components/ui';
+import { AnnotationRow, CodeBlock, Typography } from '@/components/ui';
 
-import { AnnotationRow } from './AnnotationRow';
 import { ExpandToggle } from './ExpandToggle';
 
 const TERM: MessagePath = 'glass.note.promptShort';
@@ -15,16 +16,19 @@ const FULL_TERM: MessagePath = 'glass.note.prompt';
 interface IPromptFieldProps {
   short: string;
   full: string | null;
+  index: number;
 }
 
-export const PromptField = ({ short, full }: IPromptFieldProps) => {
+export const PromptField = ({ short, full, index }: IPromptFieldProps) => {
   const bodyId = useId();
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
     <AnnotationRow
-      term={TERM}
-      isExpanded={isExpanded}
+      term={<IntlText path={TERM} />}
+      index={index}
+      data-expanded={isExpanded}
+      className='col-span-2 py-2'
       action={
         full && (
           <ExpandToggle

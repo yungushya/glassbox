@@ -10,7 +10,7 @@ import { useGlassStore } from '../store/glassStore';
 import type { IOverlayBlock, TFrameStatus } from '../types/glass.types';
 
 const dotVariants = cva(
-  'grid size-7 place-items-center rounded-pill tabular-nums',
+  'grid size-7 shrink-0 place-items-center rounded-pill tabular-nums',
   {
     variants: {
       status: {
@@ -46,7 +46,7 @@ export const GlassDot = ({ block, total, pageWidth }: IGlassDotProps) => {
         top: block.rect.top,
         left: getDotLeft(block.rect, pageWidth, 0)
       }}
-      className='pointer-events-auto absolute inline-flex min-h-11 -translate-x-full cursor-pointer items-center gap-2 rounded-pill border-2 border-border-strong bg-raised py-1 pr-4 pl-1.5'
+      className='pointer-events-auto absolute inline-flex min-h-11 -translate-x-full cursor-pointer items-center gap-2 rounded-pill border-2 border-border-strong bg-raised py-1 pr-4 pl-1.5 motion-safe:animate-dim-in'
       onClick={() => openSheet(block.id)}
     >
       <Typography

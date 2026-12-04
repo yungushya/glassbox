@@ -11,6 +11,7 @@ export const useGlassCard = (
   onHeight: (id: string, height: number) => void
 ) => {
   const ref = useRef<HTMLElement>(null);
+  const collapseRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const bodyId = useId();
@@ -21,32 +22,33 @@ export const useGlassCard = (
 
   useEffect(() => {
     const element = ref.current;
-
-    if (!element) return;
-
+    const collapse = collapseRef.current;
     const scroller = scrollRef.current;
 
-    const report = () => {
-      if (!scroller) return;
+    if (!element || !collapse || !scroller) return;
 
-      onHeight(
-        groupId,
-        element.offsetHeight - scroller.clientHeight + scroller.scrollHeight
-      );
+    const report = () => {
+      const chrome = element.offsetHeight - collapse.offsetHeight;
+
+      onHeight(groupId, isCollapsed ? chrome : chrome + scroller.scrollHeight);
     };
 
     const observer = new ResizeObserver(report);
 
+    report();
     observer.observe(element);
+    observer.observe(scroller);
 
-    if (scroller) observer.observe(scroller);
-    element.addEventListener('transitionend', report);
+    if (scroller.firstElementChild)
+      observer.observe(scroller.firstElementChild);
+
+    collapse.addEventListener('transitionend', report);
 
     return () => {
       observer.disconnect();
-      element.removeEventListener('transitionend', report);
+      collapse.removeEventListener('transitionend', report);
     };
-  }, [groupId, onHeight]);
+  }, [groupId, isCollapsed, onHeight]);
 
   const onToggle = () => toggleCollapsed(groupId);
 
@@ -58,5 +60,14 @@ export const useGlassCard = (
     if (target) scrollToTarget(target);
   };
 
-  return { ref, scrollRef, titleId, bodyId, isCollapsed, onToggle, onToBlock };
+  return {
+    ref,
+    collapseRef,
+    scrollRef,
+    titleId,
+    bodyId,
+    isCollapsed,
+    onToggle,
+    onToBlock
+  };
 };

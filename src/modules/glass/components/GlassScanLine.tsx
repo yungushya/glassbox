@@ -12,6 +12,7 @@ export const GlassScanLine = ({ lineRef }: IGlassScanLineProps) => (
   <div
     ref={lineRef}
     aria-hidden='true'
+    data-glass-scan-line=''
     className='absolute top-0 left-0 w-full'
   >
     <div className='h-(--scan-thickness) bg-accent shadow-scan' />

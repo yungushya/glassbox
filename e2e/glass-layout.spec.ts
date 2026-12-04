@@ -15,7 +15,10 @@ const LAYOUT_SELECTORS = [
 ] as const;
 
 const enableGlass = async (page: Page) => {
-  await page.getByRole('switch', { name: 'Glass mode' }).first().click();
+  await page
+    .getByRole('button', { name: 'Glass mode', exact: true })
+    .first()
+    .click();
   await expect(page.locator(NOTE_SELECTOR).first()).toBeVisible({
     timeout: SCAN_TIMEOUT_MS
   });
@@ -665,7 +668,10 @@ test('the dim layer covers text outside blocks and leaves blocks open', async ({
 test('below 1100px cards are replaced by dots', async ({ page }) => {
   await page.setViewportSize({ width: 1099, height: 900 });
   await page.goto('/');
-  await page.getByRole('switch', { name: 'Glass mode' }).first().click();
+  await page
+    .getByRole('button', { name: 'Glass mode', exact: true })
+    .first()
+    .click();
 
   await expect(
     page.getByRole('button', { name: /Как сделано/ }).first()
@@ -680,7 +686,10 @@ test('below 1100px the note button is a labelled 44px target', async ({
 }) => {
   await page.setViewportSize({ width: 1099, height: 900 });
   await page.goto('/');
-  await page.getByRole('switch', { name: 'Glass mode' }).first().click();
+  await page
+    .getByRole('button', { name: 'Glass mode', exact: true })
+    .first()
+    .click();
 
   const button = page.getByRole('button', { name: /Как сделано/ }).first();
 

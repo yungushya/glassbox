@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 
 import { usePathname } from 'next/navigation';
 
+import { useGlassClosing } from '../hooks/useGlassClosing';
 import { useGlassStore } from '../store/glassStore';
 import type { IAnnotation } from '../types/glass.types';
 import { GlassOverlay } from './GlassOverlay';
@@ -14,6 +15,7 @@ interface IGlassLayerProps {
 
 export const GlassLayer = ({ annotations }: IGlassLayerProps) => {
   const isActive = useGlassStore((state) => state.isActive);
+  const isClosing = useGlassClosing();
   const restartScan = useGlassStore((state) => state.restartScan);
   const pathname = usePathname();
   const previousPathname = useRef(pathname);
@@ -25,11 +27,12 @@ export const GlassLayer = ({ annotations }: IGlassLayerProps) => {
     restartScan();
   }, [pathname, restartScan]);
 
-  if (!isActive) return null;
+  if (!isActive && !isClosing) return null;
 
   return (
     <GlassOverlay
       key={pathname}
+      isLeaving={!isActive}
       annotations={annotations}
     />
   );

@@ -45,7 +45,7 @@ export const GlassFrame = ({ block }: IGlassFrameProps) => {
         width: block.rect.width,
         height: block.rect.height
       }}
-      className='pointer-events-none absolute'
+      className='pointer-events-none absolute motion-safe:animate-dim-in'
     >
       <BlockFrame
         data-glass-frame={block.id}

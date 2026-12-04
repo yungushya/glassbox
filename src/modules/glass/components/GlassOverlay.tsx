@@ -1,5 +1,7 @@
 import { useIntl } from '@/contexts/intl';
 
+import { cn } from '@/lib/cn';
+
 import { useGlassOverlay } from '../hooks/useGlassOverlay';
 import type { IAnnotation } from '../types/glass.types';
 import { GlassCard } from './GlassCard';
@@ -13,9 +15,13 @@ import { GlassSheet } from './GlassSheet';
 
 interface IGlassOverlayProps {
   annotations: Record<string, IAnnotation>;
+  isLeaving: boolean;
 }
 
-export const GlassOverlay = ({ annotations }: IGlassOverlayProps) => {
+export const GlassOverlay = ({
+  annotations,
+  isLeaving
+}: IGlassOverlayProps) => {
   const {
     measure,
     frameInset,
@@ -26,23 +32,28 @@ export const GlassOverlay = ({ annotations }: IGlassOverlayProps) => {
     placements,
     scannedIds,
     isDesktop,
-    isReady,
     isScanning,
     areNotesVisible,
     cardMaxHeight,
     onCardHeight
-  } = useGlassOverlay(annotations);
+  } = useGlassOverlay(annotations, isLeaving);
   const { t } = useIntl();
-  const showNotes = isReady && areNotesVisible;
+  const scannedBlocks = blocks.filter((block) => scannedIds.includes(block.id));
 
   return (
     <aside
       aria-label={t('glass.layer.label')}
-      className='pointer-events-none absolute inset-0 z-(--z-glass)'
+      data-glass-layer=''
+      data-leaving={isLeaving ? '' : undefined}
+      inert={isLeaving}
+      className={cn(
+        'pointer-events-none absolute inset-0 z-(--z-glass)',
+        isLeaving && 'motion-safe:animate-glass-out'
+      )}
     >
       {measure && (
         <GlassDim
-          rects={blocks.map((block) => block.rect)}
+          rects={scannedBlocks.map((block) => block.rect)}
           inset={frameInset}
           width={measure.width}
           height={measure.height}
@@ -52,40 +63,39 @@ export const GlassOverlay = ({ annotations }: IGlassOverlayProps) => {
       {isScanning && <GlassScanLine lineRef={lineRef} />}
 
       {areNotesVisible &&
-        blocks
-          .filter((block) => scannedIds.includes(block.id))
-          .map((block) => (
-            <GlassFrame
-              key={block.id}
-              block={block}
-            />
-          ))}
+        scannedBlocks.map((block) => (
+          <GlassFrame
+            key={block.id}
+            block={block}
+          />
+        ))}
 
-      {showNotes && isDesktop && measure && (
+      {areNotesVisible && isDesktop && measure && (
         <GlassLeaders
           groups={groups}
+          scannedIds={scannedIds}
           placements={placements}
           cardLeft={cardLeft}
           height={measure.height}
         />
       )}
 
-      {showNotes &&
+      {areNotesVisible &&
         isDesktop &&
-        groups.map((group, index) => (
+        groups.map((group) => (
           <GlassCard
             key={group.id}
             group={group}
             top={placements[group.id]?.top ?? group.topBlock.rect.top}
             maxHeight={cardMaxHeight}
-            index={index}
+            isVisible={scannedIds.includes(group.topBlock.id)}
             onHeight={onCardHeight}
           />
         ))}
 
-      {showNotes &&
+      {areNotesVisible &&
         !isDesktop &&
-        blocks.map((block) => (
+        scannedBlocks.map((block) => (
           <GlassDot
             key={block.id}
             block={block}

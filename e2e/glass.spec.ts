@@ -9,7 +9,10 @@ const NOTE_SELECTOR = 'article[id^="glass-note-"]';
 const SWITCH_NAME = 'Glass mode';
 
 const enableGlass = async (page: Page) => {
-  await page.getByRole('switch', { name: SWITCH_NAME }).first().click();
+  await page
+    .getByRole('button', { name: SWITCH_NAME, exact: true })
+    .first()
+    .click();
 };
 
 test.describe('desktop', () => {
@@ -64,17 +67,21 @@ test.describe('desktop', () => {
     await expect(page.locator(NOTE_SELECTOR)).toHaveCount(0);
   });
 
-  test('glass switch works from the keyboard', async ({ page }) => {
+  test('glass toggle is a pressed button that works from the keyboard', async ({
+    page
+  }) => {
     await page.goto('/');
 
-    const toggle = page.getByRole('switch', { name: SWITCH_NAME }).first();
+    const toggle = page
+      .getByRole('button', { name: SWITCH_NAME, exact: true })
+      .first();
 
     await toggle.focus();
-    await page.keyboard.press('Space');
-    await expect(toggle).toBeChecked();
+    await page.keyboard.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
 
     await page.keyboard.press('Space');
-    await expect(toggle).not.toBeChecked();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('annotation card shows journal data and no commit field', async ({

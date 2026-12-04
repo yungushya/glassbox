@@ -6,9 +6,8 @@ import type { MessagePath } from '@/types/intl';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
-import { Typography } from '@/components/ui';
+import { AnnotationRow, Typography } from '@/components/ui';
 
-import { AnnotationRow } from './AnnotationRow';
 import { ExpandToggle } from './ExpandToggle';
 
 const LIST_PREVIEW_COUNT = 2;
@@ -16,9 +15,14 @@ const LIST_PREVIEW_COUNT = 2;
 interface IAnnotationListProps {
   term: MessagePath;
   items: string[];
+  index: number;
 }
 
-export const AnnotationList = ({ term, items }: IAnnotationListProps) => {
+export const AnnotationList = ({
+  term,
+  items,
+  index
+}: IAnnotationListProps) => {
   const bodyId = useId();
   const [isExpanded, setIsExpanded] = useState(false);
   const canToggle = items.length > LIST_PREVIEW_COUNT;
@@ -26,8 +30,10 @@ export const AnnotationList = ({ term, items }: IAnnotationListProps) => {
 
   return (
     <AnnotationRow
-      term={term}
-      isExpanded={isExpanded}
+      term={<IntlText path={term} />}
+      index={index}
+      data-expanded={isExpanded}
+      className='col-span-2 py-2'
       action={
         canToggle && (
           <ExpandToggle

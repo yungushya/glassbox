@@ -1,9 +1,7 @@
 import { IntlText, useIntl } from '@/contexts/intl';
 
-import { JOURNAL_ORIGINAL } from '@/constants/intl';
-
 import {
-  CodeBlock,
+  AnnotationRow,
   JournalNote,
   StatusBadge,
   Typography
@@ -12,7 +10,7 @@ import {
 import { getEntryTime } from '../lib/formatEntryTime';
 import type { IAnnotation } from '../types/glass.types';
 import { AnnotationList } from './AnnotationList';
-import { AnnotationRow } from './AnnotationRow';
+import { ClampedCode } from './ClampedCode';
 import { GroupBlocks } from './GroupBlocks';
 import { NoDataBadge } from './NoDataBadge';
 import { PromptField } from './PromptField';
@@ -63,54 +61,38 @@ export const AnnotationBody = ({
       <GroupBlocks blockIds={blockIds} />
 
       <dl className='m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6'>
-        <div className='pb-3'>
-          <Typography
-            as='dt'
-            variant='caption'
-          >
-            <IntlText path='glass.note.author' />
-          </Typography>
+        <AnnotationRow
+          term={<IntlText path='glass.note.author' />}
+          index={0}
+          className='border-t-0 pt-0 pb-3'
+        >
+          <IntlText path={`glass.note.authors.${annotation.author}`} />
+        </AnnotationRow>
 
-          <Typography
-            as='dd'
-            variant='caption'
-            tone='text'
-            className='m-0 mt-1'
-          >
-            <IntlText path={`glass.note.authors.${annotation.author}`} />
-          </Typography>
-        </div>
-
-        <div className='pb-3'>
-          <Typography
-            as='dt'
-            variant='caption'
-          >
-            <IntlText path='glass.note.time' />
-          </Typography>
-
-          <Typography
-            as='dd'
-            variant='caption'
-            tone='text'
-            className='m-0 mt-1'
-          >
-            {timeText}
-          </Typography>
-        </div>
+        <AnnotationRow
+          term={<IntlText path='glass.note.time' />}
+          index={1}
+          className='border-t-0 pt-0 pb-3'
+        >
+          {timeText}
+        </AnnotationRow>
 
         {annotation.promptShort ? (
           <PromptField
             short={annotation.promptShort}
             full={annotation.prompt}
+            index={2}
           />
         ) : (
           <AnnotationRow
-            term='glass.note.prompt'
-            isClamped
+            term={<IntlText path='glass.note.prompt' />}
+            index={2}
+            className='col-span-2 py-2'
           >
             {annotation.prompt ? (
-              <CodeBlock {...JOURNAL_ORIGINAL}>{annotation.prompt}</CodeBlock>
+              <ClampedCode term='glass.note.prompt'>
+                {annotation.prompt}
+              </ClampedCode>
             ) : (
               <IntlText path='glass.note.empty' />
             )}
@@ -119,16 +101,19 @@ export const AnnotationBody = ({
 
         <AnnotationList
           term='glass.note.mistakes'
+          index={3}
           items={annotation.aiMistakes}
         />
 
         <AnnotationList
           term='glass.note.fixes'
+          index={4}
           items={annotation.ownerFixes}
         />
 
         <AnnotationList
           term='glass.note.checks'
+          index={5}
           items={annotation.checks}
         />
       </dl>

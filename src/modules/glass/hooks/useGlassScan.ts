@@ -4,13 +4,14 @@ import type { RefObject } from 'react';
 
 import { REDUCED_MOTION_QUERY } from '@/constants/motion-queries';
 
-import { getScanDuration } from '../lib/scanTiming';
+import { getScanDuration, getScannedIds } from '../lib/scanTiming';
 import { useGlassStore } from '../store/glassStore';
 import type { IBlockRect } from '../types/glass.types';
 
 export const useGlassScan = (
   items: IBlockRect[] | null,
-  lineRef: RefObject<HTMLElement | null>
+  lineRef: RefObject<HTMLElement | null>,
+  isLeaving: boolean
 ): string[] => {
   const phase = useGlassStore((state) => state.phase);
   const finishScan = useGlassStore((state) => state.finishScan);
@@ -23,7 +24,7 @@ export const useGlassScan = (
   });
 
   useEffect(() => {
-    if (phase !== 'scanning' || !isMeasured) return;
+    if (phase !== 'scanning' || !isMeasured || isLeaving) return;
 
     const blocks = itemsRef.current ?? [];
 
@@ -64,9 +65,7 @@ export const useGlassScan = (
         onUpdate: () => {
           place(proxy.y);
 
-          const next = blocks
-            .filter((block) => block.top <= proxy.y)
-            .map((block) => block.id);
+          const next = getScannedIds(blocks, proxy.y);
 
           setScannedIds((prev) => (prev.length === next.length ? prev : next));
         },
@@ -88,7 +87,7 @@ export const useGlassScan = (
       isDisposed = true;
       stop?.();
     };
-  }, [phase, isMeasured, finishScan, lineRef]);
+  }, [phase, isMeasured, isLeaving, finishScan, lineRef]);
 
   if (phase === 'ready') return (items ?? []).map((item) => item.id);
 

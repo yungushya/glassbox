@@ -32,10 +32,13 @@ const EMPTY_TOKENS: IGlassTokens = {
   headerHeight: 0
 };
 
-export const useGlassOverlay = (annotations: Record<string, IAnnotation>) => {
+export const useGlassOverlay = (
+  annotations: Record<string, IAnnotation>,
+  isLeaving: boolean
+) => {
   const measure = useBlockRects();
   const lineRef = useRef<HTMLDivElement>(null);
-  const scannedIds = useGlassScan(measure?.items ?? null, lineRef);
+  const scannedIds = useGlassScan(measure?.items ?? null, lineRef, isLeaving);
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const phase = useGlassStore((state) => state.phase);
   const areNotesVisible = useGlassStore((state) => state.areNotesVisible);

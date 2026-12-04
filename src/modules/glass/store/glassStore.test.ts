@@ -43,21 +43,58 @@ describe('glassStore', () => {
     expect(store.getState().phase).toBe('ready');
   });
 
-  it('deactivate resets everything', () => {
+  it('deactivate starts closing and keeps the visible state', () => {
     store.getState().activate();
     store.getState().finishScan();
     store.getState().openSheet('a');
     store.getState().collapseAll(['a']);
-    store.getState().toggleNotes();
     store.getState().deactivate();
 
     expect(store.getState()).toMatchObject({
       isActive: false,
+      isClosing: true,
+      phase: 'ready',
+      collapsedIds: ['a'],
+      sheetId: null
+    });
+  });
+
+  it('finishClose resets everything after the closing animation', () => {
+    store.getState().activate();
+    store.getState().finishScan();
+    store.getState().collapseAll(['a']);
+    store.getState().toggleNotes();
+    store.getState().deactivate();
+    store.getState().finishClose();
+
+    expect(store.getState()).toMatchObject({
+      isActive: false,
+      isClosing: false,
       phase: 'idle',
       areNotesVisible: true,
       collapsedIds: [],
       sheetId: null
     });
+  });
+
+  it('activate during closing cancels it and scans again', () => {
+    store.getState().activate();
+    store.getState().finishScan();
+    store.getState().deactivate();
+    store.getState().activate();
+    store.getState().finishClose();
+
+    expect(store.getState()).toMatchObject({
+      isActive: true,
+      isClosing: false,
+      phase: 'scanning'
+    });
+  });
+
+  it('deactivate does nothing while inactive', () => {
+    store.getState().deactivate();
+
+    expect(store.getState().isClosing).toBe(false);
   });
 
   it('setActive delegates to activate and deactivate', () => {

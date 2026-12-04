@@ -40,7 +40,9 @@ describe('useGlassScan', () => {
   it('skips the scan under reduced motion and shows every block', () => {
     mockReducedMotion(true);
 
-    const { result } = renderHook(() => useGlassScan(RECTS, { current: null }));
+    const { result } = renderHook(() =>
+      useGlassScan(RECTS, { current: null }, false)
+    );
 
     expect(useGlassStore.getState().phase).toBe('ready');
     expect(result.current).toEqual(['a', 'b']);
@@ -50,7 +52,7 @@ describe('useGlassScan', () => {
   it('finishes immediately when there are no blocks', () => {
     mockReducedMotion(false);
 
-    renderHook(() => useGlassScan([], { current: null }));
+    renderHook(() => useGlassScan([], { current: null }, false));
 
     expect(useGlassStore.getState().phase).toBe('ready');
     expect(gsapLoaded).not.toHaveBeenCalled();
@@ -59,7 +61,7 @@ describe('useGlassScan', () => {
   it('waits for the measurement', () => {
     mockReducedMotion(false);
 
-    renderHook(() => useGlassScan(null, { current: null }));
+    renderHook(() => useGlassScan(null, { current: null }, false));
 
     expect(useGlassStore.getState().phase).toBe('scanning');
   });

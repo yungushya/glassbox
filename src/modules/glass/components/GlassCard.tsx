@@ -1,11 +1,17 @@
-import { ChevronDown, ChevronUp, Crosshair } from 'lucide-react';
+import { ChevronDown, Crosshair } from 'lucide-react';
 
 import { useIntl } from '@/contexts/intl';
 
-import { JOURNAL_ORIGINAL } from '@/constants/intl';
-import { DURATION_MS } from '@/constants/motion';
+import { cn } from '@/lib/cn';
 
-import { Button, Collapse, Typography } from '@/components/ui';
+import { JOURNAL_ORIGINAL } from '@/constants/intl';
+
+import {
+  AnnotationCard,
+  Collapse,
+  IconButton,
+  Typography
+} from '@/components/ui';
 
 import { useBlockTitle } from '../hooks/useBlockTitle';
 import { useGlassCard } from '../hooks/useGlassCard';
@@ -17,7 +23,7 @@ interface IGlassCardProps {
   group: IOverlayGroup;
   top: number;
   maxHeight: number | undefined;
-  index: number;
+  isVisible: boolean;
   onHeight: (id: string, height: number) => void;
 }
 
@@ -25,36 +31,44 @@ export const GlassCard = ({
   group,
   top,
   maxHeight,
-  index,
+  isVisible,
   onHeight
 }: IGlassCardProps) => {
   const { t } = useIntl();
   const title = useGroupTitle(group.annotation);
   const firstBlockTitle = useBlockTitle(group.topBlock.id, undefined);
-  const { ref, scrollRef, titleId, bodyId, isCollapsed, onToggle, onToBlock } =
-    useGlassCard(group.id, group.topBlock.id, onHeight);
-  const Chevron = isCollapsed ? ChevronDown : ChevronUp;
+  const {
+    ref,
+    collapseRef,
+    scrollRef,
+    titleId,
+    bodyId,
+    isCollapsed,
+    onToggle,
+    onToBlock
+  } = useGlassCard(group.id, group.topBlock.id, onHeight);
 
   return (
-    <article
+    <AnnotationCard
+      as='article'
       ref={ref}
       id={group.noteId}
       aria-labelledby={titleId}
-      style={{
-        top,
-        maxHeight,
-        animationDelay: `${index * DURATION_MS.step}ms`
-      }}
-      className='group/card pointer-events-auto absolute right-(--gutter) flex w-(--glass-card-width) flex-col rounded-md border-2 border-accent bg-raised p-3 shadow-annotation motion-safe:animate-enter-x'
+      data-glass-note=''
+      data-visible={isVisible}
+      inert={!isVisible}
+      style={{ top, maxHeight }}
+      className={cn(
+        'group/card pointer-events-auto absolute right-(--gutter) flex w-(--glass-card-width) flex-col gap-0 p-3 transition-[top] duration-(--duration-base) ease-base',
+        !isVisible && 'glass-pending'
+      )}
     >
       <header className='grid shrink-0 gap-2'>
         <div className='flex items-center justify-between gap-2'>
           <Typography variant='eyebrow'>{group.number}</Typography>
 
           <div className='flex gap-2'>
-            <Button
-              variant='secondary'
-              className='size-11 shrink-0 px-0'
+            <IconButton
               aria-label={t('glass.note.toBlockLabel', {
                 title: firstBlockTitle
               })}
@@ -64,11 +78,9 @@ export const GlassCard = ({
                 aria-hidden='true'
                 className='size-5'
               />
-            </Button>
+            </IconButton>
 
-            <Button
-              variant='secondary'
-              className='size-11 shrink-0 px-0'
+            <IconButton
               aria-expanded={!isCollapsed}
               aria-controls={bodyId}
               aria-label={t(
@@ -77,11 +89,14 @@ export const GlassCard = ({
               )}
               onClick={onToggle}
             >
-              <Chevron
+              <ChevronDown
                 aria-hidden='true'
-                className='size-5'
+                className={cn(
+                  'size-5 transition-transform duration-(--duration-base) ease-base',
+                  !isCollapsed && 'rotate-180'
+                )}
               />
-            </Button>
+            </IconButton>
           </div>
         </div>
 
@@ -97,6 +112,7 @@ export const GlassCard = ({
       </header>
 
       <Collapse
+        ref={collapseRef}
         id={bodyId}
         isOpen={!isCollapsed}
         className='min-h-0'
@@ -113,6 +129,6 @@ export const GlassCard = ({
           />
         </div>
       </Collapse>
-    </article>
+    </AnnotationCard>
   );
 };

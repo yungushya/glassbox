@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { useIntl } from '@/contexts/intl';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
@@ -60,6 +62,11 @@ export const GlassSheet = ({ groups, isDesktop }: IGlassSheetProps) => {
   const sheetId = useGlassStore((state) => state.sheetId);
   const closeSheet = useGlassStore((state) => state.closeSheet);
   const group = sheetId ? getGroupByBlockId(groups, sheetId) : undefined;
+  const [lastGroup, setLastGroup] = useState(group);
+
+  if (group && group.id !== lastGroup?.id) setLastGroup(group);
+
+  const shown = group ?? lastGroup;
 
   return (
     <Sheet
@@ -68,9 +75,9 @@ export const GlassSheet = ({ groups, isDesktop }: IGlassSheetProps) => {
         if (!isOpen) closeSheet();
       }}
     >
-      {group && (
+      {shown && (
         <GlassSheetContent
-          group={group}
+          group={shown}
           total={groups.length}
         />
       )}

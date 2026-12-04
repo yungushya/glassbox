@@ -6,6 +6,7 @@ export type TGlassPhase = 'idle' | 'scanning' | 'ready';
 
 export interface IGlassState {
   isActive: boolean;
+  isClosing: boolean;
   phase: TGlassPhase;
   areNotesVisible: boolean;
   collapsedIds: string[];
@@ -13,6 +14,7 @@ export interface IGlassState {
   noteIds: Record<string, string>;
   activate: () => void;
   deactivate: () => void;
+  finishClose: () => void;
   setActive: (value: boolean) => void;
   finishScan: () => void;
   restartScan: () => void;
@@ -27,6 +29,7 @@ export interface IGlassState {
 
 const INITIAL_STATE = {
   isActive: false,
+  isClosing: false,
   phase: 'idle',
   areNotesVisible: true,
   collapsedIds: [],
@@ -44,6 +47,7 @@ const isSameRecord = (a: Record<string, string>, b: Record<string, string>) => {
 
 const creator: StateCreator<IGlassState> = (set, get) => ({
   isActive: INITIAL_STATE.isActive,
+  isClosing: INITIAL_STATE.isClosing,
   phase: INITIAL_STATE.phase,
   areNotesVisible: INITIAL_STATE.areNotesVisible,
   collapsedIds: [],
@@ -52,20 +56,29 @@ const creator: StateCreator<IGlassState> = (set, get) => ({
   activate: () =>
     set({
       isActive: true,
+      isClosing: false,
       phase: 'scanning',
       areNotesVisible: true,
       collapsedIds: [],
       sheetId: null
     }),
-  deactivate: () =>
+  deactivate: () => {
+    if (!get().isActive) return;
+
+    set({ isActive: false, isClosing: true, sheetId: null, noteIds: {} });
+  },
+  finishClose: () => {
+    if (get().isActive) return;
+
     set({
-      isActive: false,
+      isClosing: false,
       phase: 'idle',
       areNotesVisible: true,
       collapsedIds: [],
       sheetId: null,
       noteIds: {}
-    }),
+    });
+  },
   setActive: (value) => {
     if (value) get().activate();
     else get().deactivate();

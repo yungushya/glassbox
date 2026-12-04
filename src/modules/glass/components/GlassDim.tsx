@@ -29,6 +29,7 @@ export const GlassDim = ({ rects, inset, width, height }: IGlassDimProps) => (
         {rects.map((rect) => (
           <rect
             key={rect.id}
+            className='motion-safe:animate-dim-in'
             x={rect.left - inset}
             y={rect.top - inset}
             width={rect.width + inset * 2}
