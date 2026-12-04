@@ -2,6 +2,7 @@ export * from './components/ContextBlock';
 export * from './components/EntryDetails';
 export * from './components/IntegrationsList';
 export * from './components/KeyPromptList';
+export * from './components/MeasurementsTable';
 export * from './components/MistakesList';
 export * from './components/ProcessList';
 export * from './components/RolesBlock';

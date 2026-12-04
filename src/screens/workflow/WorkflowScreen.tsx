@@ -3,6 +3,7 @@
 import { IntlText } from '@/contexts/intl';
 
 import type { MessagePath } from '@/types/intl';
+import type { IMeasurements } from '@/types/measurements.types';
 import type { IUsageStats } from '@/types/usage.types';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
@@ -12,6 +13,7 @@ import {
   IntegrationsList,
   type IWorkflowData,
   KeyPromptList,
+  MeasurementsTable,
   MistakesList,
   ProcessList,
   RolesBlock,
@@ -46,6 +48,7 @@ const SECTION_IDS = [
 interface IWorkflowScreenProps {
   data: IWorkflowData;
   usage: IUsageStats | null;
+  measurements: IMeasurements;
   period: ICommitSummary;
 }
 
@@ -122,6 +125,7 @@ const SECTIONS: readonly ISectionSpec[] = [
 export const WorkflowScreen = ({
   data,
   usage,
+  measurements,
   period
 }: IWorkflowScreenProps) => {
   const { rootRef, activeId } = useOrdersScreen(SECTION_IDS);
@@ -145,7 +149,13 @@ export const WorkflowScreen = ({
     ),
     'workflow-rules': <RuleList />,
     'workflow-prompts': <KeyPromptList items={keyPrompts} />,
-    'workflow-verification': <VerificationBlock stats={stats} />,
+    'workflow-verification': (
+      <>
+        <VerificationBlock stats={stats} />
+
+        <MeasurementsTable measurements={measurements} />
+      </>
+    ),
     'workflow-mistakes': <MistakesList notes={notes} />,
     'workflow-stages': <StageTable stages={stats.stages} />,
     'workflow-tokens': <UsageTables usage={usage} />

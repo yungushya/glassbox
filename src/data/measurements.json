@@ -1,0 +1,98 @@
+{
+  "lighthouse": {
+    "measuredAt": "2026-12-05T03:10:52+06:00",
+    "url": "https://glassbox-kappa.vercel.app",
+    "tool": "Lighthouse 12.8.2",
+    "runs": 3,
+    "rows": [
+      {
+        "path": "/",
+        "mode": "mobile",
+        "scores": {
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      },
+      {
+        "path": "/",
+        "mode": "desktop",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      },
+      {
+        "path": "/ai-workflow",
+        "mode": "mobile",
+        "scores": {
+          "performance": 85,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      },
+      {
+        "path": "/ai-workflow",
+        "mode": "desktop",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100
+        }
+      }
+    ]
+  },
+  "bundle": {
+    "measuredAt": "2026-12-05T03:15:59+06:00",
+    "baseGzipKb": 319.1,
+    "routes": [
+      {
+        "path": "/",
+        "files": 12,
+        "gzipKb": 319.1
+      },
+      {
+        "path": "/ai-workflow",
+        "files": 12,
+        "gzipKb": 319.1
+      },
+      {
+        "path": "/orders",
+        "files": 12,
+        "gzipKb": 319.1
+      },
+      {
+        "path": "/orders/form",
+        "files": 12,
+        "gzipKb": 319.1
+      },
+      {
+        "path": "/orders/table",
+        "files": 12,
+        "gzipKb": 319.1
+      },
+      {
+        "path": "/orders/dashboard",
+        "files": 20,
+        "gzipKb": 500.6
+      },
+      {
+        "path": "/stack",
+        "files": 12,
+        "gzipKb": 319.1
+      },
+      {
+        "path": "/design",
+        "files": 14,
+        "gzipKb": 353.1
+      }
+    ],
+    "rechartsChunkGzipKb": 109.5,
+    "rechartsChunkKb": 375.2
+  }
+}

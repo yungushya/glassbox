@@ -9,6 +9,7 @@ import type { Locale } from '@/types/intl';
 import { ROUTES } from '@/constants/routes';
 
 import { COMMITS } from '@/data/commits';
+import { MEASUREMENTS } from '@/data/measurements';
 import { USAGE_STATS } from '@/data/usage';
 
 import { readAllWorklogEntries } from '@/modules/glass/lib/readWorklog';
@@ -44,6 +45,7 @@ export const WorkflowRoute = async () => {
         notes: groupNotesByStage(entries)
       }}
       usage={USAGE_STATS}
+      measurements={MEASUREMENTS}
       period={summarizeCommits(COMMITS)}
     />
   );
