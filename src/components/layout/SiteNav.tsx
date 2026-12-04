@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { IntlText, useIntl } from '@/contexts/intl';
+import { IntlText, useIntl, useLocalePath } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
+import { stripLocale } from '@/lib/localePath';
 
 import type { MessagePath } from '@/types/intl';
 
@@ -27,7 +28,8 @@ export const SiteNav = ({
   hideSecondaryBelowLg = false
 }: ISiteNavProps) => {
   const { t } = useIntl();
-  const pathname = usePathname();
+  const pathname = stripLocale(usePathname());
+  const localize = useLocalePath();
 
   return (
     <nav
@@ -43,7 +45,7 @@ export const SiteNav = ({
             )}
           >
             <Link
-              href={item.href}
+              href={localize(item.href)}
               aria-current={
                 pathname === item.href || pathname.startsWith(`${item.href}/`)
                   ? 'page'

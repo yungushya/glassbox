@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import type { ReactNode } from 'react';
 
-import { useIntl } from '@/contexts/intl';
+import { useIntl, useLocalePath } from '@/contexts/intl';
 
 import { ROUTES } from '@/constants/routes';
 import { SITE_NAME } from '@/constants/site';
@@ -12,6 +12,7 @@ import { SITE_NAME } from '@/constants/site';
 import { Typography } from '@/components/ui';
 
 import { Header } from './Header';
+import { LanguageSwitch } from './LanguageSwitch';
 import { SiteNav } from './SiteNav';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -21,11 +22,12 @@ interface ISiteHeaderProps {
 
 export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
   const { t } = useIntl();
+  const localize = useLocalePath();
 
   return (
     <Header>
       <Link
-        href={ROUTES.home}
+        href={localize(ROUTES.home)}
         aria-label={t('layout.brand')}
         className='inline-flex min-h-11 items-center rounded-pill text-text no-underline'
       >
@@ -46,6 +48,8 @@ export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
         />
 
         {actions}
+
+        <LanguageSwitch />
 
         <ThemeToggle />
       </div>

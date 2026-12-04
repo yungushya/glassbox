@@ -1,6 +1,6 @@
 import type ru from '@/messages/ru.json';
 
-export type Locale = 'ru';
+export type Locale = 'ru' | 'en';
 
 type TMessageTree = typeof ru;
 

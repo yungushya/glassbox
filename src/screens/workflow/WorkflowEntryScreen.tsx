@@ -2,6 +2,7 @@
 
 import { IntlText } from '@/contexts/intl';
 
+import { JOURNAL_ORIGINAL } from '@/constants/intl';
 import { ROUTES } from '@/constants/routes';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
@@ -36,6 +37,7 @@ export const WorkflowEntryScreen = ({ entry }: IWorkflowEntryScreenProps) => (
               id='workflow-entry-title'
               as='h1'
               variant='h1'
+              {...JOURNAL_ORIGINAL}
             >
               {entry.title}
             </Typography>

@@ -1,7 +1,11 @@
+'use client';
+
 import Link from 'next/link';
 
 import type { VariantProps } from 'class-variance-authority';
 import type { ComponentPropsWithoutRef } from 'react';
+
+import { useLocalePath } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
@@ -15,10 +19,16 @@ interface IButtonLinkProps
 export const ButtonLink = ({
   variant,
   className,
+  href,
   ...props
-}: IButtonLinkProps) => (
-  <Link
-    className={cn(buttonVariants({ variant }), 'no-underline', className)}
-    {...props}
-  />
-);
+}: IButtonLinkProps) => {
+  const localize = useLocalePath();
+
+  return (
+    <Link
+      className={cn(buttonVariants({ variant }), 'no-underline', className)}
+      href={typeof href === 'string' ? localize(href) : href}
+      {...props}
+    />
+  );
+};
