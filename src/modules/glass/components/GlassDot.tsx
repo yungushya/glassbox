@@ -56,7 +56,7 @@ export const GlassDot = ({ block, total, pageWidth }: IGlassDotProps) => {
         weight='bold'
         className={dotVariants({ status: block.status })}
       >
-        {block.number}
+        {`${block.number} `}
       </Typography>
 
       <Typography

@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
+import { CARDS_PX } from './glassPolish';
 import { revealAll } from './revealAll';
 import { settleAnimations } from './settleAnimations';
 
@@ -26,7 +27,7 @@ export const enableGlass = async (page: Page) => {
   await settleAnimations(page);
 };
 
-export const openPage = async (page: Page, path: string, width = 1440) => {
+export const openPage = async (page: Page, path: string, width = CARDS_PX) => {
   await page.setViewportSize({ width, height: 900 });
   await page.goto(path);
   await revealAll(page);

@@ -277,7 +277,7 @@ for (const width of [DESKTOP_MIN_PX, 2560]) {
 test('collapsed cards have no inner scroll when they fit the page', async ({
   page
 }) => {
-  await page.setViewportSize({ width: CARDS_PX, height: 1080 });
+  await page.setViewportSize({ width: 2560, height: 1080 });
   await page.goto('/');
   await enableGlass(page);
 
