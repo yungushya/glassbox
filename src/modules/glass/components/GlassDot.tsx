@@ -37,7 +37,7 @@ export const GlassDot = ({ block, total, pageWidth }: IGlassDotProps) => {
   return (
     <button
       type='button'
-      data-glass-dot=''
+      data-glass-dot={block.id}
       aria-label={t('glass.note.dot', {
         number: block.number,
         total,

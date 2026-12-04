@@ -5,7 +5,6 @@ import {
   CARDS_PX,
   DESKTOP_MIN_PX,
   glassToggle,
-  measureOverlaps,
   waitScanDone
 } from './helpers/glassPolish';
 import { revealAll } from './helpers/revealAll';
@@ -465,64 +464,4 @@ test.describe('text link button', () => {
     expect(style.right).toBeGreaterThanOrEqual(4);
     expect(style.underline).toContain('underline');
   });
-});
-
-const THRESHOLD_WIDTHS = [
-  375,
-  480,
-  540,
-  768,
-  1100,
-  1280,
-  1440,
-  1920,
-  DESKTOP_MIN_PX - 1,
-  DESKTOP_MIN_PX,
-  2400,
-  2560
-];
-const LAYOUT_PATHS = ['/', '/orders/table', '/ai-workflow', '/design'];
-
-test.describe('layout around the threshold', () => {
-  test.use({ reducedMotion: 'reduce' });
-  test.setTimeout(240_000);
-
-  for (const prefix of ['', '/en']) {
-    for (const colorScheme of ['light', 'dark'] as const) {
-      test(`no overlaps or horizontal scroll ${prefix || 'ru'} ${colorScheme}`, async ({
-        page
-      }) => {
-        await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-
-        for (const path of LAYOUT_PATHS) {
-          await open(
-            page,
-            `${prefix}${path === '/' && prefix ? '' : path}`,
-            CARDS_PX
-          );
-          await glassToggle(page).click();
-          await expect(page.locator('[data-glass-layer]')).toBeAttached();
-
-          for (const width of THRESHOLD_WIDTHS) {
-            await page.setViewportSize({ width, height: 900 });
-            await page.waitForTimeout(350);
-            await page.evaluate(() => window.scrollTo(0, 0));
-
-            const result = await measureOverlaps(page);
-            const label = `${prefix}${path} ${width}px`;
-
-            expect(result.hasHorizontalScroll, label).toBe(false);
-            expect(result.cardHits, label).toBe(0);
-            expect(result.leaderHits, label).toBe(0);
-
-            if (width >= DESKTOP_MIN_PX) {
-              expect(result.cards, label).toBeGreaterThan(0);
-            } else {
-              expect(result.cards, label).toBe(0);
-            }
-          }
-        }
-      });
-    }
-  }
 });

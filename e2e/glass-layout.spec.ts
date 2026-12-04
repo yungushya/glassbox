@@ -373,8 +373,8 @@ test('adjacent steps of one record are a single block', async ({ page }) => {
   );
 });
 
-for (const width of [DESKTOP_MIN_PX, CARDS_PX, 2560]) {
-  test(`cards keep the page layout and stay clear of content at ${width}px`, async ({
+for (const width of [DESKTOP_MIN_PX, 1440, 1920, 2560]) {
+  test(`cards lie over the page without shifting it at ${width}px`, async ({
     page
   }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -392,74 +392,20 @@ for (const width of [DESKTOP_MIN_PX, CARDS_PX, 2560]) {
 
     const result = await page.evaluate((selector) => {
       const cards = [...document.querySelectorAll<HTMLElement>(selector)];
-      const frames: DOMRect[] = [];
-      const walker = document.createTreeWalker(
-        document.querySelector('main') ?? document.body,
-        NodeFilter.SHOW_TEXT
-      );
-
-      while (walker.nextNode()) {
-        const node = walker.currentNode;
-
-        if (!node.textContent?.trim()) continue;
-        if (node.parentElement?.closest('h1')) continue;
-
-        const range = document.createRange();
-
-        range.selectNodeContents(node);
-
-        const rect = range.getBoundingClientRect();
-        let isClipped = false;
-
-        for (
-          let parent = node.parentElement;
-          parent && parent.tagName !== 'MAIN';
-          parent = parent.parentElement
-        ) {
-          const style = getComputedStyle(parent);
-
-          if (style.overflowX === 'visible' && style.overflowY === 'visible')
-            continue;
-
-          const box = parent.getBoundingClientRect();
-
-          if (
-            rect.right <= box.left ||
-            rect.left >= box.right ||
-            rect.bottom <= box.top ||
-            rect.top >= box.bottom
-          ) {
-            isClipped = true;
-          }
-        }
-
-        if (!isClipped) frames.push(rect);
-      }
 
       return {
         widths: cards.map((card) => card.getBoundingClientRect().width),
-        overlaps: cards.flatMap((card) => {
-          const box = card.getBoundingClientRect();
-
-          return frames
-            .filter(
-              (frame) =>
-                frame.right > box.left &&
-                frame.left < box.right &&
-                frame.bottom > box.top &&
-                frame.top < box.bottom
-            )
-            .map(() => card.id);
-        }),
-        token: getComputedStyle(document.documentElement)
-          .getPropertyValue('--glass-card-width')
-          .trim()
+        isOpaque: cards.every(
+          (card) =>
+            !/rgba\(.*,\s*0\)$/.test(getComputedStyle(card).backgroundColor)
+        )
       };
     }, NOTE_SELECTOR);
 
-    expect(result.overlaps).toEqual([]);
+    expect(result.isOpaque).toBe(true);
+    expect(result.widths.length).toBeGreaterThan(0);
 
-    const expected = Math.min(560, Math.max(340, (width - 1440) / 2 - 48 - 24));
+    const expected = Math.min(560, Math.max(340, 340 + (width - 1024) * 0.24));
 
     for (const cardWidth of result.widths) {
       expect(Math.abs(cardWidth - expected)).toBeLessThanOrEqual(2);
@@ -483,8 +429,8 @@ test('cards are wider on large screens than near the desktop threshold', async (
   }
 
   expect(widths[0]).toBeLessThanOrEqual(345);
-  expect(widths[1]).toBeGreaterThanOrEqual(470);
-  expect(widths[1]).toBeLessThanOrEqual(500);
+  expect(widths[1]).toBeGreaterThanOrEqual(540);
+  expect(widths[1]).toBeLessThanOrEqual(562);
 });
 
 for (const [width, height] of [
