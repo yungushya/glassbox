@@ -195,7 +195,6 @@
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  animation-play-state: paused;
 }
 
 @utility transition-swap {

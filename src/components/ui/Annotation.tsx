@@ -8,16 +8,19 @@ import { Typography } from './Typography';
 
 interface IAnnotationCardProps extends ComponentProps<'aside'> {
   as?: ElementType;
+  isPending?: boolean;
 }
 
 export const AnnotationCard = ({
   as: Tag = 'aside',
+  isPending = false,
   className,
   ...props
 }: IAnnotationCardProps) => (
   <Tag
+    data-pending={isPending ? '' : undefined}
     className={cn(
-      'grid content-start gap-3 rounded-md border-2 border-accent bg-raised p-6 shadow-annotation motion-safe:animate-enter md:motion-safe:animate-enter-x',
+      'group/annotation grid content-start gap-3 rounded-md border-2 border-accent bg-raised p-6 shadow-annotation data-pending:animate-none motion-safe:animate-enter md:motion-safe:animate-enter-x',
       className
     )}
     {...props}
@@ -43,7 +46,7 @@ export const AnnotationRow = ({
   <div
     style={{ animationDelay: `${index * DURATION_MS.step}ms`, ...style }}
     className={cn(
-      'border-t border-border py-3 first:border-t-0 motion-safe:animate-row',
+      'border-t border-border py-3 group-data-pending/annotation:animate-none first:border-t-0 motion-safe:animate-row',
       className
     )}
     {...props}

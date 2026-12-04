@@ -55,14 +55,14 @@ export const GlassCard = ({
       id={group.noteId}
       aria-labelledby={titleId}
       data-glass-note=''
+      isPending={!isVisible}
       data-visible={isVisible}
       inert={!isVisible}
       aria-hidden={isVisible ? undefined : true}
       style={{ top, maxHeight }}
       className={cn(
         'group/card absolute right-(--gutter) flex w-(--glass-card-width) flex-col gap-0 p-3 transition-[top] duration-(--duration-base) ease-base',
-        isVisible ? 'pointer-events-auto' : 'glass-pending',
-        '**:animate-none'
+        isVisible ? 'pointer-events-auto' : 'glass-pending'
       )}
     >
       <header className='grid shrink-0 gap-2'>
