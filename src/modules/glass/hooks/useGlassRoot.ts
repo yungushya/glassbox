@@ -31,7 +31,10 @@ export const useGlassRoot = () => {
     const observer = new MutationObserver((mutations) => {
       const isOutsideLayer = mutations.some(
         (mutation) =>
-          !(mutation.target as Element).closest?.('[data-glass-layer]')
+          !(
+            mutation.target instanceof Element &&
+            mutation.target.closest('[data-glass-layer]')
+          )
       );
 
       if (!isOutsideLayer) return;
@@ -44,6 +47,13 @@ export const useGlassRoot = () => {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
+
+      const layer = document.querySelector('[data-glass-layer]');
+
+      if (layer?.contains(document.activeElement))
+        document
+          .querySelector<HTMLElement>('[data-site-header] [aria-pressed]')
+          ?.focus();
 
       deactivate();
     };

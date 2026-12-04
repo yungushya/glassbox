@@ -42,11 +42,15 @@ export const useGlassCard = (
     if (scroller.firstElementChild)
       observer.observe(scroller.firstElementChild);
 
-    collapse.addEventListener('transitionend', report);
+    const onTransitionEnd = (event: TransitionEvent) => {
+      if (event.target === collapse) report();
+    };
+
+    collapse.addEventListener('transitionend', onTransitionEnd);
 
     return () => {
       observer.disconnect();
-      collapse.removeEventListener('transitionend', report);
+      collapse.removeEventListener('transitionend', onTransitionEnd);
     };
   }, [groupId, isCollapsed, onHeight]);
 
