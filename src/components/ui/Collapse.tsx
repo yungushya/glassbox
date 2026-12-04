@@ -20,7 +20,7 @@ export const Collapse = ({
     className={cn(
       'grid transition-[grid-template-rows,opacity,visibility] duration-(--duration-base) ease-base',
       isOpen
-        ? 'visible grid-rows-[1fr] opacity-100'
+        ? '[visibility:inherit] grid-rows-[1fr] opacity-100'
         : 'invisible grid-rows-[0fr] opacity-0',
       className
     )}

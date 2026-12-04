@@ -193,11 +193,9 @@
 
 @utility glass-pending {
   visibility: hidden;
-
-  &,
-  & * {
-    animation-play-state: paused;
-  }
+  opacity: 0;
+  pointer-events: none;
+  animation-play-state: paused;
 }
 
 @utility transition-swap {
