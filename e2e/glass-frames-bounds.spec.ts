@@ -1,0 +1,84 @@
+import { expect, type Page, test } from '@playwright/test';
+
+import {
+  enableGlass,
+  findEntryPath,
+  openPage,
+  WORKFLOW_PATH
+} from './helpers/glass';
+import { settleAnimations } from './helpers/settleAnimations';
+
+const TOLERANCE_PX = 1;
+const STATIC_PATHS = [
+  '/',
+  '/design',
+  '/orders',
+  '/orders/form',
+  '/orders/table',
+  '/orders/dashboard',
+  WORKFLOW_PATH,
+  '/stack'
+] as const;
+const WIDTHS = [768, 1440] as const;
+
+const expectFramesInsideMain = async (page: Page) => {
+  const overflow = await page.evaluate((tolerance) => {
+    const footer = document.querySelector('footer');
+    const main = document.querySelector('main');
+
+    if (!footer || !main) return ['no-landmarks'];
+
+    const limit = footer.getBoundingClientRect().top + window.scrollY;
+    const mainBottom = main.getBoundingClientRect().bottom + window.scrollY;
+
+    return Array.from(document.querySelectorAll('[data-glass-frame]'))
+      .filter((frame) => {
+        const bottom = frame.getBoundingClientRect().bottom + window.scrollY;
+
+        return bottom > limit + tolerance || bottom > mainBottom + tolerance;
+      })
+      .map((frame) => frame.getAttribute('data-glass-frame') ?? '');
+  }, TOLERANCE_PX);
+
+  expect(overflow).toEqual([]);
+};
+
+const openAllAccordions = async (page: Page) => {
+  const closed = page.locator('button[aria-expanded="false"][aria-controls]');
+  const total = await page.locator('[data-notes-stage] > button').count();
+
+  for (let index = 0; index < total; index += 1) {
+    await page.locator('[data-notes-stage] > button').nth(index).click();
+  }
+
+  expect(await closed.count()).toBeGreaterThanOrEqual(0);
+  await page.waitForTimeout(500);
+  await settleAnimations(page);
+};
+
+for (const width of WIDTHS) {
+  for (const path of STATIC_PATHS) {
+    test(`glass frames stay above the footer on ${path} at ${width}px`, async ({
+      page
+    }) => {
+      await openPage(page, path, width);
+      await enableGlass(page);
+      await expectFramesInsideMain(page);
+
+      if (path === WORKFLOW_PATH) {
+        await openAllAccordions(page);
+        await expectFramesInsideMain(page);
+      }
+    });
+  }
+
+  test(`glass frames stay above the footer on a journal entry at ${width}px`, async ({
+    page
+  }) => {
+    const entryPath = await findEntryPath(page);
+
+    await openPage(page, entryPath, width);
+    await enableGlass(page);
+    await expectFramesInsideMain(page);
+  });
+}

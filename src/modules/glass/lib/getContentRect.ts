@@ -64,8 +64,13 @@ const collect = (element: Element, rects: IRect[], clip: IRect | null) => {
 
   if (element.tagName.toLowerCase() === 'svg') return;
 
+  const isClosedDetails =
+    element instanceof HTMLDetailsElement && !element.open;
+
   element.childNodes.forEach((node) => {
     if (node instanceof Element) {
+      if (isClosedDetails && node.tagName.toLowerCase() !== 'summary') return;
+
       collect(node, rects, childClip);
 
       return;
