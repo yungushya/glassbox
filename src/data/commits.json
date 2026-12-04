@@ -994,5 +994,17 @@
     "time": "2026-12-04T08:33:11Z",
     "type": "test",
     "subject": "cover timeline layout, keyboard, table and glass frames"
+  },
+  {
+    "hash": "b146fff",
+    "time": "2026-12-04T08:34:45Z",
+    "type": "fix",
+    "subject": "normalize commit times to utc and widen marker hit area"
+  },
+  {
+    "hash": "00ff7d1",
+    "time": "2026-12-04T08:48:30Z",
+    "type": "fix",
+    "subject": "narrow landing timeline and clip scroll content in glass tests"
   }
 ]
