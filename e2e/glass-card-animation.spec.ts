@@ -42,6 +42,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
               expect(card.easing, card.id).toBe(first?.easing);
               expect(card.middleOpacity, card.id).toBe(true);
               expect(card.middleTransform, card.id).toBe(true);
+              expect(card.seenPending, card.id).toBe(true);
               expect(card.animatedWhilePending, card.id).toBe(false);
             }
 
