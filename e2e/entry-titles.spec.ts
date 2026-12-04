@@ -3,12 +3,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { ROUTES } from '../src/constants/routes';
+import { replaceIsoDates } from '../src/lib/formatDateTime';
 import { MAX_TITLE_LENGTH } from '../src/modules/glass/constants/title';
 import { enableGlass, openPage } from './helpers/glass';
 
-const ENTRY_WIDTHS = [375, 1440] as const;
+const ENTRY_WIDTHS = [320, 375, 1440, 2560] as const;
 const CARD_WIDTHS = [1440, 1920] as const;
 const MAX_LINES = 2;
+const NOTE_WAIT_MS = 5000;
 const OVERHANG_RATIO = 0.25;
 const NOTE_TITLE_SELECTOR = 'article[id^="glass-note-"] h2';
 const PAGES = [
@@ -104,7 +106,7 @@ for (const width of ENTRY_WIDTHS) {
       const reports = await measure(page, 'h1');
 
       expectUntruncated(reports);
-      expect(reports[0]?.text).toBe(displayTitle(entry));
+      expect(reports[0]?.text).toBe(replaceIsoDates(displayTitle(entry)));
     }
   });
 }
@@ -118,6 +120,12 @@ for (const width of CARD_WIDTHS) {
     for (const route of PAGES) {
       await openPage(page, route, width);
       await enableGlass(page);
+
+      await page
+        .locator(NOTE_TITLE_SELECTOR)
+        .first()
+        .waitFor({ timeout: NOTE_WAIT_MS })
+        .catch(() => undefined);
 
       const reports = await measure(page, NOTE_TITLE_SELECTOR);
 
