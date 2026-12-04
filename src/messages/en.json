@@ -154,7 +154,7 @@
       "expand": "Expand the annotation “{title}”",
       "toBlockLabel": "Go to the block “{title}”",
       "dotLabel": "How it was made",
-      "dot": "How it was made: block “{title}”, annotation {number} of {total}",
+      "dot": "{number} How it was made: block “{title}”, annotation {number} of {total}",
       "sheetPosition": "Annotation {number} of {total}",
       "close": "Close"
     },

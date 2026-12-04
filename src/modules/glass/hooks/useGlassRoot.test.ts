@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import { useGlassStore } from '../store/glassStore';
 import { useGlassRoot } from './useGlassRoot';
@@ -17,14 +17,6 @@ const pressEscape = (cancel = false) => {
 };
 
 describe('useGlassRoot', () => {
-  beforeEach(() => {
-    window.matchMedia = vi.fn().mockImplementation(() => ({
-      matches: true,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn()
-    })) as unknown as typeof window.matchMedia;
-  });
-
   afterEach(() => {
     useGlassStore.getState().deactivate();
     delete document.documentElement.dataset.glass;
@@ -60,7 +52,6 @@ describe('useGlassRoot', () => {
     await Promise.resolve();
 
     expect(document.getElementById('loose')?.hasAttribute('inert')).toBe(true);
-    expect(document.documentElement.dataset.glassCards).toBe('');
 
     useGlassStore.getState().deactivate();
     await Promise.resolve();

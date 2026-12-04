@@ -56,11 +56,12 @@
   --z-sheet: 30;
   --glass-card-width: clamp(
     21.25rem,
-    calc(21.25rem + (100vw - 68.75rem) * 0.244),
+    calc(
+      (100vw - var(--container)) / 2 - var(--gutter) - var(--glass-card-gap)
+    ),
     35rem
   );
   --glass-card-gap: 1.5rem;
-  --glass-reserve: 0px;
   --glass-frame-inset: 0.75rem;
   --glass-dim: 0.7;
   --glass-clamp-lines: 6;
@@ -297,16 +298,6 @@
   :focus-visible {
     outline: var(--focus-width) solid var(--color-focus);
     outline-offset: var(--focus-offset);
-  }
-
-  html[data-glass='on'][data-glass-cards] {
-    --glass-reserve: max(
-      0px,
-      calc(
-        var(--glass-card-width) + var(--glass-card-gap) + var(--gutter) -
-          max(var(--gutter), (100vw - var(--container)) / 2)
-      )
-    );
   }
 
   [data-glass-inert] {

@@ -154,7 +154,7 @@
       "expand": "Развернуть аннотацию «{title}»",
       "toBlockLabel": "К блоку «{title}»",
       "dotLabel": "Как сделано",
-      "dot": "Как сделано: блок «{title}», аннотация {number} из {total}",
+      "dot": "{number} Как сделано: блок «{title}», аннотация {number} из {total}",
       "sheetPosition": "Аннотация {number} из {total}",
       "close": "Закрыть"
     },

@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 
-import { DESKTOP_QUERY } from '@/constants/glass';
-
 import { applyGlassInert, clearGlassInert } from '../lib/glassInert';
 import { useGlassStore } from '../store/glassStore';
 
@@ -18,14 +16,6 @@ export const useGlassRoot = () => {
 
     root.dataset.glass = 'on';
 
-    const cards = window.matchMedia(DESKTOP_QUERY);
-    const syncCards = () => {
-      if (cards.matches) root.dataset.glassCards = '';
-      else delete root.dataset.glassCards;
-    };
-
-    syncCards();
-    cards.addEventListener('change', syncCards);
     applyGlassInert(body);
 
     const observer = new MutationObserver((mutations) => {
@@ -64,8 +54,6 @@ export const useGlassRoot = () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       clearGlassInert(body);
-      cards.removeEventListener('change', syncCards);
-      delete root.dataset.glassCards;
       delete root.dataset.glass;
       document.removeEventListener('keydown', onKeyDown);
     };
