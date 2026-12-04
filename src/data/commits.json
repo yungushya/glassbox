@@ -1,1010 +1,702 @@
 [
   {
     "hash": "651efd3",
-    "time": "2026-12-02T19:56:25Z",
-    "type": "chore",
-    "subject": "add project docs and agent configs"
+    "time": "2026-12-02T19:56:25Z"
   },
   {
     "hash": "6c3059a",
-    "time": "2026-12-02T20:10:49Z",
-    "type": "chore",
-    "subject": "adjust agent models for Pro plan"
+    "time": "2026-12-02T20:10:49Z"
   },
   {
     "hash": "07fd608",
-    "time": "2026-12-02T20:46:34Z",
-    "type": "docs",
-    "subject": "update project rules and reviewer instructions"
+    "time": "2026-12-02T20:46:34Z"
   },
   {
     "hash": "7e9a292",
-    "time": "2026-12-02T20:46:42Z",
-    "type": "other",
-    "subject": "init Next.js project with pnpm and strict typescript"
+    "time": "2026-12-02T20:46:42Z"
   },
   {
     "hash": "986b382",
-    "time": "2026-12-02T20:46:42Z",
-    "type": "feat",
-    "subject": "add app skeleton with placeholder page and global styles"
+    "time": "2026-12-02T20:46:42Z"
   },
   {
     "hash": "f3798e8",
-    "time": "2026-12-02T20:46:42Z",
-    "type": "chore",
-    "subject": "configure eslint, prettier, commitlint and lefthook"
+    "time": "2026-12-02T20:46:42Z"
   },
   {
     "hash": "5f0e185",
-    "time": "2026-12-02T20:46:44Z",
-    "type": "test",
-    "subject": "set up vitest, testing library and playwright with axe"
+    "time": "2026-12-02T20:46:44Z"
   },
   {
     "hash": "4d5c51b",
-    "time": "2026-12-02T20:46:48Z",
-    "type": "ci",
-    "subject": "add github actions workflow"
+    "time": "2026-12-02T20:46:48Z"
   },
   {
     "hash": "7813192",
-    "time": "2026-12-02T20:47:33Z",
-    "type": "docs",
-    "subject": "add ai worklog and stage 0 entry"
+    "time": "2026-12-02T20:47:33Z"
   },
   {
     "hash": "72cb6e7",
-    "time": "2026-12-02T20:47:52Z",
-    "type": "fix",
-    "subject": "repair stage 0 worklog entry and add final data"
+    "time": "2026-12-02T20:47:52Z"
   },
   {
     "hash": "44cd709",
-    "time": "2026-12-02T20:48:10Z",
-    "type": "fix",
-    "subject": "drop outdated commitlint check from stage 0 entry"
+    "time": "2026-12-02T20:48:10Z"
   },
   {
     "hash": "e08cb90",
-    "time": "2026-12-02T21:00:31Z",
-    "type": "docs",
-    "subject": "close stage 0 worklog entry and add public link"
+    "time": "2026-12-02T21:00:31Z"
   },
   {
     "hash": "805bfcc",
-    "time": "2026-12-02T21:02:18Z",
-    "type": "chore",
-    "subject": "ignore commitlint config in eslint"
+    "time": "2026-12-02T21:02:18Z"
   },
   {
     "hash": "a1a3e3a",
-    "time": "2026-12-02T21:02:30Z",
-    "type": "docs",
-    "subject": "mark stage 0 as fully closed"
+    "time": "2026-12-02T21:02:30Z"
   },
   {
     "hash": "7823044",
-    "time": "2026-12-02T21:06:44Z",
-    "type": "chore",
-    "subject": "trim claude.md and move worklog rules"
+    "time": "2026-12-02T21:06:44Z"
   },
   {
     "hash": "11286f3",
-    "time": "2026-12-03T00:46:46Z",
-    "type": "chore",
-    "subject": "add project mcp config"
+    "time": "2026-12-03T00:46:46Z"
   },
   {
     "hash": "36e8441",
-    "time": "2026-12-03T00:46:54Z",
-    "type": "chore",
-    "subject": "add nextjs agent rules"
+    "time": "2026-12-03T00:46:54Z"
   },
   {
     "hash": "4179e33",
-    "time": "2026-12-03T00:46:57Z",
-    "type": "docs",
-    "subject": "record approved design direction"
+    "time": "2026-12-03T00:46:57Z"
   },
   {
     "hash": "ebfd448",
-    "time": "2026-12-03T00:46:59Z",
-    "type": "chore",
-    "subject": "add lenis, motion and lucide-react"
+    "time": "2026-12-03T00:46:59Z"
   },
   {
     "hash": "5586780",
-    "time": "2026-12-03T00:48:35Z",
-    "type": "chore",
-    "subject": "add ui, theme and intl dependencies"
+    "time": "2026-12-03T00:48:35Z"
   },
   {
     "hash": "cb23875",
-    "time": "2026-12-03T00:52:25Z",
-    "type": "chore",
-    "subject": "ignore tmp in eslint"
+    "time": "2026-12-03T00:52:25Z"
   },
   {
     "hash": "f01dbd7",
-    "time": "2026-12-03T00:53:45Z",
-    "type": "feat",
-    "subject": "add design tokens, fonts and motion constants"
+    "time": "2026-12-03T00:53:45Z"
   },
   {
     "hash": "9988ffc",
-    "time": "2026-12-03T00:53:51Z",
-    "type": "feat",
-    "subject": "add token contrast check script"
+    "time": "2026-12-03T00:53:51Z"
   },
   {
     "hash": "ce611b2",
-    "time": "2026-12-03T01:02:32Z",
-    "type": "feat",
-    "subject": "add intl context with typed message paths"
+    "time": "2026-12-03T01:02:32Z"
   },
   {
     "hash": "903e73f",
-    "time": "2026-12-03T01:02:38Z",
-    "type": "feat",
-    "subject": "add theme context with circular view transition"
+    "time": "2026-12-03T01:02:38Z"
   },
   {
     "hash": "f8582be",
-    "time": "2026-12-03T01:02:44Z",
-    "type": "feat",
-    "subject": "add typography and ui primitives"
+    "time": "2026-12-03T01:02:44Z"
   },
   {
     "hash": "2da6009",
-    "time": "2026-12-03T01:02:51Z",
-    "type": "feat",
-    "subject": "add design system page"
+    "time": "2026-12-03T01:02:51Z"
   },
   {
     "hash": "043df64",
-    "time": "2026-12-03T01:03:02Z",
-    "type": "feat",
-    "subject": "wire providers and add favicon set"
+    "time": "2026-12-03T01:03:02Z"
   },
   {
     "hash": "a76ad4f",
-    "time": "2026-12-03T01:04:29Z",
-    "type": "test",
-    "subject": "add axe check for design page"
+    "time": "2026-12-03T01:04:29Z"
   },
   {
     "hash": "fba5cb6",
-    "time": "2026-12-03T01:05:40Z",
-    "type": "fix",
-    "subject": "set time zone for intl provider to silence build error"
+    "time": "2026-12-03T01:05:40Z"
   },
   {
     "hash": "1ce4a18",
-    "time": "2026-12-03T01:06:24Z",
-    "type": "docs",
-    "subject": "add stage 1 worklog entry"
+    "time": "2026-12-03T01:06:24Z"
   },
   {
     "hash": "42fa278",
-    "time": "2026-12-03T01:06:32Z",
-    "type": "docs",
-    "subject": "fix cast note in stage 1 worklog"
+    "time": "2026-12-03T01:06:32Z"
   },
   {
     "hash": "4d50a2a",
-    "time": "2026-12-03T01:15:10Z",
-    "type": "docs",
-    "subject": "add owner notes to stage 1 worklog"
+    "time": "2026-12-03T01:15:10Z"
   },
   {
     "hash": "706dd99",
-    "time": "2026-12-03T01:28:53Z",
-    "type": "feat",
-    "subject": "add animated segmented control for theme and tabs"
+    "time": "2026-12-03T01:28:53Z"
   },
   {
     "hash": "2d5fb57",
-    "time": "2026-12-03T01:29:00Z",
-    "type": "style",
-    "subject": "smooth color transitions by motion tokens"
+    "time": "2026-12-03T01:29:00Z"
   },
   {
     "hash": "d578526",
-    "time": "2026-12-03T01:29:06Z",
-    "type": "style",
-    "subject": "solid status frame for glass blocks"
+    "time": "2026-12-03T01:29:06Z"
   },
   {
     "hash": "4c8a837",
-    "time": "2026-12-03T01:29:12Z",
-    "type": "feat",
-    "subject": "add full width container and use it on design page"
+    "time": "2026-12-03T01:29:12Z"
   },
   {
     "hash": "0a09abe",
-    "time": "2026-12-03T01:30:44Z",
-    "type": "docs",
-    "subject": "add stage 1 polish worklog entry"
+    "time": "2026-12-03T01:30:44Z"
   },
   {
     "hash": "1cfabcf",
-    "time": "2026-12-03T01:30:53Z",
-    "type": "docs",
-    "subject": "fix polish section in ai worklog"
+    "time": "2026-12-03T01:30:53Z"
   },
   {
     "hash": "7076625",
-    "time": "2026-12-03T01:34:08Z",
-    "type": "docs",
-    "subject": "update design notes"
+    "time": "2026-12-03T01:34:08Z"
   },
   {
     "hash": "eb10ef8",
-    "time": "2026-12-03T01:34:11Z",
-    "type": "chore",
-    "subject": "stop tracking generated agents file"
+    "time": "2026-12-03T01:34:11Z"
   },
   {
     "hash": "9580834",
-    "time": "2026-12-03T01:39:16Z",
-    "type": "feat",
-    "subject": "offset active section and scan trigger by header height"
+    "time": "2026-12-03T01:39:16Z"
   },
   {
     "hash": "d69d157",
-    "time": "2026-12-03T01:39:22Z",
-    "type": "feat",
-    "subject": "add lenis scroll helper with header offset"
+    "time": "2026-12-03T01:39:22Z"
   },
   {
     "hash": "af13d40",
-    "time": "2026-12-03T01:39:28Z",
-    "type": "feat",
-    "subject": "replace theme switcher with toggle and add sticky header"
+    "time": "2026-12-03T01:39:28Z"
   },
   {
     "hash": "3f746e1",
-    "time": "2026-12-03T01:40:40Z",
-    "type": "docs",
-    "subject": "add worklog entry for toggle and sticky header"
+    "time": "2026-12-03T01:40:40Z"
   },
   {
     "hash": "e7cdfb0",
-    "time": "2026-12-03T01:51:44Z",
-    "type": "feat",
-    "subject": "add site url helper with env fallback"
+    "time": "2026-12-03T01:51:44Z"
   },
   {
     "hash": "0c27f54",
-    "time": "2026-12-03T01:51:49Z",
-    "type": "feat",
-    "subject": "add metadata, sitemap, robots and og image"
+    "time": "2026-12-03T01:51:49Z"
   },
   {
     "hash": "1142cb4",
-    "time": "2026-12-03T01:51:54Z",
-    "type": "feat",
-    "subject": "add json-ld builders for site and author"
+    "time": "2026-12-03T01:51:54Z"
   },
   {
     "hash": "e07aeb0",
-    "time": "2026-12-03T01:53:43Z",
-    "type": "feat",
-    "subject": "add site header, footer and shared section"
+    "time": "2026-12-03T01:53:43Z"
   },
   {
     "hash": "c6635b0",
-    "time": "2026-12-03T01:57:02Z",
-    "type": "feat",
-    "subject": "add button link and text link, mark intl layout parts as client"
+    "time": "2026-12-03T01:57:02Z"
   },
   {
     "hash": "49b70ba",
-    "time": "2026-12-03T01:57:07Z",
-    "type": "feat",
-    "subject": "add landing with hero, how it works and author sections"
+    "time": "2026-12-03T01:57:07Z"
   },
   {
     "hash": "ae86e91",
-    "time": "2026-12-03T01:59:07Z",
-    "type": "test",
-    "subject": "wait for reveal to finish before axe checks"
+    "time": "2026-12-03T01:59:07Z"
   },
   {
     "hash": "7809061",
-    "time": "2026-12-03T01:59:40Z",
-    "type": "docs",
-    "subject": "add worklog entry for shell and landing"
+    "time": "2026-12-03T01:59:40Z"
   },
   {
     "hash": "224cd4c",
-    "time": "2026-12-03T02:20:59Z",
-    "type": "fix",
-    "subject": "center section mark on first line of heading"
+    "time": "2026-12-03T02:20:59Z"
   },
   {
     "hash": "20ac01f",
-    "time": "2026-12-03T02:21:04Z",
-    "type": "style",
-    "subject": "drop accent border from how it works steps"
+    "time": "2026-12-03T02:21:04Z"
   },
   {
     "hash": "be376c8",
-    "time": "2026-12-03T02:21:43Z",
-    "type": "refactor",
-    "subject": "keep only website node in json-ld"
+    "time": "2026-12-03T02:21:43Z"
   },
   {
     "hash": "553ecf7",
-    "time": "2026-12-03T02:23:17Z",
-    "type": "refactor",
-    "subject": "remove author section and personal links from site"
+    "time": "2026-12-03T02:23:17Z"
   },
   {
     "hash": "f838bc0",
-    "time": "2026-12-03T02:23:22Z",
-    "type": "docs",
-    "subject": "replace author block with evidence-based plan"
+    "time": "2026-12-03T02:23:22Z"
   },
   {
     "hash": "f0ceee7",
-    "time": "2026-12-03T02:25:11Z",
-    "type": "docs",
-    "subject": "add worklog entry for landing polish"
+    "time": "2026-12-03T02:25:11Z"
   },
   {
     "hash": "391822c",
-    "time": "2026-12-03T02:25:24Z",
-    "type": "docs",
-    "subject": "fix code spans in landing polish worklog"
+    "time": "2026-12-03T02:25:24Z"
   },
   {
     "hash": "251205b",
-    "time": "2026-12-03T02:35:07Z",
-    "type": "docs",
-    "subject": "update claude rules after author removal"
+    "time": "2026-12-03T02:35:07Z"
   },
   {
     "hash": "6fa0b2f",
-    "time": "2026-12-03T02:39:15Z",
-    "type": "fix",
-    "subject": "keep section mark digit at caption size"
+    "time": "2026-12-03T02:39:15Z"
   },
   {
     "hash": "ce0a83e",
-    "time": "2026-12-03T02:39:20Z",
-    "type": "test",
-    "subject": "check section mark geometry at four widths"
+    "time": "2026-12-03T02:39:20Z"
   },
   {
     "hash": "a178aac",
-    "time": "2026-12-03T04:05:11Z",
-    "type": "fix",
-    "subject": "make button hover work on link buttons"
+    "time": "2026-12-03T04:05:11Z"
   },
   {
     "hash": "2e31012",
-    "time": "2026-12-03T04:05:22Z",
-    "type": "test",
-    "subject": "check button hover lift on links and revealed blocks"
+    "time": "2026-12-03T04:05:22Z"
   },
   {
     "hash": "5aa5e05",
-    "time": "2026-12-03T04:08:02Z",
-    "type": "fix",
-    "subject": "align hero status text with the text column"
+    "time": "2026-12-03T04:08:02Z"
   },
   {
     "hash": "5d66a8b",
-    "time": "2026-12-03T04:08:07Z",
-    "type": "feat",
-    "subject": "shorten hero lead and status copy"
+    "time": "2026-12-03T04:08:07Z"
   },
   {
     "hash": "bfacc52",
-    "time": "2026-12-03T04:08:10Z",
-    "type": "style",
-    "subject": "enlarge lead size and widen lead measure by tokens"
+    "time": "2026-12-03T04:08:10Z"
   },
   {
     "hash": "deca766",
-    "time": "2026-12-03T04:08:16Z",
-    "type": "test",
-    "subject": "check hero alignment and lead line length"
+    "time": "2026-12-03T04:08:16Z"
   },
   {
     "hash": "3c9c9fc",
-    "time": "2026-12-03T04:12:07Z",
-    "type": "fix",
-    "subject": "run route line from header to footer in a shared main wrapper"
+    "time": "2026-12-03T04:12:07Z"
   },
   {
     "hash": "76ca717",
-    "time": "2026-12-03T04:12:13Z",
-    "type": "test",
-    "subject": "check route line spans header to footer and stabilize reveal helper"
+    "time": "2026-12-03T04:12:13Z"
   },
   {
     "hash": "fce8298",
-    "time": "2026-12-03T04:14:50Z",
-    "type": "docs",
-    "subject": "add worklog entry for landing fixes"
+    "time": "2026-12-03T04:14:50Z"
   },
   {
     "hash": "04185d9",
-    "time": "2026-12-03T04:24:34Z",
-    "type": "style",
-    "subject": "add blank lines between jsx elements"
+    "time": "2026-12-03T04:24:34Z"
   },
   {
     "hash": "b0d4b2d",
-    "time": "2026-12-03T04:24:40Z",
-    "type": "chore",
-    "subject": "add jsx newline lint rule"
+    "time": "2026-12-03T04:24:40Z"
   },
   {
     "hash": "45ba868",
-    "time": "2026-12-03T04:24:45Z",
-    "type": "docs",
-    "subject": "add jsx blank line rule"
+    "time": "2026-12-03T04:24:45Z"
   },
   {
     "hash": "d4c0477",
-    "time": "2026-12-03T04:24:55Z",
-    "type": "docs",
-    "subject": "fix jsx newline option value in code style"
+    "time": "2026-12-03T04:24:55Z"
   },
   {
     "hash": "9da403f",
-    "time": "2026-12-03T04:25:11Z",
-    "type": "docs",
-    "subject": "add worklog entry for jsx newline rule"
+    "time": "2026-12-03T04:25:11Z"
   },
   {
     "hash": "1934b43",
-    "time": "2026-12-03T04:33:12Z",
-    "type": "fix",
-    "subject": "teach cn the custom theme tokens"
+    "time": "2026-12-03T04:33:12Z"
   },
   {
     "hash": "3e5dd44",
-    "time": "2026-12-03T04:33:17Z",
-    "type": "refactor",
-    "subject": "use plain caption token in section mark"
+    "time": "2026-12-03T04:33:17Z"
   },
   {
     "hash": "72d198e",
-    "time": "2026-12-03T04:33:23Z",
-    "type": "style",
-    "subject": "drop left accent from design mood text"
+    "time": "2026-12-03T04:33:23Z"
   },
   {
     "hash": "fbf8f54",
-    "time": "2026-12-03T04:35:48Z",
-    "type": "docs",
-    "subject": "add worklog entry for typography fix"
+    "time": "2026-12-03T04:35:48Z"
   },
   {
     "hash": "505be12",
-    "time": "2026-12-03T04:39:55Z",
-    "type": "docs",
-    "subject": "update code style rules"
+    "time": "2026-12-03T04:39:55Z"
   },
   {
     "hash": "3379afa",
-    "time": "2026-12-03T04:39:58Z",
-    "type": "docs",
-    "subject": "add push rule to claude rules"
+    "time": "2026-12-03T04:39:58Z"
   },
   {
     "hash": "5fcdcfd",
-    "time": "2026-12-03T04:40:33Z",
-    "type": "docs",
-    "subject": "add worklog entry for git push"
+    "time": "2026-12-03T04:40:33Z"
   },
   {
     "hash": "e51b6e0",
-    "time": "2026-12-03T04:44:09Z",
-    "type": "docs",
-    "subject": "clear owner fixes in git push worklog entry"
+    "time": "2026-12-03T04:44:09Z"
   },
   {
     "hash": "78697d4",
-    "time": "2026-12-03T04:59:08Z",
-    "type": "chore",
-    "subject": "add zustand and radix dialog"
+    "time": "2026-12-03T04:59:08Z"
   },
   {
     "hash": "ec7622d",
-    "time": "2026-12-03T04:59:11Z",
-    "type": "feat",
-    "subject": "add glass annotation layout algorithm"
+    "time": "2026-12-03T04:59:11Z"
   },
   {
     "hash": "7693096",
-    "time": "2026-12-03T04:59:17Z",
-    "type": "feat",
-    "subject": "turn worklog entries into block annotations"
+    "time": "2026-12-03T04:59:17Z"
   },
   {
     "hash": "003dd60",
-    "time": "2026-12-03T04:59:23Z",
-    "type": "feat",
-    "subject": "add glass mode store"
+    "time": "2026-12-03T04:59:23Z"
   },
   {
     "hash": "00be243",
-    "time": "2026-12-03T04:59:29Z",
-    "type": "feat",
-    "subject": "add bottom sheet and media query hook"
+    "time": "2026-12-03T04:59:29Z"
   },
   {
     "hash": "8728ea9",
-    "time": "2026-12-03T04:59:36Z",
-    "type": "feat",
-    "subject": "add glass page dim tokens and header actions slot"
+    "time": "2026-12-03T04:59:36Z"
   },
   {
     "hash": "48fbc4d",
-    "time": "2026-12-03T04:59:42Z",
-    "type": "docs",
-    "subject": "link worklog entries to page blocks"
+    "time": "2026-12-03T04:59:42Z"
   },
   {
     "hash": "7cb60a4",
-    "time": "2026-12-03T05:04:52Z",
-    "type": "feat",
-    "subject": "add xray block, glass switch and root hook"
+    "time": "2026-12-03T05:04:52Z"
   },
   {
     "hash": "f013a22",
-    "time": "2026-12-03T05:04:59Z",
-    "type": "feat",
-    "subject": "mark landing and design blocks for glass mode"
+    "time": "2026-12-03T05:04:59Z"
   },
   {
     "hash": "7013d9f",
-    "time": "2026-12-03T05:17:14Z",
-    "type": "chore",
-    "subject": "add gsap"
+    "time": "2026-12-03T05:17:14Z"
   },
   {
     "hash": "c0f2953",
-    "time": "2026-12-03T05:17:17Z",
-    "type": "feat",
-    "subject": "add restart scan action to glass store"
+    "time": "2026-12-03T05:17:17Z"
   },
   {
     "hash": "4066c67",
-    "time": "2026-12-03T05:17:23Z",
-    "type": "chore",
-    "subject": "allow tabindex on region role in lint"
+    "time": "2026-12-03T05:17:23Z"
   },
   {
     "hash": "4d7c59b",
-    "time": "2026-12-03T05:17:29Z",
-    "type": "feat",
-    "subject": "add glass block measuring and scan timing"
+    "time": "2026-12-03T05:17:29Z"
   },
   {
     "hash": "1eb3d4d",
-    "time": "2026-12-03T05:17:36Z",
-    "type": "feat",
-    "subject": "add glass overlay with cards, dots and sheet"
+    "time": "2026-12-03T05:17:36Z"
   },
   {
     "hash": "39452ad",
-    "time": "2026-12-03T05:19:35Z",
-    "type": "fix",
-    "subject": "wrap glass overlay in labelled landmark"
+    "time": "2026-12-03T05:19:35Z"
   },
   {
     "hash": "a879c38",
-    "time": "2026-12-03T05:19:42Z",
-    "type": "test",
-    "subject": "add glass mode e2e and axe scenarios"
+    "time": "2026-12-03T05:19:42Z"
   },
   {
     "hash": "a2fbee1",
-    "time": "2026-12-03T05:23:32Z",
-    "type": "test",
-    "subject": "settle animations before axe and narrow personal link check"
+    "time": "2026-12-03T05:23:32Z"
   },
   {
     "hash": "3f8d5d8",
-    "time": "2026-12-03T05:25:15Z",
-    "type": "test",
-    "subject": "cover meta and json-ld in personal link check"
+    "time": "2026-12-03T05:25:15Z"
   },
   {
     "hash": "432e8be",
-    "time": "2026-12-03T05:25:24Z",
-    "type": "docs",
-    "subject": "add worklog entry for glass mode stage"
+    "time": "2026-12-03T05:25:24Z"
   },
   {
     "hash": "aed1320",
-    "time": "2026-12-03T05:35:38Z",
-    "type": "fix",
-    "subject": "open new pages at the top on route change"
+    "time": "2026-12-03T05:35:38Z"
   },
   {
     "hash": "2770916",
-    "time": "2026-12-03T05:35:44Z",
-    "type": "test",
-    "subject": "add route scroll e2e for desktop, touch and reduced motion"
+    "time": "2026-12-03T05:35:44Z"
   },
   {
     "hash": "01e84f9",
-    "time": "2026-12-03T05:42:06Z",
-    "type": "docs",
-    "subject": "hide contacts and personal data in worklog prompts"
+    "time": "2026-12-03T05:42:06Z"
   },
   {
     "hash": "6637967",
-    "time": "2026-12-03T05:42:09Z",
-    "type": "feat",
-    "subject": "add privacy check script for published text"
+    "time": "2026-12-03T05:42:09Z"
   },
   {
     "hash": "79a8af3",
-    "time": "2026-12-03T05:43:55Z",
-    "type": "docs",
-    "subject": "add worklog entries for scroll fix and privacy cleanup"
+    "time": "2026-12-03T05:43:55Z"
   },
   {
     "hash": "9e9ba9d",
-    "time": "2026-12-03T06:08:15Z",
-    "type": "feat",
-    "subject": "dim page, frame content and group cards in glass mode"
+    "time": "2026-12-03T06:08:15Z"
   },
   {
     "hash": "8102ef8",
-    "time": "2026-12-03T06:08:22Z",
-    "type": "test",
-    "subject": "add glass layout e2e for shift, frames, dim and groups"
+    "time": "2026-12-03T06:08:22Z"
   },
   {
     "hash": "a585410",
-    "time": "2026-12-03T06:08:27Z",
-    "type": "docs",
-    "subject": "record owner remarks in glass mode worklog entry"
+    "time": "2026-12-03T06:08:27Z"
   },
   {
     "hash": "c192212",
-    "time": "2026-12-03T06:09:05Z",
-    "type": "docs",
-    "subject": "add worklog entry and report for glass mode fixes"
+    "time": "2026-12-03T06:09:05Z"
   },
   {
     "hash": "1e7507b",
-    "time": "2026-12-03T17:59:17Z",
-    "type": "feat",
-    "subject": "compact glass cards with fluid width and page-bound height"
+    "time": "2026-12-03T17:59:17Z"
   },
   {
     "hash": "7d109e5",
-    "time": "2026-12-03T17:59:28Z",
-    "type": "test",
-    "subject": "cover glass card width, height bounds and note button"
+    "time": "2026-12-03T17:59:28Z"
   },
   {
     "hash": "46ea721",
-    "time": "2026-12-03T18:02:33Z",
-    "type": "docs",
-    "subject": "add worklog entry 015 and glass breakpoint notes"
+    "time": "2026-12-03T18:02:33Z"
   },
   {
     "hash": "8ba8b0c",
-    "time": "2026-12-03T18:45:39Z",
-    "type": "chore",
-    "subject": "add react-hook-form, zod and hookform resolvers"
+    "time": "2026-12-03T18:45:39Z"
   },
   {
     "hash": "a54ca30",
-    "time": "2026-12-03T18:45:42Z",
-    "type": "feat",
-    "subject": "add textarea, select and checkbox fields to ui kit"
+    "time": "2026-12-03T18:45:42Z"
   },
   {
     "hash": "03c9d75",
-    "time": "2026-12-03T18:45:48Z",
-    "type": "feat",
-    "subject": "add order form schema with validation tests"
+    "time": "2026-12-03T18:45:48Z"
   },
   {
     "hash": "e609bd9",
-    "time": "2026-12-03T18:45:57Z",
-    "type": "feat",
-    "subject": "add orders list and form order pages"
+    "time": "2026-12-03T18:45:57Z"
   },
   {
     "hash": "03bf37c",
-    "time": "2026-12-03T18:49:03Z",
-    "type": "fix",
-    "subject": "drop unseen submitting state and tidy form texts"
+    "time": "2026-12-03T18:49:03Z"
   },
   {
     "hash": "d4d2c3a",
-    "time": "2026-12-03T18:52:07Z",
-    "type": "docs",
-    "subject": "add worklog entries and section for stage 4 order form"
+    "time": "2026-12-03T18:52:07Z"
   },
   {
     "hash": "bb605ca",
-    "time": "2026-12-03T19:30:37Z",
-    "type": "feat",
-    "subject": "add order table data and pure sort, filter, search logic"
+    "time": "2026-12-03T19:30:37Z"
   },
   {
     "hash": "859b246",
-    "time": "2026-12-03T19:37:42Z",
-    "type": "feat",
-    "subject": "let status badge show row statuses with own label"
+    "time": "2026-12-03T19:37:42Z"
   },
   {
     "hash": "d91c6c8",
-    "time": "2026-12-03T19:37:47Z",
-    "type": "feat",
-    "subject": "add table order page with search, filters, sort and pager"
+    "time": "2026-12-03T19:37:47Z"
   },
   {
     "hash": "023693f",
-    "time": "2026-12-03T19:37:54Z",
-    "type": "test",
-    "subject": "add e2e for table order and include it in route checks"
+    "time": "2026-12-03T19:37:54Z"
   },
   {
     "hash": "65cb138",
-    "time": "2026-12-03T19:39:07Z",
-    "type": "fix",
-    "subject": "drop unbacked sticky header claim and tidy sort aria"
+    "time": "2026-12-03T19:39:07Z"
   },
   {
     "hash": "799c5af",
-    "time": "2026-12-03T19:41:44Z",
-    "type": "docs",
-    "subject": "add worklog entries and section for stage 5 order table"
+    "time": "2026-12-03T19:41:44Z"
   },
   {
     "hash": "32a80e3",
-    "time": "2026-12-03T21:36:47Z",
-    "type": "fix",
-    "subject": "clip glass frame to overflow containers so wide blocks stay in window"
+    "time": "2026-12-03T21:36:47Z"
   },
   {
     "hash": "c2749b9",
-    "time": "2026-12-03T21:36:59Z",
-    "type": "fix",
-    "subject": "put sort icon after the title in every table header"
+    "time": "2026-12-03T21:36:59Z"
   },
   {
     "hash": "11c56e0",
-    "time": "2026-12-03T21:37:06Z",
-    "type": "test",
-    "subject": "check page overflow on all routes and sort icon side"
+    "time": "2026-12-03T21:37:06Z"
   },
   {
     "hash": "c36d0a4",
-    "time": "2026-12-03T21:38:35Z",
-    "type": "refactor",
-    "subject": "compute overflow clip flag once in content rect"
+    "time": "2026-12-03T21:38:35Z"
   },
   {
     "hash": "f44e0df",
-    "time": "2026-12-03T21:42:42Z",
-    "type": "docs",
-    "subject": "add worklog entry 020 and stage 5 refinement section"
+    "time": "2026-12-03T21:42:42Z"
   },
   {
     "hash": "60ec01e",
-    "time": "2026-12-03T22:07:03Z",
-    "type": "chore",
-    "subject": "add recharts for dashboard charts"
+    "time": "2026-12-03T22:07:03Z"
   },
   {
     "hash": "1538531",
-    "time": "2026-12-03T22:07:06Z",
-    "type": "feat",
-    "subject": "add dashboard mock data and period calculations"
+    "time": "2026-12-03T22:07:06Z"
   },
   {
     "hash": "d40490b",
-    "time": "2026-12-03T22:07:16Z",
-    "type": "feat",
-    "subject": "add dashboard order page with lazy recharts charts"
+    "time": "2026-12-03T22:07:16Z"
   },
   {
     "hash": "f3c96c8",
-    "time": "2026-12-03T22:07:22Z",
-    "type": "test",
-    "subject": "add dashboard e2e and include route in shared specs"
+    "time": "2026-12-03T22:07:22Z"
   },
   {
     "hash": "c0d6a0a",
-    "time": "2026-12-03T22:18:53Z",
-    "type": "fix",
-    "subject": "narrow dashboard brief claims, move chart sizes to constants"
+    "time": "2026-12-03T22:18:53Z"
   },
   {
     "hash": "866502c",
-    "time": "2026-12-03T22:23:31Z",
-    "type": "docs",
-    "subject": "add stage 6 worklog entries and section"
+    "time": "2026-12-03T22:23:31Z"
   },
   {
     "hash": "4f83aba",
-    "time": "2026-12-03T22:47:11Z",
-    "type": "feat",
-    "subject": "compute workflow stats from all journal entries"
+    "time": "2026-12-03T22:47:11Z"
   },
   {
     "hash": "58da98e",
-    "time": "2026-12-03T22:47:16Z",
-    "type": "feat",
-    "subject": "add stack list matched against package.json"
+    "time": "2026-12-03T22:47:16Z"
   },
   {
     "hash": "9fdd39f",
-    "time": "2026-12-03T22:47:28Z",
-    "type": "feat",
-    "subject": "add ai workflow and stack pages with header navigation"
+    "time": "2026-12-03T22:47:28Z"
   },
   {
     "hash": "13555c8",
-    "time": "2026-12-03T22:47:34Z",
-    "type": "feat",
-    "subject": "add journal proof block to landing"
+    "time": "2026-12-03T22:47:34Z"
   },
   {
     "hash": "74a9c27",
-    "time": "2026-12-03T22:47:39Z",
-    "type": "test",
-    "subject": "add workflow and stack e2e and include routes in shared specs"
+    "time": "2026-12-03T22:47:39Z"
   },
   {
     "hash": "04c57d2",
-    "time": "2026-12-03T22:48:52Z",
-    "type": "refactor",
-    "subject": "move stack item type to shared types"
+    "time": "2026-12-03T22:48:52Z"
   },
   {
     "hash": "6eb4525",
-    "time": "2026-12-03T23:05:00Z",
-    "type": "fix",
-    "subject": "keep landing proof block clear of glass cards and unhardcode note counts"
+    "time": "2026-12-03T23:05:00Z"
   },
   {
     "hash": "3919708",
-    "time": "2026-12-03T23:11:27Z",
-    "type": "docs",
-    "subject": "add stage 7 worklog entries and section"
+    "time": "2026-12-03T23:11:27Z"
   },
   {
     "hash": "8d2b4cc",
-    "time": "2026-12-03T23:44:11Z",
-    "type": "feat",
-    "subject": "add usage stats data and key prompt logic for ai workflow"
+    "time": "2026-12-03T23:44:11Z"
   },
   {
     "hash": "c0b2183",
-    "time": "2026-12-03T23:44:19Z",
-    "type": "feat",
-    "subject": "add workflow requirement blocks and journal entry page"
+    "time": "2026-12-03T23:44:19Z"
   },
   {
     "hash": "56871a7",
-    "time": "2026-12-03T23:44:26Z",
-    "type": "feat",
-    "subject": "add stack areas section with reasons per area"
+    "time": "2026-12-03T23:44:26Z"
   },
   {
     "hash": "235ae42",
-    "time": "2026-12-03T23:44:32Z",
-    "type": "test",
-    "subject": "add e2e for workflow requirement blocks and stack areas"
+    "time": "2026-12-03T23:44:32Z"
   },
   {
     "hash": "66bcde2",
-    "time": "2026-12-03T23:46:46Z",
-    "type": "fix",
-    "subject": "align workflow check descriptions with real setup after review"
+    "time": "2026-12-03T23:46:46Z"
   },
   {
     "hash": "b3fa7d1",
-    "time": "2026-12-04T00:51:44Z",
-    "type": "docs",
-    "subject": "add stage 7 follow-up worklog entries and summary sections"
+    "time": "2026-12-04T00:51:44Z"
   },
   {
     "hash": "46057be",
-    "time": "2026-12-04T01:37:59Z",
-    "type": "fix",
-    "subject": "keep glass frames inside blocks and collapse hidden content"
+    "time": "2026-12-04T01:37:59Z"
   },
   {
     "hash": "3761f3b",
-    "time": "2026-12-04T01:38:04Z",
-    "type": "feat",
-    "subject": "add shared accordion and collapse with animated height"
+    "time": "2026-12-04T01:38:04Z"
   },
   {
     "hash": "ac7e035",
-    "time": "2026-12-04T01:38:11Z",
-    "type": "fix",
-    "subject": "keep glass cards at their anchors when collapsing"
+    "time": "2026-12-04T01:38:11Z"
   },
   {
     "hash": "3b68255",
-    "time": "2026-12-04T01:38:23Z",
-    "type": "fix",
-    "subject": "restore horizontal padding on text buttons"
+    "time": "2026-12-04T01:38:23Z"
   },
   {
     "hash": "2d7a74c",
-    "time": "2026-12-04T01:38:29Z",
-    "type": "fix",
-    "subject": "restore scroll position predictably on history navigation"
+    "time": "2026-12-04T01:38:29Z"
   },
   {
     "hash": "1858f86",
-    "time": "2026-12-04T01:40:48Z",
-    "type": "fix",
-    "subject": "use one zone rule for entry minutes and tidy navigation cast"
+    "time": "2026-12-04T01:40:48Z"
   },
   {
     "hash": "dd3e9dc",
-    "time": "2026-12-04T01:47:48Z",
-    "type": "fix",
-    "subject": "fit the longer time row in glass cards"
+    "time": "2026-12-04T01:47:48Z"
   },
   {
     "hash": "f2ec554",
-    "time": "2026-12-04T01:57:48Z",
-    "type": "docs",
-    "subject": "add stage 7c worklog entry and summary update"
+    "time": "2026-12-04T01:57:48Z"
   },
   {
     "hash": "4c527e1",
-    "time": "2026-12-04T08:20:31Z",
-    "type": "feat",
-    "subject": "generate commits.json with privacy checks"
+    "time": "2026-12-04T08:20:31Z"
   },
   {
     "hash": "d674216",
-    "time": "2026-12-04T08:23:09Z",
-    "type": "feat",
-    "subject": "add pure timeline layout and summary functions"
+    "time": "2026-12-04T08:23:09Z"
   },
   {
     "hash": "db89d4f",
-    "time": "2026-12-04T08:32:53Z",
-    "type": "fix",
-    "subject": "use unique keys in journal bullet lists"
+    "time": "2026-12-04T08:32:53Z"
   },
   {
     "hash": "582c40a",
-    "time": "2026-12-04T08:33:02Z",
-    "type": "feat",
-    "subject": "add commit timeline to ai workflow and landing"
+    "time": "2026-12-04T08:33:02Z"
   },
   {
     "hash": "81cc4d8",
-    "time": "2026-12-04T08:33:11Z",
-    "type": "test",
-    "subject": "cover timeline layout, keyboard, table and glass frames"
+    "time": "2026-12-04T08:33:11Z"
   },
   {
     "hash": "b146fff",
-    "time": "2026-12-04T08:34:45Z",
-    "type": "fix",
-    "subject": "normalize commit times to utc and widen marker hit area"
+    "time": "2026-12-04T08:34:45Z"
   },
   {
     "hash": "00ff7d1",
-    "time": "2026-12-04T08:48:30Z",
-    "type": "fix",
-    "subject": "narrow landing timeline and clip scroll content in glass tests"
+    "time": "2026-12-04T08:48:30Z"
+  },
+  {
+    "hash": "5dcdd1a",
+    "time": "2026-12-04T08:55:20Z"
+  },
+  {
+    "hash": "5393f6b",
+    "time": "2026-12-04T09:38:26Z"
+  },
+  {
+    "hash": "d650b0d",
+    "time": "2026-12-04T09:38:47Z"
+  },
+  {
+    "hash": "52d13d5",
+    "time": "2026-12-04T10:03:03Z"
+  },
+  {
+    "hash": "921f59b",
+    "time": "2026-12-04T10:03:13Z"
+  },
+  {
+    "hash": "8de44b8",
+    "time": "2026-12-04T10:04:10Z"
+  },
+  {
+    "hash": "6f5af6d",
+    "time": "2026-12-04T10:10:31Z"
   }
 ]
