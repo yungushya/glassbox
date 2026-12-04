@@ -2,6 +2,8 @@ import { useId, useState } from 'react';
 
 import type { MessagePath } from '@/types/intl';
 
+import { JOURNAL_ORIGINAL } from '@/constants/intl';
+
 import { CodeBlock, Typography } from '@/components/ui';
 
 import { AnnotationRow } from './AnnotationRow';
@@ -36,7 +38,10 @@ export const PromptField = ({ short, full }: IPromptFieldProps) => {
         )
       }
     >
-      <div className='grid gap-2'>
+      <div
+        className='grid gap-2'
+        {...JOURNAL_ORIGINAL}
+      >
         <Typography
           as='span'
           variant='caption'

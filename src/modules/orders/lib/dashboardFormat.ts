@@ -1,34 +1,52 @@
-const COUNT_FORMAT = new Intl.NumberFormat('ru-RU');
+import type { Locale } from '@/types/intl';
 
-const REVENUE_FORMAT = new Intl.NumberFormat('ru-RU', {
-  style: 'currency',
-  currency: 'RUB',
-  maximumFractionDigits: 0
-});
-
-const SHARE_FORMAT = new Intl.NumberFormat('ru-RU', {
-  style: 'percent',
-  maximumFractionDigits: 1
-});
-
-const CONVERSION_FORMAT = new Intl.NumberFormat('ru-RU', {
-  style: 'percent',
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2
-});
+import { INTL_TAGS } from '@/constants/intl';
 
 export type TDeltaTrend = 'up' | 'down' | 'flat' | 'none';
 
 const FLAT_LIMIT = 0.0005;
 
-export const formatCount = (value: number) => COUNT_FORMAT.format(value);
+const createFormats = (locale: Locale) => {
+  const tag = INTL_TAGS[locale];
+  const count = new Intl.NumberFormat(tag);
+  const revenue = new Intl.NumberFormat(tag, {
+    style: 'currency',
+    currency: 'RUB',
+    currencyDisplay: 'narrowSymbol',
+    maximumFractionDigits: 0
+  });
+  const share = new Intl.NumberFormat(tag, {
+    style: 'percent',
+    maximumFractionDigits: 1
+  });
+  const conversion = new Intl.NumberFormat(tag, {
+    style: 'percent',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 
-export const formatRevenue = (value: number) => REVENUE_FORMAT.format(value);
+  return {
+    formatCount: (value: number) => count.format(value),
+    formatRevenue: (value: number) => revenue.format(value),
+    formatShare: (value: number) => share.format(value),
+    formatConversion: (value: number) => conversion.format(value),
+    formatDeltaSize: (delta: number) => share.format(Math.abs(delta))
+  };
+};
 
-export const formatShare = (value: number) => SHARE_FORMAT.format(value);
+const cache = new Map<Locale, ReturnType<typeof createFormats>>();
 
-export const formatConversion = (value: number) =>
-  CONVERSION_FORMAT.format(value);
+export const getDashboardFormat = (locale: Locale) => {
+  const cached = cache.get(locale);
+
+  if (cached) return cached;
+
+  const created = createFormats(locale);
+
+  cache.set(locale, created);
+
+  return created;
+};
 
 export const getDeltaTrend = (delta: number | null): TDeltaTrend => {
   if (delta === null) return 'none';
@@ -36,6 +54,3 @@ export const getDeltaTrend = (delta: number | null): TDeltaTrend => {
 
   return delta > 0 ? 'up' : 'down';
 };
-
-export const formatDeltaSize = (delta: number) =>
-  SHARE_FORMAT.format(Math.abs(delta));

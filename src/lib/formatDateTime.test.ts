@@ -70,3 +70,31 @@ describe('replaceIsoDates', () => {
     );
   });
 });
+
+describe('formatMoscowDateTime by locale', () => {
+  it('formats english dates with the MSK label', () => {
+    expect(formatMoscowDateTime('2026-12-03T00:46:40Z', 'en')).toBe(
+      '3 December 2026, 03:46 MSK'
+    );
+  });
+
+  it('rolls over midnight in english too', () => {
+    expect(formatMoscowDateTime('2026-12-31T21:00:00Z', 'en')).toBe(
+      '1 January 2027, 00:00 MSK'
+    );
+  });
+
+  it('keeps russian as the default locale', () => {
+    expect(formatMoscowDateTime('2026-12-03T00:46:40Z')).toBe(
+      formatMoscowDateTime('2026-12-03T00:46:40Z', 'ru')
+    );
+  });
+
+  it('never leaves an iso string in the result', () => {
+    for (const locale of ['ru', 'en'] as const) {
+      expect(formatMoscowDateTime('2026-12-03T00:46:40Z', locale)).not.toMatch(
+        /\d{4}-\d{2}-\d{2}T/
+      );
+    }
+  });
+});

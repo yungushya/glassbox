@@ -8,6 +8,7 @@ export * from './CodeBlock';
 export * from './Collapse';
 export * from './Field';
 export * from './Input';
+export * from './JournalNote';
 export * from './RouteLink';
 export * from './SectionMark';
 export * from './Segmented';

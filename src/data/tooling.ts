@@ -20,7 +20,7 @@ export const AI_MODELS = [
 export const DEV_ENVIRONMENTS = [
   {
     id: 'claudeCode',
-    name: 'Claude Code в VS Code',
+    name: 'Claude Code (VS Code)',
     role: 'workflow.tools.environments.claudeCode',
     marker: 'Claude Code в VS Code'
   }

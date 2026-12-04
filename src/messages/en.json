@@ -1,0 +1,947 @@
+{
+  "meta": {
+    "title": "Glassbox: see-through",
+    "description": "An independent project about transparent work with AI. See-through.",
+    "ogAlt": "Glassbox. See-through",
+    "designTitle": "Design system",
+    "ordersTitle": "Orders",
+    "orderFormTitle": "Order: request form",
+    "orderTableTitle": "Order: table with filters",
+    "orderDashboardTitle": "Order: mini dashboard",
+    "workflowTitle": "AI Workflow",
+    "workflowDescription": "How the work with AI is built: stages, journal rules and figures from the journal entries.",
+    "stackTitle": "Stack",
+    "stackDescription": "Project technologies: versions from package.json, where they are used and why they were chosen.",
+    "workflowEntryTitle": "Journal entry",
+    "workflowEntryDescription": "Journal entry: time, prompts, AI mistakes, owner fixes and checks."
+  },
+  "landing": {
+    "hero": {
+      "title": "See-through",
+      "lead": "Glassbox is built as an order you can touch, plus a journal of how it was made. Glass mode shows who made each block and how.",
+      "ctaHow": "How it works"
+    },
+    "how": {
+      "title": "How it works",
+      "lead": "Three steps a visitor takes: pick an order, try the result and switch on Glass mode.",
+      "step": "Step {number}",
+      "steps": {
+        "order": {
+          "title": "Pick an order",
+          "text": "The client opens one of the orders and reads a short brief: what needs to be done and for whom."
+        },
+        "try": {
+          "title": "Try the result",
+          "text": "A working result sits next to the brief. You can fill it in, filter it, switch it, not just look at a picture."
+        },
+        "glass": {
+          "title": "Switch on Glass mode",
+          "text": "The page turns transparent: every block shows its author, the prompt, the AI mistakes and what the owner checked and fixed."
+        }
+      }
+    },
+    "proof": {
+      "title": "What the data shows",
+      "lead": "The figures are calculated from the journal entries at build time. Glass mode shows the same entries.",
+      "link": "Open AI Workflow",
+      "orders": "Open the orders",
+      "notes": {
+        "mistakes": "An AI mistake goes into the journal as soon as it is found.",
+        "owner": "Owner fixes are written only in the owner's own words. Until there are any, the number stays at zero.",
+        "build": "The figures are recalculated on every build and never edited by hand.",
+        "time": "Time in the entries is counted by intervals, and overlapping intervals are counted once."
+      }
+    }
+  },
+  "nav": {
+    "label": "Main navigation",
+    "footerLabel": "Footer navigation",
+    "how": "How it works",
+    "design": "Design system",
+    "orders": "Orders",
+    "workflow": "AI Workflow",
+    "stack": "Stack"
+  },
+  "layout": {
+    "skip": "Skip to content",
+    "brand": "Glassbox, home",
+    "footerAbout": "An independent project about transparent work with AI.",
+    "language": {
+      "switchToEn": "Switch to English",
+      "switchToRu": "Switch to Russian",
+      "short": {
+        "en": "EN",
+        "ru": "RU"
+      }
+    },
+    "journalNote": "The journal is kept in the original language (Russian) and is shown here unchanged."
+  },
+  "theme": {
+    "toggle": "Toggle theme"
+  },
+  "glass": {
+    "switch": {
+      "label": "Glass mode"
+    },
+    "status": {
+      "accepted": "Accepted as is",
+      "fixed": "Fixed after feedback",
+      "rewritten": "Rewritten"
+    },
+    "scan": "Scanning",
+    "blocks": {
+      "hero": "First screen",
+      "howSteps": "How it works: steps",
+      "designStart": "Design system: start",
+      "designTokens": "Design system: tokens",
+      "designType": "Design system: typography",
+      "designUi": "Design system: components",
+      "designGlass": "Design system: Glass mode",
+      "ordersList": "Orders: list",
+      "orderBrief": "Request form: brief",
+      "orderForm": "Request form: form",
+      "orderTableBrief": "Table: brief",
+      "orderTableWork": "Table: working table",
+      "orderDashboardBrief": "Dashboard: brief",
+      "orderDashboardMetrics": "Dashboard: period and cards",
+      "orderDashboardVisits": "Dashboard: visitors chart",
+      "orderDashboardTopics": "Dashboard: orders chart",
+      "orderDashboardChannels": "Dashboard: sources chart",
+      "landingProof": "Proof: figures from the journal",
+      "workflowStats": "AI Workflow: figures from the journal",
+      "workflowProcess": "AI Workflow: how the work goes",
+      "workflowRules": "AI Workflow: journal rules",
+      "workflowStages": "AI Workflow: stages",
+      "workflowTools": "AI Workflow: tools and models",
+      "stackTable": "Stack: technology table",
+      "workflowIntegrations": "AI Workflow: MCP, skills, plugins and connectors",
+      "workflowRoles": "AI Workflow: who did what",
+      "workflowPrompts": "AI Workflow: key prompts",
+      "workflowVerification": "AI Workflow: how it was checked",
+      "workflowMistakes": "AI Workflow: AI mistakes and fixes",
+      "workflowTokens": "AI Workflow: tokens",
+      "workflowEntry": "Journal entry",
+      "stackAreas": "Stack: areas and reasons for the choice"
+    },
+    "note": {
+      "noData": "No data",
+      "noEntry": "The journal has no entry for this part of the page",
+      "author": "Author",
+      "authors": {
+        "ai": "AI",
+        "human": "Human",
+        "mixed": "AI and human"
+      },
+      "prompt": "Prompt",
+      "promptShort": "Short",
+      "time": "Time",
+      "timeValue": "{date}, {start} to {end} MSK, {minutes} min",
+      "timeValueSpan": "{date} {start} to {endDate} {end} MSK, {minutes} min",
+      "noTime": "no data",
+      "mistakes": "AI mistakes",
+      "fixes": "What the owner checked and fixed",
+      "checks": "Checks",
+      "empty": "Nothing recorded in the journal",
+      "entriesCount": "Journal entries for this block: {count}, the latest is shown",
+      "blocksCount": "Blocks: {count}",
+      "showMore": "Show in full",
+      "showAll": "Show all",
+      "showAllLabel": "Show all: {field}",
+      "showLess": "Collapse",
+      "showMoreLabel": "Show in full: {field}",
+      "showLessLabel": "Collapse: {field}",
+      "collapse": "Collapse the annotation “{title}”",
+      "expand": "Expand the annotation “{title}”",
+      "toBlockLabel": "Go to the block “{title}”",
+      "dotLabel": "How it was made",
+      "dot": "How it was made: block “{title}”, annotation {number} of {total}",
+      "sheetPosition": "Annotation {number} of {total}",
+      "close": "Close"
+    },
+    "layer": {
+      "label": "Glass mode annotations"
+    },
+    "dock": {
+      "label": "Glass mode controls",
+      "hide": "Hide annotations",
+      "show": "Show annotations",
+      "collapseAll": "Collapse all",
+      "expandAll": "Expand all",
+      "scanning": "Scanning the page",
+      "ready": "Glass mode is on, blocks on the page: {count}",
+      "hidden": "Annotations are hidden"
+    }
+  },
+  "design": {
+    "title": "See-through",
+    "lead": "Tokens, typography and components the whole product is built from. Every state can be checked here before it reaches the pages.",
+    "mood": "A dark desk and one line across the whole page. Sections are stations: they show where you are now and what is already behind.",
+    "route": {
+      "label": "Page route",
+      "hint": "The line on the left repeats this route: each numbered circle is a section."
+    },
+    "sections": {
+      "start": "Start",
+      "tokens": "Tokens",
+      "type": "Typography",
+      "ui": "Components",
+      "glass": "Glass mode"
+    },
+    "buttons": {
+      "primary": "Open the demo",
+      "secondary": "How it works",
+      "ghost": "Journal",
+      "disabled": "Unavailable"
+    },
+    "tokens": {
+      "title": "Tokens",
+      "ms": "{value} ms",
+      "px": "{value} px",
+      "colorsTitle": "Role colors",
+      "colorsHint": "Each role is defined once and overridden for the dark theme. Text and background pairs are checked by pnpm contrast.",
+      "spacingTitle": "Spacing",
+      "spacingHint": "One scale with a 4 pixel step, and the values grow along it.",
+      "radiusTitle": "Radii",
+      "shadowTitle": "Shadows",
+      "shadowHint": "Hard shadows only, with no blur. The scan line gives light, everything else casts a shadow.",
+      "motionTitle": "Motion",
+      "motionHint": "Durations and curves are shared by CSS and Motion. With the “reduce motion” setting there are no animations.",
+      "focusTitle": "Focus ring",
+      "focusHint": "One thickness, one offset, one color. Press Tab to see it."
+    },
+    "colors": {
+      "bg": "Background",
+      "surface": "Surface",
+      "raised": "Raised layer",
+      "text": "Text",
+      "muted": "Secondary text",
+      "border": "Border",
+      "borderStrong": "Strong border",
+      "accent": "Accent for lines",
+      "accentText": "Accent for text",
+      "accentFill": "Accent fill",
+      "error": "Error",
+      "inverse": "Inverse fill",
+      "accepted": "Accepted",
+      "fixed": "Fixed",
+      "rewritten": "Rewritten"
+    },
+    "type": {
+      "title": "Typography",
+      "h1": "First level heading",
+      "h2": "Second level heading",
+      "h3": "Third level heading",
+      "lead": "An introductory paragraph. It is larger than the main text and stays within 68 characters.",
+      "body": "Regular text for the brief and descriptions. The line stays within 68 characters so it is easy to read on any screen, and the line height leaves air between paragraphs.",
+      "caption": "Caption: 3 December, 02:11, stage 1",
+      "eyebrow": "Section label",
+      "code": "Build a request form with React Hook Form and Zod, and show errors under the field.",
+      "fonts": "Handjet for headings, Overpass for text, Overpass Mono for prompts and numbers. All of them cover Cyrillic and Latin."
+    },
+    "ui": {
+      "title": "Components",
+      "buttonsTitle": "Buttons",
+      "buttonsHint": "Hover the cursor: the button rises by 2 pixels and casts a hard shadow in 90 milliseconds. On press it sinks into the shadow.",
+      "fieldsTitle": "Fields",
+      "switchTitle": "Switch",
+      "switchLabel": "Show the annotation",
+      "tabsTitle": "Tabs",
+      "tabBrief": "Brief",
+      "tabResult": "Result",
+      "tabLog": "Journal",
+      "tabBriefBody": "A short order brief: what needs to be done and for whom.",
+      "tabResultBody": "A working result you can touch.",
+      "tabLogBody": "Who made each block and how.",
+      "badgesTitle": "Statuses",
+      "marksTitle": "Section marks",
+      "marksHint": "The active mark is filled with the inverse fill.",
+      "themeTitle": "Theme",
+      "themeHint": "One button switches to the opposite theme: from dark to light and back. There is no return to the system theme, and after the first press the choice is saved. The switch runs as a circle from the press point, and with the “reduce motion” setting the theme changes at once.",
+      "cardKicker": "Order 01",
+      "cardTitle": "Request form",
+      "cardText": "Field validation, clear errors, sending and success states right on the screen.",
+      "cardMeta": "4 blocks, 2 owner fixes"
+    },
+    "field": {
+      "label": "Email",
+      "placeholder": "name@example.com",
+      "hint": "The reply goes to this address",
+      "error": "Check the address: the @ sign is missing",
+      "invalidValue": "name.example.com"
+    },
+    "demo": {
+      "title": "Glass mode",
+      "hint": "A glowing line passes over the block from top to bottom, then an annotation appears next to it: who made this block and how.",
+      "blockLabel": "Block: email field",
+      "author": "Author",
+      "authorValue": "AI, owner fix",
+      "prompt": "Prompt",
+      "time": "Time",
+      "timeValue": "00:10 - 00:42, 32 min",
+      "mistakes": "AI mistake",
+      "mistakesValue": "The error message was not linked to the field with aria-describedby",
+      "fixes": "What the owner checked",
+      "fixesValue": "Found it during a keyboard check and required it to be linked",
+      "legend": "Block statuses"
+    }
+  },
+  "orders": {
+    "title": "Orders",
+    "lead": "Pick an order, read a short brief and try the finished result. Glass mode shows how each block was made.",
+    "listLabel": "List of orders",
+    "open": "Open the order",
+    "items": {
+      "form": {
+        "title": "Request form",
+        "text": "Fields with clear errors, sending and success states, keyboard control."
+      },
+      "table": {
+        "title": "Table with filters",
+        "text": "Search, filters, sorting and pages, with the state kept in the address bar."
+      },
+      "dashboard": {
+        "title": "Mini dashboard",
+        "text": "Cards with figures and charts, and the period switch changes the data."
+      }
+    },
+    "back": "All orders",
+    "form": {
+      "title": "Request form",
+      "lead": "A small studio needs a form where a client can request work. The form must be clear, must not lose what was typed and must say honestly what happened.",
+      "brief": {
+        "title": "Brief",
+        "goalTitle": "What is needed",
+        "goal": "A request with five fields: name, email, task type, description and consent to data processing.",
+        "doneTitle": "Done when",
+        "done": {
+          "errors": "Each error sits next to its own field and explains what to fix.",
+          "keyboard": "The whole form can be completed from the keyboard, and the focus is always visible.",
+          "states": "After sending, the form shows the result with the entered data, and it can be filled in again. There is no server, so there is no waiting for a reply either.",
+          "privacy": "There is no server: what was typed stays in the browser and goes nowhere."
+        }
+      },
+      "work": {
+        "title": "Try it"
+      },
+      "formLabel": "Request",
+      "fields": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Anna Petrova",
+          "hint": "How to address you"
+        },
+        "email": {
+          "label": "Email",
+          "placeholder": "name@example.com",
+          "hint": "The reply goes here"
+        },
+        "topic": {
+          "label": "Task type",
+          "placeholder": "Choose from the list",
+          "hint": "The closest option will do"
+        },
+        "message": {
+          "label": "Description",
+          "placeholder": "What needs to be done and by when",
+          "hint": "From {min} to {max} characters"
+        },
+        "consent": {
+          "label": "Consent to processing of the entered data"
+        }
+      },
+      "topics": {
+        "site": "New website",
+        "app": "Web application",
+        "redesign": "Design update",
+        "other": "Other"
+      },
+      "errors": {
+        "nameRequired": "Enter a name",
+        "nameShort": "The name is too short: at least {min} characters",
+        "nameLong": "The name is too long: no more than {max} characters",
+        "emailRequired": "Enter an email so a reply can reach you",
+        "emailInvalid": "The email looks incomplete. Example: name@example.com",
+        "topicRequired": "Choose a task type from the list",
+        "messageRequired": "Describe the task in a few sentences",
+        "messageShort": "The description is too short: at least {min} characters",
+        "messageLong": "The description is too long: no more than {max} characters",
+        "consentRequired": "The request cannot be sent without consent"
+      },
+      "summary": "The form was not sent. Fields with errors: {count}",
+      "submit": "Send the request",
+      "success": {
+        "title": "Request accepted",
+        "text": "Here is what was entered. The data stayed in this browser and was not sent anywhere: the project has no server.",
+        "again": "Fill in again"
+      },
+      "review": {
+        "name": "Name",
+        "email": "Email",
+        "topic": "Task type",
+        "message": "Description"
+      }
+    },
+    "table": {
+      "title": "Table with filters",
+      "lead": "The sales team needs a working table of requests: quickly find a client, filter by status and type, sort and page through the rows.",
+      "brief": {
+        "goal": "A table of requests with search, two filters, column sorting and pages of ten rows.",
+        "done": {
+          "search": "Search finds a client or a request number, and letter case does not matter.",
+          "sort": "Sorting works on click and from the keyboard, and the direction is visible without color and announced to screen readers.",
+          "url": "Search, filters, sorting and page are kept in the address bar, so the link can be shared.",
+          "narrow": "On a narrow screen the table scrolls inside its own frame, and the page does not move sideways."
+        }
+      },
+      "work": {
+        "title": "Try it"
+      },
+      "tableLabel": "Table of requests",
+      "number": "#{id}",
+      "caption": "Requests: number, client, type, status, due date and budget",
+      "scrollLabel": "Table of requests, scrolls horizontally",
+      "controlsLabel": "Search and filters",
+      "search": {
+        "label": "Search",
+        "placeholder": "Client or number",
+        "hint": "For example: cedar or 1001"
+      },
+      "filters": {
+        "status": "Status",
+        "topic": "Task type",
+        "all": "All"
+      },
+      "columns": {
+        "id": "Number",
+        "client": "Client",
+        "topic": "Type",
+        "status": "Status",
+        "due": "Due",
+        "budget": "Budget"
+      },
+      "status": {
+        "new": "New",
+        "progress": "In progress",
+        "done": "Done"
+      },
+      "results": "Requests found: {count}. Page {page} of {pages}",
+      "empty": {
+        "title": "Nothing found",
+        "text": "No requests match these conditions. Change the query or reset the filters."
+      },
+      "reset": "Reset filters",
+      "pager": {
+        "label": "Pages",
+        "prev": "Back",
+        "next": "Next",
+        "current": "Page {page} of {pages}"
+      }
+    },
+    "dashboard": {
+      "title": "Mini dashboard",
+      "lead": "The studio head needs a summary of the website on one screen: how many people came, how many orders, what revenue and how it changed over the last weeks.",
+      "brief": {
+        "goal": "Five cards with figures, a period switch and three charts of different types, all calculated from one data set.",
+        "done": {
+          "period": "The period switches between 7, 30 and 90 days, and the cards and charts change together.",
+          "charts": "Area, bars and ring: values are visible in labels, tooltips and the table, and series differ by more than color.",
+          "data": "Each chart has a text description and a table with the same numbers.",
+          "keyboard": "The period switches from the keyboard, and chart values are read with the arrow keys."
+        }
+      },
+      "work": {
+        "title": "Try it"
+      },
+      "period": {
+        "label": "Period",
+        "option": "{days} days",
+        "status": "Period: {days} days. Visitors: {visits}, orders: {orders}."
+      },
+      "metricsLabel": "Key figures",
+      "metrics": {
+        "visits": "Visitors",
+        "orders": "Orders",
+        "revenue": "Revenue",
+        "conversion": "Conversion",
+        "averageCheck": "Average order"
+      },
+      "delta": {
+        "up": "Up {value} against the previous {days} days",
+        "down": "Down {value} against the previous {days} days",
+        "flat": "No change against the previous {days} days",
+        "none": "No data to compare"
+      },
+      "channels": {
+        "search": "Search",
+        "direct": "Direct visits",
+        "social": "Social media",
+        "mail": "Newsletter"
+      },
+      "charts": {
+        "loading": "The chart is loading",
+        "visits": {
+          "title": "Visitors over time",
+          "desc": "Area. Visitors in the period: {total}. The most is {peak} for {peakLabel}, the least is {low} for {lowLabel}."
+        },
+        "topics": {
+          "title": "Orders by type",
+          "desc": "Bars. Orders in the period: {total}. The most ordered type was “{top}”: {value}."
+        },
+        "channels": {
+          "title": "Where visitors come from",
+          "desc": "Ring. Visitors in the period: {total}. The most come from the source “{top}”: {share}.",
+          "total": "total"
+        },
+        "legendLabel": "Legend"
+      },
+      "data": {
+        "show": "Show data",
+        "hide": "Hide data",
+        "period": "Period",
+        "visits": "Visitors",
+        "topic": "Type",
+        "orders": "Orders",
+        "channel": "Source",
+        "share": "Share",
+        "captionVisits": "Visitors by period",
+        "captionTopics": "Orders by type",
+        "captionChannels": "Visitors by source"
+      },
+      "topicsShort": {
+        "site": "Website",
+        "app": "App",
+        "redesign": "Design",
+        "other": "Other"
+      }
+    }
+  },
+  "stack": {
+    "title": "Stack",
+    "lead": "What was chosen and why: by area and by each technology. Versions are read from package.json at build time.",
+    "groupsTitle": "Technologies by group",
+    "caption": "Project technologies: name, version, where it is used, why",
+    "columns": {
+      "name": "Name",
+      "version": "Version",
+      "where": "Where",
+      "why": "Why"
+    },
+    "noVersion": "not in package.json",
+    "groups": {
+      "framework": "Foundation",
+      "styles": "Styles",
+      "ui": "Interface and behavior",
+      "data": "Data and forms",
+      "tests": "Tests",
+      "checks": "Code checks",
+      "delivery": "Build and release"
+    },
+    "items": {
+      "next": {
+        "where": "Routes, pages and the build",
+        "why": "App Router, the project has no backend"
+      },
+      "react": {
+        "where": "The whole interface",
+        "why": "Components and hooks"
+      },
+      "reactCompiler": {
+        "where": "Component build",
+        "why": "Memoization without manual useMemo and useCallback"
+      },
+      "typescript": {
+        "where": "All code",
+        "why": "Strict types, no any"
+      },
+      "tailwind": {
+        "where": "Styles and design system tokens",
+        "why": "All values come from tokens, with no one-off styles"
+      },
+      "cva": {
+        "where": "Component variants and the cn function",
+        "why": "Variants are described once, and conflicting classes do not pile up"
+      },
+      "radix": {
+        "where": "Sheet, switches, tabs",
+        "why": "Accessible behavior is ready-made, the look is custom"
+      },
+      "lucide": {
+        "where": "Icons",
+        "why": "The only icon set in the project"
+      },
+      "motion": {
+        "where": "Blocks appearing on scroll",
+        "why": "Interface animations, loaded lazily"
+      },
+      "gsap": {
+        "where": "Scanning in Glass mode",
+        "why": "Timeline of the scan line"
+      },
+      "lenis": {
+        "where": "Smooth scroll",
+        "why": "Turned off with reduced-motion and on touch devices"
+      },
+      "nextThemes": {
+        "where": "Theme",
+        "why": "Light, dark and system themes without a flash on load"
+      },
+      "nextIntl": {
+        "where": "Interface texts",
+        "why": "All strings live in the message files"
+      },
+      "hookForm": {
+        "where": "Order: request form",
+        "why": "Form state and field errors"
+      },
+      "zod": {
+        "where": "Order: request form",
+        "why": "One schema of field validation rules"
+      },
+      "zustand": {
+        "where": "Glass mode state",
+        "why": "A small store without boilerplate"
+      },
+      "table": {
+        "where": "Order: table",
+        "why": "Sorting, filters and pages without a custom implementation"
+      },
+      "recharts": {
+        "where": "Order: dashboard",
+        "why": "Ready-made charts, loaded as a separate chunk"
+      },
+      "vitest": {
+        "where": "Unit tests",
+        "why": "Logic, schemas, annotation layout, journal calculations"
+      },
+      "testingLibrary": {
+        "where": "Component tests",
+        "why": "Checks behavior, not markup"
+      },
+      "playwright": {
+        "where": "End-to-end tests",
+        "why": "Widths, Glass mode, no horizontal scroll"
+      },
+      "axe": {
+        "where": "Accessibility checks",
+        "why": "Pages in both themes and with Glass mode"
+      },
+      "eslint": {
+        "where": "Linter",
+        "why": "Types, accessibility, import order and blank lines in JSX"
+      },
+      "prettier": {
+        "where": "Formatting",
+        "why": "One code style and Tailwind class order"
+      },
+      "lefthook": {
+        "where": "Commit hooks",
+        "why": "Lint on commit and a check of the message header"
+      },
+      "pnpm": {
+        "where": "Installing dependencies",
+        "why": "The version is pinned in packageManager, and fresh package versions are delayed"
+      },
+      "githubActions": {
+        "where": "Checks in the repository",
+        "why": "Checks on push to main and on pull requests"
+      },
+      "vercel": {
+        "where": "Public link",
+        "why": "Hosting of the public link without a server of its own"
+      }
+    },
+    "areas": {
+      "whatLabel": "What",
+      "whyLabel": "Why",
+      "items": {
+        "frontend": {
+          "title": "Frontend",
+          "what": "Next.js, React with React Compiler, TypeScript, Tailwind CSS, Radix, Motion, GSAP, Zustand, React Hook Form and Zod. The full list with versions is below.",
+          "why": "One framework covers routes, the build and static output. Types and tests keep the code predictable, and the design system tokens keep styles from drifting apart."
+        },
+        "backend": {
+          "title": "Backend",
+          "what": "None.",
+          "why": "The data is local and static, and forms work without a server. So the public link does not depend on backend hosting, and the repository has no secrets or keys."
+        },
+        "libraries": {
+          "title": "Frameworks and libraries",
+          "what": "The table below: name, version from package.json, where it is used and why.",
+          "why": "Each dependency is there for a specific task: forms, table, charts, animations, theme, language. Simple things are written in the project's own code."
+        },
+        "ai": {
+          "title": "AI models and development environment",
+          "what": "Claude Sonnet 5.5 and Claude Opus 5.5 in Claude Code in VS Code, with the reviewer and implementer agents.",
+          "why": "The main work runs on Sonnet to save the usage limit. Opus is switched on manually for planning and hard decisions. Details are in the AI Workflow section."
+        },
+        "mcp": {
+          "title": "MCP",
+          "what": "Context7 and Playwright MCP, plus the built-in WebSearch.",
+          "why": "Context7 gives current library documentation, Playwright MCP gives quick checks in the browser, and WebSearch is used to check licenses."
+        },
+        "extensions": {
+          "title": "Plugins, connectors and skills",
+          "what": "Not used.",
+          "why": "MCP and agents were enough for the project tasks. There was no need to install extras."
+        },
+        "hosting": {
+          "title": "Hosting",
+          "what": "Vercel, with pages built ahead of time during the build.",
+          "why": "The public link has worked since the first stage, and no separate server is needed."
+        },
+        "database": {
+          "title": "Database",
+          "what": "None.",
+          "why": "Order and journal data live in project files and are read at build time."
+        },
+        "services": {
+          "title": "Additional services",
+          "what": "GitHub Actions: lint, typecheck, tests, build and a personal data check on every push.",
+          "why": "Automatic checks do not depend on the local machine. The application has no other external services."
+        }
+      }
+    },
+    "tableLead": "Technologies from package.json: what is connected, where it works and why it was chosen."
+  },
+  "workflow": {
+    "title": "AI Workflow",
+    "lead": "How the work with AI is built: process stages, journal rules and figures calculated from the journal entries at build time.",
+    "empty": "no data",
+    "duration": {
+      "hoursMinutes": "{hours} h {minutes} min",
+      "minutes": "{minutes} min"
+    },
+    "stats": {
+      "entries": "Journal entries",
+      "aiMistakes": "AI mistakes recorded",
+      "ownerFixes": "Owner fixes",
+      "checks": "Checks recorded",
+      "commits": "Commits in entries",
+      "prompts": "Prompts in entries",
+      "time": "Time across entries",
+      "note": "Mistakes, fixes and checks are the number of lines in the matching entry fields. Time is counted by the entry intervals, and overlapping intervals are counted once.",
+      "label": "Figures from the journal",
+      "period": {
+        "range": "Commit period: from {from} to {to}",
+        "days": "Days with commits: {count}"
+      }
+    },
+    "process": {
+      "title": "How the work goes",
+      "lead": "Each task goes through six steps, from the plan to the owner's check.",
+      "steps": {
+        "plan": {
+          "title": "Plan",
+          "text": "A stage is taken from PLAN.md and split into steps. Logic with a clear input and output starts with a test."
+        },
+        "prompt": {
+          "title": "Prompt",
+          "text": "The task is set with a prompt. It goes into the journal word for word."
+        },
+        "build": {
+          "title": "Implementation",
+          "text": "The AI writes the code in the main session following the rules in CLAUDE.md and CODE_STYLE.md."
+        },
+        "checks": {
+          "title": "Automatic checks",
+          "text": "Before a push, lint, typecheck, format check, personal data check, tests, the build and e2e with axe in both themes all pass."
+        },
+        "review": {
+          "title": "Review",
+          "text": "The reviewer agent looks at the changes in a fresh context, one pass per group of commits."
+        },
+        "owner": {
+          "title": "Owner check",
+          "text": "The owner opens the result and writes what they found. Their words go into the journal as they are."
+        }
+      }
+    },
+    "rules": {
+      "title": "Journal rules",
+      "lead": "The journal shows the real process, so entries follow six rules.",
+      "items": {
+        "time": "Time is taken with the date -Iseconds command. It is never written by eye or after the fact.",
+        "prompts": "Prompts are recorded word for word. Personal data is replaced with a placeholder mark, and the meaning does not change.",
+        "mistakes": "AI mistakes are recorded as soon as they are found. If there were none, the list is empty.",
+        "owner": "The owner fixes field is filled only with the owner's own words. Until the owner has looked at the result, it stays empty.",
+        "author": "The default author is ai. The values human and mixed are set only after the owner confirms.",
+        "checks": "Only checks that were actually run go into the journal."
+      }
+    },
+    "stages": {
+      "title": "Stages",
+      "lead": "The same entries, grouped by stage.",
+      "caption": "Work stages: number of entries, time, AI mistakes, owner fixes and checks",
+      "columns": {
+        "stage": "Stage",
+        "entries": "Entries",
+        "time": "Time",
+        "aiMistakes": "AI mistakes",
+        "ownerFixes": "Owner fixes",
+        "checks": "Checks"
+      }
+    },
+    "tools": {
+      "title": "Tools and models",
+      "lead": "The development environment, models and agents that worked on the project. Agents come from the journal entries, and the number of model replies comes from local Claude Code logs.",
+      "environmentsTitle": "Development environment",
+      "modelsTitle": "Models",
+      "agentsTitle": "Agents",
+      "agentLine": "{name}, model {model}, entries: {entries}",
+      "modelLine": "replies in the logs: {messages}",
+      "environments": {
+        "claudeCode": "Main work: code, tests, documentation and the journal."
+      },
+      "models": {
+        "sonnet": "The main session and the reviewer and implementer agents: code, tests, documentation, journal entries.",
+        "opus": "Switched on manually by the owner for planning and hard decisions. The journal did not record which tasks exactly."
+      },
+      "browserNote": "The use of Claude in the browser for planning and refining prompts was not recorded in the journal."
+    },
+    "integrations": {
+      "title": "MCP, skills, plugins and connectors",
+      "lead": "Only what was actually used: from the journal entries, the project settings and local Claude Code logs.",
+      "usedTitle": "Used",
+      "unusedTitle": "Not used",
+      "kinds": {
+        "mcp": "MCP server",
+        "builtin": "Built-in tool"
+      },
+      "callsLine": "calls in the logs: {calls}",
+      "items": {
+        "context7": "Reference to current library documentation before writing code: next-intl, Motion, Floating UI, Radix, Zustand, GSAP, React Hook Form, Zod, TanStack Table, Recharts and others.",
+        "playwright": "Quick interface checks in the browser at stages 1-3: widths and the console. After that, checks ran as the repository's Playwright end-to-end tests.",
+        "webSearch": "Checking the current GSAP license before connecting it."
+      },
+      "unused": {
+        "skills": "Skills: not used.",
+        "plugins": "Claude Code plugins: not used.",
+        "connectors": "Connectors: not used."
+      }
+    },
+    "roles": {
+      "title": "Who did what",
+      "lead": "How the work is split between the AI and the owner.",
+      "aiTitle": "AI tasks",
+      "ownerTitle": "Owner tasks",
+      "ai": {
+        "code": "Writes code, styles and interface messages following the project rules.",
+        "logic": "Writes tests for pure logic first, then the implementation.",
+        "journal": "Keeps the journal entries and the AI_WORKLOG.md sections, and takes time from the date command.",
+        "checks": "Runs lint, typecheck, tests, the build and end-to-end checks, and records the result honestly.",
+        "review": "Passes the changes to the reviewer agent and fixes what it finds."
+      },
+      "owner": {
+        "tasks": "Sets tasks by stage and gives feedback after each stage.",
+        "decisions": "Makes decisions: design direction, dependency versions, stack composition.",
+        "review": "Opens the result on a computer and on a phone.",
+        "fixes": "Writes what was found wrong in their own words. Their words go into the journal as they are.",
+        "authors": "Confirms the author values human and mixed. Without confirmation the entry stays ai."
+      },
+      "distribution": {
+        "title": "Distribution across entries",
+        "author": "Author of entries",
+        "review": "Review result of entries",
+        "authors": {
+          "ai": "ai",
+          "human": "human",
+          "mixed": "mixed"
+        },
+        "reviews": {
+          "accepted": "Accepted as is",
+          "fixed-after-review": "Fixed after feedback",
+          "rewritten": "Rewritten"
+        }
+      }
+    },
+    "context": {
+      "title": "Context and task setting",
+      "lead": "How the AI gets context and how tasks are phrased.",
+      "items": {
+        "rules": "Rule files in the project root: CLAUDE.md (read at the start of every session), CODE_STYLE.md, PLAN.md with the stages, PRODUCT.md, DESIGN.md, WORKLOG.md with the journal protocol and REVIEW.md. Most files are read on demand to save the usage limit.",
+        "stages": "Work goes by the stages in PLAN.md. After each stage there is a stop, an owner check and only then the next stage.",
+        "prompt": "Context is reset with the /clear command, and a new session starts by reading the rule files. According to local Claude Code logs the command was run {count} times, and the journal did not record the moment of the reset."
+      },
+      "formatTitle": "Prompt format",
+      "format": {
+        "read": "What to read first: the rule files and the needed stage of the plan.",
+        "scope": "What to do: one stage or one revision, with the requirements listed.",
+        "time": "How to record time: with the date -Iseconds command.",
+        "commits": "How to commit and what to check: commits in logical groups, one reviewer pass, then the full set of checks, a push and a tag.",
+        "stop": "When to stop: after the stage, with a short report on what was done, the checks and the disputed decisions."
+      }
+    },
+    "prompts": {
+      "title": "Key prompts",
+      "lead": "Prompts by stage, word for word, as recorded in the journal. Entries with a neutral wording of the original were chosen.",
+      "stage": "Stage {stage}",
+      "showFull": "Show in full",
+      "hideFull": "Collapse",
+      "original": "original",
+      "entryLink": "Journal entry",
+      "empty": "no data"
+    },
+    "verification": {
+      "title": "How it was checked",
+      "lead": "Checks, reviews and the owner's manual check.",
+      "items": {
+        "tdd": "Logic with a clear input and output is written through tests: a red test first, then the code.",
+        "commands": "On commit, the Lefthook hook runs eslint, prettier and the personal data check, and commitlint checks the message. On every push, CI runs the personal data check, lint, typecheck, tests and the build. The full set with the format check and e2e is run manually at the end of a stage before the push.",
+        "e2e": "Playwright end-to-end tests check that there is no horizontal scroll at widths from 375 to 1920, including with Glass mode, and axe looks for accessibility violations in the light and dark themes.",
+        "reviewer": "The reviewer agent looks at the changes in a fresh context, one pass per group of commits. Findings are split into important, minor and old ones.",
+        "owner": "The owner looks at the result after a stage and writes comments. Rounds of revision follow from them."
+      },
+      "numbers": {
+        "checks": "Checks recorded in the journal",
+        "fixed": "Entries fixed after feedback",
+        "accepted": "Entries accepted as is"
+      },
+      "numbersTitle": "Figures from the journal"
+    },
+    "mistakes": {
+      "title": "Where the AI made mistakes and what was fixed",
+      "lead": "All recorded AI mistakes and owner fixes, by stage. The entries are taken from the journal as they are.",
+      "stageSummary": "Stage {stage}: AI mistakes {mistakes}, owner fixes {fixes}",
+      "mistakesTitle": "AI mistakes",
+      "fixesTitle": "Owner fixes",
+      "noNotes": "There are no mistakes or fixes in the entries."
+    },
+    "tokens": {
+      "title": "Tokens",
+      "lead": "Total tokens from local Claude Code logs on the development machine.",
+      "unavailable": "Exact token statistics are unavailable.",
+      "unavailableReason": "The local Claude Code logs could not be read, and no estimate by eye is made.",
+      "method": "Counted by a one-off script from the usage field of each reply, and repeats of the same reply are counted once. Only numbers went into the data file, with no content or identifiers. Only sessions on this machine are counted, and planning in the browser and other devices are not included. The snapshot is from {date}: work continues, so the figures grow.",
+      "cacheNote": "Cache reads are repeated reads of context that was already loaded, so they are much larger than the other values.",
+      "daysCaption": "Tokens by day: replies, input, output, cache writes and cache reads",
+      "modelsCaption": "Tokens by model: replies, input, output, cache writes and cache reads",
+      "columns": {
+        "date": "Day",
+        "model": "Model",
+        "messages": "Replies",
+        "input": "Input",
+        "output": "Output",
+        "cacheCreation": "Cache writes",
+        "cacheRead": "Cache reads"
+      },
+      "total": "Total",
+      "daysTitle": "By day",
+      "modelsTitle": "By model"
+    },
+    "entry": {
+      "back": "Back to AI Workflow",
+      "stage": "Stage {stage}",
+      "author": "Author",
+      "started": "Start",
+      "finished": "End",
+      "time": "Time",
+      "promptsTitle": "Prompts",
+      "mistakesTitle": "AI mistakes",
+      "fixesTitle": "Owner fixes",
+      "checksTitle": "Checks",
+      "toolsTitle": "Tools",
+      "agentsTitle": "Agents",
+      "empty": "no data"
+    }
+  }
+}

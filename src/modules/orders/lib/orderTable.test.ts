@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ORDER_ROWS } from '@/data/orders';
+import { getOrderRows, ORDER_ROWS } from '@/data/orders';
 
 import { ORDER_TABLE_DEFAULT } from '../constants/table';
 import type { IOrderRow } from '../types/orderTable.types';
@@ -84,6 +84,20 @@ describe('sortRows', () => {
 
     expect(asc.map((item) => item.id)).toEqual([1, 2, 3]);
     expect(desc.map((item) => item.id)).toEqual([3, 2, 1]);
+  });
+
+  it('sorts clients with the Latin alphabet in english', () => {
+    const rows = [
+      row({ id: 1, client: 'Zenith Bureau' }),
+      row({ id: 2, client: 'Alder Guild' }),
+      row({ id: 3, client: 'Moon Garden Studio' })
+    ];
+
+    expect(
+      sortRows(rows, { key: 'client', direction: 'asc' }, 'en').map(
+        (item) => item.id
+      )
+    ).toEqual([2, 3, 1]);
   });
 
   it('sorts clients with the Russian alphabet', () => {
@@ -201,5 +215,20 @@ describe('order data', () => {
     expect(
       ORDER_ROWS.every((item) => !Number.isNaN(Date.parse(item.due)))
     ).toBe(true);
+  });
+});
+
+describe('english client names', () => {
+  it('has a latin name for every order', () => {
+    const names = ORDER_ROWS.map((item) => item.client);
+    const english = getOrderRows('en').map((item) => item.client);
+
+    expect(english).toHaveLength(names.length);
+    expect(english.every((name) => !/[А-Яа-яЁё]/.test(name))).toBe(true);
+    expect(new Set(english).size).toBe(names.length);
+  });
+
+  it('keeps ids and russian names unchanged for ru', () => {
+    expect(getOrderRows('ru')).toBe(ORDER_ROWS);
   });
 });

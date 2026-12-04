@@ -1,0 +1,27 @@
+'use client';
+
+import { IntlText, useIntl } from '@/contexts/intl';
+
+import { cn } from '@/lib/cn';
+
+import { Typography } from './Typography';
+
+interface IJournalNoteProps {
+  className?: string;
+}
+
+export const JournalNote = ({ className }: IJournalNoteProps) => {
+  const { locale } = useIntl();
+
+  if (locale === 'ru') return null;
+
+  return (
+    <Typography
+      variant='caption'
+      data-journal-note
+      className={cn('max-w-(--measure)', className)}
+    >
+      <IntlText path='layout.journalNote' />
+    </Typography>
+  );
+};

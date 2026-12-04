@@ -14,12 +14,12 @@ const columnHelper = createColumnHelper<
 >();
 
 export const useOrderColumns = () => {
-  const { t } = useIntl();
+  const { t, locale } = useIntl();
 
   return columnHelper.columns([
     columnHelper.accessor('id', {
       header: t('orders.table.columns.id'),
-      cell: (info) => `№ ${info.getValue()}`
+      cell: (info) => t('orders.table.number', { id: info.getValue() })
     }),
     columnHelper.accessor('client', {
       header: t('orders.table.columns.client')
@@ -40,11 +40,11 @@ export const useOrderColumns = () => {
     }),
     columnHelper.accessor('due', {
       header: t('orders.table.columns.due'),
-      cell: (info) => formatDue(info.getValue())
+      cell: (info) => formatDue(info.getValue(), locale)
     }),
     columnHelper.accessor('budget', {
       header: t('orders.table.columns.budget'),
-      cell: (info) => formatBudget(info.getValue())
+      cell: (info) => formatBudget(info.getValue(), locale)
     })
   ]);
 };

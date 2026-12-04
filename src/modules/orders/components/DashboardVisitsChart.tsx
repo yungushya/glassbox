@@ -24,7 +24,7 @@ import {
   CHART_TICK,
   CHART_X_PADDING
 } from '../constants/dashboardChart';
-import { formatCount } from '../lib/dashboardFormat';
+import { useDashboardFormat } from '../hooks/useDashboardFormat';
 import {
   ChartPatterns,
   ChartTooltipBox,
@@ -49,6 +49,7 @@ export const DashboardVisitsChart = ({
   description
 }: IDashboardVisitsChartProps) => {
   const { t } = useIntl();
+  const { formatCount } = useDashboardFormat();
   const prefix = useChartPrefix();
 
   return (

@@ -23,7 +23,7 @@ import {
   CHART_TICK_STRONG,
   CHART_Y_AXIS_WIDTH
 } from '../constants/dashboardChart';
-import { formatCount } from '../lib/dashboardFormat';
+import { useDashboardFormat } from '../hooks/useDashboardFormat';
 import {
   ChartPatterns,
   ChartTooltipBox,
@@ -50,6 +50,7 @@ export const DashboardTopicsChart = ({
   description
 }: IDashboardTopicsChartProps) => {
   const { t } = useIntl();
+  const { formatCount } = useDashboardFormat();
   const prefix = useChartPrefix();
 
   return (

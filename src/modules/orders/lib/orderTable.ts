@@ -1,3 +1,5 @@
+import type { Locale } from '@/types/intl';
+
 import { ORDER_STATUSES } from '../constants/table';
 import type {
   IOrderRow,
@@ -35,10 +37,15 @@ export const filterRows = (
       (state.topic === 'all' || row.topic === state.topic)
   );
 
-const compareByKey = (a: IOrderRow, b: IOrderRow, key: IOrderSort['key']) => {
+const compareByKey = (
+  a: IOrderRow,
+  b: IOrderRow,
+  key: IOrderSort['key'],
+  locale: Locale
+) => {
   switch (key) {
     case 'client':
-      return a.client.localeCompare(b.client, 'ru');
+      return a.client.localeCompare(b.client, locale);
     case 'status':
       return (
         ORDER_STATUSES.indexOf(a.status) - ORDER_STATUSES.indexOf(b.status)
@@ -52,11 +59,15 @@ const compareByKey = (a: IOrderRow, b: IOrderRow, key: IOrderSort['key']) => {
   }
 };
 
-export const sortRows = (rows: readonly IOrderRow[], sort: IOrderSort) => {
+export const sortRows = (
+  rows: readonly IOrderRow[],
+  sort: IOrderSort,
+  locale: Locale = 'ru'
+) => {
   const sign = sort.direction === 'asc' ? 1 : -1;
 
   return [...rows].sort(
-    (a, b) => compareByKey(a, b, sort.key) * sign || a.id - b.id
+    (a, b) => compareByKey(a, b, sort.key, locale) * sign || a.id - b.id
   );
 };
 
@@ -79,10 +90,11 @@ export const paginateRows = (
 export const getOrderTableView = (
   rows: readonly IOrderRow[],
   state: IOrderTableState,
-  pageSize: number
+  pageSize: number,
+  locale: Locale = 'ru'
 ): IOrderTableView => {
   const filtered = filterRows(rows, state);
-  const sorted = sortRows(filtered, state.sort);
+  const sorted = sortRows(filtered, state.sort, locale);
 
   return {
     ...paginateRows(sorted, state.page, pageSize),

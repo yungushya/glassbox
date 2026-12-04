@@ -1,5 +1,7 @@
 import { getMoscowParts, toDate } from '@/lib/formatDateTime';
 
+import type { Locale } from '@/types/intl';
+
 export interface IEntryTime {
   date: string;
   startTime: string;
@@ -12,10 +14,11 @@ const MS_IN_MINUTE = 60000;
 
 export function getEntryTime(
   startedAt: string,
-  endedAt: string
+  endedAt: string,
+  locale: Locale = 'ru'
 ): IEntryTime | null {
-  const start = getMoscowParts(startedAt);
-  const end = getMoscowParts(endedAt);
+  const start = getMoscowParts(startedAt, locale);
+  const end = getMoscowParts(endedAt, locale);
   const startMs = toDate(startedAt)?.getTime() ?? Number.NaN;
   const endMs = toDate(endedAt)?.getTime() ?? Number.NaN;
 

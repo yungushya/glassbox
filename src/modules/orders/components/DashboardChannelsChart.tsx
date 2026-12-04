@@ -9,7 +9,7 @@ import { DURATION_MS } from '@/constants/motion';
 import { Typography } from '@/components/ui';
 
 import { DASHBOARD_CHART_HEIGHT } from '../constants/dashboard';
-import { formatCount, formatShare } from '../lib/dashboardFormat';
+import { useDashboardFormat } from '../hooks/useDashboardFormat';
 import {
   ChartPatterns,
   ChartSwatch,
@@ -39,6 +39,7 @@ export const DashboardChannelsChart = ({
   description
 }: IDashboardChannelsChartProps) => {
   const { t } = useIntl();
+  const { formatCount, formatShare } = useDashboardFormat();
   const prefix = useChartPrefix();
 
   return (

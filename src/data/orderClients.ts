@@ -1,0 +1,53 @@
+import type { Locale } from '@/types/intl';
+
+export const ORDER_CLIENTS: Record<
+  Exclude<Locale, 'ru'>,
+  Record<number, string>
+> = {
+  en: {
+    1001: 'Cedar Guild',
+    1004: 'Beacon Lab',
+    1008: 'Wharf Workshop',
+    1012: 'Moon Garden Studio',
+    1013: 'North Wind Lab',
+    1017: 'Quiet Harbor Bureau',
+    1019: 'Amber Workshop',
+    1024: 'Malachite Studio',
+    1027: 'Levada Studio',
+    1028: 'Polaris Workshop',
+    1033: 'Trail Lab',
+    1035: 'Bright Room Bureau',
+    1039: 'Alder Guild',
+    1040: 'Horizon Bureau',
+    1045: 'Scales Lab',
+    1046: 'Rowan Workshop',
+    1049: 'Turquoise Bureau',
+    1054: 'Pine Forest Bureau',
+    1057: 'Fairway Lab',
+    1060: 'Lapis Guild',
+    1063: 'Mill Guild',
+    1066: 'Crossroads Workshop',
+    1067: 'Belfry Lab',
+    1070: 'Ark Workshop',
+    1074: 'Stone Garden Lab',
+    1078: 'Longboat Guild',
+    1079: 'Spring Lab',
+    1084: 'Ash Bureau',
+    1086: 'Crystal Lab',
+    1089: 'Surf Studio',
+    1093: 'Glimmer Guild',
+    1095: 'Oak Grove Bureau',
+    1099: 'Forest Edge Studio',
+    1102: 'Caravel Studio',
+    1105: 'Pier Guild',
+    1107: 'Lagoon Studio',
+    1110: 'Cliff Lab',
+    1114: 'Milepost Lab',
+    1115: 'Linden Workshop',
+    1120: 'Breeze Lab',
+    1123: 'Zenith Bureau',
+    1124: 'Peony Workshop',
+    1127: 'Bright Glade Lab',
+    1131: 'Flint Guild'
+  }
+};

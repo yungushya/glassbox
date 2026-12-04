@@ -1,3 +1,7 @@
+import type { Locale } from '@/types/intl';
+
+import { INTL_TAGS } from '@/constants/intl';
+
 import {
   DASHBOARD_BUCKET_DAYS,
   DASHBOARD_CHANNELS
@@ -98,5 +102,13 @@ export const getDashboardView = (
   };
 };
 
-export const formatShortDate = (iso: string) =>
-  `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
+const SHORT_DATE_EN = new Intl.DateTimeFormat(INTL_TAGS.en, {
+  day: 'numeric',
+  month: 'short',
+  timeZone: 'UTC'
+});
+
+export const formatShortDate = (iso: string, locale: Locale = 'ru') =>
+  locale === 'en'
+    ? SHORT_DATE_EN.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`))
+    : `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;

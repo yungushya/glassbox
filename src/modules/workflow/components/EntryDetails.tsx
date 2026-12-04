@@ -1,12 +1,19 @@
-import { IntlText } from '@/contexts/intl';
+import { IntlText, useIntl } from '@/contexts/intl';
 
 import { formatMoscowDateTime } from '@/lib/formatDateTime';
 
-import type { MessagePath } from '@/types/intl';
+import type { Locale, MessagePath } from '@/types/intl';
+
+import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
 
-import { CodeBlock, StatusBadge, Typography } from '@/components/ui';
+import {
+  CodeBlock,
+  JournalNote,
+  StatusBadge,
+  Typography
+} from '@/components/ui';
 
 import { REVIEW_STATUS } from '../constants/workflow';
 import { useFormatDuration } from '../hooks/useFormatDuration';
@@ -44,7 +51,10 @@ const ListBlock = ({ title, items, name }: IListBlockProps) => (
         <IntlText path='workflow.entry.empty' />
       </Typography>
     ) : (
-      <ul className={LIST_CLASS}>
+      <ul
+        className={LIST_CLASS}
+        {...JOURNAL_ORIGINAL}
+      >
         {items.map((item) => (
           <li key={item}>
             <Typography
@@ -63,7 +73,7 @@ const ListBlock = ({ title, items, name }: IListBlockProps) => (
 interface IField {
   key: string;
   label: MessagePath;
-  pick: (entry: IWorklogEntry, duration: string) => string;
+  pick: (entry: IWorklogEntry, duration: string, locale: Locale) => string;
 }
 
 const FIELDS: readonly IField[] = [
@@ -75,12 +85,14 @@ const FIELDS: readonly IField[] = [
   {
     key: 'started',
     label: 'workflow.entry.started',
-    pick: (entry) => formatMoscowDateTime(entry.startedAt) ?? entry.startedAt
+    pick: (entry, _duration, locale) =>
+      formatMoscowDateTime(entry.startedAt, locale) ?? entry.startedAt
   },
   {
     key: 'finished',
     label: 'workflow.entry.finished',
-    pick: (entry) => formatMoscowDateTime(entry.endedAt) ?? entry.endedAt
+    pick: (entry, _duration, locale) =>
+      formatMoscowDateTime(entry.endedAt, locale) ?? entry.endedAt
   },
   {
     key: 'time',
@@ -96,6 +108,7 @@ const toMinutes = (entry: IWorklogEntry) => {
 };
 
 export const EntryDetails = ({ entry }: IEntryDetailsProps) => {
+  const { locale } = useIntl();
   const formatDuration = useFormatDuration();
   const minutes = toMinutes(entry);
 
@@ -130,7 +143,7 @@ export const EntryDetails = ({ entry }: IEntryDetailsProps) => {
               variant='body'
               className='tabular-nums'
             >
-              {pick(entry, formatDuration(minutes))}
+              {pick(entry, formatDuration(minutes), locale)}
             </Typography>
           </div>
         ))}
@@ -153,7 +166,12 @@ export const EntryDetails = ({ entry }: IEntryDetailsProps) => {
           </Typography>
         ) : (
           entry.prompts.map((prompt) => (
-            <CodeBlock key={prompt}>{prompt}</CodeBlock>
+            <CodeBlock
+              key={prompt}
+              {...JOURNAL_ORIGINAL}
+            >
+              {prompt}
+            </CodeBlock>
           ))
         )}
       </div>
@@ -183,6 +201,8 @@ export const EntryDetails = ({ entry }: IEntryDetailsProps) => {
           items={entry.tools}
         />
       </div>
+
+      <JournalNote />
     </div>
   );
 };

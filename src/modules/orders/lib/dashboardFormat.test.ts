@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  formatConversion,
-  formatCount,
-  formatDeltaSize,
-  getDeltaTrend
-} from './dashboardFormat';
+import { getDashboardFormat, getDeltaTrend } from './dashboardFormat';
 
 const normalize = (text: string) => text.replace(/\s/g, ' ');
 
@@ -25,6 +20,10 @@ describe('getDeltaTrend', () => {
   });
 });
 
+const ru = getDashboardFormat('ru');
+const en = getDashboardFormat('en');
+const { formatConversion, formatCount, formatDeltaSize } = ru;
+
 describe('formatters', () => {
   it('groups thousands', () => {
     expect(normalize(formatCount(12345))).toBe('12 345');
@@ -36,5 +35,21 @@ describe('formatters', () => {
 
   it('prints the size of a change without sign', () => {
     expect(normalize(formatDeltaSize(-0.042))).toBe('4,2 %');
+  });
+});
+
+describe('english formatters', () => {
+  it('groups thousands with commas', () => {
+    expect(en.formatCount(12345)).toBe('12,345');
+  });
+
+  it('prints conversion and change size with a dot', () => {
+    expect(en.formatConversion(0.0345)).toBe('3.45%');
+    expect(en.formatDeltaSize(-0.042)).toBe('4.2%');
+  });
+
+  it('prints revenue in rubles', () => {
+    expect(normalize(en.formatRevenue(226000))).toMatch(/226,000/);
+    expect(normalize(ru.formatRevenue(226000))).toBe('226 000 ₽');
   });
 });

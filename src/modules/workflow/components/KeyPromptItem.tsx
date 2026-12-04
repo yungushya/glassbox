@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 
 import { IntlText } from '@/contexts/intl';
 
+import { JOURNAL_ORIGINAL } from '@/constants/intl';
 import { ROUTES } from '@/constants/routes';
 
 import {
@@ -37,7 +38,12 @@ export const KeyPromptItem = ({ item }: IKeyPromptItemProps) => {
         />
       </Typography>
 
-      <Typography variant='body'>{item.promptShort}</Typography>
+      <Typography
+        variant='body'
+        {...JOURNAL_ORIGINAL}
+      >
+        {item.promptShort}
+      </Typography>
 
       <div className='flex flex-wrap items-center gap-x-6 gap-y-2'>
         <Button
@@ -70,7 +76,12 @@ export const KeyPromptItem = ({ item }: IKeyPromptItemProps) => {
             <IntlText path='workflow.prompts.original' />
           </Typography>
 
-          <CodeBlock data-prompt-full>{item.prompt}</CodeBlock>
+          <CodeBlock
+            data-prompt-full
+            {...JOURNAL_ORIGINAL}
+          >
+            {item.prompt}
+          </CodeBlock>
         </div>
       </Collapse>
     </li>

@@ -1,3 +1,7 @@
+import type { Locale } from '@/types/intl';
+
+import { ORDER_CLIENTS } from '@/data/orderClients';
+
 import type { IOrderRow } from '@/modules/orders/types/orderTable.types';
 
 export const ORDER_ROWS: readonly IOrderRow[] = [
@@ -354,3 +358,14 @@ export const ORDER_ROWS: readonly IOrderRow[] = [
     budget: 215000
   }
 ];
+
+export const getOrderRows = (locale: Locale): readonly IOrderRow[] => {
+  if (locale === 'ru') return ORDER_ROWS;
+
+  const clients = ORDER_CLIENTS[locale];
+
+  return ORDER_ROWS.map((row) => ({
+    ...row,
+    client: clients[row.id] ?? row.client
+  }));
+};

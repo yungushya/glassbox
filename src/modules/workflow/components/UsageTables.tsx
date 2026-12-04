@@ -1,6 +1,6 @@
 import { IntlText, useIntl } from '@/contexts/intl';
 
-import { formatMoscowDateTime } from '@/lib/formatDateTime';
+import { formatMoscowDateTime, getMoscowParts } from '@/lib/formatDateTime';
 
 import type { MessagePath } from '@/types/intl';
 import type { IUsageStats, IUsageTotals } from '@/types/usage.types';
@@ -154,6 +154,8 @@ const modelName = (id: string) =>
   AI_MODELS.find((model) => model.id === id)?.name ?? id;
 
 export const UsageTables = ({ usage }: IUsageTablesProps) => {
+  const { locale } = useIntl();
+
   if (!usage) {
     return (
       <div
@@ -171,7 +173,8 @@ export const UsageTables = ({ usage }: IUsageTablesProps) => {
     );
   }
 
-  const date = formatMoscowDateTime(usage.computedAt) ?? usage.computedAt;
+  const date =
+    formatMoscowDateTime(usage.computedAt, locale) ?? usage.computedAt;
 
   return (
     <div className='grid gap-8'>
@@ -189,7 +192,8 @@ export const UsageTables = ({ usage }: IUsageTablesProps) => {
           firstColumn='workflow.tokens.columns.date'
           rows={usage.days.map((day) => ({
             key: day.date,
-            label: day.date,
+            label:
+              getMoscowParts(`${day.date}T12:00`, locale)?.date ?? day.date,
             totals: day
           }))}
           total={usage.total}

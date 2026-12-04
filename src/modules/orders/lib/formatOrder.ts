@@ -1,16 +1,41 @@
-const DATE_FORMAT = new Intl.DateTimeFormat('ru-RU', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC'
-});
+import type { Locale } from '@/types/intl';
 
-const BUDGET_FORMAT = new Intl.NumberFormat('ru-RU', {
-  style: 'currency',
-  currency: 'RUB',
-  maximumFractionDigits: 0
-});
+import { INTL_TAGS } from '@/constants/intl';
 
-export const formatDue = (iso: string) => DATE_FORMAT.format(new Date(iso));
+const createFormats = (locale: Locale) => {
+  const tag = INTL_TAGS[locale];
+  const date = new Intl.DateTimeFormat(tag, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC'
+  });
+  const budget = new Intl.NumberFormat(tag, {
+    style: 'currency',
+    currency: 'RUB',
+    currencyDisplay: 'narrowSymbol',
+    maximumFractionDigits: 0
+  });
 
-export const formatBudget = (value: number) => BUDGET_FORMAT.format(value);
+  return { date, budget };
+};
+
+const cache = new Map<Locale, ReturnType<typeof createFormats>>();
+
+const getFormats = (locale: Locale) => {
+  const cached = cache.get(locale);
+
+  if (cached) return cached;
+
+  const created = createFormats(locale);
+
+  cache.set(locale, created);
+
+  return created;
+};
+
+export const formatDue = (iso: string, locale: Locale = 'ru') =>
+  getFormats(locale).date.format(new Date(iso));
+
+export const formatBudget = (value: number, locale: Locale = 'ru') =>
+  getFormats(locale).budget.format(value);

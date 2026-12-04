@@ -4,6 +4,8 @@ import { IntlText } from '@/contexts/intl';
 
 import type { MessagePath } from '@/types/intl';
 
+import { JOURNAL_ORIGINAL } from '@/constants/intl';
+
 import { Typography } from '@/components/ui';
 
 import { AnnotationRow } from './AnnotationRow';
@@ -45,6 +47,7 @@ export const AnnotationList = ({ term, items }: IAnnotationListProps) => {
         <ul
           id={bodyId}
           className='m-0 grid list-disc gap-1 pl-4'
+          {...JOURNAL_ORIGINAL}
         >
           {visible.map((item, index) => (
             <Typography

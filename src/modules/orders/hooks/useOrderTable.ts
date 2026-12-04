@@ -5,7 +5,7 @@ import { useIntl } from '@/contexts/intl';
 
 import { replaceUrlSearch, useUrlSearch } from '@/hooks/useUrlSearch';
 
-import { ORDER_ROWS } from '@/data/orders';
+import { getOrderRows } from '@/data/orders';
 
 import {
   ORDER_PAGE_SIZE,
@@ -29,10 +29,15 @@ const isSortKey = (value: string): value is TOrderSortKey =>
   ORDER_SORT_KEYS.some((key) => key === value);
 
 export const useOrderTable = () => {
-  const { t } = useIntl();
+  const { t, locale } = useIntl();
   const search = useUrlSearch();
   const state = parseOrderTableState(search);
-  const view = getOrderTableView(ORDER_ROWS, state, ORDER_PAGE_SIZE);
+  const view = getOrderTableView(
+    getOrderRows(locale),
+    state,
+    ORDER_PAGE_SIZE,
+    locale
+  );
   const columns = useOrderColumns();
 
   const sorting: SortingState = [

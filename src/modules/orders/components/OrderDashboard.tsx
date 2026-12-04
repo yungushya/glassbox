@@ -7,8 +7,8 @@ import { XRAY_IDS, XRayBlock } from '@/modules/glass';
 import { SegmentedControl, Typography } from '@/components/ui';
 
 import { DASHBOARD_PERIODS } from '../constants/dashboard';
+import { useDashboardFormat } from '../hooks/useDashboardFormat';
 import { useOrderDashboard } from '../hooks/useOrderDashboard';
-import { formatCount, formatShare } from '../lib/dashboardFormat';
 import { DashboardChartCard } from './DashboardChartCard';
 import {
   LazyChannelsChart,
@@ -19,6 +19,7 @@ import { DashboardMetrics } from './DashboardMetrics';
 
 export const OrderDashboard = () => {
   const { t } = useIntl();
+  const { formatCount, formatShare } = useDashboardFormat();
   const { period, onPeriodChange, status, metrics, visits, topics, channels } =
     useOrderDashboard();
 

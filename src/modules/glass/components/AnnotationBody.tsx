@@ -1,6 +1,13 @@
 import { IntlText, useIntl } from '@/contexts/intl';
 
-import { CodeBlock, StatusBadge, Typography } from '@/components/ui';
+import { JOURNAL_ORIGINAL } from '@/constants/intl';
+
+import {
+  CodeBlock,
+  JournalNote,
+  StatusBadge,
+  Typography
+} from '@/components/ui';
 
 import { getEntryTime } from '../lib/formatEntryTime';
 import type { IAnnotation } from '../types/glass.types';
@@ -19,7 +26,7 @@ export const AnnotationBody = ({
   annotation,
   blockIds
 }: IAnnotationBodyProps) => {
-  const { t } = useIntl();
+  const { t, locale } = useIntl();
 
   if (!annotation) {
     return (
@@ -38,7 +45,7 @@ export const AnnotationBody = ({
     );
   }
 
-  const time = getEntryTime(annotation.startedAt, annotation.endedAt);
+  const time = getEntryTime(annotation.startedAt, annotation.endedAt, locale);
   const timeText = time
     ? t(time.endDate ? 'glass.note.timeValueSpan' : 'glass.note.timeValue', {
         date: time.date,
@@ -103,7 +110,7 @@ export const AnnotationBody = ({
             isClamped
           >
             {annotation.prompt ? (
-              <CodeBlock>{annotation.prompt}</CodeBlock>
+              <CodeBlock {...JOURNAL_ORIGINAL}>{annotation.prompt}</CodeBlock>
             ) : (
               <IntlText path='glass.note.empty' />
             )}
@@ -125,6 +132,8 @@ export const AnnotationBody = ({
           items={annotation.checks}
         />
       </dl>
+
+      <JournalNote />
 
       {annotation.entriesCount > 1 && (
         <Typography variant='caption'>

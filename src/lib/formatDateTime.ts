@@ -1,21 +1,40 @@
-const LOCALE = 'ru-RU';
+import type { Locale } from '@/types/intl';
+
+import { INTL_TAGS } from '@/constants/intl';
+
 const TIME_ZONE = 'Europe/Moscow';
-const ZONE_LABEL = 'МСК';
 const MOSCOW_OFFSET = '+03:00';
+
+const ZONE_LABELS = {
+  ru: 'МСК',
+  en: 'MSK'
+} as const satisfies Record<Locale, string>;
 
 const ISO_PATTERN =
   /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?/g;
 const HAS_ZONE_PATTERN = /(?:Z|[+-]\d{2}:\d{2})$/;
 
-const FORMAT = new Intl.DateTimeFormat(LOCALE, {
-  timeZone: TIME_ZONE,
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23'
-});
+const formats = new Map<Locale, Intl.DateTimeFormat>();
+
+const getFormat = (locale: Locale) => {
+  const cached = formats.get(locale);
+
+  if (cached) return cached;
+
+  const format = new Intl.DateTimeFormat(INTL_TAGS[locale], {
+    timeZone: TIME_ZONE,
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  });
+
+  formats.set(locale, format);
+
+  return format;
+};
 
 export interface IMoscowParts {
   date: string;
@@ -29,13 +48,18 @@ export function toDate(iso: string): Date | null {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-export function getMoscowParts(iso: string): IMoscowParts | null {
+export function getMoscowParts(
+  iso: string,
+  locale: Locale = 'ru'
+): IMoscowParts | null {
   const date = toDate(iso);
 
   if (!date) return null;
 
   const parts = Object.fromEntries(
-    FORMAT.formatToParts(date).map((part) => [part.type, part.value])
+    getFormat(locale)
+      .formatToParts(date)
+      .map((part) => [part.type, part.value])
   );
 
   return {
@@ -44,12 +68,19 @@ export function getMoscowParts(iso: string): IMoscowParts | null {
   };
 }
 
-export function formatMoscowDateTime(iso: string): string | null {
-  const parts = getMoscowParts(iso);
+export function getZoneLabel(locale: Locale = 'ru'): string {
+  return ZONE_LABELS[locale];
+}
+
+export function formatMoscowDateTime(
+  iso: string,
+  locale: Locale = 'ru'
+): string | null {
+  const parts = getMoscowParts(iso, locale);
 
   if (!parts) return null;
 
-  return `${parts.date}, ${parts.time} ${ZONE_LABEL}`;
+  return `${parts.date}, ${parts.time} ${getZoneLabel(locale)}`;
 }
 
 export function replaceIsoDates(text: string): string {

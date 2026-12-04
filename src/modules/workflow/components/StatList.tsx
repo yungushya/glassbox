@@ -1,4 +1,4 @@
-import { IntlText } from '@/contexts/intl';
+import { IntlText, useIntl } from '@/contexts/intl';
 
 import { formatMoscowDateTime } from '@/lib/formatDateTime';
 
@@ -15,6 +15,7 @@ interface IStatListProps {
 }
 
 export const StatList = ({ stats, keys, period }: IStatListProps) => {
+  const { locale } = useIntl();
   const items = useStatList(stats, keys);
 
   return (
@@ -50,8 +51,9 @@ export const StatList = ({ stats, keys, period }: IStatListProps) => {
               <IntlText
                 path='workflow.stats.period.range'
                 values={{
-                  from: formatMoscowDateTime(period.firstTime ?? '') ?? '',
-                  to: formatMoscowDateTime(period.lastTime ?? '') ?? ''
+                  from:
+                    formatMoscowDateTime(period.firstTime ?? '', locale) ?? '',
+                  to: formatMoscowDateTime(period.lastTime ?? '', locale) ?? ''
                 }}
               />
 

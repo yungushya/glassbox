@@ -129,5 +129,6 @@ describe('getDashboardView', () => {
 describe('formatShortDate', () => {
   it('prints day and month', () => {
     expect(formatShortDate('2026-11-05')).toBe('05.11');
+    expect(formatShortDate('2026-11-05', 'en')).toBe('5 Nov');
   });
 });

@@ -2,30 +2,33 @@ import { useState } from 'react';
 
 import { useIntl } from '@/contexts/intl';
 
+import type { Locale } from '@/types/intl';
+
 import { DASHBOARD_DAYS } from '@/data/dashboard';
 
 import { DASHBOARD_DEFAULT_PERIOD } from '../constants/dashboard';
 import { formatShortDate, getDashboardView, getDelta } from '../lib/dashboard';
-import {
-  formatConversion,
-  formatCount,
-  formatDeltaSize,
-  formatRevenue,
-  formatShare,
-  getDeltaTrend
-} from '../lib/dashboardFormat';
+import { getDeltaTrend } from '../lib/dashboardFormat';
 import type {
   TDashboardMetricKey,
   TDashboardPeriod
 } from '../types/dashboard.types';
+import { useDashboardFormat } from './useDashboardFormat';
 
-const getRangeLabel = (start: string, end: string) =>
+const getRangeLabel = (start: string, end: string, locale: Locale) =>
   start === end
-    ? formatShortDate(start)
-    : `${formatShortDate(start)} - ${formatShortDate(end)}`;
+    ? formatShortDate(start, locale)
+    : `${formatShortDate(start, locale)} - ${formatShortDate(end, locale)}`;
 
 export const useOrderDashboard = () => {
-  const { t } = useIntl();
+  const { t, locale } = useIntl();
+  const {
+    formatConversion,
+    formatCount,
+    formatDeltaSize,
+    formatRevenue,
+    formatShare
+  } = useDashboardFormat();
   const [period, setPeriod] = useState<TDashboardPeriod>(
     DASHBOARD_DEFAULT_PERIOD
   );
@@ -83,8 +86,8 @@ export const useOrderDashboard = () => {
   });
 
   const bucketRows = view.buckets.map((bucket) => ({
-    label: formatShortDate(bucket.start),
-    range: getRangeLabel(bucket.start, bucket.end),
+    label: formatShortDate(bucket.start, locale),
+    range: getRangeLabel(bucket.start, bucket.end, locale),
     visits: bucket.visits
   }));
 

@@ -11,4 +11,9 @@ describe('formatOrder', () => {
     expect(formatDue('2026-12-08')).toContain('8');
     expect(formatDue('2026-12-08')).toContain('2026');
   });
+
+  it('formats the budget and the date in English', () => {
+    expect(formatBudget(316000, 'en').replace(/s/g, ' ')).toBe('₽316,000');
+    expect(formatDue('2026-12-08', 'en')).toBe('8 Dec 2026');
+  });
 });
