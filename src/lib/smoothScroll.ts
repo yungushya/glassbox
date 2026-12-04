@@ -21,6 +21,9 @@ export const scrollToTarget = (target: HTMLElement) => {
   target.scrollIntoView({ behavior: isReduced ? 'auto' : 'smooth' });
 };
 
-export const scrollToTop = () => {
-  instance?.scrollTo(0, { immediate: true, force: true });
+export const scrollToPosition = (top: number) => {
+  instance?.scrollTo(top, { immediate: true, force: true });
+  window.scrollTo({ top, behavior: 'instant' });
 };
+
+export const scrollToTop = () => scrollToPosition(0);

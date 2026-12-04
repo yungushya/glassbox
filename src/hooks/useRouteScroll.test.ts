@@ -1,6 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { resetScrollMemory, saveScrollPosition } from '@/lib/scrollMemory';
 import { registerLenis } from '@/lib/smoothScroll';
 
 import { useRouteScroll } from './useRouteScroll';
@@ -15,6 +16,9 @@ describe('useRouteScroll', () => {
   const scrollTo = vi.fn();
 
   beforeEach(() => {
+    window.sessionStorage.clear();
+    resetScrollMemory();
+    window.scrollTo = vi.fn() as never;
     window.history.pushState({}, '', '/');
     navigation.pathname = '/';
     registerLenis({ scrollTo } as never);
@@ -42,20 +46,18 @@ describe('useRouteScroll', () => {
     expect(scrollTo).toHaveBeenCalledWith(0, { immediate: true, force: true });
   });
 
-  it('keeps the browser position after back and forward navigation', () => {
+  it('restores the saved position after a history step', () => {
     const { rerender } = renderHook(() => useRouteScroll());
 
     window.history.pushState({}, '', '/design');
     window.dispatchEvent(new PopStateEvent('popstate'));
+    saveScrollPosition('/design', 0);
     navigation.pathname = '/design';
     rerender();
 
-    expect(scrollTo).not.toHaveBeenCalled();
-
-    navigation.pathname = '/';
-    rerender();
-
+    expect(window.history.scrollRestoration).toBe('manual');
     expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(scrollTo).toHaveBeenCalledWith(0, { immediate: true, force: true });
   });
 
   it('does not swallow the next link navigation after a hash-only history step', () => {
