@@ -1,5 +1,7 @@
 import { useIntl } from '@/contexts/intl';
 
+import { JOURNAL_ORIGINAL } from '@/constants/intl';
+
 import {
   Sheet,
   SheetClose,
@@ -28,7 +30,9 @@ const GlassSheetContent = ({ group, total }: IGlassSheetContentProps) => {
       <div className='grid gap-4'>
         <div className='flex items-start justify-between gap-4'>
           <div className='grid gap-1'>
-            <SheetTitle>{title}</SheetTitle>
+            <SheetTitle {...(group.annotation ? JOURNAL_ORIGINAL : {})}>
+              {title}
+            </SheetTitle>
 
             <SheetDescription>
               {t('glass.note.sheetPosition', { number: group.number, total })}

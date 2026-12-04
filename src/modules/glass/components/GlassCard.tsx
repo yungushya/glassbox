@@ -2,6 +2,7 @@ import { ChevronDown, ChevronUp, Crosshair } from 'lucide-react';
 
 import { useIntl } from '@/contexts/intl';
 
+import { JOURNAL_ORIGINAL } from '@/constants/intl';
 import { DURATION_MS } from '@/constants/motion';
 
 import { Button, Collapse, Typography } from '@/components/ui';
@@ -72,7 +73,7 @@ export const GlassCard = ({
               aria-controls={bodyId}
               aria-label={t(
                 isCollapsed ? 'glass.note.expand' : 'glass.note.collapse',
-                { title }
+                { title: firstBlockTitle }
               )}
               onClick={onToggle}
             >
@@ -89,6 +90,7 @@ export const GlassCard = ({
           variant='label'
           tone='text'
           id={titleId}
+          {...(group.annotation ? JOURNAL_ORIGINAL : {})}
         >
           {title}
         </Typography>

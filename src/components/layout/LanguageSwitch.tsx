@@ -28,7 +28,7 @@ export const LanguageSwitch = () => {
       )}
       className={cn(
         buttonVariants({ variant: 'secondary' }),
-        'size-11 shrink-0 px-0 no-underline'
+        'min-w-11 shrink-0 px-2 no-underline'
       )}
     >
       <Typography

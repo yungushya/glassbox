@@ -14,6 +14,7 @@ const PATHS = [
   '/stack',
   '/design'
 ];
+const LOCALE_PREFIXES = ['', '/en'] as const;
 const WIDTHS = [375, 480, 540, 768, 1100, 1440, 1920];
 
 const enableGlass = async (page: Page) => {
@@ -42,23 +43,30 @@ const readOverflow = (page: Page) =>
     client: document.documentElement.clientWidth
   }));
 
-for (const glass of [false, true]) {
-  for (const path of PATHS) {
-    for (const width of WIDTHS) {
-      test(`${path} has no horizontal page scroll at ${width}px ${glass ? 'with' : 'without'} glass mode`, async ({
-        page
-      }) => {
-        await page.setViewportSize({ width, height: 800 });
-        await page.goto(path);
-        await revealAll(page);
+const toLocalePath = (prefix: string, path: string) =>
+  path === '/' ? prefix || '/' : `${prefix}${path}`;
 
-        if (glass) await enableGlass(page);
+for (const prefix of LOCALE_PREFIXES) {
+  for (const glass of [false, true]) {
+    for (const route of PATHS) {
+      const path = toLocalePath(prefix, route);
 
-        const size = await readOverflow(page);
+      for (const width of WIDTHS) {
+        test(`${path} has no horizontal page scroll at ${width}px ${glass ? 'with' : 'without'} glass mode`, async ({
+          page
+        }) => {
+          await page.setViewportSize({ width, height: 800 });
+          await page.goto(path);
+          await revealAll(page);
 
-        expect(size.document).toBeLessThanOrEqual(size.client);
-        expect(size.body).toBeLessThanOrEqual(size.client);
-      });
+          if (glass) await enableGlass(page);
+
+          const size = await readOverflow(page);
+
+          expect(size.document).toBeLessThanOrEqual(size.client);
+          expect(size.body).toBeLessThanOrEqual(size.client);
+        });
+      }
     }
   }
 }
