@@ -23,8 +23,7 @@ describe('summarizeCommits', () => {
       total: 0,
       activeDays: 0,
       firstTime: null,
-      lastTime: null,
-      periodDays: 0
+      lastTime: null
     });
   });
 
@@ -38,7 +37,6 @@ describe('summarizeCommits', () => {
     expect(summary).toMatchObject({
       total: 3,
       activeDays: 2,
-      periodDays: 5,
       firstTime: '2026-12-01T10:00:00+03:00',
       lastTime: '2026-12-05T12:00:00+03:00'
     });

@@ -6,7 +6,7 @@ import { enableGlass, openPage } from './helpers/glass';
 const ROUTES = ['/', '/ai-workflow', '/stack'] as const;
 const WIDTHS = [375, 768, 1440] as const;
 const TIMELINE_UI =
-  /Лента времени по коммитам|Каждая метка это один коммит|Ритм работы по истории коммитов|Типы коммитов|Коммиты по времени|Показать данные/;
+  /Лента времени по коммитам|Каждая метка это один коммит|Ритм работы по истории коммитов|Типы коммитов|Коммиты по времени/;
 
 for (const route of ROUTES) {
   test(`${route} opens without any timeline`, async ({ page }) => {

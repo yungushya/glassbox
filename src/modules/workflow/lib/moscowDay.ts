@@ -20,8 +20,3 @@ export const moscowDayKey = (iso: string): string | null => {
 
   return start === null ? null : new Date(start).toISOString().slice(0, 10);
 };
-
-export const dayKeyToMs = (key: string): number =>
-  Date.parse(`${key}T00:00:00Z`);
-
-export const MOSCOW_MS_IN_DAY = MS_IN_DAY;

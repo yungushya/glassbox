@@ -73,5 +73,4 @@ export interface ICommitSummary {
   activeDays: number;
   firstTime: string | null;
   lastTime: string | null;
-  periodDays: number;
 }
