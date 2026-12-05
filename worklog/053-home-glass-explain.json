@@ -1,8 +1,8 @@
 {
   "id": "home-glass-explain",
   "stage": 22,
-  "blockIds": ["how-steps"],
-  "title": "Этап 22: главная, объяснение Glass mode",
+  "blockIds": [],
+  "title": "Этап 22: главная, объяснение Glass mode в блоке «Как это работает» (вынесено в отдельный блок на этапе 23)",
   "shortTitle": "Объяснение",
   "author": "ai",
   "review": "accepted",

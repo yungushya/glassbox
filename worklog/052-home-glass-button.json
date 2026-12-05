@@ -1,8 +1,8 @@
 {
   "id": "home-glass-button",
   "stage": 22,
-  "blockIds": ["hero"],
-  "title": "Этап 22: главная, кнопка Glass mode в первом экране",
+  "blockIds": [],
+  "title": "Этап 22: главная, кнопка Glass mode в первом экране (убрана на этапе 23)",
   "shortTitle": "Кнопка Glass",
   "author": "ai",
   "review": "accepted",
