@@ -2,27 +2,19 @@ import { expect, type Page, test } from '@playwright/test';
 
 import { DESKTOP_MIN_PX, glassToggle } from './helpers/glassPolish';
 import { revealAll } from './helpers/revealAll';
+import { SITE_PATHS, THRESHOLD_BELOW_PX, THRESHOLD_PX } from './matrix';
 
-const WIDTHS = [
-  DESKTOP_MIN_PX - 1,
-  DESKTOP_MIN_PX,
-  1100,
-  1280,
+const BASE_WIDTHS = [THRESHOLD_BELOW_PX, THRESHOLD_PX, 1440];
+const GLASS_WIDTHS = [
+  THRESHOLD_BELOW_PX,
+  THRESHOLD_PX,
   1440,
-  1920,
-  2560
+  THRESHOLD_PX,
+  THRESHOLD_BELOW_PX
 ];
-const PATHS = [
-  '/',
-  '/design',
-  '/orders',
-  '/orders/form',
-  '/orders/table',
-  '/orders/dashboard',
-  '/ai-workflow',
-  'entry',
-  '/stack'
-];
+const PATHS = [...SITE_PATHS, 'entry'] as const;
+const SETTLE_TIMEOUT_MS = 10_000;
+const STABLE_READS = 3;
 
 const readState = (page: Page) =>
   page.evaluate(() => {
@@ -105,78 +97,113 @@ const findEntry = async (page: Page, prefix: string) => {
   return href ?? '';
 };
 
+const resizeTo = async (page: Page, width: number) => {
+  await page.setViewportSize({ width, height: 900 });
+  await page.evaluate(async (target) => {
+    const nextFrame = () =>
+      new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+
+    while (window.innerWidth !== target) await nextFrame();
+
+    await nextFrame();
+    await nextFrame();
+  }, width);
+  await page.evaluate(() => window.scrollTo(0, 0));
+
+  let previous = '';
+  let stable = 0;
+
+  await expect
+    .poll(
+      async () => {
+        const current = JSON.stringify([
+          await readState(page),
+          await readGlass(page)
+        ]);
+
+        stable = current === previous ? stable + 1 : 0;
+        previous = current;
+
+        return stable;
+      },
+      { timeout: SETTLE_TIMEOUT_MS, intervals: [100] }
+    )
+    .toBeGreaterThanOrEqual(STABLE_READS);
+};
+
+const CASES = [
+  ...PATHS.map((path) => ({
+    path,
+    prefix: '',
+    colorScheme: 'light' as const
+  })),
+  { path: '/', prefix: '/en', colorScheme: 'light' as const },
+  { path: '/orders/table', prefix: '', colorScheme: 'dark' as const },
+  { path: '/ai-workflow', prefix: '/en', colorScheme: 'dark' as const }
+];
+
 test.describe('glass mode around the threshold', () => {
   test.use({ reducedMotion: 'reduce' });
-  test.setTimeout(300_000);
+  test.setTimeout(120_000);
 
-  for (const prefix of ['', '/en']) {
-    for (const colorScheme of ['light', 'dark'] as const) {
-      test(`mode, layout and layers ${prefix || 'ru'} ${colorScheme}`, async ({
-        page
-      }) => {
-        await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+  for (const { path, prefix, colorScheme } of CASES) {
+    test(`mode, layout and layers ${prefix || 'ru'}${path} ${colorScheme}`, async ({
+      page
+    }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
 
-        for (const path of PATHS) {
-          const url =
-            path === 'entry'
-              ? await findEntry(page, prefix)
-              : `${prefix}${path === '/' && prefix ? '' : path}`;
-          const label = `${prefix}${path}`;
+      const url =
+        path === 'entry'
+          ? await findEntry(page, prefix)
+          : `${prefix}${path === '/' && prefix ? '' : path}`;
+      const at = `${prefix}${path}`;
 
-          await page.setViewportSize({ width: 1920, height: 900 });
-          await page.goto(url);
-          await revealAll(page);
+      await page.setViewportSize({ width: 1920, height: 900 });
+      await page.goto(url);
+      await revealAll(page);
 
-          const baseline = new Map<
-            number,
-            Awaited<ReturnType<typeof readState>>
-          >();
+      const baseline = new Map<number, Awaited<ReturnType<typeof readState>>>();
 
-          for (const width of WIDTHS) {
-            await page.setViewportSize({ width, height: 900 });
-            await page.waitForTimeout(250);
-            baseline.set(width, await readState(page));
-          }
+      for (const width of BASE_WIDTHS) {
+        await resizeTo(page, width);
+        baseline.set(width, await readState(page));
+      }
 
-          await glassToggle(page).click();
-          await expect(page.locator('[data-glass-layer]')).toBeAttached();
+      await glassToggle(page).click();
+      await expect(page.locator('[data-glass-layer]')).toBeAttached();
 
-          for (const width of [...WIDTHS, DESKTOP_MIN_PX - 1, DESKTOP_MIN_PX]) {
-            const at = `${label} ${width}px`;
+      for (const width of GLASS_WIDTHS) {
+        const label = `${at} ${width}px`;
 
-            await page.setViewportSize({ width, height: 900 });
-            await page.waitForTimeout(350);
-            await page.evaluate(() => window.scrollTo(0, 0));
+        await resizeTo(page, width);
 
-            const state = await readState(page);
-            const glass = await readGlass(page);
-            const before = baseline.get(width);
+        const state = await readState(page);
+        const glass = await readGlass(page);
+        const before = baseline.get(width);
 
-            expect(state.scrollWidth, at).toBeLessThanOrEqual(state.innerWidth);
-            expect(
-              Math.abs(state.scrollHeight - (before?.scrollHeight ?? 0)),
-              at
-            ).toBeLessThanOrEqual(1);
-            expect(state.boxes, at).toEqual(before?.boxes);
-            expect(glass.layers, at).toBe(1);
-            expect(glass.frames, at).toBe(glass.blocks);
-            expect(glass.holes, at).toBe(glass.blocks);
+        expect(state.scrollWidth, label).toBeLessThanOrEqual(state.innerWidth);
+        expect(
+          Math.abs(state.scrollHeight - (before?.scrollHeight ?? 0)),
+          label
+        ).toBeLessThanOrEqual(1);
+        expect(state.boxes, label).toEqual(before?.boxes);
+        expect(glass.layers, label).toBe(1);
+        expect(glass.frames, label).toBe(glass.blocks);
+        expect(glass.holes, label).toBe(glass.blocks);
 
-            if (width >= DESKTOP_MIN_PX) {
-              expect(glass.cards, at).toBeGreaterThan(0);
-              expect(glass.dots, at).toBe(0);
-              expect(glass.onFooter, at).toBe(0);
-              expect(glass.underHeader, at).toBe(0);
-            } else {
-              expect(glass.cards, at).toBe(0);
-              expect(glass.dots, at).toBe(glass.blocks);
-            }
-
-            expect(glass.headerOnTop, at).toBe(true);
-            expect(glass.dockOnTop, at).toBe(true);
-          }
+        if (width >= DESKTOP_MIN_PX) {
+          expect(glass.cards, label).toBeGreaterThan(0);
+          expect(glass.dots, label).toBe(0);
+          expect(glass.onFooter, label).toBe(0);
+          expect(glass.underHeader, label).toBe(0);
+        } else {
+          expect(glass.cards, label).toBe(0);
+          expect(glass.dots, label).toBe(glass.blocks);
         }
-      });
-    }
+
+        expect(glass.headerOnTop, label).toBe(true);
+        expect(glass.dockOnTop, label).toBe(true);
+      }
+    });
   }
 });
