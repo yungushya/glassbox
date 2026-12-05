@@ -7,8 +7,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
-  // two workers locally: in stage 11b-4 tests failed differently under full parallel load and passed one by one
-  workers: process.env.CI ? undefined : 2,
+  // four workers: full run 5 min against 9.5 min with two, stable with waits for settled layout in glass-threshold; six are too heavy for 16 GB
+  workers: process.env.CI ? undefined : 4,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,
