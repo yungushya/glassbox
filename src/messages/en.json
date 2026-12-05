@@ -895,7 +895,7 @@
       "items": {
         "tdd": "Logic with a clear input and output is written through tests: a red test first, then the code.",
         "commands": "On commit, the Lefthook hook runs eslint, prettier and the personal data check, and commitlint checks the message. On every push, CI runs the personal data check, lint, typecheck, tests and the build. The full set with the format check and e2e is run manually at the end of a stage before the push.",
-        "e2e": "Playwright end-to-end tests check that there is no horizontal scroll at widths from 375 to 1920, including with Glass mode, and axe looks for accessibility violations in the light and dark themes.",
+        "e2e": "Playwright end-to-end tests check that there is no horizontal scroll at the key widths 375, 1024 and 1440 and around the 1023 and 1024px threshold, including with Glass mode, and axe looks for accessibility violations in the light and dark themes.",
         "reviewer": "The reviewer agent looks at the changes in a fresh context, one pass per group of commits. Findings are split into important, minor and old ones.",
         "owner": "The owner looks at the result after a stage and writes comments. Rounds of revision follow from them."
       },
