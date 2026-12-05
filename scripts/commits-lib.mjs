@@ -37,6 +37,7 @@ export const validateCommits = (value) => {
 
     if (typeof item !== 'object' || item === null || Array.isArray(item)) {
       problems.push(`${at}: ожидается объект`);
+
       return;
     }
 

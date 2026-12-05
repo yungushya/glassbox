@@ -49,6 +49,7 @@ export const parseColor = (value) => {
   const hex = /^#([0-9a-f]{6})$/i.exec(value.trim());
   if (hex) {
     const n = Number.parseInt(hex[1], 16);
+
     return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255, a: 1 };
   }
 
@@ -71,6 +72,7 @@ export const composite = (top, bottom) => ({
 
 const channel = (value) => {
   const s = value / 255;
+
   return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
 };
 
@@ -80,6 +82,7 @@ export const luminance = ({ r, g, b }) =>
 export const contrastRatio = (a, b) => {
   const la = luminance(a);
   const lb = luminance(b);
+
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 };
 
@@ -102,12 +105,14 @@ const readColors = (block) => {
     if (match[2].startsWith('color-mix') || match[2] === 'initial') continue;
     colors[match[1]] = parseColor(match[2]);
   }
+
   return colors;
 };
 
 export const readThemes = (css) => {
   const light = readColors(readBlock(css, '@theme static'));
   const dark = { ...light, ...readColors(readBlock(css, '.dark {')) };
+
   return { light, dark };
 };
 
