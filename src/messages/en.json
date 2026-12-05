@@ -19,7 +19,9 @@
     "hero": {
       "title": "See-through",
       "lead": "Glassbox is built as an order you can touch, plus a journal of how it was made. Glass mode shows who made each block and how.",
-      "ctaHow": "How it works"
+      "ctaHow": "How it works",
+      "glassOn": "Turn on Glass mode",
+      "glassOff": "Turn off Glass mode"
     },
     "how": {
       "title": "How it works",
@@ -37,6 +39,32 @@
         "glass": {
           "title": "Switch on Glass mode",
           "text": "The page turns transparent: every block shows its author, the prompt, the AI mistakes and what the owner checked and fixed."
+        }
+      },
+      "glass": {
+        "title": "What Glass mode is",
+        "lead": "A mode that shows how each block of the page was made.",
+        "items": {
+          "enable": {
+            "title": "How to turn it on",
+            "text": "The button in the first screen or the scanner icon button in the header."
+          },
+          "scan": {
+            "title": "What happens",
+            "text": "A scanner line passes down the page, blocks get frames, and every block gets an annotation."
+          },
+          "note": {
+            "title": "What the annotation holds",
+            "text": "Author, prompt, time, AI mistakes, what the owner checked and fixed, checks."
+          },
+          "use": {
+            "title": "How to use it",
+            "text": "Annotation items expand and collapse. On narrow screens the dots open a bottom panel."
+          },
+          "off": {
+            "title": "How to turn it off",
+            "text": "With the same button: in the first screen or in the header."
+          }
         }
       }
     },
@@ -714,7 +742,7 @@
         },
         "services": {
           "title": "Additional services",
-          "what": "GitHub Actions: lint, typecheck, tests, build and a personal data check on every push.",
+          "what": "GitHub Actions: lint, typecheck, tests and build on every push.",
           "why": "Automatic checks do not depend on the local machine. The application has no other external services."
         }
       }
@@ -762,7 +790,7 @@
         },
         "checks": {
           "title": "Automatic checks",
-          "text": "Before a push, lint, typecheck, format check, personal data check, tests, the build and e2e with axe in both themes all pass."
+          "text": "Before a push, lint, typecheck, format check, tests, the build and e2e with axe in both themes all pass."
         },
         "review": {
           "title": "Review",
@@ -905,7 +933,7 @@
       "lead": "Checks, reviews and the owner's manual check.",
       "items": {
         "tdd": "Logic with a clear input and output is written through tests: a red test first, then the code.",
-        "commands": "On commit, the Lefthook hook runs eslint, prettier and the personal data check, and commitlint checks the message. On every push, CI runs the personal data check, lint, typecheck, tests and the build. The full set with the format check and e2e is run manually at the end of a stage before the push.",
+        "commands": "On commit, the Lefthook hook runs eslint and prettier, and commitlint checks the message. On every push, CI runs lint, typecheck, tests and the build. The full set with the format check and e2e is run manually at the end of a stage before the push.",
         "e2e": "Playwright end-to-end tests check that there is no horizontal scroll at the key widths 375, 1024 and 1440 and around the 1023 and 1024px threshold, including with Glass mode, and axe looks for accessibility violations in the light and dark themes.",
         "reviewer": "The reviewer agent looks at the changes in a fresh context, one pass per group of commits. Findings are split into important, minor and old ones.",
         "owner": "The owner looks at the result after a stage and writes comments. Rounds of revision follow from them."
