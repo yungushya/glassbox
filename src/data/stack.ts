@@ -84,6 +84,24 @@ export const STACK_ITEMS = [
     why: 'stack.items.lucide.why'
   },
   {
+    id: 'sonner',
+    group: 'ui',
+    name: 'Sonner',
+    pkg: 'sonner',
+    covers: [],
+    where: 'stack.items.sonner.where',
+    why: 'stack.items.sonner.why'
+  },
+  {
+    id: 'floatingUi',
+    group: 'ui',
+    name: 'Floating UI',
+    pkg: '@floating-ui/react-dom',
+    covers: [],
+    where: 'stack.items.floatingUi.where',
+    why: 'stack.items.floatingUi.why'
+  },
+  {
     id: 'motion',
     group: 'ui',
     name: 'Motion',

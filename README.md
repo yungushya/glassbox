@@ -88,7 +88,8 @@ docs/           план, дизайн, продукт, протокол жур�
 - Next.js (App Router, Turbopack), React с React Compiler, TypeScript (strict)
 - Tailwind CSS 4, class-variance-authority, clsx, tailwind-merge
 - Zustand, React Hook Form, Zod, TanStack Table, Recharts
-- Radix UI (Dialog, Switch, Tabs), lucide-react
+- Radix UI (Dialog, Switch, Tabs), lucide-react, Sonner (тосты), Floating UI
+  (позиционирование списка Select)
 - Motion и GSAP для анимаций, Lenis для прокрутки
 - next-intl и next-themes
 - Vitest, Testing Library, Playwright, axe-core
