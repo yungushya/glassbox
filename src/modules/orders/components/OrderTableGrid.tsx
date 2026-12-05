@@ -7,7 +7,10 @@ import { cn } from '@/lib/cn';
 
 import { Typography } from '@/components/ui';
 
-import type { ORDER_TABLE_FEATURES } from '../constants/table';
+import {
+  ORDER_COLUMN_WIDTHS,
+  type ORDER_TABLE_FEATURES
+} from '../constants/table';
 import type { IOrderRow } from '../types/orderTable.types';
 
 type TOrderTable = Table<typeof ORDER_TABLE_FEATURES, IOrderRow>;
@@ -23,6 +26,13 @@ const SORT_ICONS = { asc: ArrowUp, desc: ArrowDown } as const;
 const ARIA_SORT = { asc: 'ascending', desc: 'descending' } as const;
 
 const NUMERIC_COLUMNS = ['budget'];
+
+const WRAPPING_COLUMNS = ['client'];
+
+const getColumnWidth = (id: string) =>
+  id in ORDER_COLUMN_WIDTHS
+    ? ORDER_COLUMN_WIDTHS[id as keyof typeof ORDER_COLUMN_WIDTHS]
+    : undefined;
 
 const SortHeader = ({ header }: { header: TOrderHeader }) => {
   const sorted = header.column.getIsSorted();
@@ -66,8 +76,17 @@ export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
       aria-label={t('orders.table.scrollLabel')}
       className='max-w-full min-w-0 overflow-x-auto rounded-md border border-border bg-raised'
     >
-      <table className='w-full min-w-(--table-min) border-collapse text-left'>
+      <table className='w-full min-w-(--table-min) table-fixed border-collapse text-left'>
         <caption className='sr-only'>{t('orders.table.caption')}</caption>
+
+        <colgroup>
+          {table.getAllLeafColumns().map((column) => (
+            <col
+              key={column.id}
+              className={getColumnWidth(column.id)}
+            />
+          ))}
+        </colgroup>
 
         <thead>
           {table.getHeaderGroups().map((group) => (
@@ -105,6 +124,8 @@ export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
                   key={cell.id}
                   className={cn(
                     'px-4 py-3 align-middle text-body',
+                    !WRAPPING_COLUMNS.includes(cell.column.id) &&
+                      'whitespace-nowrap',
                     NUMERIC_COLUMNS.includes(cell.column.id) &&
                       'text-right tabular-nums'
                   )}

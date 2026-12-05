@@ -79,9 +79,7 @@ export const useOrderTable = () => {
     view,
     hasFilters: hasActiveFilters(state),
     resultsText: t('orders.table.results', {
-      count: view.total,
-      page: view.page,
-      pages: view.pageCount
+      count: view.total
     }),
     onQueryChange: (query: string) => commit({ query, page: 1 }),
     onStatusChange: (status: IOrderTableState['status']) =>

@@ -34,6 +34,7 @@ export const useOrderColumns = () => {
       cell: (info) => (
         <StatusBadge
           status={info.getValue()}
+          className='whitespace-nowrap'
           label={t(`orders.table.status.${info.getValue()}`)}
         />
       )

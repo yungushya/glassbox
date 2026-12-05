@@ -430,7 +430,7 @@
         "progress": "In progress",
         "done": "Done"
       },
-      "results": "Requests found: {count}. Page {page} of {pages}",
+      "results": "Requests found: {count}",
       "empty": {
         "title": "Nothing found",
         "text": "No requests match these conditions. Change the query or reset the filters."
