@@ -94,7 +94,7 @@ export const ChartSwatch = ({ index }: IChartSwatchProps) => {
       aria-hidden='true'
       width='20'
       height='20'
-      className='shrink-0 rounded-sm border border-text'
+      className='shrink-0 rounded-full border border-text'
     >
       <defs>
         <ChartPatterns prefix={prefix} />

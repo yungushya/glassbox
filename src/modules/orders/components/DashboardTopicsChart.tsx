@@ -54,83 +54,86 @@ export const DashboardTopicsChart = ({
   const prefix = useChartPrefix();
 
   return (
-    <ResponsiveContainer
-      width='100%'
-      height={DASHBOARD_CHART_HEIGHT}
+    <div
+      role='group'
+      aria-label={`${title}. ${description}`}
     >
-      <BarChart
-        data={[...rows]}
-        layout='vertical'
-        margin={CHART_MARGIN}
-        title={title}
-        desc={description}
+      <ResponsiveContainer
+        width='100%'
+        height={DASHBOARD_CHART_HEIGHT}
       >
-        <defs>
-          <ChartPatterns prefix={prefix} />
-        </defs>
-
-        <XAxis
-          type='number'
-          hide
-        />
-
-        <YAxis
-          type='category'
-          dataKey='shortName'
-          width={CHART_Y_AXIS_WIDTH}
-          tick={CHART_TICK_STRONG}
-          tickLine={false}
-          axisLine={{ stroke: CHART_AXIS_STROKE }}
-        />
-
-        <Tooltip
-          isAnimationActive={false}
-          cursor={{ fill: 'var(--color-scrim)' }}
-          content={({ active, payload }) => {
-            const point = payload?.[0]?.payload as ITopicsPoint | undefined;
-
-            if (!active || !point) return null;
-
-            const index = rows.findIndex((row) => row.key === point.key);
-
-            return (
-              <ChartTooltipBox
-                title={point.name}
-                rows={[
-                  {
-                    index,
-                    label: t('orders.dashboard.metrics.orders'),
-                    value: formatCount(point.value)
-                  }
-                ]}
-              />
-            );
-          }}
-        />
-
-        <Bar
-          dataKey='value'
-          barSize={CHART_BAR_SIZE}
-          stroke='var(--color-text)'
-          strokeWidth={1}
-          animationDuration={DURATION_MS.slow}
+        <BarChart
+          data={[...rows]}
+          layout='vertical'
+          margin={CHART_MARGIN}
         >
-          {rows.map((row, index) => (
-            <Cell
-              key={row.key}
-              fill={`url(#${getPatternId(prefix, index)})`}
-            />
-          ))}
+          <defs>
+            <ChartPatterns prefix={prefix} />
+          </defs>
 
-          <LabelList
-            dataKey='value'
-            position='right'
-            fill='var(--color-text)'
-            style={{ fontSize: 'var(--text-caption)', fontWeight: 700 }}
-            formatter={(value) => formatCount(Number(value))}
+          <XAxis
+            type='number'
+            hide
           />
-        </Bar>
-      </BarChart>
-    </ResponsiveContainer>
+
+          <YAxis
+            type='category'
+            dataKey='shortName'
+            width={CHART_Y_AXIS_WIDTH}
+            tick={CHART_TICK_STRONG}
+            tickLine={false}
+            axisLine={{ stroke: CHART_AXIS_STROKE }}
+          />
+
+          <Tooltip
+            isAnimationActive={false}
+            cursor={{ fill: 'var(--color-scrim)' }}
+            content={({ active, payload }) => {
+              const point = payload?.[0]?.payload as ITopicsPoint | undefined;
+
+              if (!active || !point) return null;
+
+              const index = rows.findIndex((row) => row.key === point.key);
+
+              return (
+                <ChartTooltipBox
+                  title={point.name}
+                  rows={[
+                    {
+                      index,
+                      label: t('orders.dashboard.metrics.orders'),
+                      value: formatCount(point.value)
+                    }
+                  ]}
+                />
+              );
+            }}
+          />
+
+          <Bar
+            dataKey='value'
+            barSize={CHART_BAR_SIZE}
+            stroke='var(--color-text)'
+            strokeWidth={1}
+            animationDuration={DURATION_MS.slow}
+          >
+            {rows.map((row, index) => (
+              <Cell
+                key={row.key}
+                fill={`url(#${getPatternId(prefix, index)})`}
+              />
+            ))}
+
+            <LabelList
+              dataKey='value'
+              position='right'
+              fill='var(--color-text)'
+              style={{ fontSize: 'var(--text-caption)', fontWeight: 700 }}
+              formatter={(value) => formatCount(Number(value))}
+            />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
   );
 };

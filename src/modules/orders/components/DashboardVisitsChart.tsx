@@ -53,77 +53,80 @@ export const DashboardVisitsChart = ({
   const prefix = useChartPrefix();
 
   return (
-    <ResponsiveContainer
-      width='100%'
-      height={DASHBOARD_CHART_HEIGHT}
+    <div
+      role='group'
+      aria-label={`${title}. ${description}`}
     >
-      <AreaChart
-        data={[...rows]}
-        margin={CHART_MARGIN}
-        title={title}
-        desc={description}
+      <ResponsiveContainer
+        width='100%'
+        height={DASHBOARD_CHART_HEIGHT}
       >
-        <defs>
-          <ChartPatterns prefix={prefix} />
-        </defs>
+        <AreaChart
+          data={[...rows]}
+          margin={CHART_MARGIN}
+        >
+          <defs>
+            <ChartPatterns prefix={prefix} />
+          </defs>
 
-        <CartesianGrid
-          vertical={false}
-          stroke={CHART_GRID_STROKE}
-        />
+          <CartesianGrid
+            vertical={false}
+            stroke={CHART_GRID_STROKE}
+          />
 
-        <XAxis
-          dataKey='label'
-          tick={CHART_TICK}
-          tickLine={false}
-          axisLine={{ stroke: CHART_AXIS_STROKE }}
-          padding={CHART_X_PADDING}
-          interval='preserveStartEnd'
-          minTickGap={12}
-        />
+          <XAxis
+            dataKey='label'
+            tick={CHART_TICK}
+            tickLine={false}
+            axisLine={{ stroke: CHART_AXIS_STROKE }}
+            padding={CHART_X_PADDING}
+            interval='preserveStartEnd'
+            minTickGap={12}
+          />
 
-        <YAxis
-          width='auto'
-          tick={CHART_TICK}
-          tickLine={false}
-          axisLine={false}
-          tickFormatter={formatCount}
-        />
+          <YAxis
+            width='auto'
+            tick={CHART_TICK}
+            tickLine={false}
+            axisLine={false}
+            tickFormatter={formatCount}
+          />
 
-        <Tooltip
-          isAnimationActive={false}
-          cursor={{ stroke: CHART_AXIS_STROKE }}
-          content={({ active, payload }) => {
-            const point = payload?.[0]?.payload as IVisitsPoint | undefined;
+          <Tooltip
+            isAnimationActive={false}
+            cursor={{ stroke: CHART_AXIS_STROKE }}
+            content={({ active, payload }) => {
+              const point = payload?.[0]?.payload as IVisitsPoint | undefined;
 
-            if (!active || !point) return null;
+              if (!active || !point) return null;
 
-            return (
-              <ChartTooltipBox
-                title={point.range}
-                rows={[
-                  {
-                    label: t('orders.dashboard.metrics.visits'),
-                    value: formatCount(point.visits)
-                  }
-                ]}
-              />
-            );
-          }}
-        />
+              return (
+                <ChartTooltipBox
+                  title={point.range}
+                  rows={[
+                    {
+                      label: t('orders.dashboard.metrics.visits'),
+                      value: formatCount(point.visits)
+                    }
+                  ]}
+                />
+              );
+            }}
+          />
 
-        <Area
-          type='monotone'
-          dataKey='visits'
-          stroke='var(--color-accent)'
-          strokeWidth={2}
-          fill={`url(#${prefix}-area)`}
-          fillOpacity={1}
-          dot={CHART_DOT}
-          activeDot={CHART_ACTIVE_DOT}
-          animationDuration={DURATION_MS.slow}
-        />
-      </AreaChart>
-    </ResponsiveContainer>
+          <Area
+            type='monotone'
+            dataKey='visits'
+            stroke='var(--color-accent)'
+            strokeWidth={2}
+            fill={`url(#${prefix}-area)`}
+            fillOpacity={1}
+            dot={CHART_DOT}
+            activeDot={CHART_ACTIVE_DOT}
+            animationDuration={DURATION_MS.slow}
+          />
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
   );
 };

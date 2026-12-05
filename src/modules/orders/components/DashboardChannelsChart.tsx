@@ -44,15 +44,16 @@ export const DashboardChannelsChart = ({
 
   return (
     <div className='grid items-center gap-4 sm:grid-cols-2'>
-      <div className='relative'>
+      <div
+        role='group'
+        aria-label={`${title}. ${description}`}
+        className='relative'
+      >
         <ResponsiveContainer
           width='100%'
           height={DASHBOARD_CHART_HEIGHT}
         >
-          <PieChart
-            title={title}
-            desc={description}
-          >
+          <PieChart>
             <defs>
               <ChartPatterns prefix={prefix} />
             </defs>
