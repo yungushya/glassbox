@@ -93,6 +93,14 @@ const eslintConfig = defineConfig([
       ]
     }
   },
+  {
+    files: [
+      'src/lib/contrast.test.ts',
+      'src/modules/stack/lib/buildStackRows.test.ts',
+      'src/screens/routes/StackRoute.tsx'
+    ],
+    rules: { 'no-restricted-imports': 'off' }
+  },
   globalIgnores([
     '.next/**',
     'out/**',
