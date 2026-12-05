@@ -5,6 +5,7 @@ import { MOBILE_WIDTHS, SITE_PATHS } from './matrix';
 
 const TOLERANCE_PX = 1;
 const MAX_MARK_FONT_PX = 14.5;
+const MOBILE_MAX_WIDTH = 767;
 
 for (const path of SITE_PATHS) {
   for (const width of MOBILE_WIDTHS) {
@@ -14,6 +15,19 @@ for (const path of SITE_PATHS) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       await revealAll(page);
+
+      if (width <= MOBILE_MAX_WIDTH) {
+        const hidden = await page.evaluate(() =>
+          Array.from(
+            document.querySelectorAll('main section [data-active]')
+          ).map((mark) => mark.checkVisibility())
+        );
+
+        expect(hidden.length).toBeGreaterThan(0);
+        expect(hidden.some(Boolean)).toBe(false);
+
+        return;
+      }
 
       const marks = await page.evaluate(() => {
         const must = <T extends Element>(element: T | null, name: string) => {
