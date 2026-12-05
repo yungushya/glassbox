@@ -15,16 +15,28 @@ const PATHS = [
 ] as const;
 const VIEWPORT_HEIGHTS = [900, 4000] as const;
 const TOLERANCE_PX = 1;
+const MOBILE_MAX_WIDTH = 767;
 
 for (const path of PATHS) {
   for (const width of WIDTHS) {
     for (const height of VIEWPORT_HEIGHTS) {
-      test(`route line spans from header to footer on ${path} at ${width}x${height}`, async ({
+      test(`route line spans from header to footer on (hidden on phones) ${path} at ${width}x${height}`, async ({
         page
       }) => {
         await page.setViewportSize({ width, height });
         await page.goto(path);
         await revealAll(page);
+
+        if (width <= MOBILE_MAX_WIDTH) {
+          const display = await page.evaluate(() => {
+            const inner = document.querySelector<HTMLElement>('main > div');
+
+            return inner ? getComputedStyle(inner, '::before').display : '';
+          });
+
+          expect(display).toBe('none');
+          return;
+        }
 
         const measure = () =>
           page.evaluate(() => {

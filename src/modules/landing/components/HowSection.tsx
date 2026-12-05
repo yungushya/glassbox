@@ -32,7 +32,7 @@ export const HowSection = ({ id, isActive }: IHowSectionProps) => (
         <li
           key={step.id}
           data-reveal-target
-          className='grid max-w-(--measure) gap-2 border-t border-border pt-6'
+          className='grid max-w-(--measure) gap-2 border-t border-border pt-6 first:border-t-0 first:pt-0'
         >
           <Typography variant='eyebrow'>
             <IntlText

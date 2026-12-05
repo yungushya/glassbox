@@ -10,7 +10,7 @@ export const OrderList = () => (
       <li
         key={item.id}
         data-reveal-target
-        className='grid max-w-(--measure) gap-2 border-t border-border py-6'
+        className='grid max-w-(--measure) gap-2 border-t border-border py-6 first:border-t-0 first:pt-0'
       >
         <Typography variant='eyebrow'>{index + 1}</Typography>
 
