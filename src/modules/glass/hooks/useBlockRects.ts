@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { XRAY_SELECTOR } from '../constants/layout';
+import { RESIZABLE_CONTENT_SELECTOR, XRAY_SELECTOR } from '../constants/layout';
 import { isSameMeasure } from '../lib/isSameMeasure';
 import { measureBlocks } from '../lib/measureBlocks';
 import type { IBlocksMeasure } from '../types/glass.types';
@@ -26,9 +26,12 @@ export const useBlockRects = (): IBlocksMeasure | null => {
     const observer = new ResizeObserver(update);
 
     observer.observe(body);
-    document
-      .querySelectorAll<HTMLElement>(XRAY_SELECTOR)
-      .forEach((element) => observer.observe(element));
+    document.querySelectorAll<Element>(XRAY_SELECTOR).forEach((element) => {
+      observer.observe(element);
+      element
+        .querySelectorAll<Element>(RESIZABLE_CONTENT_SELECTOR)
+        .forEach((content) => observer.observe(content));
+    });
 
     window.addEventListener('resize', update);
 

@@ -1,5 +1,7 @@
 export const XRAY_SELECTOR = '[data-xray-id]';
 
+export const RESIZABLE_CONTENT_SELECTOR = 'svg, canvas, img, video';
+
 export const CARD_GAP_PX = 16;
 
 export const CARD_ESTIMATE_HEIGHT_PX = 320;
