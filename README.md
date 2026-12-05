@@ -76,7 +76,9 @@ pnpm gen:commits
 ## Структура проекта
 
 ```
-src/app/        маршруты Next.js (тонкие page.tsx), sitemap, robots, manifest
+src/app/        маршруты Next.js: один набор страниц в [locale]/ (русский без
+                префикса, английский с /en), sitemap, robots, manifest
+src/proxy.ts    подключение языка по правилам next-intl
 src/screens/    композиции страниц
 src/modules/    домены: glass, orders, landing, workflow, stack
 src/components/ ui и layout

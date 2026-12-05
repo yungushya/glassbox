@@ -6,7 +6,8 @@
 
 ```
 src/
-  app/            маршруты и только тонкие page.tsx, layout.tsx, sitemap.ts, robots.ts, manifest.ts, иконки
+  app/            маршруты и только тонкие page.tsx, layout.tsx, sitemap.ts, robots.ts, manifest.ts, иконки. Страницы одним набором в [locale]/
+  proxy.ts        подключение языка по routing (next-intl, правила as-needed)
   screens/        композиции страниц (не pages: папка src/pages зарезервирована в Next)
   modules/        домены: glass, orders, landing, workflow ...
     <domain>/
@@ -47,6 +48,7 @@ worklog/          записи журнала
 
 Каждый контекст это мини-модуль с `index.ts` и публичным API.
 - `contexts/intl`: `IntlProvider.tsx` (клиентская обертка), `useIntl.ts` (переэкспорт под тем же именем), `IntlText.tsx` (текст по типизированному ключу `MessagePath`, values, html), `helpers/getDictionary.ts` (server-only, динамический import словаря), `index.ts`. Типы `Locale` и `MessagePath` в `@types/intl.d.ts`, ключи берутся из `ru.json`. Под капотом next-intl, снаружи API остается нашим
+- `contexts/intl` маршрутизация: `routing.ts` (defineRouting: список локалей, defaultLocale ru, localePrefix as-needed, без определения языка по заголовкам и cookie, чтобы адреса были статичными), `navigation.ts` (Link, useRouter, usePathname, redirect, getPathname через createNavigation), `request.ts` (конфигурация сервера для плагина в next.config.ts), `helpers/resolveLocale.ts` (проверка локали из params, notFound и setRequestLocale). Нативные Link и роутер Next не использовать, только из `@/contexts/intl`
 - `contexts/theme`: обертка над next-themes, `useTheme`, режимы light, dark, system, анимация круга через View Transitions из точки клика. Без вспышки темы при загрузке
 
 ## Именование и код
@@ -121,3 +123,13 @@ typescript-eslint, react-hooks, jsx-a11y, eslint-plugin-react только с п
 ## Тесты
 
 Тестируется только чувствительное: чистая логика, хуки с логикой, схемы Zod, сторы, алгоритмы (раскладка аннотаций, фильтры), несколько сквозных сценариев Playwright, axe на ключевых страницах. Не тестируются стили, анимации и тривиальные компоненты. Процент покрытия не цель. Логику пишем через TDD.
+## Языки
+
+Страницы лежат один раз в `src/app/[locale]/`. Русский открывается без префикса (`/orders`), остальные языки с префиксом (`/en/orders`), `/ru/...` перенаправляет на адрес без префикса. Типы `Locale` и списки языков берутся из `routing.locales`, жесткие условия вида `locale === 'ru'` в коде не пишутся: для исходного языка есть `DEFAULT_LOCALE`.
+
+Чтобы добавить язык:
+1. дописать код языка в `locales` в `src/contexts/intl/routing.ts`
+2. добавить словарь `src/messages/<код>.json` с теми же ключами, что в `ru.json`, включая `layout.language.short.<код>` и `layout.language.switchTo.<код>` во всех словарях
+3. тип проверит остальное: `INTL_TAGS` и `OG_LOCALES` в `src/constants/intl.ts` и `ZONE_LABELS` в `src/lib/formatDateTime.ts` требуют записи для нового языка
+
+Новых папок и страниц, sitemap и hreflang руками править не нужно.
