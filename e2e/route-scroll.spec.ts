@@ -47,7 +47,7 @@ const checkBothDirections = async (page: Page) => {
   await revealAll(page);
   await scrollToBottom(page);
 
-  await goThroughLink(page, 'Заказы', /\/orders$/);
+  await goThroughLink(page, 'AI Workflow', /\/ai-workflow$/);
   expect((await collectScrollAfter(page)).every((value) => value === 0)).toBe(
     true
   );

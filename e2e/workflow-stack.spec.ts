@@ -133,7 +133,7 @@ for (const width of HEADER_WIDTHS) {
       };
     });
 
-    expect(metrics.linkCount).toBeGreaterThanOrEqual(width >= 1024 ? 5 : 3);
+    expect(metrics.linkCount).toBeGreaterThanOrEqual(width >= 1024 ? 4 : 3);
     expect(metrics.headerScroll).toBeLessThanOrEqual(metrics.headerClient);
     expect(new Set(metrics.tops.map((top) => Math.round(top))).size).toBe(1);
     expect(metrics.firstLeft).toBeGreaterThanOrEqual(metrics.brandRight);
