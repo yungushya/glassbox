@@ -360,9 +360,9 @@ export const ORDER_ROWS: readonly IOrderRow[] = [
 ];
 
 export const getOrderRows = (locale: Locale): readonly IOrderRow[] => {
-  if (locale === 'ru') return ORDER_ROWS;
-
   const clients = ORDER_CLIENTS[locale];
+
+  if (!clients) return ORDER_ROWS;
 
   return ORDER_ROWS.map((row) => ({
     ...row,

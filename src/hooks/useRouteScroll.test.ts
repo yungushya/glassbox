@@ -8,7 +8,7 @@ import { useRouteScroll } from './useRouteScroll';
 
 const navigation = vi.hoisted(() => ({ pathname: '/' }));
 
-vi.mock('next/navigation', () => ({
+vi.mock('@/contexts/intl', () => ({
   usePathname: () => navigation.pathname
 }));
 

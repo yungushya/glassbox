@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/contexts/intl';
 
 import { useGlassClosing } from '../hooks/useGlassClosing';
 import { useGlassStore } from '../store/glassStore';

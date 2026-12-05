@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { getDictionary } from '@/contexts/intl/helpers/getDictionary';
+import { routing } from '@/contexts/intl/routing';
 
 import { buildPageMetadata } from '@/lib/pageMetadata';
 
 import type { Locale } from '@/types/intl';
 
+import { DEFAULT_LOCALE } from '@/constants/intl';
 import { ROUTES } from '@/constants/routes';
 
 import { readAllWorklogEntries } from '@/modules/glass/lib/readWorklog';
@@ -20,7 +22,9 @@ interface IEntryRouteProps {
 export const listEntryParams = async () => {
   const entries = await readAllWorklogEntries();
 
-  return entries.map((entry) => ({ id: entry.id }));
+  return routing.locales.flatMap((locale) =>
+    entries.map((entry) => ({ locale, id: entry.id }))
+  );
 };
 
 export const buildWorkflowEntryMetadata = async (
@@ -32,7 +36,7 @@ export const buildWorkflowEntryMetadata = async (
   const entry = entries.find((item) => item.id === id);
 
   const title =
-    locale === 'ru'
+    locale === DEFAULT_LOCALE
       ? (entry?.shortTitle ?? messages.meta.workflowTitle)
       : `${messages.meta.workflowEntryTitle}: ${id}`;
 

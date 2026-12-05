@@ -1,6 +1,8 @@
+import type { routing } from '@/contexts/intl/routing';
+
 import type ru from '@/messages/ru.json';
 
-export type Locale = 'ru' | 'en';
+export type Locale = (typeof routing.locales)[number];
 
 type TMessageTree = typeof ru;
 

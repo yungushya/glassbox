@@ -1,6 +1,6 @@
 import type { Locale } from '@/types/intl';
 
-import { INTL_TAGS } from '@/constants/intl';
+import { DEFAULT_LOCALE, INTL_TAGS } from '@/constants/intl';
 
 const TIME_ZONE = 'Europe/Moscow';
 const MOSCOW_OFFSET = '+03:00';
@@ -50,7 +50,7 @@ export function toDate(iso: string): Date | null {
 
 export function getMoscowParts(
   iso: string,
-  locale: Locale = 'ru'
+  locale: Locale = DEFAULT_LOCALE
 ): IMoscowParts | null {
   const date = toDate(iso);
 
@@ -68,13 +68,13 @@ export function getMoscowParts(
   };
 }
 
-export function getZoneLabel(locale: Locale = 'ru'): string {
+export function getZoneLabel(locale: Locale = DEFAULT_LOCALE): string {
   return ZONE_LABELS[locale];
 }
 
 export function formatMoscowDateTime(
   iso: string,
-  locale: Locale = 'ru'
+  locale: Locale = DEFAULT_LOCALE
 ): string | null {
   const parts = getMoscowParts(iso, locale);
 

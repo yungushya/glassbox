@@ -1,34 +1,38 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
-import { useIntl } from '@/contexts/intl';
+import { getPathname, routing, useIntl, usePathname } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
-import { getAlternatePath } from '@/lib/localePath';
 
 import { useUrlSearch } from '@/hooks/useUrlSearch';
 
 import { buttonVariants, Typography } from '@/components/ui';
 
 export const LanguageSwitch = () => {
-  const { t } = useIntl();
+  const { t, locale } = useIntl();
+  const router = useRouter();
   const pathname = usePathname();
   const search = useUrlSearch();
-  const target = getAlternatePath(pathname, search);
+  const index = routing.locales.indexOf(locale);
+  const target =
+    routing.locales[(index + 1) % routing.locales.length] ??
+    routing.defaultLocale;
+  const href = `${getPathname({ href: pathname, locale: target })}${search}`;
 
   return (
-    <a
-      href={target.href}
-      hrefLang={target.locale}
+    <Link
+      href={href}
+      hrefLang={target}
+      replace
+      scroll={false}
       onClick={(event) => {
-        event.currentTarget.hash = window.location.hash;
+        event.preventDefault();
+        router.replace(`${href}${window.location.hash}`, { scroll: false });
       }}
-      aria-label={t(
-        target.locale === 'en'
-          ? 'layout.language.switchToEn'
-          : 'layout.language.switchToRu'
-      )}
+      aria-label={t(`layout.language.switchTo.${target}`)}
       className={cn(
         buttonVariants({ variant: 'secondary' }),
         'min-w-11 shrink-0 px-2 no-underline'
@@ -38,8 +42,8 @@ export const LanguageSwitch = () => {
         as='span'
         variant='label'
       >
-        {t(`layout.language.short.${target.locale}`)}
+        {t(`layout.language.short.${target}`)}
       </Typography>
-    </a>
+    </Link>
   );
 };

@@ -1,9 +1,6 @@
 import type { Locale } from '@/types/intl';
 
-export const ORDER_CLIENTS: Record<
-  Exclude<Locale, 'ru'>,
-  Record<number, string>
-> = {
+export const ORDER_CLIENTS: Partial<Record<Locale, Record<number, string>>> = {
   en: {
     1001: 'Cedar Guild',
     1004: 'Beacon Lab',

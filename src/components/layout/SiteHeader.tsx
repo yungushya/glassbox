@@ -1,10 +1,8 @@
 'use client';
 
-import Link from 'next/link';
-
 import type { ReactNode } from 'react';
 
-import { useIntl, useLocalePath } from '@/contexts/intl';
+import { Link, useIntl } from '@/contexts/intl';
 
 import { ROUTES } from '@/constants/routes';
 import { SITE_NAME } from '@/constants/site';
@@ -22,12 +20,11 @@ interface ISiteHeaderProps {
 
 export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
   const { t } = useIntl();
-  const localize = useLocalePath();
 
   return (
     <Header>
       <Link
-        href={localize(ROUTES.home)}
+        href={ROUTES.home}
         aria-label={t('layout.brand')}
         className='inline-flex min-h-11 items-center rounded-pill text-text no-underline'
       >

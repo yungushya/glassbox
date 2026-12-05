@@ -4,6 +4,8 @@ import { IntlText, useIntl } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
+import { DEFAULT_LOCALE } from '@/constants/intl';
+
 import { Typography } from './Typography';
 
 interface IJournalNoteProps {
@@ -13,7 +15,7 @@ interface IJournalNoteProps {
 export const JournalNote = ({ className }: IJournalNoteProps) => {
   const { locale } = useIntl();
 
-  if (locale === 'ru') return null;
+  if (locale === DEFAULT_LOCALE) return null;
 
   return (
     <Typography

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
-import type { Locale } from '@/types/intl';
+import { getPathname, routing } from '@/contexts/intl';
 
-import { localizePath } from './localePath';
+import type { Locale } from '@/types/intl';
 
 interface IPageMetadataInput {
   locale: Locale;
@@ -11,12 +11,19 @@ interface IPageMetadataInput {
   description?: string;
 }
 
-export const buildAlternates = (locale: Locale, path: string) => ({
-  canonical: localizePath(path, locale),
+export const buildAlternates = (
+  locale: Locale,
+  path: string
+): { canonical: string; languages: Record<string, string> } => ({
+  canonical: getPathname({ href: path, locale }),
   languages: {
-    ru: localizePath(path, 'ru'),
-    en: localizePath(path, 'en'),
-    'x-default': localizePath(path, 'ru')
+    ...Object.fromEntries(
+      routing.locales.map((item) => [
+        item,
+        getPathname({ href: path, locale: item })
+      ])
+    ),
+    'x-default': getPathname({ href: path, locale: routing.defaultLocale })
   }
 });
 

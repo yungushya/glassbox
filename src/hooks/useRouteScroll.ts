@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/contexts/intl';
 
 import { restoreScroll } from '@/lib/restoreScroll';
 import {

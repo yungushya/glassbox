@@ -67,8 +67,10 @@
     "brand": "Glassbox, home",
     "footerAbout": "An independent project about transparent work with AI.",
     "language": {
-      "switchToEn": "EN, switch to English",
-      "switchToRu": "RU, switch to Russian",
+      "switchTo": {
+        "en": "EN, switch to English",
+        "ru": "RU, switch to Russian"
+      },
       "short": {
         "en": "EN",
         "ru": "RU"
