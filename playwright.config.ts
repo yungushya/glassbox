@@ -18,6 +18,6 @@ export default defineConfig({
   webServer: {
     command: 'pnpm start',
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI
+    reuseExistingServer: false
   }
 });
