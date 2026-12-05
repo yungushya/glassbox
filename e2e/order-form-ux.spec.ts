@@ -12,6 +12,7 @@ import {
   sampleFormHeights
 } from './helpers/orderForm';
 import { settleAnimations } from './helpers/settleAnimations';
+import { getToast } from './helpers/toast';
 import { LOCALES, MOBILE_WIDTHS, SCHEMES } from './matrix';
 
 const SUBMIT = 'Отправить заявку';
@@ -280,22 +281,18 @@ for (const width of MOBILE_WIDTHS) {
       ).toBe('pointer');
     });
 
-    test('toast appears after submit, fits the screen and closes with the button', async ({
+    test('toast appears at the bottom center without a close button and hides on its own', async ({
       page
     }) => {
       await openOrderForm(page);
       await fillRequired(page);
       await submit(page);
 
-      const toast = page.getByTestId('toast');
+      const toast = getToast(page);
 
       await expect(toast).toBeVisible();
       await expect(toast).toContainText(TOAST_TEXT);
-      await expect(
-        page
-          .locator('[role="status"][aria-live="polite"]')
-          .filter({ has: toast })
-      ).toHaveCount(1);
+      await expect(toast.getByRole('button')).toHaveCount(0);
       await settleAnimations(page);
 
       const box = await toast.boundingBox();
@@ -303,26 +300,19 @@ for (const width of MOBILE_WIDTHS) {
 
       expect(box?.x ?? -1).toBeGreaterThanOrEqual(0);
       expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width);
+      expect(
+        Math.abs((box?.x ?? 0) + (box?.width ?? 0) / 2 - width / 2)
+      ).toBeLessThan(2);
+      expect((box?.y ?? 0) + (box?.height ?? 0)).toBeGreaterThan(900 * 0.5);
       expect(box?.y ?? 0).toBeGreaterThan(
         (header?.y ?? 0) + (header?.height ?? 0)
       );
       expect(await hasNoHorizontalScroll(page)).toBe(true);
 
-      await toast.getByRole('button', { name: 'Закрыть уведомление' }).click();
-
-      await expect(toast).toBeHidden();
-    });
-
-    test('toast hides on its own', async ({ page }) => {
-      await openOrderForm(page);
-      await fillRequired(page);
-      await submit(page);
-
-      const toast = page.getByTestId('toast');
-
-      await expect(toast).toBeVisible();
       await page.mouse.move(0, 0);
+
       await expect(toast).toBeHidden({ timeout: TOAST_AUTO_HIDE_TIMEOUT_MS });
+      expect(await hasNoHorizontalScroll(page)).toBe(true);
     });
 
     test('toast waits while it is hovered', async ({ page }) => {
@@ -330,7 +320,7 @@ for (const width of MOBILE_WIDTHS) {
       await fillRequired(page);
       await submit(page);
 
-      const toast = page.getByTestId('toast');
+      const toast = getToast(page);
 
       await expect(toast).toBeVisible();
       await settleAnimations(page);
@@ -354,13 +344,13 @@ test.describe('reduced motion', () => {
     await fillRequired(page);
     await submit(page);
 
-    const toast = page.getByTestId('toast');
+    const toast = getToast(page);
 
     await expect(toast).toBeVisible();
 
     expect(
-      await toast.evaluate((el) => getComputedStyle(el).animationName)
-    ).toBe('none');
+      await toast.evaluate((el) => getComputedStyle(el).transitionDuration)
+    ).toBe('0s');
   });
 });
 
@@ -379,12 +369,12 @@ test.describe('english order form', () => {
 
     await page.getByRole('button', { name: 'Send the request' }).click();
 
-    const toast = page.getByTestId('toast');
+    const toast = getToast(page);
 
     await expect(toast).toContainText('Request sent');
     await expect(
-      toast.getByRole('button', { name: 'Close notification' })
-    ).toBeVisible();
+      page.getByRole('region', { name: 'Notifications' })
+    ).toBeAttached();
   });
 });
 
@@ -427,7 +417,7 @@ for (const locale of LOCALES) {
         .getByRole('button', { name: isEn ? 'Send the request' : SUBMIT })
         .click();
 
-      await expect(page.getByTestId('toast')).toBeVisible();
+      await expect(getToast(page)).toBeVisible();
       await settleAnimations(page);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     });

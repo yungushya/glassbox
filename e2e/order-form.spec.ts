@@ -4,6 +4,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { chooseTopic, FORM_PATH, openOrderForm } from './helpers/orderForm';
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
+import { getToast } from './helpers/toast';
 import { BEHAVIOR_WIDTHS } from './matrix';
 
 const LONG_WORD = 'а'.repeat(120);
@@ -69,17 +70,20 @@ test('error messages are linked to their fields and clear when fixed', async ({
   await expect(page.getByText(/Почта выглядит неполной/)).toBeHidden();
 });
 
-test('long description is rejected with an explanation', async ({ page }) => {
+test('long description is cut at the limit without an error', async ({
+  page
+}) => {
   await openForm(page);
 
-  await page.getByLabel('Описание').fill('а'.repeat(1001));
-  await page.getByLabel('Описание').blur();
+  const area = page.getByLabel('Описание');
 
-  await expect(page.getByText(/Описание слишком длинное/)).toBeVisible();
-  await expect(page.getByLabel('Описание')).toHaveAttribute(
-    'aria-invalid',
-    'true'
-  );
+  await area.focus();
+  await page.keyboard.insertText('а'.repeat(1100));
+  await area.blur();
+
+  expect(await area.inputValue()).toHaveLength(1000);
+  await expect(page.getByText(/Описание слишком длинное/)).toBeHidden();
+  await expect(area).not.toHaveAttribute('aria-invalid', 'true');
 });
 
 test('valid form submits, shows the result and can be restarted', async ({
@@ -191,7 +195,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await fillValid(page);
     await page.getByRole('button', { name: 'Отправить заявку' }).click();
     await expect(page.getByTestId('order-form-success')).toBeVisible();
-    await expect(page.getByTestId('toast')).toBeVisible();
+    await expect(getToast(page)).toBeVisible();
     await settleAnimations(page);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });

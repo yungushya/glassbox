@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
 import { revealAll } from './helpers/revealAll';
+import { chooseOption } from './helpers/select';
 import { BEHAVIOR_WIDTHS } from './matrix';
 
 const TABLE_PATH = '/orders/table';
@@ -68,7 +69,7 @@ test('search narrows rows and is written to the address bar', async ({
 test('status filter keeps only matching rows', async ({ page }) => {
   await openTable(page);
 
-  await page.getByLabel('Статус').selectOption({ label: 'Готова' });
+  await chooseOption(page, 'Статус', 'Готова');
 
   await expect(page).toHaveURL(/status=done/);
 
@@ -86,7 +87,7 @@ test('status filter keeps only matching rows', async ({ page }) => {
 test('type filter combines with the status filter', async ({ page }) => {
   await openTable(page);
 
-  await page.getByLabel('Тип задачи').selectOption({ label: 'Новый сайт' });
+  await chooseOption(page, 'Тип задачи', 'Новый сайт');
 
   await expect
     .poll(async () => {
@@ -96,7 +97,7 @@ test('type filter combines with the status filter', async ({ page }) => {
     })
     .toBe(true);
 
-  await page.getByLabel('Статус').selectOption({ label: 'Новая' });
+  await chooseOption(page, 'Статус', 'Новая');
   await expect(page).toHaveURL(/topic=site/);
   await expect(page).toHaveURL(/status=new/);
 });
@@ -197,11 +198,13 @@ test('reset button appears with filters and clears them', async ({ page }) => {
 
   await expect(reset).toHaveCount(0);
 
-  await page.getByLabel('Статус').selectOption({ label: 'Готова' });
+  await chooseOption(page, 'Статус', 'Готова');
   await expect(reset).toBeVisible();
 
   await reset.click();
-  await expect(page.getByLabel('Статус')).toHaveValue('all');
+  await expect(page.getByRole('combobox', { name: 'Статус' })).toHaveText(
+    'Все'
+  );
   await expect(reset).toHaveCount(0);
 });
 
@@ -210,7 +213,9 @@ test('state in the address bar restores the table and survives reload', async ({
 }) => {
   await openTable(page, '?status=done&sort=budget&dir=desc&page=1');
 
-  await expect(page.getByLabel('Статус')).toHaveValue('done');
+  await expect(page.getByRole('combobox', { name: 'Статус' })).toHaveText(
+    'Готова'
+  );
   await expect(
     page.getByRole('columnheader', { name: 'Бюджет' })
   ).toHaveAttribute('aria-sort', 'descending');
@@ -220,14 +225,18 @@ test('state in the address bar restores the table and survives reload', async ({
   expect(budgets).toEqual([...budgets].sort((a, b) => b - a));
 
   await page.reload();
-  await expect(page.getByLabel('Статус')).toHaveValue('done');
+  await expect(page.getByRole('combobox', { name: 'Статус' })).toHaveText(
+    'Готова'
+  );
 });
 
 test('broken address parameters fall back to defaults', async ({ page }) => {
   await openTable(page, '?status=zzz&sort=nope&dir=up&page=9999');
 
   await expect(bodyRows(page).first()).toBeVisible();
-  await expect(page.getByLabel('Статус')).toHaveValue('all');
+  await expect(page.getByRole('combobox', { name: 'Статус' })).toHaveText(
+    'Все'
+  );
 });
 
 test('the table can be reached and used with the keyboard only', async ({
@@ -258,7 +267,7 @@ test('no request leaves the browser while using the table', async ({
   });
 
   await searchBox(page).fill('маяк');
-  await page.getByLabel('Статус').selectOption({ label: 'Новая' });
+  await chooseOption(page, 'Статус', 'Новая');
   await searchBox(page).fill('');
 
   expect(requests).toEqual([]);
@@ -318,7 +327,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
-    await page.getByLabel('Статус').selectOption({ label: 'Готова' });
+    await chooseOption(page, 'Статус', 'Готова');
     await page
       .getByRole('columnheader', { name: 'Бюджет' })
       .getByRole('button')
