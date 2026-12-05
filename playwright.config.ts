@@ -7,7 +7,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
-  // four workers: full run 5 min against 9.5 min with two, stable with waits for settled layout in glass-threshold; six are too heavy for 16 GB
+  // four workers: full run 4.9-7.4 min against 9.5 min with two; timing tests (reveal, scan speed) can fail on a loaded machine and pass alone, six workers are too heavy for 16 GB
   workers: process.env.CI ? undefined : 4,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
