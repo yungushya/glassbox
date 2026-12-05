@@ -50,7 +50,7 @@ test('home page exposes seo basics', async ({ page, request }) => {
   }
 });
 
-test('pages have no personal links or person markup', async ({ page }) => {
+test('pages have no profile links or person markup', async ({ page }) => {
   for (const path of SITE_PATHS) {
     await page.goto(path);
 
