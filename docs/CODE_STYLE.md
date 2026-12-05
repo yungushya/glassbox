@@ -47,16 +47,18 @@ worklog/          записи журнала
 ## Контексты
 
 Каждый контекст это мини-модуль с `index.ts` и публичным API.
-- `contexts/intl`: `IntlProvider.tsx` (клиентская обертка), `useIntl.ts` (переэкспорт под тем же именем), `IntlText.tsx` (текст по типизированному ключу `MessagePath`, values, html), `helpers/getDictionary.ts` (server-only, динамический import словаря), `index.ts`. Типы `Locale` и `MessagePath` в `@types/intl.d.ts`, ключи берутся из `ru.json`. Под капотом next-intl, снаружи API остается нашим
+- `contexts/intl`: `IntlProvider.tsx` (клиентская обертка), `useIntl.ts` (переэкспорт под тем же именем), `IntlText.tsx` (текст по типизированному ключу `TMessagePath`, values, html), `helpers/getDictionary.ts` (server-only, динамический import словаря), `index.ts`. Типы `TLocale` и `TMessagePath` в `@types/intl.d.ts`, ключи берутся из `ru.json`. Под капотом next-intl, снаружи API остается нашим
 - `contexts/intl` маршрутизация: `routing.ts` (defineRouting: список локалей, defaultLocale ru, localePrefix as-needed, без определения языка по заголовкам и cookie, чтобы адреса были статичными), `navigation.ts` (Link, usePathname, getPathname через createNavigation; useRouter и redirect добавлять при первом использовании), `request.ts` (конфигурация сервера для плагина в next.config.ts), `helpers/resolveLocale.ts` (проверка локали из params, notFound и setRequestLocale). Нативные Link и роутер Next не использовать, только из `@/contexts/intl`
 - `contexts/theme`: обертка над next-themes, `useTheme`, режимы light, dark, system, анимация круга через View Transitions из точки клика. Без вспышки темы при загрузке
 
 ## Именование и код
 
-- Интерфейсы с префиксом `I`: `ITodoItem`. Общие типы в `src/types/*.types.ts`, типы модуля в его `types/`, интерфейс пропсов над компонентом
+- Интерфейсы с префиксом `I` (`ITodoItem`, в том числе интерфейс пропсов компонента), псевдонимы типов `type` с префиксом `T` (`TTodoItem`), перечисления `enum` с префиксом `E` (`ETodoStatus`). Параметры универсальных типов (generic) и импортируемые внешние типы правилом не затрагиваются. Общие типы в `src/types/*.types.ts`, типы модуля в его `types/`, интерфейс пропсов над компонентом
 - Константы в верхнем регистре с `as const`
 - Пропсы-обработчики `onSomething`, внутренние тоже `onSubmit`
 - Ранние возвраты: `if (!trimmed) return;`
+- Перед `return` внутри блока пустая строка. Исключения: однострочный ранний возврат `if (!x) return;` и `return` первым оператором блока
+- Импорты внутри `src/` только через алиас `@/`, относительные `../` запрещены. `./` из той же папки разрешены. В e2e и конфигурациях алиас не настроен, правило там не действует, как и на трех файлах, которые тянут `package.json` и `scripts/contrast.mjs` из-за пределов `src`
 - Между логическими блоками внутри функции пустая строка
 - В JSX между всеми соседними элементами и компонентами (тегами одного уровня) пустая строка, без исключений, в том числе у однострочных. Одиночный дочерний элемент и текст пустых строк не требуют
 - Классы Tailwind склеивать утилитой `cn`, условные передавать аргументами, без шаблонных строк. Компоненты, принимающие `className`, тоже собирают класс через `cn`
@@ -83,6 +85,8 @@ worklog/          записи журнала
 - одноразовых значений в компонентах нет, все берется из `@theme`
 
 ## Форматирование (Prettier)
+
+Конфигурация лежит в `.prettierrc` (JSON без расширения). Проверка: `pnpm format:check`.
 
 - semi: true
 - singleQuote: true, jsxSingleQuote: true
@@ -118,14 +122,14 @@ worklog/          записи журнала
 
 ## ESLint
 
-typescript-eslint, react-hooks, jsx-a11y, eslint-plugin-react только с правилом react/jsx-newline (prevent: false, то есть пустая строка между всеми соседними JSX-элементами обязательна; prevent: true делает обратное), naming-convention (интерфейсы с I), no-console (разрешены warn и error). Порядок импортов задает eslint-plugin-simple-import-sort (правила imports и exports) по группам из раздела выше. Исправляется командой `eslint --fix` и при сохранении в VS Code.
+typescript-eslint, react-hooks, jsx-a11y, eslint-plugin-react только с правилом react/jsx-newline (prevent: false, то есть пустая строка между всеми соседними JSX-элементами обязательна; prevent: true делает обратное), naming-convention (интерфейсы с I, type с T, enum с E), padding-line-between-statements (пустая строка перед return), no-restricted-imports (запрет `../` в `src/`, нужен алиас `@/`), no-console (разрешены warn и error). Порядок импортов задает eslint-plugin-simple-import-sort (правила imports и exports) по группам из раздела выше. Все эти правила проверяет `pnpm lint` и lint-staged в Lefthook. Исправляется командой `eslint --fix` и при сохранении в VS Code.
 
 ## Тесты
 
 Тестируется только чувствительное: чистая логика, хуки с логикой, схемы Zod, сторы, алгоритмы (раскладка аннотаций, фильтры), несколько сквозных сценариев Playwright, axe на ключевых страницах. Не тестируются стили, анимации и тривиальные компоненты. Процент покрытия не цель. Логику пишем через TDD.
 ## Языки
 
-Страницы лежат один раз в `src/app/[locale]/`. Русский открывается без префикса (`/orders`), остальные языки с префиксом (`/en/orders`), `/ru/...` перенаправляет на адрес без префикса. Типы `Locale` и списки языков берутся из `routing.locales`, жесткие условия вида `locale === 'ru'` в коде не пишутся: для исходного языка есть `DEFAULT_LOCALE`.
+Страницы лежат один раз в `src/app/[locale]/`. Русский открывается без префикса (`/orders`), остальные языки с префиксом (`/en/orders`), `/ru/...` перенаправляет на адрес без префикса. Типы `TLocale` и списки языков берутся из `routing.locales`, жесткие условия вида `locale === 'ru'` в коде не пишутся: для исходного языка есть `DEFAULT_LOCALE`.
 
 Чтобы добавить язык:
 1. дописать код языка в `locales` в `src/contexts/intl/routing.ts`
