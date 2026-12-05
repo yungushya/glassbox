@@ -25,12 +25,7 @@ export const orderFormSchema = z.object({
     .string()
     .min(1, required('topicRequired'))
     .pipe(z.enum(ORDER_TOPICS, 'topicRequired')),
-  message: z
-    .string()
-    .trim()
-    .min(1, required('messageRequired'))
-    .min(ORDER_FORM_LIMITS.messageMin, required('messageShort'))
-    .max(ORDER_FORM_LIMITS.messageMax, 'messageLong'),
+  message: z.string().trim().max(ORDER_FORM_LIMITS.messageMax, 'messageLong'),
   consent: z.boolean().refine((value) => value, 'consentRequired')
 });
 

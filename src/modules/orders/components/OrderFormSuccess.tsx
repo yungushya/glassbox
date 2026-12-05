@@ -35,7 +35,7 @@ export const OrderFormSuccess = ({
     {
       key: 'message',
       label: t('orders.form.review.message'),
-      value: values.message
+      value: values.message || t('orders.form.review.empty')
     }
   ];
 

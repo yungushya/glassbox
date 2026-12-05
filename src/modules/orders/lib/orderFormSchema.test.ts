@@ -59,9 +59,10 @@ describe('orderFormSchema', () => {
     expect(messagesFor({ topic: 'unknown' })).toEqual(['topicRequired']);
   });
 
-  it('checks the message length on both sides', () => {
-    expect(messagesFor({ message: '' })).toEqual(['messageRequired']);
-    expect(messagesFor({ message: 'Коротко' })).toEqual(['messageShort']);
+  it('treats the message as optional and limits its length', () => {
+    expect(messagesFor({ message: '' })).toEqual([]);
+    expect(messagesFor({ message: '   ' })).toEqual([]);
+    expect(messagesFor({ message: 'Коротко' })).toEqual([]);
     expect(
       messagesFor({ message: 'а'.repeat(ORDER_FORM_LIMITS.messageMax + 1) })
     ).toEqual(['messageLong']);
@@ -83,7 +84,7 @@ describe('orderFormSchema', () => {
     expect(result.success).toBe(false);
     expect(
       result.error?.issues.map((issue) => issue.path.join('.')).sort()
-    ).toEqual(['consent', 'email', 'message', 'name', 'topic']);
+    ).toEqual(['consent', 'email', 'name', 'topic']);
   });
 });
 

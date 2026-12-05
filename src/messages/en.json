@@ -317,7 +317,7 @@
       "brief": {
         "title": "Brief",
         "goalTitle": "What is needed",
-        "goal": "A request with five fields: name, email, task type, description and consent to data processing.",
+        "goal": "A request with five fields: name, email, task type, optional description and consent to data processing.",
         "doneTitle": "Done when",
         "done": {
           "errors": "Each error sits next to its own field and explains what to fix.",
@@ -349,7 +349,8 @@
         "message": {
           "label": "Description",
           "placeholder": "What needs to be done and by when",
-          "hint": "From {min} to {max} characters"
+          "hint": "Optional",
+          "counter": "{count} / {max}"
         },
         "consent": {
           "label": "Consent to processing of the entered data"
@@ -368,8 +369,6 @@
         "emailRequired": "Enter an email so a reply can reach you",
         "emailInvalid": "The email looks incomplete. Example: name@example.com",
         "topicRequired": "Choose a task type from the list",
-        "messageRequired": "Describe the task in a few sentences",
-        "messageShort": "The description is too short: at least {min} characters",
         "messageLong": "The description is too long: no more than {max} characters",
         "consentRequired": "The request cannot be sent without consent"
       },
@@ -384,7 +383,11 @@
         "name": "Name",
         "email": "Email",
         "topic": "Task type",
-        "message": "Description"
+        "message": "Description",
+        "empty": "Not provided"
+      },
+      "toast": {
+        "sent": "Request sent"
       }
     },
     "table": {
@@ -972,5 +975,8 @@
         "gzip": "KB after gzip"
       }
     }
+  },
+  "toast": {
+    "close": "Close notification"
   }
 }

@@ -1,11 +1,16 @@
 'use client';
 
+import { Controller } from 'react-hook-form';
+
 import { IntlText, useIntl } from '@/contexts/intl';
+
+import { useHeldValue } from '@/hooks/useHeldValue';
 
 import {
   Button,
   Card,
   CheckboxField,
+  Collapse,
   Field,
   SelectField,
   TextareaField,
@@ -20,6 +25,7 @@ export const OrderForm = () => {
   const { t } = useIntl();
   const {
     register,
+    control,
     errors,
     getError,
     onSubmit,
@@ -27,8 +33,15 @@ export const OrderForm = () => {
     submitted,
     isSubmitting,
     errorCount,
-    hasAttempted
+    hasAttempted,
+    messageLength
   } = useOrderForm();
+  const isSummaryOpen = hasAttempted && errorCount > 0;
+  const summaryCount = useHeldValue(isSummaryOpen ? errorCount : null);
+  const topicOptions = ORDER_TOPICS.map((topic) => ({
+    value: topic,
+    label: t(`orders.form.topics.${topic}`)
+  }));
 
   if (submitted) {
     return (
@@ -45,7 +58,7 @@ export const OrderForm = () => {
         noValidate
         aria-label={t('orders.form.formLabel')}
         onSubmit={onSubmit}
-        className='grid max-w-(--measure) gap-6'
+        className='grid gap-6'
       >
         <Field
           label={t('orders.form.fields.name.label')}
@@ -67,28 +80,30 @@ export const OrderForm = () => {
           {...register('email')}
         />
 
-        <SelectField
-          label={t('orders.form.fields.topic.label')}
-          hint={t('orders.form.fields.topic.hint')}
-          error={getError(errors.topic?.message)}
-          {...register('topic')}
-        >
-          <option value=''>{t('orders.form.fields.topic.placeholder')}</option>
-
-          {ORDER_TOPICS.map((topic) => (
-            <option
-              key={topic}
-              value={topic}
-            >
-              {t(`orders.form.topics.${topic}`)}
-            </option>
-          ))}
-        </SelectField>
+        <Controller
+          control={control}
+          name='topic'
+          render={({ field }) => (
+            <SelectField
+              label={t('orders.form.fields.topic.label')}
+              hint={t('orders.form.fields.topic.hint')}
+              placeholder={t('orders.form.fields.topic.placeholder')}
+              options={topicOptions}
+              error={getError(errors.topic?.message)}
+              name={field.name}
+              value={field.value}
+              ref={field.ref}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+            />
+          )}
+        />
 
         <TextareaField
           label={t('orders.form.fields.message.label')}
-          hint={t('orders.form.fields.message.hint', {
-            min: ORDER_FORM_LIMITS.messageMin,
+          hint={t('orders.form.fields.message.hint')}
+          counter={t('orders.form.fields.message.counter', {
+            count: messageLength,
             max: ORDER_FORM_LIMITS.messageMax
           })}
           placeholder={t('orders.form.fields.message.placeholder')}
@@ -104,18 +119,20 @@ export const OrderForm = () => {
         />
 
         <div className='grid gap-3'>
-          <Typography
-            variant='caption'
-            tone='error'
-            role='status'
-          >
-            {hasAttempted && errorCount > 0 && (
-              <IntlText
-                path='orders.form.summary'
-                values={{ count: errorCount }}
-              />
-            )}
-          </Typography>
+          <Collapse isOpen={isSummaryOpen}>
+            <Typography
+              variant='caption'
+              tone='error'
+              role='status'
+            >
+              {summaryCount !== null && (
+                <IntlText
+                  path='orders.form.summary'
+                  values={{ count: summaryCount }}
+                />
+              )}
+            </Typography>
+          </Collapse>
 
           <div>
             <Button

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 
 import { useIntl } from '@/contexts/intl';
+
+import { useToast } from '@/components/ui';
 
 import { ORDER_FORM_LIMITS } from '../constants/form';
 import {
@@ -24,17 +26,18 @@ const DEFAULT_VALUES: TOrderFormInput = {
 const LIMIT_VALUES = {
   min: ORDER_FORM_LIMITS.nameMin,
   max: ORDER_FORM_LIMITS.nameMax,
-  messageMin: ORDER_FORM_LIMITS.messageMin,
   messageMax: ORDER_FORM_LIMITS.messageMax
 } as const;
 
 export const useOrderForm = () => {
   const { t } = useIntl();
+  const { show } = useToast();
   const [submitted, setSubmitted] = useState<TOrderFormValues | null>(null);
   const shouldFocusNameRef = useRef(false);
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     setFocus,
@@ -44,6 +47,8 @@ export const useOrderForm = () => {
     mode: 'onTouched',
     defaultValues: DEFAULT_VALUES
   });
+
+  const message = useWatch({ control, name: 'message' });
 
   useEffect(() => {
     if (submitted || !shouldFocusNameRef.current) return;
@@ -58,13 +63,14 @@ export const useOrderForm = () => {
     const isMessage = code.startsWith('message');
 
     return t(`orders.form.errors.${code}`, {
-      min: isMessage ? LIMIT_VALUES.messageMin : LIMIT_VALUES.min,
+      min: LIMIT_VALUES.min,
       max: isMessage ? LIMIT_VALUES.messageMax : LIMIT_VALUES.max
     });
   };
 
   const onSubmit = handleSubmit((values) => {
     setSubmitted(values);
+    show(t('orders.form.toast.sent'));
   });
 
   const onRestart = () => {
@@ -77,6 +83,7 @@ export const useOrderForm = () => {
 
   return {
     register,
+    control,
     errors,
     getError,
     onSubmit,
@@ -84,6 +91,7 @@ export const useOrderForm = () => {
     submitted,
     isSubmitting,
     errorCount,
+    messageLength: message.length,
     hasAttempted: submitCount > 0
   };
 };
