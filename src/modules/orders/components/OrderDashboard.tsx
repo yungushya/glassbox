@@ -3,12 +3,12 @@
 import { useIntl } from '@/contexts/intl';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
+import { DASHBOARD_PERIODS } from '@/modules/orders/constants/dashboard';
+import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
+import { useOrderDashboard } from '@/modules/orders/hooks/useOrderDashboard';
 
 import { SegmentedControl, Typography } from '@/components/ui';
 
-import { DASHBOARD_PERIODS } from '../constants/dashboard';
-import { useDashboardFormat } from '../hooks/useDashboardFormat';
-import { useOrderDashboard } from '../hooks/useOrderDashboard';
 import { DashboardChartCard } from './DashboardChartCard';
 import {
   LazyChannelsChart,

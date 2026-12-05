@@ -1,4 +1,4 @@
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 export const PROCESS_STEPS = [
   {
@@ -33,8 +33,8 @@ export const PROCESS_STEPS = [
   }
 ] as const satisfies readonly {
   id: string;
-  title: MessagePath;
-  text: MessagePath;
+  title: TMessagePath;
+  text: TMessagePath;
 }[];
 
 export const JOURNAL_RULES = [
@@ -44,7 +44,7 @@ export const JOURNAL_RULES = [
   'workflow.rules.items.owner',
   'workflow.rules.items.author',
   'workflow.rules.items.checks'
-] as const satisfies readonly MessagePath[];
+] as const satisfies readonly TMessagePath[];
 
 export const STAT_KEYS = [
   'entries',
@@ -79,7 +79,7 @@ export const ROLE_AI_ITEMS = [
   'workflow.roles.ai.journal',
   'workflow.roles.ai.checks',
   'workflow.roles.ai.review'
-] as const satisfies readonly MessagePath[];
+] as const satisfies readonly TMessagePath[];
 
 export const ROLE_OWNER_ITEMS = [
   'workflow.roles.owner.tasks',
@@ -87,13 +87,13 @@ export const ROLE_OWNER_ITEMS = [
   'workflow.roles.owner.review',
   'workflow.roles.owner.fixes',
   'workflow.roles.owner.authors'
-] as const satisfies readonly MessagePath[];
+] as const satisfies readonly TMessagePath[];
 
 export const CONTEXT_ITEMS = [
   'workflow.context.items.rules',
   'workflow.context.items.stages',
   'workflow.context.items.prompt'
-] as const satisfies readonly MessagePath[];
+] as const satisfies readonly TMessagePath[];
 
 export const PROMPT_FORMAT_ITEMS = [
   'workflow.context.format.read',
@@ -101,7 +101,7 @@ export const PROMPT_FORMAT_ITEMS = [
   'workflow.context.format.time',
   'workflow.context.format.commits',
   'workflow.context.format.stop'
-] as const satisfies readonly MessagePath[];
+] as const satisfies readonly TMessagePath[];
 
 export const VERIFICATION_ITEMS = [
   'workflow.verification.items.tdd',
@@ -109,7 +109,7 @@ export const VERIFICATION_ITEMS = [
   'workflow.verification.items.e2e',
   'workflow.verification.items.reviewer',
   'workflow.verification.items.owner'
-] as const satisfies readonly MessagePath[];
+] as const satisfies readonly TMessagePath[];
 
 export const REVIEW_STATUS = {
   accepted: 'accepted',

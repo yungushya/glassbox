@@ -1,6 +1,6 @@
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
-export const ORDER_CLIENTS: Partial<Record<Locale, Record<number, string>>> = {
+export const ORDER_CLIENTS: Partial<Record<TLocale, Record<number, string>>> = {
   en: {
     1001: 'Cedar Guild',
     1004: 'Beacon Lab',

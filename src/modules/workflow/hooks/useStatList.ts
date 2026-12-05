@@ -1,14 +1,15 @@
 import { useIntl } from '@/contexts/intl';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
-import type { TStatKey } from '../constants/workflow';
-import type { IWorkflowStats } from '../types/workflow.types';
+import type { TStatKey } from '@/modules/workflow/constants/workflow';
+import type { IWorkflowStats } from '@/modules/workflow/types/workflow.types';
+
 import { useFormatDuration } from './useFormatDuration';
 
 export interface IStatItem {
   key: TStatKey;
-  label: MessagePath;
+  label: TMessagePath;
   value: string;
 }
 

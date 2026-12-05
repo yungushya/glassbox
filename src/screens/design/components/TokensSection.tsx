@@ -6,7 +6,12 @@ import { DURATION_MS } from '@/constants/motion';
 
 import { Button, Typography } from '@/components/ui';
 
-import { COLOR_SWATCHES, RADII, SHADOWS, SPACING_STEPS } from '../constants';
+import {
+  COLOR_SWATCHES,
+  RADII,
+  SHADOWS,
+  SPACING_STEPS
+} from '@/screens/design/constants';
 
 export const TokensSection = () => (
   <div className='grid gap-12'>

@@ -4,12 +4,12 @@ import { getDictionary } from '@/contexts/intl/helpers/getDictionary';
 
 import { SITE_URL } from '@/lib/siteUrl';
 
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { OG_LOCALES } from '@/constants/intl';
 import { OG_IMAGE, SITE_NAME } from '@/constants/site';
 
-export const buildRootMetadata = async (locale: Locale): Promise<Metadata> => {
+export const buildRootMetadata = async (locale: TLocale): Promise<Metadata> => {
   const messages = await getDictionary(locale);
   const images = [
     {

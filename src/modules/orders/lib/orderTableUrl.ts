@@ -1,18 +1,18 @@
-import { ORDER_TOPICS } from '../constants/form';
+import { ORDER_TOPICS } from '@/modules/orders/constants/form';
 import {
   ORDER_SORT_DIRECTIONS,
   ORDER_SORT_KEYS,
   ORDER_STATUSES,
   ORDER_TABLE_DEFAULT,
   ORDER_TABLE_PARAMS
-} from '../constants/table';
-import type { TOrderTopic } from '../types/order.types';
+} from '@/modules/orders/constants/table';
+import type { TOrderTopic } from '@/modules/orders/types/order.types';
 import type {
   IOrderTableState,
   TOrderSortDirection,
   TOrderSortKey,
   TOrderStatus
-} from '../types/orderTable.types';
+} from '@/modules/orders/types/orderTable.types';
 
 const pick = <T extends string>(
   list: readonly T[],

@@ -8,20 +8,21 @@ import {
   ATTACH_OFFSET_PX,
   CARD_ESTIMATE_HEIGHT_PX,
   CARD_GAP_PX
-} from '../constants/layout';
-import { getCardMaxHeight } from '../lib/getCardMaxHeight';
-import { getObstacleSpans } from '../lib/getObstacleSpans';
-import { groupAnnotations } from '../lib/groupAnnotations';
-import { layoutAnnotations } from '../lib/layoutAnnotations';
-import { getNoteId } from '../lib/noteId';
-import { useGlassStore } from '../store/glassStore';
+} from '@/modules/glass/constants/layout';
+import { getCardMaxHeight } from '@/modules/glass/lib/getCardMaxHeight';
+import { getObstacleSpans } from '@/modules/glass/lib/getObstacleSpans';
+import { groupAnnotations } from '@/modules/glass/lib/groupAnnotations';
+import { layoutAnnotations } from '@/modules/glass/lib/layoutAnnotations';
+import { getNoteId } from '@/modules/glass/lib/noteId';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
 import type {
   IAnnotation,
   IGlassTokens,
   ILayoutResult,
   IOverlayBlock
-} from '../types/glass.types';
-import type { IOverlayGroup } from '../types/group.types';
+} from '@/modules/glass/types/glass.types';
+import type { IOverlayGroup } from '@/modules/glass/types/group.types';
+
 import { useBlockRects } from './useBlockRects';
 import { useGlassScan } from './useGlassScan';
 

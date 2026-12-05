@@ -1,8 +1,8 @@
 import { IntlText } from '@/contexts/intl';
 
-import { ButtonLink, Typography } from '@/components/ui';
+import { ORDER_ITEMS } from '@/modules/orders/constants/list';
 
-import { ORDER_ITEMS } from '../constants/list';
+import { ButtonLink, Typography } from '@/components/ui';
 
 export const OrderList = () => (
   <ul className='m-0 grid list-none gap-0 p-0'>

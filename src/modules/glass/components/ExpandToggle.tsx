@@ -1,15 +1,15 @@
 import { IntlText, useIntl } from '@/contexts/intl';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { Button } from '@/components/ui';
 
 interface IExpandToggleProps {
-  term: MessagePath;
+  term: TMessagePath;
   controls: string;
   isExpanded: boolean;
-  expandPath: MessagePath;
-  expandLabelPath: MessagePath;
+  expandPath: TMessagePath;
+  expandLabelPath: TMessagePath;
   onToggle: () => void;
 }
 

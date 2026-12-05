@@ -2,20 +2,25 @@ import { useState } from 'react';
 
 import { useIntl } from '@/contexts/intl';
 
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { DASHBOARD_DAYS } from '@/data/dashboard';
 
-import { DASHBOARD_DEFAULT_PERIOD } from '../constants/dashboard';
-import { formatShortDate, getDashboardView, getDelta } from '../lib/dashboard';
-import { getDeltaTrend } from '../lib/dashboardFormat';
+import { DASHBOARD_DEFAULT_PERIOD } from '@/modules/orders/constants/dashboard';
+import {
+  formatShortDate,
+  getDashboardView,
+  getDelta
+} from '@/modules/orders/lib/dashboard';
+import { getDeltaTrend } from '@/modules/orders/lib/dashboardFormat';
 import type {
   TDashboardMetricKey,
   TDashboardPeriod
-} from '../types/dashboard.types';
+} from '@/modules/orders/types/dashboard.types';
+
 import { useDashboardFormat } from './useDashboardFormat';
 
-const getRangeLabel = (start: string, end: string, locale: Locale) =>
+const getRangeLabel = (start: string, end: string, locale: TLocale) =>
   start === end
     ? formatShortDate(start, locale)
     : `${formatShortDate(start, locale)} - ${formatShortDate(end, locale)}`;

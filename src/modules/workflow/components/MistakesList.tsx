@@ -2,14 +2,14 @@ import { IntlText } from '@/contexts/intl';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
+import type { IStageNotes } from '@/modules/workflow/types/workflow.types';
+
 import {
   Accordion,
   AccordionItem,
   JournalNote,
   Typography
 } from '@/components/ui';
-
-import type { IStageNotes } from '../types/workflow.types';
 
 interface IMistakesListProps {
   notes: readonly IStageNotes[];

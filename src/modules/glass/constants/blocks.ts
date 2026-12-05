@@ -1,4 +1,4 @@
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 export const XRAY_IDS = {
   hero: 'hero',
@@ -35,7 +35,7 @@ export const XRAY_IDS = {
   stackTable: 'stack-table'
 } as const;
 
-export const BLOCK_LABELS: Record<string, MessagePath> = {
+export const BLOCK_LABELS: Record<string, TMessagePath> = {
   [XRAY_IDS.hero]: 'glass.blocks.hero',
   [XRAY_IDS.howSteps]: 'glass.blocks.howSteps',
   [XRAY_IDS.designStart]: 'glass.blocks.designStart',

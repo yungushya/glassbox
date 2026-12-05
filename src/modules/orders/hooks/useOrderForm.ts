@@ -6,14 +6,14 @@ import { toast } from 'sonner';
 
 import { useIntl } from '@/contexts/intl';
 
-import { ORDER_FORM_LIMITS } from '../constants/form';
-import { getCounterTone } from '../lib/getCounterTone';
+import { ORDER_FORM_LIMITS } from '@/modules/orders/constants/form';
+import { getCounterTone } from '@/modules/orders/lib/getCounterTone';
 import {
   isOrderErrorCode,
   orderFormSchema,
   type TOrderFormInput,
   type TOrderFormValues
-} from '../lib/orderFormSchema';
+} from '@/modules/orders/lib/orderFormSchema';
 
 const DEFAULT_VALUES: TOrderFormInput = {
   name: '',

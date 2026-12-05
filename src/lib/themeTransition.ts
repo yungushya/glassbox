@@ -29,6 +29,7 @@ export const runThemeTransition = async (
 
   if (!canAnimate) {
     update();
+
     return;
   }
 

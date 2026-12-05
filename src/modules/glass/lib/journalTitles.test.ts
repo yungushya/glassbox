@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { MAX_TITLE_LENGTH } from '../constants/title';
+import { MAX_TITLE_LENGTH } from '@/modules/glass/constants/title';
 
 interface IRawEntry {
   title: string;

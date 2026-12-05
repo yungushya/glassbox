@@ -1,7 +1,8 @@
 import type {
   DASHBOARD_CHANNELS,
   DASHBOARD_PERIODS
-} from '../constants/dashboard';
+} from '@/modules/orders/constants/dashboard';
+
 import type { TOrderTopic } from './order.types';
 
 export type TDashboardPeriod = (typeof DASHBOARD_PERIODS)[number];

@@ -8,7 +8,7 @@ import { type IStackRow, StackAreas, StackTable } from '@/modules/stack';
 import { RouteMain, Section } from '@/components/layout';
 import { Typography } from '@/components/ui';
 
-import { useOrdersScreen } from '../orders/hooks/useOrdersScreen';
+import { useOrdersScreen } from '@/screens/orders/hooks/useOrdersScreen';
 
 const SECTION_IDS = ['stack-areas', 'stack-table'] as const;
 

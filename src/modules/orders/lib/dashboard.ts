@@ -1,12 +1,12 @@
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { INTL_TAGS } from '@/constants/intl';
 
 import {
   DASHBOARD_BUCKET_DAYS,
   DASHBOARD_CHANNELS
-} from '../constants/dashboard';
-import { ORDER_TOPICS } from '../constants/form';
+} from '@/modules/orders/constants/dashboard';
+import { ORDER_TOPICS } from '@/modules/orders/constants/form';
 import type {
   IDashboardBucket,
   IDashboardDay,
@@ -14,7 +14,7 @@ import type {
   IDashboardTotals,
   IDashboardView,
   TDashboardPeriod
-} from '../types/dashboard.types';
+} from '@/modules/orders/types/dashboard.types';
 
 export const getPeriodDays = (
   days: readonly IDashboardDay[],
@@ -108,7 +108,7 @@ const SHORT_DATE_EN = new Intl.DateTimeFormat(INTL_TAGS.en, {
   timeZone: 'UTC'
 });
 
-export const formatShortDate = (iso: string, locale: Locale = 'ru') =>
+export const formatShortDate = (iso: string, locale: TLocale = 'ru') =>
   locale === 'en'
     ? SHORT_DATE_EN.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`))
     : `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;

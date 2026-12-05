@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 
-import { applyGlassInert, clearGlassInert } from '../lib/glassInert';
-import { useGlassStore } from '../store/glassStore';
+import {
+  applyGlassInert,
+  clearGlassInert
+} from '@/modules/glass/lib/glassInert';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
 
 export const useGlassRoot = () => {
   const isActive = useGlassStore((state) => state.isActive);

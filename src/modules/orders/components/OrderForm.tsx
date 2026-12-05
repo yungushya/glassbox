@@ -7,6 +7,12 @@ import { IntlText, useIntl } from '@/contexts/intl';
 import { useHeldValue } from '@/hooks/useHeldValue';
 
 import {
+  ORDER_FORM_LIMITS,
+  ORDER_TOPICS
+} from '@/modules/orders/constants/form';
+import { useOrderForm } from '@/modules/orders/hooks/useOrderForm';
+
+import {
   Button,
   Card,
   CheckboxField,
@@ -17,8 +23,6 @@ import {
   Typography
 } from '@/components/ui';
 
-import { ORDER_FORM_LIMITS, ORDER_TOPICS } from '../constants/form';
-import { useOrderForm } from '../hooks/useOrderForm';
 import { OrderFormSuccess } from './OrderFormSuccess';
 
 export const OrderForm = () => {

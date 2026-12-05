@@ -1,4 +1,7 @@
-import { MESSAGE_WARN_RATIO, ORDER_FORM_LIMITS } from '../constants/form';
+import {
+  MESSAGE_WARN_RATIO,
+  ORDER_FORM_LIMITS
+} from '@/modules/orders/constants/form';
 
 export const getCounterTone = (
   length: number

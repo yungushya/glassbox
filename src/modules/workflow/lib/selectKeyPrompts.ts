@@ -1,7 +1,6 @@
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
-
-import { COLLOQUIAL_PATTERN } from '../constants/workflow';
-import type { IKeyPrompt } from '../types/workflow.types';
+import { COLLOQUIAL_PATTERN } from '@/modules/workflow/constants/workflow';
+import type { IKeyPrompt } from '@/modules/workflow/types/workflow.types';
 
 export const isNeutralPrompt = (text: string) => !COLLOQUIAL_PATTERN.test(text);
 

@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 
-import { RESIZABLE_CONTENT_SELECTOR, XRAY_SELECTOR } from '../constants/layout';
-import { isSameMeasure } from '../lib/isSameMeasure';
-import { measureBlocks } from '../lib/measureBlocks';
-import type { IBlocksMeasure } from '../types/glass.types';
+import {
+  RESIZABLE_CONTENT_SELECTOR,
+  XRAY_SELECTOR
+} from '@/modules/glass/constants/layout';
+import { isSameMeasure } from '@/modules/glass/lib/isSameMeasure';
+import { measureBlocks } from '@/modules/glass/lib/measureBlocks';
+import type { IBlocksMeasure } from '@/modules/glass/types/glass.types';
 
 export const useBlockRects = (): IBlocksMeasure | null => {
   const [measure, setMeasure] = useState<IBlocksMeasure | null>(null);

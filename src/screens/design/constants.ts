@@ -1,4 +1,4 @@
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 export const SECTION_IDS = [
   'design-start',
@@ -14,7 +14,7 @@ export const SECTION_NAMES = {
   'design-type': 'design.sections.type',
   'design-ui': 'design.sections.ui',
   'design-glass': 'design.sections.glass'
-} as const satisfies Record<(typeof SECTION_IDS)[number], MessagePath>;
+} as const satisfies Record<(typeof SECTION_IDS)[number], TMessagePath>;
 
 export const COLOR_SWATCHES = [
   { name: 'bg', label: 'design.colors.bg', className: 'bg-bg' },
@@ -54,7 +54,7 @@ export const COLOR_SWATCHES = [
   }
 ] as const satisfies readonly {
   name: string;
-  label: MessagePath;
+  label: TMessagePath;
   className: string;
 }[];
 
@@ -90,6 +90,6 @@ export const TYPE_SAMPLES = [
   { variant: 'body', text: 'design.type.body' },
   { variant: 'caption', text: 'design.type.caption' },
   { variant: 'eyebrow', text: 'design.type.eyebrow' }
-] as const satisfies readonly { variant: string; text: MessagePath }[];
+] as const satisfies readonly { variant: string; text: TMessagePath }[];
 
 export const STATUSES = ['accepted', 'fixed', 'rewritten'] as const;

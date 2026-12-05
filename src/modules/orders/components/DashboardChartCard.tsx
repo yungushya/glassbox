@@ -4,9 +4,10 @@ import type { ReactNode } from 'react';
 
 import { useIntl } from '@/contexts/intl';
 
+import { useDashboardChartCard } from '@/modules/orders/hooks/useDashboardChartCard';
+
 import { Button, Card, Collapse, Typography } from '@/components/ui';
 
-import { useDashboardChartCard } from '../hooks/useDashboardChartCard';
 import { DashboardDataTable } from './DashboardDataTable';
 
 interface IDashboardChartCardProps {

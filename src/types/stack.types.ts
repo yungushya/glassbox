@@ -1,4 +1,4 @@
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 export interface IStackItem {
   id: string;
@@ -6,6 +6,6 @@ export interface IStackItem {
   name: string;
   pkg: string | null;
   covers: readonly string[];
-  where: MessagePath;
-  why: MessagePath;
+  where: TMessagePath;
+  why: TMessagePath;
 }

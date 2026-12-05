@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ICommit } from '../types/workflow.types';
+import type { ICommit } from '@/modules/workflow/types/workflow.types';
+
 import { moscowDayKey } from './moscowDay';
 import { summarizeCommits } from './summarizeCommits';
 

@@ -6,7 +6,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 import { DESKTOP_QUERY } from '@/constants/glass';
 
-import { useGlassStore } from '../store/glassStore';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
 
 interface IXRayBlockProps extends Omit<HTMLAttributes<HTMLElement>, 'id'> {
   id: string;

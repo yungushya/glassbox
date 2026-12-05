@@ -1,8 +1,12 @@
 import { IntlText } from '@/contexts/intl';
 
+import {
+  CONTEXT_ITEMS,
+  PROMPT_FORMAT_ITEMS
+} from '@/modules/workflow/constants/workflow';
+
 import { Typography } from '@/components/ui';
 
-import { CONTEXT_ITEMS, PROMPT_FORMAT_ITEMS } from '../constants/workflow';
 import { BulletList } from './BulletList';
 
 interface IContextBlockProps {

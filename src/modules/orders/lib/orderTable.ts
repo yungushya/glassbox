@@ -1,12 +1,12 @@
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
-import { ORDER_STATUSES } from '../constants/table';
+import { ORDER_STATUSES } from '@/modules/orders/constants/table';
 import type {
   IOrderRow,
   IOrderSort,
   IOrderTableState,
   IOrderTableView
-} from '../types/orderTable.types';
+} from '@/modules/orders/types/orderTable.types';
 
 export const normalizeQuery = (value: string) =>
   value
@@ -41,7 +41,7 @@ const compareByKey = (
   a: IOrderRow,
   b: IOrderRow,
   key: IOrderSort['key'],
-  locale: Locale
+  locale: TLocale
 ) => {
   switch (key) {
     case 'client':
@@ -62,7 +62,7 @@ const compareByKey = (
 export const sortRows = (
   rows: readonly IOrderRow[],
   sort: IOrderSort,
-  locale: Locale = 'ru'
+  locale: TLocale = 'ru'
 ) => {
   const sign = sort.direction === 'asc' ? 1 : -1;
 
@@ -91,7 +91,7 @@ export const getOrderTableView = (
   rows: readonly IOrderRow[],
   state: IOrderTableState,
   pageSize: number,
-  locale: Locale = 'ru'
+  locale: TLocale = 'ru'
 ): IOrderTableView => {
   const filtered = filterRows(rows, state);
   const sorted = sortRows(filtered, state.sort, locale);

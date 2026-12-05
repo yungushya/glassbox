@@ -15,15 +15,16 @@ import { useIntl } from '@/contexts/intl';
 
 import { DURATION_MS } from '@/constants/motion';
 
-import { DASHBOARD_CHART_HEIGHT } from '../constants/dashboard';
+import { DASHBOARD_CHART_HEIGHT } from '@/modules/orders/constants/dashboard';
 import {
   CHART_AXIS_STROKE,
   CHART_BAR_SIZE,
   CHART_MARGIN,
   CHART_TICK_STRONG,
   CHART_Y_AXIS_WIDTH
-} from '../constants/dashboardChart';
-import { useDashboardFormat } from '../hooks/useDashboardFormat';
+} from '@/modules/orders/constants/dashboardChart';
+import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
+
 import {
   ChartPatterns,
   ChartTooltipBox,

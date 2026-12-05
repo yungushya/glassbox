@@ -1,4 +1,4 @@
-import type { IRect } from '../types/glass.types';
+import type { IRect } from '@/modules/glass/types/glass.types';
 
 export function unionRects(rects: IRect[]): IRect | null {
   const filled = rects.filter((rect) => rect.width > 0 && rect.height > 0);

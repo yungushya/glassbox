@@ -1,11 +1,11 @@
 import { IntlText, useIntl } from '@/contexts/intl';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
+
+import { useFormatDuration } from '@/modules/workflow/hooks/useFormatDuration';
+import type { IStageStats } from '@/modules/workflow/types/workflow.types';
 
 import { TableScroll, Typography } from '@/components/ui';
-
-import { useFormatDuration } from '../hooks/useFormatDuration';
-import type { IStageStats } from '../types/workflow.types';
 
 interface IStageTableProps {
   stages: readonly IStageStats[];
@@ -17,7 +17,7 @@ const COLUMNS = [
   'workflow.stages.columns.aiMistakes',
   'workflow.stages.columns.ownerFixes',
   'workflow.stages.columns.checks'
-] as const satisfies readonly MessagePath[];
+] as const satisfies readonly TMessagePath[];
 
 const HEAD_CELL = 'border-b border-border-strong bg-surface px-4 py-2';
 const BODY_CELL = 'px-4 py-2 whitespace-nowrap tabular-nums';

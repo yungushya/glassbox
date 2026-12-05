@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
+import { KEY_PROMPT_IDS } from '@/modules/workflow/constants/workflow';
 
-import { KEY_PROMPT_IDS } from '../constants/workflow';
 import { isNeutralPrompt, selectKeyPrompts } from './selectKeyPrompts';
 
 const entry = (patch: Partial<IWorklogEntry>): IWorklogEntry => ({

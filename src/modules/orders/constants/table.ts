@@ -1,6 +1,6 @@
 import { rowSortingFeature, tableFeatures } from '@tanstack/react-table';
 
-import type { IOrderTableState } from '../types/orderTable.types';
+import type { IOrderTableState } from '@/modules/orders/types/orderTable.types';
 
 export const ORDER_STATUSES = ['new', 'progress', 'done'] as const;
 

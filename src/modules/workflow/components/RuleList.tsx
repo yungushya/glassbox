@@ -1,8 +1,8 @@
 import { IntlText } from '@/contexts/intl';
 
-import { Typography } from '@/components/ui';
+import { JOURNAL_RULES } from '@/modules/workflow/constants/workflow';
 
-import { JOURNAL_RULES } from '../constants/workflow';
+import { Typography } from '@/components/ui';
 
 export const RuleList = () => (
   <div className='grid gap-6'>

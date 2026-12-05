@@ -2,8 +2,9 @@ import { useIntl } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import { useGlassOverlay } from '../hooks/useGlassOverlay';
-import type { IAnnotation } from '../types/glass.types';
+import { useGlassOverlay } from '@/modules/glass/hooks/useGlassOverlay';
+import type { IAnnotation } from '@/modules/glass/types/glass.types';
+
 import { GlassCard } from './GlassCard';
 import { GlassDim } from './GlassDim';
 import { GlassDock } from './GlassDock';

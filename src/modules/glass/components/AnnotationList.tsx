@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 
 import { IntlText } from '@/contexts/intl';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
@@ -13,7 +13,7 @@ import { ExpandToggle } from './ExpandToggle';
 const LIST_PREVIEW_COUNT = 2;
 
 interface IAnnotationListProps {
-  term: MessagePath;
+  term: TMessagePath;
   items: string[];
   index: number;
 }

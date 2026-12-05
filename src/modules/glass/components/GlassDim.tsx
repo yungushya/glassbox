@@ -1,4 +1,4 @@
-import type { IBlockRect } from '../types/glass.types';
+import type { IBlockRect } from '@/modules/glass/types/glass.types';
 
 const MASK_ID = 'glass-dim-mask';
 

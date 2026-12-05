@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useReveal } from '@/hooks/useReveal';
 
-import { SECTION_IDS } from '../constants';
+import { SECTION_IDS } from '@/screens/design/constants';
 
 export const useDesignScreen = () => {
   const rootRef = useRef<HTMLDivElement>(null);

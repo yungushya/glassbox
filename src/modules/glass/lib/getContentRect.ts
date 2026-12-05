@@ -1,5 +1,9 @@
-import { VISIBLE_BOX_TAGS, XRAY_IGNORE_ATTRIBUTE } from '../constants/layout';
-import type { IRect } from '../types/glass.types';
+import {
+  VISIBLE_BOX_TAGS,
+  XRAY_IGNORE_ATTRIBUTE
+} from '@/modules/glass/constants/layout';
+import type { IRect } from '@/modules/glass/types/glass.types';
+
 import { clipRect } from './clipRect';
 import { getDocumentRect } from './getDocumentRect';
 import { unionRects } from './unionRects';

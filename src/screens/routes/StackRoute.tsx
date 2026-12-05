@@ -4,7 +4,7 @@ import { getDictionary } from '@/contexts/intl/helpers/getDictionary';
 
 import { buildPageMetadata } from '@/lib/pageMetadata';
 
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { ROUTES } from '@/constants/routes';
 
@@ -13,10 +13,13 @@ import { STACK_ITEMS } from '@/data/stack';
 import { buildStackRows } from '@/modules/stack/lib/buildStackRows';
 import type { IPackageManifest } from '@/modules/stack/types/stack.types';
 
-import manifest from '../../../package.json';
-import { StackScreen } from '../stack/StackScreen';
+import { StackScreen } from '@/screens/stack/StackScreen';
 
-export const buildStackMetadata = async (locale: Locale): Promise<Metadata> => {
+import manifest from '../../../package.json';
+
+export const buildStackMetadata = async (
+  locale: TLocale
+): Promise<Metadata> => {
   const messages = await getDictionary(locale);
 
   return buildPageMetadata({

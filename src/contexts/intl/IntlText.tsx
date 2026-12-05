@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { useIntl } from './useIntl';
 
 type TValues = Record<string, string | number>;
 
 interface IIntlTextProps {
-  path: MessagePath;
+  path: TMessagePath;
   values?: TValues;
   html?: boolean;
 }

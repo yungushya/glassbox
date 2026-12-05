@@ -2,7 +2,7 @@ import { IntlText } from '@/contexts/intl';
 
 import { RouteLink, Typography } from '@/components/ui';
 
-import { SECTION_IDS, SECTION_NAMES } from '../constants';
+import { SECTION_IDS, SECTION_NAMES } from '@/screens/design/constants';
 
 interface IRouteNavProps {
   activeId: string | null;

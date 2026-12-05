@@ -20,7 +20,7 @@ import {
   Typography
 } from '@/components/ui';
 
-import { STATUSES } from '../constants';
+import { STATUSES } from '@/screens/design/constants';
 
 export const UiSection = () => {
   const { t } = useIntl();

@@ -1,4 +1,7 @@
-import type { ILeaderInput, ILeaderPath } from '../types/glass.types';
+import type {
+  ILeaderInput,
+  ILeaderPath
+} from '@/modules/glass/types/glass.types';
 
 export function getLeaderPath({
   rect,

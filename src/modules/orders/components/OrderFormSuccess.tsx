@@ -4,9 +4,9 @@ import { CircleCheck } from 'lucide-react';
 
 import { IntlText, useIntl } from '@/contexts/intl';
 
-import { Button, Card, Typography } from '@/components/ui';
+import type { TOrderFormValues } from '@/modules/orders/lib/orderFormSchema';
 
-import type { TOrderFormValues } from '../lib/orderFormSchema';
+import { Button, Card, Typography } from '@/components/ui';
 
 interface IOrderFormSuccessProps {
   values: TOrderFormValues;

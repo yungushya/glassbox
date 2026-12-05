@@ -2,11 +2,11 @@ import { createColumnHelper } from '@tanstack/react-table';
 
 import { useIntl } from '@/contexts/intl';
 
-import { StatusBadge } from '@/components/ui';
+import type { ORDER_TABLE_FEATURES } from '@/modules/orders/constants/table';
+import { formatBudget, formatDue } from '@/modules/orders/lib/formatOrder';
+import type { IOrderRow } from '@/modules/orders/types/orderTable.types';
 
-import type { ORDER_TABLE_FEATURES } from '../constants/table';
-import { formatBudget, formatDue } from '../lib/formatOrder';
-import type { IOrderRow } from '../types/orderTable.types';
+import { StatusBadge } from '@/components/ui';
 
 const columnHelper = createColumnHelper<
   typeof ORDER_TABLE_FEATURES,

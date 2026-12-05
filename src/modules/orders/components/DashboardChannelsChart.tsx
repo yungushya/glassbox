@@ -6,10 +6,11 @@ import { useIntl } from '@/contexts/intl';
 
 import { DURATION_MS } from '@/constants/motion';
 
+import { DASHBOARD_CHART_HEIGHT } from '@/modules/orders/constants/dashboard';
+import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
+
 import { Typography } from '@/components/ui';
 
-import { DASHBOARD_CHART_HEIGHT } from '../constants/dashboard';
-import { useDashboardFormat } from '../hooks/useDashboardFormat';
 import {
   ChartPatterns,
   ChartSwatch,

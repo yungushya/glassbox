@@ -1,8 +1,8 @@
 import { IntlText, useIntl } from '@/contexts/intl';
 
-import { Button, Typography } from '@/components/ui';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
 
-import { useGlassStore } from '../store/glassStore';
+import { Button, Typography } from '@/components/ui';
 
 interface IGlassDockProps {
   groupIds: string[];

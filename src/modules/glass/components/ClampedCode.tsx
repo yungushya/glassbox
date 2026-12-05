@@ -2,16 +2,16 @@ import { IntlText, useIntl } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
+import { useClampedField } from '@/modules/glass/hooks/useClampedField';
+
 import { Button, CodeBlock } from '@/components/ui';
 
-import { useClampedField } from '../hooks/useClampedField';
-
 interface IClampedCodeProps {
-  term: MessagePath;
+  term: TMessagePath;
   children: string;
 }
 

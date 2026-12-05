@@ -1,6 +1,6 @@
 import { useIntl } from '@/contexts/intl';
 
-import { splitDuration } from '../lib/formatDuration';
+import { splitDuration } from '@/modules/workflow/lib/formatDuration';
 
 export const useFormatDuration = () => {
   const { t } = useIntl();

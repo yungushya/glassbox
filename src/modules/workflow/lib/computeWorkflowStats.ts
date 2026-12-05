@@ -1,12 +1,11 @@
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
-
 import type {
   IAgentStats,
   IStageStats,
   IWorkflowStats,
   TAuthorCounts,
   TReviewCounts
-} from '../types/workflow.types';
+} from '@/modules/workflow/types/workflow.types';
 
 const MS_IN_MINUTE = 60000;
 

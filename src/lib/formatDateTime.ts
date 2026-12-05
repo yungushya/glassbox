@@ -1,4 +1,4 @@
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { DEFAULT_LOCALE, INTL_TAGS } from '@/constants/intl';
 
@@ -8,15 +8,15 @@ const MOSCOW_OFFSET = '+03:00';
 const ZONE_LABELS = {
   ru: 'МСК',
   en: 'MSK'
-} as const satisfies Record<Locale, string>;
+} as const satisfies Record<TLocale, string>;
 
 const ISO_PATTERN =
   /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?/g;
 const HAS_ZONE_PATTERN = /(?:Z|[+-]\d{2}:\d{2})$/;
 
-const formats = new Map<Locale, Intl.DateTimeFormat>();
+const formats = new Map<TLocale, Intl.DateTimeFormat>();
 
-const getFormat = (locale: Locale) => {
+const getFormat = (locale: TLocale) => {
   const cached = formats.get(locale);
 
   if (cached) return cached;
@@ -50,7 +50,7 @@ export function toDate(iso: string): Date | null {
 
 export function getMoscowParts(
   iso: string,
-  locale: Locale = DEFAULT_LOCALE
+  locale: TLocale = DEFAULT_LOCALE
 ): IMoscowParts | null {
   const date = toDate(iso);
 
@@ -68,13 +68,13 @@ export function getMoscowParts(
   };
 }
 
-export function getZoneLabel(locale: Locale = DEFAULT_LOCALE): string {
+export function getZoneLabel(locale: TLocale = DEFAULT_LOCALE): string {
   return ZONE_LABELS[locale];
 }
 
 export function formatMoscowDateTime(
   iso: string,
-  locale: Locale = DEFAULT_LOCALE
+  locale: TLocale = DEFAULT_LOCALE
 ): string | null {
   const parts = getMoscowParts(iso, locale);
 

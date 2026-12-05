@@ -23,6 +23,7 @@ export const useHeaderVisibility = () => {
       if (y <= getHeaderHeight()) {
         setIsHidden(false);
         lastY = y;
+
         return;
       }
 
@@ -42,6 +43,7 @@ export const useHeaderVisibility = () => {
 
       if (compact.matches) {
         window.addEventListener('scroll', onScroll, { passive: true });
+
         return;
       }
 

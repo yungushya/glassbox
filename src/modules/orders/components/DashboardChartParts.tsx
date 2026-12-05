@@ -2,9 +2,9 @@ import { useId } from 'react';
 
 import { cn } from '@/lib/cn';
 
-import { Typography } from '@/components/ui';
+import { CHART_SERIES } from '@/modules/orders/constants/dashboardChart';
 
-import { CHART_SERIES } from '../constants/dashboardChart';
+import { Typography } from '@/components/ui';
 
 export const getPatternId = (prefix: string, index: number) =>
   `${prefix}-${index}`;

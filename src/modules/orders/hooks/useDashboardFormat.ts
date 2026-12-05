@@ -1,6 +1,6 @@
 import { useIntl } from '@/contexts/intl';
 
-import { getDashboardFormat } from '../lib/dashboardFormat';
+import { getDashboardFormat } from '@/modules/orders/lib/dashboardFormat';
 
 export const useDashboardFormat = () => {
   const { locale } = useIntl();

@@ -1,11 +1,10 @@
 import { IntlText } from '@/contexts/intl';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
+import { HOW_STEPS } from '@/modules/landing/constants/how';
 
 import { Section } from '@/components/layout';
 import { Typography } from '@/components/ui';
-
-import { HOW_STEPS } from '../constants/how';
 
 interface IHowSectionProps {
   id: string;

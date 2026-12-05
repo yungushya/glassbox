@@ -4,14 +4,14 @@ import { NextIntlClientProvider } from 'next-intl';
 
 import type { ReactNode } from 'react';
 
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { DEFAULT_TIME_ZONE } from '@/constants/intl';
 
 import type ru from '@/messages/ru.json';
 
 interface IIntlProviderProps {
-  locale: Locale;
+  locale: TLocale;
   messages: typeof ru;
   children: ReactNode;
 }

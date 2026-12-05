@@ -2,9 +2,9 @@ import { IntlText, useIntl } from '@/contexts/intl';
 
 import { STACK_GROUPS } from '@/data/stack';
 
-import { TableScroll, Typography } from '@/components/ui';
+import type { IStackRow } from '@/modules/stack/types/stack.types';
 
-import type { IStackRow } from '../types/stack.types';
+import { TableScroll, Typography } from '@/components/ui';
 
 interface IStackTableProps {
   rows: readonly IStackRow[];

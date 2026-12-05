@@ -2,11 +2,13 @@ import { IntlText, useIntl } from '@/contexts/intl';
 
 import { formatMoscowDateTime } from '@/lib/formatDateTime';
 
-import type { Locale, MessagePath } from '@/types/intl';
+import type { TLocale, TMessagePath } from '@/types/intl';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
+import { REVIEW_STATUS } from '@/modules/workflow/constants/workflow';
+import { useFormatDuration } from '@/modules/workflow/hooks/useFormatDuration';
 
 import {
   CodeBlock,
@@ -15,15 +17,12 @@ import {
   Typography
 } from '@/components/ui';
 
-import { REVIEW_STATUS } from '../constants/workflow';
-import { useFormatDuration } from '../hooks/useFormatDuration';
-
 interface IEntryDetailsProps {
   entry: IWorklogEntry;
 }
 
 interface IListBlockProps {
-  title: MessagePath;
+  title: TMessagePath;
   items: readonly string[];
   name: string;
 }
@@ -72,8 +71,8 @@ const ListBlock = ({ title, items, name }: IListBlockProps) => (
 
 interface IField {
   key: string;
-  label: MessagePath;
-  pick: (entry: IWorklogEntry, duration: string, locale: Locale) => string;
+  label: TMessagePath;
+  pick: (entry: IWorklogEntry, duration: string, locale: TLocale) => string;
 }
 
 const FIELDS: readonly IField[] = [

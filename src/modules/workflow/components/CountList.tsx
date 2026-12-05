@@ -1,17 +1,17 @@
 import { IntlText } from '@/contexts/intl';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { Typography } from '@/components/ui';
 
 interface ICountItem {
   key: string;
-  label: MessagePath;
+  label: TMessagePath;
   value: number;
 }
 
 interface ICountListProps {
-  title: MessagePath;
+  title: TMessagePath;
   name: string;
   items: readonly ICountItem[];
 }

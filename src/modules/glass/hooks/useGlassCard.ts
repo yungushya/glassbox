@@ -2,8 +2,8 @@ import { useEffect, useId, useRef } from 'react';
 
 import { scrollToTarget } from '@/lib/smoothScroll';
 
-import { XRAY_SELECTOR } from '../constants/layout';
-import { useGlassStore } from '../store/glassStore';
+import { XRAY_SELECTOR } from '@/modules/glass/constants/layout';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
 
 export const useGlassCard = (
   groupId: string,

@@ -1,4 +1,4 @@
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 export interface IPackageManifest {
   dependencies?: Record<string, string>;
@@ -11,6 +11,6 @@ export interface IStackRow {
   group: string;
   name: string;
   version: string | null;
-  where: MessagePath;
-  why: MessagePath;
+  where: TMessagePath;
+  why: TMessagePath;
 }

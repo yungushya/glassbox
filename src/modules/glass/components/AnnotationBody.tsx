@@ -1,5 +1,8 @@
 import { IntlText, useIntl } from '@/contexts/intl';
 
+import { getEntryTime } from '@/modules/glass/lib/formatEntryTime';
+import type { IAnnotation } from '@/modules/glass/types/glass.types';
+
 import {
   AnnotationRow,
   JournalNote,
@@ -7,8 +10,6 @@ import {
   Typography
 } from '@/components/ui';
 
-import { getEntryTime } from '../lib/formatEntryTime';
-import type { IAnnotation } from '../types/glass.types';
 import { AnnotationList } from './AnnotationList';
 import { ClampedCode } from './ClampedCode';
 import { GroupBlocks } from './GroupBlocks';

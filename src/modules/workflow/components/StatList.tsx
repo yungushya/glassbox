@@ -2,11 +2,14 @@ import { IntlText, useIntl } from '@/contexts/intl';
 
 import { formatMoscowDateTime } from '@/lib/formatDateTime';
 
-import { Typography } from '@/components/ui';
+import type { TStatKey } from '@/modules/workflow/constants/workflow';
+import { useStatList } from '@/modules/workflow/hooks/useStatList';
+import type {
+  ICommitSummary,
+  IWorkflowStats
+} from '@/modules/workflow/types/workflow.types';
 
-import type { TStatKey } from '../constants/workflow';
-import { useStatList } from '../hooks/useStatList';
-import type { ICommitSummary, IWorkflowStats } from '../types/workflow.types';
+import { Typography } from '@/components/ui';
 
 interface IStatListProps {
   stats: IWorkflowStats;

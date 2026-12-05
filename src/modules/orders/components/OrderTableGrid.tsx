@@ -5,13 +5,13 @@ import { useIntl } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import { Typography } from '@/components/ui';
-
 import {
   ORDER_COLUMN_WIDTHS,
   type ORDER_TABLE_FEATURES
-} from '../constants/table';
-import type { IOrderRow } from '../types/orderTable.types';
+} from '@/modules/orders/constants/table';
+import type { IOrderRow } from '@/modules/orders/types/orderTable.types';
+
+import { Typography } from '@/components/ui';
 
 type TOrderTable = Table<typeof ORDER_TABLE_FEATURES, IOrderRow>;
 

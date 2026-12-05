@@ -1,7 +1,8 @@
 import { getHeaderHeight } from '@/lib/header';
 
-import { XRAY_SELECTOR } from '../constants/layout';
-import type { IBlocksMeasure } from '../types/glass.types';
+import { XRAY_SELECTOR } from '@/modules/glass/constants/layout';
+import type { IBlocksMeasure } from '@/modules/glass/types/glass.types';
+
 import { getContentRect, getContentRects } from './getContentRect';
 import { getDocumentRect } from './getDocumentRect';
 import { readTokenPx } from './readTokenPx';

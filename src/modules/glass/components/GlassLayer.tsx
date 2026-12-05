@@ -4,9 +4,10 @@ import { useEffect, useRef } from 'react';
 
 import { usePathname } from '@/contexts/intl';
 
-import { useGlassClosing } from '../hooks/useGlassClosing';
-import { useGlassStore } from '../store/glassStore';
-import type { IAnnotation } from '../types/glass.types';
+import { useGlassClosing } from '@/modules/glass/hooks/useGlassClosing';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
+import type { IAnnotation } from '@/modules/glass/types/glass.types';
+
 import { GlassOverlay } from './GlassOverlay';
 
 interface IGlassLayerProps {

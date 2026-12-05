@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { IBlocksMeasure } from '../types/glass.types';
+import type { IBlocksMeasure } from '@/modules/glass/types/glass.types';
+
 import { getDocumentRect } from './getDocumentRect';
 import { isSameMeasure } from './isSameMeasure';
 

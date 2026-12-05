@@ -1,6 +1,5 @@
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
-
-import type { IStageNotes } from '../types/workflow.types';
+import type { IStageNotes } from '@/modules/workflow/types/workflow.types';
 
 export function groupNotesByStage(
   entries: readonly IWorklogEntry[]

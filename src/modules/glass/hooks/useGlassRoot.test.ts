@@ -1,7 +1,8 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { useGlassStore } from '../store/glassStore';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
+
 import { useGlassRoot } from './useGlassRoot';
 
 const pressEscape = (cancel = false) => {

@@ -1,4 +1,4 @@
-import { XRAY_SELECTOR } from '../constants/layout';
+import { XRAY_SELECTOR } from '@/modules/glass/constants/layout';
 
 export const INERT_ATTRIBUTE = 'data-glass-inert';
 

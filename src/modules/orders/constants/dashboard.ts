@@ -1,4 +1,4 @@
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 export const DASHBOARD_PERIODS = [7, 30, 90] as const;
 
@@ -24,4 +24,4 @@ export const DASHBOARD_BRIEF_POINTS = [
   'orders.dashboard.brief.done.charts',
   'orders.dashboard.brief.done.data',
   'orders.dashboard.brief.done.keyboard'
-] as const satisfies readonly MessagePath[];
+] as const satisfies readonly TMessagePath[];

@@ -2,10 +2,10 @@ import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
 
 import { useIntl } from '@/contexts/intl';
 
-import { Typography } from '@/components/ui';
+import type { TDeltaTrend } from '@/modules/orders/lib/dashboardFormat';
+import type { TDashboardMetricKey } from '@/modules/orders/types/dashboard.types';
 
-import type { TDeltaTrend } from '../lib/dashboardFormat';
-import type { TDashboardMetricKey } from '../types/dashboard.types';
+import { Typography } from '@/components/ui';
 
 interface IDashboardMetric {
   key: TDashboardMetricKey;

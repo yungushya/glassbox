@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { DASHBOARD_DAYS } from '@/data/dashboard';
 
-import { DASHBOARD_PERIODS } from '../constants/dashboard';
+import { DASHBOARD_PERIODS } from '@/modules/orders/constants/dashboard';
+
 import {
   formatShortDate,
   getBuckets,

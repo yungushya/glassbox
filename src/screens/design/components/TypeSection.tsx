@@ -2,7 +2,7 @@ import { IntlText } from '@/contexts/intl';
 
 import { CodeBlock, Typography } from '@/components/ui';
 
-import { TYPE_SAMPLES } from '../constants';
+import { TYPE_SAMPLES } from '@/screens/design/constants';
 
 export const TypeSection = () => (
   <div className='grid gap-6'>

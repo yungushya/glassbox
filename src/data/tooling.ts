@@ -1,4 +1,4 @@
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 export const AI_MODELS = [
   {
@@ -14,7 +14,7 @@ export const AI_MODELS = [
 ] as const satisfies readonly {
   id: string;
   name: string;
-  role: MessagePath;
+  role: TMessagePath;
 }[];
 
 export const DEV_ENVIRONMENTS = [
@@ -27,7 +27,7 @@ export const DEV_ENVIRONMENTS = [
 ] as const satisfies readonly {
   id: string;
   name: string;
-  role: MessagePath;
+  role: TMessagePath;
   marker: string;
 }[];
 
@@ -60,7 +60,7 @@ export const INTEGRATIONS_USED = [
   id: string;
   kind: 'mcp' | 'builtin';
   name: string;
-  purpose: MessagePath;
+  purpose: TMessagePath;
   marker: string;
   config: string | null;
 }[];
@@ -69,4 +69,4 @@ export const UNUSED_INTEGRATIONS = [
   'workflow.integrations.unused.skills',
   'workflow.integrations.unused.plugins',
   'workflow.integrations.unused.connectors'
-] as const satisfies readonly MessagePath[];
+] as const satisfies readonly TMessagePath[];

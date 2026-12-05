@@ -2,12 +2,15 @@ import { cva } from 'class-variance-authority';
 
 import { IntlText, useIntl } from '@/contexts/intl';
 
-import { Typography } from '@/components/ui';
+import { useBlockTitle } from '@/modules/glass/hooks/useBlockTitle';
+import { getDotLeft } from '@/modules/glass/lib/getDotLeft';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
+import type {
+  IOverlayBlock,
+  TFrameStatus
+} from '@/modules/glass/types/glass.types';
 
-import { useBlockTitle } from '../hooks/useBlockTitle';
-import { getDotLeft } from '../lib/getDotLeft';
-import { useGlassStore } from '../store/glassStore';
-import type { IOverlayBlock, TFrameStatus } from '../types/glass.types';
+import { Typography } from '@/components/ui';
 
 const dotVariants = cva(
   'grid size-7 shrink-0 place-items-center rounded-pill tabular-nums',

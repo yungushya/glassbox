@@ -6,7 +6,7 @@ import { buildWebSiteJsonLd, serializeJsonLd } from '@/lib/jsonLd';
 import { buildPageMetadata } from '@/lib/pageMetadata';
 import { SITE_URL } from '@/lib/siteUrl';
 
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { ROUTES } from '@/constants/routes';
 import { SITE_NAME } from '@/constants/site';
@@ -14,13 +14,13 @@ import { SITE_NAME } from '@/constants/site';
 import { readAllWorklogEntries } from '@/modules/glass/lib/readWorklog';
 import { computeWorkflowStats } from '@/modules/workflow/lib/computeWorkflowStats';
 
-import { HomeScreen } from '../home/HomeScreen';
+import { HomeScreen } from '@/screens/home/HomeScreen';
 
 interface IRouteProps {
-  locale: Locale;
+  locale: TLocale;
 }
 
-export const buildHomeMetadata = (locale: Locale): Metadata =>
+export const buildHomeMetadata = (locale: TLocale): Metadata =>
   buildPageMetadata({ locale, path: ROUTES.home });
 
 export const HomeRoute = async ({ locale }: IRouteProps) => {

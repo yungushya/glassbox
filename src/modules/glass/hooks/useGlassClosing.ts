@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { DURATION_MS } from '@/constants/motion';
 import { REDUCED_MOTION_QUERY } from '@/constants/motion-queries';
 
-import { useGlassStore } from '../store/glassStore';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
 
 export const useGlassClosing = () => {
   const isClosing = useGlassStore((state) => state.isClosing);
@@ -14,6 +14,7 @@ export const useGlassClosing = () => {
 
     if (window.matchMedia(REDUCED_MOTION_QUERY).matches) {
       finishClose();
+
       return;
     }
 

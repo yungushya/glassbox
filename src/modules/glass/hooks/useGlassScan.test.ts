@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { IBlockRect } from '../types/glass.types';
+import type { IBlockRect } from '@/modules/glass/types/glass.types';
 
 const gsapLoaded = vi.hoisted(() => vi.fn());
 const ticker = vi.hoisted(() => ({
@@ -15,7 +15,8 @@ vi.mock('gsap', () => {
   return { gsap: { ticker } };
 });
 
-import { useGlassStore } from '../store/glassStore';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
+
 import { useGlassScan } from './useGlassScan';
 
 const RECTS: IBlockRect[] = [

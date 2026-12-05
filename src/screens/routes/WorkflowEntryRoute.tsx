@@ -6,14 +6,14 @@ import { routing } from '@/contexts/intl/routing';
 
 import { buildPageMetadata } from '@/lib/pageMetadata';
 
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { DEFAULT_LOCALE } from '@/constants/intl';
 import { ROUTES } from '@/constants/routes';
 
 import { readAllWorklogEntries } from '@/modules/glass/lib/readWorklog';
 
-import { WorkflowEntryScreen } from '../workflow/WorkflowEntryScreen';
+import { WorkflowEntryScreen } from '@/screens/workflow/WorkflowEntryScreen';
 
 interface IEntryRouteProps {
   id: string;
@@ -28,7 +28,7 @@ export const listEntryParams = async () => {
 };
 
 export const buildWorkflowEntryMetadata = async (
-  locale: Locale,
+  locale: TLocale,
   id: string
 ): Promise<Metadata> => {
   const messages = await getDictionary(locale);

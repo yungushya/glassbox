@@ -1,4 +1,8 @@
-import type { ICommit, ICommitSummary } from '../types/workflow.types';
+import type {
+  ICommit,
+  ICommitSummary
+} from '@/modules/workflow/types/workflow.types';
+
 import { moscowDayKey } from './moscowDay';
 
 const byTime = (a: ICommit, b: ICommit) =>
@@ -30,6 +34,7 @@ export const summarizeCommits = (
       .map((commit) => moscowDayKey(commit.time))
       .filter((key): key is string => key !== null)
   );
+
   return {
     total: sorted.length,
     activeDays: keys.size,

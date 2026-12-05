@@ -1,4 +1,4 @@
-import type { IBlocksMeasure, IRect } from '../types/glass.types';
+import type { IBlocksMeasure, IRect } from '@/modules/glass/types/glass.types';
 
 const isSameRect = (a: IRect, b: IRect | undefined) =>
   !!b &&

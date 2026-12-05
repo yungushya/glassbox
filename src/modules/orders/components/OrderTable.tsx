@@ -4,9 +4,10 @@ import { SearchX } from 'lucide-react';
 
 import { useIntl } from '@/contexts/intl';
 
+import { useOrderTable } from '@/modules/orders/hooks/useOrderTable';
+
 import { Button, Card, Typography } from '@/components/ui';
 
-import { useOrderTable } from '../hooks/useOrderTable';
 import { OrderTableControls } from './OrderTableControls';
 import { OrderTableGrid } from './OrderTableGrid';
 import { OrderTablePager } from './OrderTablePager';

@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 
 import { getPathname, routing } from '@/contexts/intl';
 
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 interface IPageMetadataInput {
-  locale: Locale;
+  locale: TLocale;
   path: string;
   title?: string;
   description?: string;
@@ -13,7 +13,7 @@ interface IPageMetadataInput {
 }
 
 export const buildAlternates = (
-  locale: Locale,
+  locale: TLocale,
   path: string
 ): { canonical: string; languages: Record<string, string> } => ({
   canonical: getPathname({ href: path, locale }),

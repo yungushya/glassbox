@@ -31,6 +31,7 @@ for (const { path, width, height } of CASES) {
       });
 
       expect(display).toBe('none');
+
       return;
     }
 

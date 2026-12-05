@@ -1,12 +1,12 @@
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { ROUTES } from '@/constants/routes';
 
 interface IOrderItem {
   id: string;
   href: string;
-  title: MessagePath;
-  text: MessagePath;
+  title: TMessagePath;
+  text: TMessagePath;
 }
 
 export const ORDER_ITEMS = [
@@ -35,11 +35,11 @@ export const ORDER_BRIEF_POINTS = [
   'orders.form.brief.done.keyboard',
   'orders.form.brief.done.states',
   'orders.form.brief.done.privacy'
-] as const satisfies readonly MessagePath[];
+] as const satisfies readonly TMessagePath[];
 
 export const ORDER_TABLE_BRIEF_POINTS = [
   'orders.table.brief.done.search',
   'orders.table.brief.done.sort',
   'orders.table.brief.done.url',
   'orders.table.brief.done.narrow'
-] as const satisfies readonly MessagePath[];
+] as const satisfies readonly TMessagePath[];

@@ -4,14 +4,14 @@ import { IntlText, Link, useIntl, usePathname } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { NAV_ITEMS } from '@/constants/navigation';
 
 import { Typography } from '@/components/ui';
 
 interface ISiteNavProps {
-  label: MessagePath;
+  label: TMessagePath;
   className?: string;
   listClassName?: string;
   onNavigate?: () => void;

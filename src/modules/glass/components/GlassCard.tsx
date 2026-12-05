@@ -6,6 +6,11 @@ import { cn } from '@/lib/cn';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
+import { useBlockTitle } from '@/modules/glass/hooks/useBlockTitle';
+import { useGlassCard } from '@/modules/glass/hooks/useGlassCard';
+import { useGroupTitle } from '@/modules/glass/hooks/useGroupTitle';
+import type { IOverlayGroup } from '@/modules/glass/types/group.types';
+
 import {
   AnnotationCard,
   Collapse,
@@ -13,10 +18,6 @@ import {
   Typography
 } from '@/components/ui';
 
-import { useBlockTitle } from '../hooks/useBlockTitle';
-import { useGlassCard } from '../hooks/useGlassCard';
-import { useGroupTitle } from '../hooks/useGroupTitle';
-import type { IOverlayGroup } from '../types/group.types';
 import { AnnotationBody } from './AnnotationBody';
 
 interface IGlassCardProps {

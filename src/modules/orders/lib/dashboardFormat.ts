@@ -1,4 +1,4 @@
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { INTL_TAGS } from '@/constants/intl';
 
@@ -6,7 +6,7 @@ export type TDeltaTrend = 'up' | 'down' | 'flat' | 'none';
 
 const FLAT_LIMIT = 0.0005;
 
-const createFormats = (locale: Locale) => {
+const createFormats = (locale: TLocale) => {
   const tag = INTL_TAGS[locale];
   const count = new Intl.NumberFormat(tag);
   const revenue = new Intl.NumberFormat(tag, {
@@ -34,9 +34,9 @@ const createFormats = (locale: Locale) => {
   };
 };
 
-const cache = new Map<Locale, ReturnType<typeof createFormats>>();
+const cache = new Map<TLocale, ReturnType<typeof createFormats>>();
 
-export const getDashboardFormat = (locale: Locale) => {
+export const getDashboardFormat = (locale: TLocale) => {
   const cached = cache.get(locale);
 
   if (cached) return cached;

@@ -1,4 +1,4 @@
-import type { IRect, ISpan } from '../types/glass.types';
+import type { IRect, ISpan } from '@/modules/glass/types/glass.types';
 
 export function getObstacleSpans(
   rects: IRect[],

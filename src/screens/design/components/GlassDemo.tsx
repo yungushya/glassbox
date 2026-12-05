@@ -19,7 +19,7 @@ import {
   Typography
 } from '@/components/ui';
 
-import { STATUSES } from '../constants';
+import { STATUSES } from '@/screens/design/constants';
 
 const ROWS = [
   { term: 'design.demo.author', value: 'design.demo.authorValue' },

@@ -4,7 +4,7 @@ import { IntlText } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { SectionMark, Typography } from '@/components/ui';
 
@@ -13,7 +13,7 @@ type TTitleVariant = 'h1' | 'h2';
 interface ISectionProps {
   id: string;
   mark: number;
-  title: MessagePath;
+  title: TMessagePath;
   titleVariant?: TTitleVariant;
   isActive: boolean;
   children: ReactNode;

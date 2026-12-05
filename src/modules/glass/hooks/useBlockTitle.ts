@@ -1,7 +1,7 @@
 import { useIntl } from '@/contexts/intl';
 
-import { BLOCK_LABELS } from '../constants/blocks';
-import type { IAnnotation } from '../types/glass.types';
+import { BLOCK_LABELS } from '@/modules/glass/constants/blocks';
+import type { IAnnotation } from '@/modules/glass/types/glass.types';
 
 export const useBlockTitle = (
   blockId: string,

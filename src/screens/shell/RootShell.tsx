@@ -7,7 +7,7 @@ import { ThemeProvider } from '@/contexts/theme';
 import { cn } from '@/lib/cn';
 import { FONT_VARIABLES } from '@/lib/fonts';
 
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import {
   buildAnnotations,
@@ -29,7 +29,7 @@ import '@/styles/globals.css';
 import 'lenis/dist/lenis.css';
 
 interface IRootShellProps {
-  locale: Locale;
+  locale: TLocale;
   children: ReactNode;
 }
 

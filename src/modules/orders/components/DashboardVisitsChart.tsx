@@ -14,7 +14,7 @@ import { useIntl } from '@/contexts/intl';
 
 import { DURATION_MS } from '@/constants/motion';
 
-import { DASHBOARD_CHART_HEIGHT } from '../constants/dashboard';
+import { DASHBOARD_CHART_HEIGHT } from '@/modules/orders/constants/dashboard';
 import {
   CHART_ACTIVE_DOT,
   CHART_AXIS_STROKE,
@@ -23,8 +23,9 @@ import {
   CHART_MARGIN,
   CHART_TICK,
   CHART_X_PADDING
-} from '../constants/dashboardChart';
-import { useDashboardFormat } from '../hooks/useDashboardFormat';
+} from '@/modules/orders/constants/dashboardChart';
+import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
+
 import {
   ChartPatterns,
   ChartTooltipBox,

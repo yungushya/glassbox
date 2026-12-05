@@ -2,7 +2,7 @@
 
 import { IntlText } from '@/contexts/intl';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 import type { IMeasurements } from '@/types/measurements.types';
 import type { IUsageStats } from '@/types/usage.types';
 
@@ -29,7 +29,7 @@ import {
 import { RouteMain, Section } from '@/components/layout';
 import { Typography } from '@/components/ui';
 
-import { useOrdersScreen } from '../orders/hooks/useOrdersScreen';
+import { useOrdersScreen } from '@/screens/orders/hooks/useOrdersScreen';
 
 const SECTION_IDS = [
   'workflow-stats',
@@ -55,8 +55,8 @@ interface IWorkflowScreenProps {
 interface ISectionSpec {
   id: Exclude<(typeof SECTION_IDS)[number], 'workflow-stats'>;
   xray: string;
-  title: MessagePath;
-  lead: MessagePath;
+  title: TMessagePath;
+  lead: TMessagePath;
 }
 
 const SECTIONS: readonly ISectionSpec[] = [

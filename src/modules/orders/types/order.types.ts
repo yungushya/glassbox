@@ -1,4 +1,7 @@
-import type { ORDER_ERROR_CODES, ORDER_TOPICS } from '../constants/form';
+import type {
+  ORDER_ERROR_CODES,
+  ORDER_TOPICS
+} from '@/modules/orders/constants/form';
 
 export type TOrderTopic = (typeof ORDER_TOPICS)[number];
 

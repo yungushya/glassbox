@@ -13,6 +13,7 @@ export const registerLenis = (lenis: Lenis | null) => {
 export const scrollToTarget = (target: HTMLElement) => {
   if (instance) {
     instance.scrollTo(target, { offset: -getHeaderHeight() });
+
     return;
   }
 

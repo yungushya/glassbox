@@ -8,8 +8,9 @@ import {
   STACK_ITEMS
 } from '@/data/stack';
 
+import type { IPackageManifest } from '@/modules/stack/types/stack.types';
+
 import manifest from '../../../../package.json';
-import type { IPackageManifest } from '../types/stack.types';
 import {
   buildStackRows,
   cleanVersion,

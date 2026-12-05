@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { ORDER_FORM_LIMITS } from '../constants/form';
+import { ORDER_FORM_LIMITS } from '@/modules/orders/constants/form';
+
 import { isOrderErrorCode, orderFormSchema } from './orderFormSchema';
 
 const VALID = {

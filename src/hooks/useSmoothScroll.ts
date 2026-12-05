@@ -30,6 +30,7 @@ export const useSmoothScroll = () => {
     const start = async () => {
       if (!shouldRun()) {
         stop();
+
         return;
       }
 

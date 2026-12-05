@@ -3,9 +3,12 @@ import { Check, Info, Pencil, RefreshCw } from 'lucide-react';
 
 import { cn } from '@/lib/cn';
 
-import { BlockFrame } from '@/components/ui';
+import type {
+  IOverlayBlock,
+  TFrameStatus
+} from '@/modules/glass/types/glass.types';
 
-import type { IOverlayBlock, TFrameStatus } from '../types/glass.types';
+import { BlockFrame } from '@/components/ui';
 
 const FRAME_ICONS = {
   none: Info,

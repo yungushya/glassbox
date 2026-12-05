@@ -1,4 +1,4 @@
-import { SCAN_SPEED_PX_PER_S } from '../constants/scan';
+import { SCAN_SPEED_PX_PER_S } from '@/modules/glass/constants/scan';
 
 interface IScanBlock {
   id: string;

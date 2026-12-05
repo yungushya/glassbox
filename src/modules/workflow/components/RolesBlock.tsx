@@ -1,9 +1,13 @@
 import { IntlText } from '@/contexts/intl';
 
+import {
+  ROLE_AI_ITEMS,
+  ROLE_OWNER_ITEMS
+} from '@/modules/workflow/constants/workflow';
+import type { IWorkflowStats } from '@/modules/workflow/types/workflow.types';
+
 import { Typography } from '@/components/ui';
 
-import { ROLE_AI_ITEMS, ROLE_OWNER_ITEMS } from '../constants/workflow';
-import type { IWorkflowStats } from '../types/workflow.types';
 import { BulletList } from './BulletList';
 import { CountList } from './CountList';
 

@@ -48,6 +48,7 @@ test.describe('desktop', () => {
     const boxes = await page.locator(NOTE_SELECTOR).evaluateAll((notes) =>
       notes.map((note) => {
         const rect = note.getBoundingClientRect();
+
         return { top: rect.top, bottom: rect.bottom };
       })
     );

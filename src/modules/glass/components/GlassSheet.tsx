@@ -4,6 +4,11 @@ import { useIntl } from '@/contexts/intl';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
+import { useGroupTitle } from '@/modules/glass/hooks/useGroupTitle';
+import { getGroupByBlockId } from '@/modules/glass/lib/groupAnnotations';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
+import type { IOverlayGroup } from '@/modules/glass/types/group.types';
+
 import {
   Sheet,
   SheetClose,
@@ -12,10 +17,6 @@ import {
   SheetTitle
 } from '@/components/ui';
 
-import { useGroupTitle } from '../hooks/useGroupTitle';
-import { getGroupByBlockId } from '../lib/groupAnnotations';
-import { useGlassStore } from '../store/glassStore';
-import type { IOverlayGroup } from '../types/group.types';
 import { AnnotationBody } from './AnnotationBody';
 
 interface IGlassSheetContentProps {

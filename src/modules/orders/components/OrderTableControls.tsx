@@ -1,10 +1,10 @@
 import { useIntl } from '@/contexts/intl';
 
-import { Button, Field, SelectField } from '@/components/ui';
+import { ORDER_TOPICS } from '@/modules/orders/constants/form';
+import { ORDER_STATUSES } from '@/modules/orders/constants/table';
+import type { IOrderTableState } from '@/modules/orders/types/orderTable.types';
 
-import { ORDER_TOPICS } from '../constants/form';
-import { ORDER_STATUSES } from '../constants/table';
-import type { IOrderTableState } from '../types/orderTable.types';
+import { Button, Field, SelectField } from '@/components/ui';
 
 interface IOrderTableControlsProps {
   state: IOrderTableState;

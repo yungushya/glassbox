@@ -12,17 +12,21 @@ import {
   ORDER_SORT_KEYS,
   ORDER_TABLE_DEFAULT,
   ORDER_TABLE_FEATURES
-} from '../constants/table';
-import { getOrderTableView, hasActiveFilters } from '../lib/orderTable';
+} from '@/modules/orders/constants/table';
+import {
+  getOrderTableView,
+  hasActiveFilters
+} from '@/modules/orders/lib/orderTable';
 import {
   parseOrderTableState,
   serializeOrderTableState
-} from '../lib/orderTableUrl';
+} from '@/modules/orders/lib/orderTableUrl';
 import type {
   IOrderRow,
   IOrderTableState,
   TOrderSortKey
-} from '../types/orderTable.types';
+} from '@/modules/orders/types/orderTable.types';
+
 import { useOrderColumns } from './useOrderColumns';
 
 const isSortKey = (value: string): value is TOrderSortKey =>

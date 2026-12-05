@@ -1,8 +1,8 @@
 import { useIntl } from '@/contexts/intl';
 
-import { Typography } from '@/components/ui';
+import { DASHBOARD_CHART_HEIGHT } from '@/modules/orders/constants/dashboard';
 
-import { DASHBOARD_CHART_HEIGHT } from '../constants/dashboard';
+import { Typography } from '@/components/ui';
 
 export const DashboardChartPlaceholder = () => {
   const { t } = useIntl();

@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 
 import { IntlText } from '@/contexts/intl';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
@@ -10,8 +10,8 @@ import { AnnotationRow, CodeBlock, Typography } from '@/components/ui';
 
 import { ExpandToggle } from './ExpandToggle';
 
-const TERM: MessagePath = 'glass.note.promptShort';
-const FULL_TERM: MessagePath = 'glass.note.prompt';
+const TERM: TMessagePath = 'glass.note.promptShort';
+const FULL_TERM: TMessagePath = 'glass.note.prompt';
 
 interface IPromptFieldProps {
   short: string;

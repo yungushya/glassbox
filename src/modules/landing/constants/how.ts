@@ -1,9 +1,9 @@
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 interface IStepItem {
   id: string;
-  title: MessagePath;
-  text: MessagePath;
+  title: TMessagePath;
+  text: TMessagePath;
 }
 
 export const HOW_STEPS = [

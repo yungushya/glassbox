@@ -1,6 +1,6 @@
 'use client';
 
-import { useGlassRoot } from '../hooks/useGlassRoot';
+import { useGlassRoot } from '@/modules/glass/hooks/useGlassRoot';
 
 export const GlassRoot = () => {
   useGlassRoot();

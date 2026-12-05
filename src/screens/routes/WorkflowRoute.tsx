@@ -4,7 +4,7 @@ import { getDictionary } from '@/contexts/intl/helpers/getDictionary';
 
 import { buildPageMetadata } from '@/lib/pageMetadata';
 
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { ROUTES } from '@/constants/routes';
 
@@ -19,10 +19,10 @@ import { groupNotesByStage } from '@/modules/workflow/lib/groupNotesByStage';
 import { selectKeyPrompts } from '@/modules/workflow/lib/selectKeyPrompts';
 import { summarizeCommits } from '@/modules/workflow/lib/summarizeCommits';
 
-import { WorkflowScreen } from '../workflow/WorkflowScreen';
+import { WorkflowScreen } from '@/screens/workflow/WorkflowScreen';
 
 export const buildWorkflowMetadata = async (
-  locale: Locale
+  locale: TLocale
 ): Promise<Metadata> => {
   const messages = await getDictionary(locale);
 

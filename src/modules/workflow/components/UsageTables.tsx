@@ -2,7 +2,7 @@ import { IntlText, useIntl } from '@/contexts/intl';
 
 import { formatMoscowDateTime, getMoscowParts } from '@/lib/formatDateTime';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 import type { IUsageStats, IUsageTotals } from '@/types/usage.types';
 
 import { AI_MODELS } from '@/data/tooling';
@@ -26,8 +26,8 @@ const BODY_CELL = 'px-4 py-2 whitespace-nowrap tabular-nums';
 
 interface IUsageTableProps {
   name: string;
-  caption: MessagePath;
-  firstColumn: MessagePath;
+  caption: TMessagePath;
+  firstColumn: TMessagePath;
   rows: readonly { key: string; label: string; totals: IUsageTotals }[];
   total: IUsageTotals;
 }

@@ -1,6 +1,9 @@
 import type { IStackItem } from '@/types/stack.types';
 
-import type { IPackageManifest, IStackRow } from '../types/stack.types';
+import type {
+  IPackageManifest,
+  IStackRow
+} from '@/modules/stack/types/stack.types';
 
 const PNPM_PREFIX = 'pnpm@';
 const RANGE_PREFIX = /^[\^~]/;

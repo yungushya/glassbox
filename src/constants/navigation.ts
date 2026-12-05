@@ -1,4 +1,4 @@
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { ROUTES } from './routes';
 
@@ -19,7 +19,7 @@ export const LANDING_SECTION_IDS = [
 interface INavItem {
   id: string;
   href: string;
-  label: MessagePath;
+  label: TMessagePath;
 }
 
 export const NAV_ITEMS = [

@@ -4,10 +4,14 @@ import type { RefObject } from 'react';
 
 import { REDUCED_MOTION_QUERY } from '@/constants/motion-queries';
 
-import { syncScanLabel } from '../lib/scanLabel';
-import { getPassedIds, getReachedIds, getScanStep } from '../lib/scanTiming';
-import { useGlassStore } from '../store/glassStore';
-import type { IBlockRect } from '../types/glass.types';
+import { syncScanLabel } from '@/modules/glass/lib/scanLabel';
+import {
+  getPassedIds,
+  getReachedIds,
+  getScanStep
+} from '@/modules/glass/lib/scanTiming';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
+import type { IBlockRect } from '@/modules/glass/types/glass.types';
 
 interface IScanProgress {
   reachedIds: string[];
@@ -51,6 +55,7 @@ export const useGlassScan = (
       window.matchMedia(REDUCED_MOTION_QUERY).matches
     ) {
       finishScan();
+
       return;
     }
 
@@ -89,6 +94,7 @@ export const useGlassScan = (
             passedIds: getPassedIds(blocks, y)
           });
           finishScan();
+
           return;
         }
 

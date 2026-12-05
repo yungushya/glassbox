@@ -1,4 +1,4 @@
-import type { ICommit } from '../types/workflow.types';
+import type { ICommit } from '@/modules/workflow/types/workflow.types';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);

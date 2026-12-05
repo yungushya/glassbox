@@ -4,9 +4,9 @@ import type { IUsageStats } from '@/types/usage.types';
 
 import { AI_MODELS, DEV_ENVIRONMENTS } from '@/data/tooling';
 
-import { Typography } from '@/components/ui';
+import type { IWorkflowStats } from '@/modules/workflow/types/workflow.types';
 
-import type { IWorkflowStats } from '../types/workflow.types';
+import { Typography } from '@/components/ui';
 
 interface IToolsListProps {
   stats: IWorkflowStats;

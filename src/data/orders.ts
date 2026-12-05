@@ -1,4 +1,4 @@
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { ORDER_CLIENTS } from '@/data/orderClients';
 
@@ -359,7 +359,7 @@ export const ORDER_ROWS: readonly IOrderRow[] = [
   }
 ];
 
-export const getOrderRows = (locale: Locale): readonly IOrderRow[] => {
+export const getOrderRows = (locale: TLocale): readonly IOrderRow[] => {
   const clients = ORDER_CLIENTS[locale];
 
   if (!clients) return ORDER_ROWS;

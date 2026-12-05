@@ -4,8 +4,8 @@ import {
   ORDER_ERROR_CODES,
   ORDER_FORM_LIMITS,
   ORDER_TOPICS
-} from '../constants/form';
-import type { TOrderErrorCode } from '../types/order.types';
+} from '@/modules/orders/constants/form';
+import type { TOrderErrorCode } from '@/modules/orders/types/order.types';
 
 const required = (code: TOrderErrorCode) => ({ error: code, abort: true });
 

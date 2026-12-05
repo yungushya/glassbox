@@ -2,9 +2,9 @@ import { IntlText } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import { Typography } from '@/components/ui';
+import { useBlockTitle } from '@/modules/glass/hooks/useBlockTitle';
 
-import { useBlockTitle } from '../hooks/useBlockTitle';
+import { Typography } from '@/components/ui';
 
 interface IGroupBlockNameProps {
   blockId: string;

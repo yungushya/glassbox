@@ -1,8 +1,8 @@
 import { IntlText } from '@/contexts/intl';
 
-import { Typography } from '@/components/ui';
+import { PROCESS_STEPS } from '@/modules/workflow/constants/workflow';
 
-import { PROCESS_STEPS } from '../constants/workflow';
+import { Typography } from '@/components/ui';
 
 export const ProcessList = () => (
   <ol className='m-0 grid list-none gap-6 p-0'>

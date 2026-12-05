@@ -2,10 +2,10 @@ import {
   ATTACH_OFFSET_PX,
   LEADER_DOT_RADIUS_PX,
   LEADER_GAP_PX
-} from '../constants/layout';
-import { getLeaderPath } from '../lib/getLeaderPath';
-import type { ILayoutResult } from '../types/glass.types';
-import type { IOverlayGroup } from '../types/group.types';
+} from '@/modules/glass/constants/layout';
+import { getLeaderPath } from '@/modules/glass/lib/getLeaderPath';
+import type { ILayoutResult } from '@/modules/glass/types/glass.types';
+import type { IOverlayGroup } from '@/modules/glass/types/group.types';
 
 interface IGlassLeadersProps {
   groups: IOverlayGroup[];

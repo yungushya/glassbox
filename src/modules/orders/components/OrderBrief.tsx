@@ -1,13 +1,13 @@
 import { IntlText } from '@/contexts/intl';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { Typography } from '@/components/ui';
 
 interface IOrderBriefProps {
-  lead: MessagePath;
-  goal: MessagePath;
-  points: readonly MessagePath[];
+  lead: TMessagePath;
+  goal: TMessagePath;
+  points: readonly TMessagePath[];
 }
 
 export const OrderBrief = ({ lead, goal, points }: IOrderBriefProps) => (

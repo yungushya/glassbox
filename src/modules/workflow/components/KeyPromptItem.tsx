@@ -7,6 +7,8 @@ import { IntlText } from '@/contexts/intl';
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 import { ROUTES } from '@/constants/routes';
 
+import type { IKeyPrompt } from '@/modules/workflow/types/workflow.types';
+
 import {
   Button,
   ButtonLink,
@@ -14,8 +16,6 @@ import {
   Collapse,
   Typography
 } from '@/components/ui';
-
-import type { IKeyPrompt } from '../types/workflow.types';
 
 interface IKeyPromptItemProps {
   item: IKeyPrompt;

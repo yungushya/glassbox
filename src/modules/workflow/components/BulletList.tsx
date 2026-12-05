@@ -2,12 +2,12 @@ import { IntlText } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import type { MessagePath } from '@/types/intl';
+import type { TMessagePath } from '@/types/intl';
 
 import { Typography } from '@/components/ui';
 
 interface IBulletListProps {
-  items: readonly MessagePath[];
+  items: readonly TMessagePath[];
   values?: Record<string, string | number>;
   className?: string;
 }

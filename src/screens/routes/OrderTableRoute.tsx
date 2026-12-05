@@ -4,14 +4,14 @@ import { getDictionary } from '@/contexts/intl/helpers/getDictionary';
 
 import { buildPageMetadata } from '@/lib/pageMetadata';
 
-import type { Locale } from '@/types/intl';
+import type { TLocale } from '@/types/intl';
 
 import { ROUTES } from '@/constants/routes';
 
-import { OrderTableScreen } from '../orders/OrderTableScreen';
+import { OrderTableScreen } from '@/screens/orders/OrderTableScreen';
 
 export const buildOrderTableMetadata = async (
-  locale: Locale
+  locale: TLocale
 ): Promise<Metadata> => {
   const messages = await getDictionary(locale);
 

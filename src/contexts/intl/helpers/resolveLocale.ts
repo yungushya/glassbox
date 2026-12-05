@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 
-import { routing } from '../routing';
+import { routing } from '@/contexts/intl/routing';
 
 interface ILocaleParams {
   locale: string;

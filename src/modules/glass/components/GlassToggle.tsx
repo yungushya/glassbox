@@ -4,9 +4,9 @@ import { ScanLine } from 'lucide-react';
 
 import { useIntl } from '@/contexts/intl';
 
-import { IconButton } from '@/components/ui';
+import { useGlassStore } from '@/modules/glass/store/glassStore';
 
-import { useGlassStore } from '../store/glassStore';
+import { IconButton } from '@/components/ui';
 
 export const GlassToggle = () => {
   const { t } = useIntl();
