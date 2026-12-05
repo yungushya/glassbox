@@ -36,7 +36,21 @@ const eslintConfig = defineConfig([
           format: ['PascalCase'],
           custom: { regex: '^I[A-Z]', match: true },
           filter: { regex: '^AppConfig$', match: false }
+        },
+        {
+          selector: 'typeAlias',
+          format: ['PascalCase'],
+          custom: { regex: '^T[A-Z]', match: true }
+        },
+        {
+          selector: 'enum',
+          format: ['PascalCase'],
+          custom: { regex: '^E[A-Z]', match: true }
         }
+      ],
+      'padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', prev: '*', next: 'return' }
       ],
       'simple-import-sort/imports': [
         'error',
@@ -61,6 +75,22 @@ const eslintConfig = defineConfig([
         }
       ],
       'simple-import-sort/exports': 'error'
+    }
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['../*', '..'],
+              message: 'Использовать алиас @/ вместо относительного пути ../'
+            }
+          ]
+        }
+      ]
     }
   },
   globalIgnores([
