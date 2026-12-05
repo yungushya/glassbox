@@ -1,6 +1,6 @@
 import { useIntl } from '@/contexts/intl';
 
-import { Button, Field, SelectField } from '@/components/ui';
+import { Button, Field, NativeSelectField } from '@/components/ui';
 
 import { ORDER_TOPICS } from '../constants/form';
 import { ORDER_STATUSES } from '../constants/table';
@@ -42,7 +42,7 @@ export const OrderTableControls = ({
         className='sm:col-span-2 lg:col-span-1'
       />
 
-      <SelectField
+      <NativeSelectField
         label={t('orders.table.filters.status')}
         value={state.status}
         onChange={(event) =>
@@ -61,9 +61,9 @@ export const OrderTableControls = ({
             {t(`orders.table.status.${status}`)}
           </option>
         ))}
-      </SelectField>
+      </NativeSelectField>
 
-      <SelectField
+      <NativeSelectField
         label={t('orders.table.filters.topic')}
         value={state.topic}
         onChange={(event) =>
@@ -82,7 +82,7 @@ export const OrderTableControls = ({
             {t(`orders.form.topics.${topic}`)}
           </option>
         ))}
-      </SelectField>
+      </NativeSelectField>
 
       {hasFilters && (
         <Button
