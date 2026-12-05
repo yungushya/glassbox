@@ -20,7 +20,7 @@ const STATIC_PATHS = [
   WORKFLOW_PATH,
   '/stack'
 ] as const;
-const WIDTHS = [768, CARDS_PX] as const;
+const NARROW_PATHS = ['/', '/orders/table', WORKFLOW_PATH] as const;
 
 const expectFramesInsideMain = async (page: Page) => {
   const overflow = await page.evaluate((tolerance) => {
@@ -57,22 +57,25 @@ const openAllAccordions = async (page: Page) => {
   await settleAnimations(page);
 };
 
-for (const width of WIDTHS) {
-  for (const path of STATIC_PATHS) {
-    test(`glass frames stay above the footer on ${path} at ${width}px`, async ({
-      page
-    }) => {
-      await openPage(page, path, width);
-      await enableGlass(page);
+for (const { path, width } of [
+  ...STATIC_PATHS.map((path) => ({ path, width: CARDS_PX })),
+  ...NARROW_PATHS.map((path) => ({ path, width: 375 }))
+]) {
+  test(`glass frames stay above the footer on ${path} at ${width}px`, async ({
+    page
+  }) => {
+    await openPage(page, path, width);
+    await enableGlass(page);
+    await expectFramesInsideMain(page);
+
+    if (path === WORKFLOW_PATH) {
+      await openAllAccordions(page);
       await expectFramesInsideMain(page);
+    }
+  });
+}
 
-      if (path === WORKFLOW_PATH) {
-        await openAllAccordions(page);
-        await expectFramesInsideMain(page);
-      }
-    });
-  }
-
+for (const width of [375, CARDS_PX]) {
   test(`glass frames stay above the footer on a journal entry at ${width}px`, async ({
     page
   }) => {

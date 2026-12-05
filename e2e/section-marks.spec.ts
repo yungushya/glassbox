@@ -1,23 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 import { revealAll } from './helpers/revealAll';
+import { MOBILE_WIDTHS, SITE_PATHS } from './matrix';
 
-const WIDTHS = [375, 768, 1440, 1920] as const;
-const PATHS = [
-  '/',
-  '/design',
-  '/orders',
-  '/orders/form',
-  '/orders/table',
-  '/orders/dashboard',
-  '/ai-workflow',
-  '/stack'
-] as const;
 const TOLERANCE_PX = 1;
 const MAX_MARK_FONT_PX = 14.5;
 
-for (const path of PATHS) {
-  for (const width of WIDTHS) {
+for (const path of SITE_PATHS) {
+  for (const width of MOBILE_WIDTHS) {
     test(`section marks are whole and aligned on ${path} at ${width}px`, async ({
       page
     }) => {

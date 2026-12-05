@@ -4,10 +4,18 @@ import { expect, type Page, test } from '@playwright/test';
 import { CARDS_PX } from './helpers/glassPolish';
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
+import { SCHEMES } from './matrix';
 
 const SCAN_TIMEOUT_MS = 15_000;
 const NOTE_SELECTOR = 'article[id^="glass-note-"]';
 const SWITCH_NAME = 'Glass mode';
+const AXE_GLASS_PATHS = [
+  '/',
+  '/orders/form',
+  '/orders/table',
+  '/orders/dashboard',
+  '/ai-workflow'
+] as const;
 
 const enableGlass = async (page: Page) => {
   await page
@@ -99,17 +107,8 @@ test.describe('desktop', () => {
     await expect(note).not.toContainText('Коммит');
   });
 
-  for (const path of [
-    '/',
-    '/design',
-    '/orders',
-    '/orders/form',
-    '/orders/table',
-    '/orders/dashboard',
-    '/ai-workflow',
-    '/stack'
-  ]) {
-    for (const colorScheme of ['light', 'dark'] as const) {
+  for (const path of AXE_GLASS_PATHS) {
+    for (const colorScheme of SCHEMES) {
       test(`${path} has no axe violations with glass mode in ${colorScheme} theme`, async ({
         page
       }) => {

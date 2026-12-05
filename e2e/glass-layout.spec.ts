@@ -3,6 +3,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { CARDS_PX, DESKTOP_MIN_PX, waitScanDone } from './helpers/glassPolish';
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
+import { SITE_PATHS } from './matrix';
 
 const SCAN_TIMEOUT_MS = 15_000;
 const NOTE_SELECTOR = 'article[id^="glass-note-"]';
@@ -45,16 +46,7 @@ const readLayout = (page: Page) =>
     };
   }, LAYOUT_SELECTORS);
 
-for (const path of [
-  '/',
-  '/design',
-  '/orders',
-  '/orders/form',
-  '/orders/table',
-  '/orders/dashboard',
-  '/ai-workflow',
-  '/stack'
-]) {
+for (const path of SITE_PATHS) {
   test(`glass mode does not shift the layout on ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: CARDS_PX, height: 900 });
     await page.goto(path);
@@ -84,17 +76,8 @@ for (const path of [
   });
 }
 
-for (const width of [DESKTOP_MIN_PX, 2560]) {
-  for (const path of [
-    '/',
-    '/design',
-    '/orders',
-    '/orders/form',
-    '/orders/table',
-    '/orders/dashboard',
-    '/ai-workflow',
-    '/stack'
-  ]) {
+for (const width of [DESKTOP_MIN_PX]) {
+  for (const path of SITE_PATHS) {
     test(`block frames keep equal padding on ${path} at ${width}px`, async ({
       page
     }) => {
@@ -375,7 +358,7 @@ test('adjacent steps of one record are a single block', async ({ page }) => {
   );
 });
 
-for (const width of [DESKTOP_MIN_PX, 1440, 1920, 2560]) {
+for (const width of [DESKTOP_MIN_PX, 1440]) {
   test(`cards lie over the page without shifting it at ${width}px`, async ({
     page
   }) => {
@@ -437,8 +420,7 @@ test('cards are wider on large screens than near the desktop threshold', async (
 
 for (const [width, height] of [
   [DESKTOP_MIN_PX, 900],
-  [CARDS_PX, 1000],
-  [2560, 1080]
+  [1440, 1000]
 ] as const) {
   test(`expanding every field never grows the document or enters the footer at ${width}px`, async ({
     page

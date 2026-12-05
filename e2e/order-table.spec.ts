@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
 import { revealAll } from './helpers/revealAll';
+import { BEHAVIOR_WIDTHS } from './matrix';
 
 const TABLE_PATH = '/orders/table';
 
@@ -265,7 +266,7 @@ test('no request leaves the browser while using the table', async ({
   expect(requests).toEqual([]);
 });
 
-for (const width of [375, 768, 1100, 1440, 1920]) {
+for (const width of BEHAVIOR_WIDTHS) {
   test(`table page has no horizontal scroll at ${width}px`, async ({
     page
   }) => {

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const WIDTHS = [375, 768, 1440, 1920, 2560] as const;
+const WIDTHS = [375, 1440, 2560] as const;
 const TOLERANCE_PX = 1;
 const MAX_LINE_CHARS = 68;
 

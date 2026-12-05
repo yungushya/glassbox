@@ -2,9 +2,10 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
 import { revealAll } from './helpers/revealAll';
+import { BEHAVIOR_WIDTHS } from './matrix';
 
 const DASHBOARD_PATH = '/orders/dashboard';
-const WIDTHS = [375, 480, 540, 768, 1100, 1440, 1920] as const;
+
 const PERIODS = ['7 дней', '30 дней', '90 дней'] as const;
 
 const openDashboard = async (page: Page) => {
@@ -230,7 +231,7 @@ test('data table opens and closes with a button', async ({ page }) => {
   await expect(card.locator('tbody tr')).toHaveCount(4);
 });
 
-for (const width of WIDTHS) {
+for (const width of BEHAVIOR_WIDTHS) {
   test(`dashboard fits ${width}px without overlapping chart labels`, async ({
     page
   }) => {

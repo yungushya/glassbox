@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
 import { revealAll } from './helpers/revealAll';
+import { BEHAVIOR_WIDTHS } from './matrix';
 
 const FORM_PATH = '/orders/form';
 const LONG_WORD = 'а'.repeat(120);
@@ -144,7 +145,7 @@ test('no request leaves the browser on submit', async ({ page }) => {
   expect(requests).toEqual([]);
 });
 
-for (const width of [375, 768, 1100, 1440, 1920]) {
+for (const width of BEHAVIOR_WIDTHS) {
   test(`form page has no horizontal scroll at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await openForm(page);
@@ -165,20 +166,6 @@ for (const width of [375, 768, 1100, 1440, 1920]) {
     await page.getByRole('button', { name: 'Отправить заявку' }).click();
     await expect(page.getByTestId('order-form-success')).toBeVisible();
     expect(await measure()).toBe(true);
-  });
-
-  test(`orders page has no horizontal scroll at ${width}px`, async ({
-    page
-  }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/orders');
-    await revealAll(page);
-
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= window.innerWidth
-      )
-    ).toBe(true);
   });
 }
 

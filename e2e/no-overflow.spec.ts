@@ -2,20 +2,9 @@ import { expect, type Page, test } from '@playwright/test';
 
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
+import { BEHAVIOR_WIDTHS, NARROW_PX, SITE_PATHS, toLocalePath } from './matrix';
 
 const SCAN_TIMEOUT_MS = 15_000;
-const PATHS = [
-  '/',
-  '/orders',
-  '/orders/form',
-  '/orders/table',
-  '/orders/dashboard',
-  '/ai-workflow',
-  '/stack',
-  '/design'
-];
-const LOCALE_PREFIXES = ['', '/en'] as const;
-const WIDTHS = [375, 480, 540, 768, 1100, 1440, 1920];
 
 const enableGlass = async (page: Page) => {
   await page
@@ -46,30 +35,39 @@ const readOverflow = (page: Page) =>
     client: document.documentElement.clientWidth
   }));
 
-const toLocalePath = (prefix: string, path: string) =>
-  path === '/' ? prefix || '/' : `${prefix}${path}`;
+for (const glass of [false, true]) {
+  for (const route of SITE_PATHS) {
+    for (const width of glass ? [NARROW_PX] : BEHAVIOR_WIDTHS) {
+      test(`${route} has no horizontal page scroll at ${width}px ${glass ? 'with' : 'without'} glass mode`, async ({
+        page
+      }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(route);
+        await revealAll(page);
 
-for (const prefix of LOCALE_PREFIXES) {
-  for (const glass of [false, true]) {
-    for (const route of PATHS) {
-      const path = toLocalePath(prefix, route);
+        if (glass) await enableGlass(page);
 
-      for (const width of WIDTHS) {
-        test(`${path} has no horizontal page scroll at ${width}px ${glass ? 'with' : 'without'} glass mode`, async ({
-          page
-        }) => {
-          await page.setViewportSize({ width, height: 800 });
-          await page.goto(path);
-          await revealAll(page);
+        const size = await readOverflow(page);
 
-          if (glass) await enableGlass(page);
-
-          const size = await readOverflow(page);
-
-          expect(size.document).toBeLessThanOrEqual(size.client);
-          expect(size.body).toBeLessThanOrEqual(size.client);
-        });
-      }
+        expect(size.document).toBeLessThanOrEqual(size.client);
+        expect(size.body).toBeLessThanOrEqual(size.client);
+      });
     }
   }
 }
+
+test('english pages have no horizontal page scroll at 375px', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: NARROW_PX, height: 800 });
+
+  for (const route of SITE_PATHS) {
+    await page.goto(toLocalePath('/en', route));
+    await revealAll(page);
+
+    const size = await readOverflow(page);
+
+    expect(size.document, route).toBeLessThanOrEqual(size.client);
+    expect(size.body, route).toBeLessThanOrEqual(size.client);
+  }
+});

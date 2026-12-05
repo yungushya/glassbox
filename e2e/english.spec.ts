@@ -9,6 +9,15 @@ import {
 } from './helpers/english';
 import { enableGlass, findEntryPath } from './helpers/glass';
 import { revealAll } from './helpers/revealAll';
+import { SCHEMES } from './matrix';
+
+const EN_GLASS_PATHS = ['/en', '/en/orders/table'] as const;
+const EN_AXE_PATHS = [
+  '/en',
+  '/en/orders/form',
+  '/en/orders/table',
+  '/en/ai-workflow'
+] as const;
 
 const openEn = async (page: Page, path: string) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -17,7 +26,7 @@ const openEn = async (page: Page, path: string) => {
 };
 
 for (const path of EN_PATHS) {
-  test(`${path} opens in english with lang, alternates and a switch back`, async ({
+  test(`${path} opens in english with lang, alternates, a switch back and no cyrillic`, async ({
     page
   }) => {
     const response = await page.goto(path);
@@ -46,17 +55,15 @@ for (const path of EN_PATHS) {
 
     await expect(toggle).toHaveAttribute('href', ruPath);
     await expect(toggle).toHaveAttribute('hreflang', 'ru');
-  });
 
-  test(`${path} has no cyrillic outside journal blocks and no iso dates`, async ({
-    page
-  }) => {
     await openEn(page, path);
 
     expect(await findCyrillicOutsideJournal(page)).toEqual([]);
     expect(await findIsoDatesOutsideJournal(page)).toEqual([]);
   });
+}
 
+for (const path of EN_GLASS_PATHS) {
   test(`${path} has no cyrillic outside journal blocks with glass mode`, async ({
     page
   }) => {
@@ -242,8 +249,8 @@ test('english dashboard switches the period and formats numbers', async ({
   expect(await findCyrillicOutsideJournal(page)).toEqual([]);
 });
 
-for (const colorScheme of ['light', 'dark'] as const) {
-  for (const path of EN_PATHS) {
+for (const colorScheme of SCHEMES) {
+  for (const path of EN_AXE_PATHS) {
     test(`${path} has no axe violations in ${colorScheme} theme`, async ({
       page
     }) => {

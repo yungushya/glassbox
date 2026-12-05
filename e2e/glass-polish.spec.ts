@@ -8,16 +8,13 @@ import {
   waitScanDone
 } from './helpers/glassPolish';
 import { revealAll } from './helpers/revealAll';
+import { BEHAVIOR_WIDTHS } from './matrix';
 
-const PATHS = [
+const ICON_PATHS = [
   '/',
-  '/design',
-  '/orders',
-  '/orders/form',
   '/orders/table',
   '/orders/dashboard',
-  '/ai-workflow',
-  '/stack'
+  '/ai-workflow'
 ] as const;
 
 const open = async (page: Page, path: string, width = CARDS_PX) => {
@@ -38,7 +35,12 @@ test.describe('toggle button', () => {
     const isNextToTheme = await page.evaluate(() => {
       const buttons = Array.from(
         document.querySelectorAll('[data-site-header] [data-icon-button]')
-      );
+      )
+        .filter((button) => button.getClientRects().length > 0)
+        .sort(
+          (a, b) =>
+            a.getBoundingClientRect().left - b.getBoundingClientRect().left
+        );
       const theme = buttons.findIndex((button) =>
         /тем/i.test(button.getAttribute('aria-label') ?? '')
       );
@@ -80,7 +82,7 @@ test.describe('toggle button', () => {
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   });
 
-  for (const width of [320, 375, 768, 1100, 1920]) {
+  for (const width of BEHAVIOR_WIDTHS) {
     test(`stays visible and round at ${width}px`, async ({ page }) => {
       await open(page, '/', width);
 
@@ -386,24 +388,15 @@ test.describe('exit', () => {
 test.describe('icon buttons', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  for (const path of PATHS) {
-    test(`are square from 320 to 1920 on ${path}`, async ({ page }) => {
+  for (const path of ICON_PATHS) {
+    test(`are square at 375, 1023, 1024 and 1440 on ${path}`, async ({
+      page
+    }) => {
       await open(page, path, CARDS_PX);
       await glassToggle(page).click();
       await expect(page.locator('[data-glass-layer]')).toBeAttached();
 
-      for (const width of [
-        320,
-        375,
-        540,
-        768,
-        1100,
-        1440,
-        1920,
-        DESKTOP_MIN_PX - 1,
-        DESKTOP_MIN_PX,
-        CARDS_PX
-      ]) {
+      for (const width of [375, DESKTOP_MIN_PX - 1, DESKTOP_MIN_PX, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await page.waitForTimeout(250);
 

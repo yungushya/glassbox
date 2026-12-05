@@ -2,8 +2,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 import { revealAll } from './helpers/revealAll';
+import { SCHEMES, SITE_PATHS } from './matrix';
 
-for (const colorScheme of ['light', 'dark'] as const) {
+for (const colorScheme of SCHEMES) {
   test(`home page has no axe violations in ${colorScheme} theme`, async ({
     page
   }) => {
@@ -49,17 +50,8 @@ test('home page exposes seo basics', async ({ page, request }) => {
   }
 });
 
-for (const path of [
-  '/',
-  '/design',
-  '/orders',
-  '/orders/form',
-  '/orders/table',
-  '/orders/dashboard',
-  '/ai-workflow',
-  '/stack'
-]) {
-  test(`${path} has no personal links or person markup`, async ({ page }) => {
+test('pages have no personal links or person markup', async ({ page }) => {
+  for (const path of SITE_PATHS) {
     await page.goto(path);
 
     const html = await page.content();
@@ -79,5 +71,5 @@ for (const path of [
     expect(html).not.toContain('t.me/');
     expect(html).not.toContain('"@type":"Person"');
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
-  });
-}
+  }
+});

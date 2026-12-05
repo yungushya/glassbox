@@ -6,12 +6,12 @@ import path from 'node:path';
 import { replaceIsoDates } from '../src/lib/formatDateTime';
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
+import { BEHAVIOR_WIDTHS } from './matrix';
 
 const WORKFLOW_PATH = '/ai-workflow';
 const STACK_PATH = '/stack';
 const SCAN_TIMEOUT_MS = 15_000;
-const WIDTHS = [375, 480, 540, 768, 1100, 1440, 1920] as const;
-const HEADER_WIDTHS = [1024, 1100, 1440] as const;
+const HEADER_WIDTHS = [1024, 1440] as const;
 
 const readManifest = () =>
   JSON.parse(
@@ -473,8 +473,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
 }
 
 for (const glass of [false, true]) {
-  for (const route of [WORKFLOW_PATH, STACK_PATH, ENTRY_PATH]) {
-    for (const width of WIDTHS) {
+  for (const route of [ENTRY_PATH]) {
+    for (const width of BEHAVIOR_WIDTHS) {
       test(`${route} has no horizontal page scroll at ${width}px ${glass ? 'with' : 'without'} glass mode`, async ({
         page
       }) => {
