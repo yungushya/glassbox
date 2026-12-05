@@ -156,9 +156,7 @@ test('pager moves between pages and disables at the edges', async ({
 
   await next.click();
   await expect(page).toHaveURL(/page=2/);
-  await expect(page.getByTestId('order-table-results')).toContainText(
-    'Страница 2 из'
-  );
+  await expect(page.getByText(/Страница 2 из/)).toBeVisible();
 
   const second = await readNumbers(page);
 

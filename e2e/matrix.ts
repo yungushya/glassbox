@@ -7,6 +7,8 @@ export const LOCALES = [
 
 export const BEHAVIOR_WIDTHS = [375, 1024, 1440] as const;
 
+export const TABLE_WIDTHS = [375, 768, 1024, 1440] as const;
+
 export const THRESHOLD_BELOW_PX = 1023;
 
 export const THRESHOLD_PX = 1024;
