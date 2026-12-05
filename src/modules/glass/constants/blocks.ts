@@ -2,6 +2,7 @@ import type { TMessagePath } from '@/types/intl';
 
 export const XRAY_IDS = {
   hero: 'hero',
+  glassIntro: 'glass-intro',
   howSteps: 'how-steps',
   designStart: 'design-start',
   designTokens: 'design-tokens',
@@ -37,6 +38,7 @@ export const XRAY_IDS = {
 
 export const BLOCK_LABELS: Record<string, TMessagePath> = {
   [XRAY_IDS.hero]: 'glass.blocks.hero',
+  [XRAY_IDS.glassIntro]: 'glass.blocks.glassIntro',
   [XRAY_IDS.howSteps]: 'glass.blocks.howSteps',
   [XRAY_IDS.designStart]: 'glass.blocks.designStart',
   [XRAY_IDS.designTokens]: 'glass.blocks.designTokens',

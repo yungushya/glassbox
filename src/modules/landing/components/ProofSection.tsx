@@ -29,7 +29,7 @@ export const ProofSection = ({ id, isActive, stats }: IProofSectionProps) => (
   <XRayBlock id={XRAY_IDS.landingProof}>
     <Section
       id={id}
-      mark={3}
+      mark={4}
       title='landing.proof.title'
       isActive={isActive}
     >

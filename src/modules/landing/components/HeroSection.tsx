@@ -5,8 +5,6 @@ import { SECTION_IDS } from '@/constants/navigation';
 import { Section } from '@/components/layout';
 import { ButtonLink, Typography } from '@/components/ui';
 
-import { HeroGlassButton } from './HeroGlassButton';
-
 interface IHeroSectionProps {
   id: string;
   isActive: boolean;
@@ -32,8 +30,6 @@ export const HeroSection = ({ id, isActive }: IHeroSectionProps) => (
       >
         <IntlText path='landing.hero.ctaHow' />
       </ButtonLink>
-
-      <HeroGlassButton />
     </div>
   </Section>
 );

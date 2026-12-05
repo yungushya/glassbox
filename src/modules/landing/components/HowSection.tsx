@@ -1,7 +1,7 @@
 import { IntlText } from '@/contexts/intl';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
-import { HOW_GLASS_ITEMS, HOW_STEPS } from '@/modules/landing/constants/how';
+import { HOW_STEPS } from '@/modules/landing/constants/how';
 
 import { Section } from '@/components/layout';
 import { Typography } from '@/components/ui';
@@ -14,7 +14,7 @@ interface IHowSectionProps {
 export const HowSection = ({ id, isActive }: IHowSectionProps) => (
   <Section
     id={id}
-    mark={2}
+    mark={3}
     title='landing.how.title'
     isActive={isActive}
   >
@@ -22,10 +22,7 @@ export const HowSection = ({ id, isActive }: IHowSectionProps) => (
       <IntlText path='landing.how.lead' />
     </Typography>
 
-    <XRayBlock
-      id={XRAY_IDS.howSteps}
-      className='grid gap-12'
-    >
+    <XRayBlock id={XRAY_IDS.howSteps}>
       <ol className='m-0 grid list-none gap-6 p-0'>
         {HOW_STEPS.map((step, index) => (
           <li
@@ -53,45 +50,6 @@ export const HowSection = ({ id, isActive }: IHowSectionProps) => (
           </li>
         ))}
       </ol>
-
-      <div
-        data-reveal-target
-        className='grid max-w-(--measure) gap-4 border-t border-border pt-6'
-      >
-        <Typography
-          as='h3'
-          variant='h3'
-        >
-          <IntlText path='landing.how.glass.title' />
-        </Typography>
-
-        <Typography variant='body'>
-          <IntlText path='landing.how.glass.lead' />
-        </Typography>
-
-        <ul
-          data-testid='how-glass-items'
-          className='m-0 grid list-none gap-4 p-0'
-        >
-          {HOW_GLASS_ITEMS.map((item) => (
-            <li
-              key={item.id}
-              className='grid gap-1'
-            >
-              <Typography
-                variant='eyebrow'
-                as='h4'
-              >
-                <IntlText path={item.title} />
-              </Typography>
-
-              <Typography variant='body'>
-                <IntlText path={item.text} />
-              </Typography>
-            </li>
-          ))}
-        </ul>
-      </div>
     </XRayBlock>
   </Section>
 );

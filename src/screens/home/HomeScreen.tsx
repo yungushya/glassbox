@@ -3,7 +3,12 @@
 import { SECTION_IDS } from '@/constants/navigation';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
-import { HeroSection, HowSection, ProofSection } from '@/modules/landing';
+import {
+  GlassIntroSection,
+  HeroSection,
+  HowSection,
+  ProofSection
+} from '@/modules/landing';
 import type { IWorkflowStats } from '@/modules/workflow';
 
 import { RouteMain } from '@/components/layout';
@@ -29,6 +34,11 @@ export const HomeScreen = ({ stats }: IHomeScreenProps) => {
             isActive={activeId === SECTION_IDS.intro}
           />
         </XRayBlock>
+
+        <GlassIntroSection
+          id={SECTION_IDS.glass}
+          isActive={activeId === SECTION_IDS.glass}
+        />
 
         <HowSection
           id={SECTION_IDS.how}

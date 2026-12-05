@@ -6,12 +6,14 @@ export const MAIN_ID = 'main';
 
 export const SECTION_IDS = {
   intro: 'intro',
+  glass: 'glass',
   how: 'how',
   proof: 'proof'
 } as const;
 
 export const LANDING_SECTION_IDS = [
   SECTION_IDS.intro,
+  SECTION_IDS.glass,
   SECTION_IDS.how,
   SECTION_IDS.proof
 ] as const;

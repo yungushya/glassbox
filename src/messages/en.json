@@ -19,9 +19,33 @@
     "hero": {
       "title": "See-through",
       "lead": "Glassbox is built as an order you can touch, plus a journal of how it was made. Glass mode shows who made each block and how.",
-      "ctaHow": "How it works",
-      "glassOn": "Turn on Glass mode",
-      "glassOff": "Turn off Glass mode"
+      "ctaHow": "How it works"
+    },
+    "glass": {
+      "title": "What Glass mode is",
+      "lead": "A mode that shows how each block of the page was made.",
+      "items": {
+        "enable": {
+          "title": "How to turn it on",
+          "text": "The scanner icon button in the header."
+        },
+        "scan": {
+          "title": "What happens",
+          "text": "A scanner line passes down the page, blocks get frames, and every block gets an annotation."
+        },
+        "note": {
+          "title": "What the annotation holds",
+          "text": "Author, prompt, time, AI mistakes, what the owner checked and fixed, checks."
+        },
+        "use": {
+          "title": "How to use it",
+          "text": "Annotation items expand and collapse. On narrow screens the dots open a bottom panel."
+        },
+        "off": {
+          "title": "How to turn it off",
+          "text": "With the same scanner icon button in the header."
+        }
+      }
     },
     "how": {
       "title": "How it works",
@@ -39,32 +63,6 @@
         "glass": {
           "title": "Switch on Glass mode",
           "text": "The page turns transparent: every block shows its author, the prompt, the AI mistakes and what the owner checked and fixed."
-        }
-      },
-      "glass": {
-        "title": "What Glass mode is",
-        "lead": "A mode that shows how each block of the page was made.",
-        "items": {
-          "enable": {
-            "title": "How to turn it on",
-            "text": "The button in the first screen or the scanner icon button in the header."
-          },
-          "scan": {
-            "title": "What happens",
-            "text": "A scanner line passes down the page, blocks get frames, and every block gets an annotation."
-          },
-          "note": {
-            "title": "What the annotation holds",
-            "text": "Author, prompt, time, AI mistakes, what the owner checked and fixed, checks."
-          },
-          "use": {
-            "title": "How to use it",
-            "text": "Annotation items expand and collapse. On narrow screens the dots open a bottom panel."
-          },
-          "off": {
-            "title": "How to turn it off",
-            "text": "With the same button: in the first screen or in the header."
-          }
         }
       }
     },
@@ -119,6 +117,7 @@
     "scan": "Scanning",
     "blocks": {
       "hero": "First screen",
+      "glassIntro": "What Glass mode is: points",
       "howSteps": "How it works: steps",
       "designStart": "Design system: start",
       "designTokens": "Design system: tokens",

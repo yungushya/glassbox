@@ -1,73 +1,79 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
-import { NOTE_SELECTOR, SCAN_TIMEOUT_MS } from './helpers/glass';
+import { enableGlass } from './helpers/glass';
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
-import { MOBILE_WIDTHS, SCHEMES } from './matrix';
+import { LOCALES, MOBILE_WIDTHS, NARROW_PX, SCHEMES, WIDE_PX } from './matrix';
 
 const HEIGHT_PX = 800;
-
-const heroButton = (page: Page) => page.locator('#intro button');
 
 const headerButton = (page: Page) =>
   page
     .locator('[data-site-header]')
     .getByRole('button', { name: 'Glass mode', exact: true });
 
+const sectionOrder = (page: Page) =>
+  page.evaluate(() =>
+    Array.from(document.querySelectorAll('main section')).map(
+      (section) => section.id
+    )
+  );
+
 for (const width of MOBILE_WIDTHS) {
-  test.describe(`home hero button at ${width}px`, () => {
+  test.describe(`home glass blocks at ${width}px`, () => {
     test.use({
       colorScheme: 'light',
       viewport: { width, height: HEIGHT_PX }
     });
 
-    test('is visible in the first screen and toggles the shared glass mode', async ({
+    test('hero has no Glass mode button, the header button toggles the mode', async ({
       page
     }) => {
       await page.goto('/');
 
-      const button = heroButton(page);
-
-      await expect(button).toBeVisible();
-      await expect(button).toBeInViewport({ ratio: 1 });
-      await expect(button).toHaveText('Включить Glass mode');
-      await expect(button).toHaveAttribute('aria-pressed', 'false');
+      await expect(
+        page.locator('#intro').getByRole('button', { name: /Glass mode/ })
+      ).toHaveCount(0);
+      await expect(page.locator('#intro button')).toHaveCount(0);
       await expect(headerButton(page)).toHaveAttribute('aria-pressed', 'false');
 
-      await button.click();
-
-      await expect(button).toHaveAttribute('aria-pressed', 'true');
-      await expect(button).toHaveText('Выключить Glass mode');
-      await expect(headerButton(page)).toHaveAttribute('aria-pressed', 'true');
-
-      await button.click();
-
-      await expect(button).toHaveAttribute('aria-pressed', 'false');
-      await expect(button).toHaveText('Включить Glass mode');
-      await expect(headerButton(page)).toHaveAttribute('aria-pressed', 'false');
-    });
-
-    test('header button and hero button stay in sync', async ({ page }) => {
-      await page.goto('/');
       await headerButton(page).click();
 
-      await expect(heroButton(page)).toHaveAttribute('aria-pressed', 'true');
-      await expect(heroButton(page)).toHaveText('Выключить Glass mode');
+      await expect(headerButton(page)).toHaveAttribute('aria-pressed', 'true');
+
+      await headerButton(page).click();
+
+      await expect(headerButton(page)).toHaveAttribute('aria-pressed', 'false');
     });
 
-    test('explanation block lists the steps and does not overflow', async ({
+    test('Glass mode block stands before the how it works block', async ({
       page
     }) => {
       await page.goto('/');
       await revealAll(page);
 
-      const how = page.locator('#how');
+      const order = await sectionOrder(page);
 
-      await expect(how.locator('ol > li')).toHaveCount(3);
+      expect(order.indexOf('glass')).toBeGreaterThan(order.indexOf('intro'));
+      expect(order.indexOf('glass')).toBeLessThan(order.indexOf('how'));
+
+      const glass = page.locator('#glass');
+
       await expect(
-        how.getByTestId('how-glass-items').locator('li')
+        glass.getByRole('heading', { level: 2, name: 'Что такое Glass mode' })
+      ).toBeVisible();
+      await expect(
+        glass.getByTestId('glass-intro-items').locator('li')
       ).toHaveCount(5);
+      await expect(glass).toContainText(/кнопка со значком сканера в шапке/i);
+      await expect(page.locator('#how ol > li')).toHaveCount(3);
+      await expect(page.locator('#how ul')).toHaveCount(0);
+    });
+
+    test('has no horizontal scroll', async ({ page }) => {
+      await page.goto('/');
+      await revealAll(page);
 
       const overflow = await page.evaluate(
         () =>
@@ -80,38 +86,91 @@ for (const width of MOBILE_WIDTHS) {
   });
 }
 
-test('english hero button toggles glass mode', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: HEIGHT_PX });
-  await page.goto('/en');
+test('route markers are hidden and the indent is zero at 375px', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: NARROW_PX, height: HEIGHT_PX });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  await revealAll(page);
 
-  const button = heroButton(page);
+  const state = await page.evaluate(() => {
+    const inner = document.querySelector<HTMLElement>('main > div');
+    const section = document.querySelector<HTMLElement>('#how');
+    const container = inner?.getBoundingClientRect();
+    const content = section?.getBoundingClientRect();
 
-  await expect(button).toBeInViewport({ ratio: 1 });
-  await expect(button).toHaveText('Turn on Glass mode');
+    return {
+      paddingLeft: inner ? parseFloat(getComputedStyle(inner).paddingLeft) : -1,
+      markers: Array.from(document.querySelectorAll('main [data-active]')).map(
+        (mark) =>
+          getComputedStyle(mark).display === 'none' || !mark.checkVisibility()
+      ),
+      leftGap: container && content ? content.left - container.left : -1,
+      widthGap: container && content ? container.width - content.width : -1,
+      list: document.querySelector('#how ol')?.tagName
+    };
+  });
 
-  await button.click();
-
-  await expect(button).toHaveAttribute('aria-pressed', 'true');
-  await expect(button).toHaveText('Turn off Glass mode');
-
-  await button.click();
-
-  await expect(button).toHaveText('Turn on Glass mode');
+  expect(state.markers.length).toBeGreaterThan(0);
+  expect(state.markers.every(Boolean)).toBe(true);
+  expect(state.paddingLeft).toBe(0);
+  expect(state.leftGap).toBeLessThanOrEqual(1);
+  expect(state.widthGap).toBeLessThanOrEqual(1);
+  expect(state.list).toBe('OL');
 });
 
-for (const path of ['/', '/en']) {
+test('route markers stay visible at 1440px', async ({ page }) => {
+  await page.setViewportSize({ width: WIDE_PX, height: HEIGHT_PX });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  await revealAll(page);
+
+  const visible = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('main section [data-active]')).map(
+      (mark) => mark.checkVisibility()
+    )
+  );
+
+  expect(visible.length).toBeGreaterThan(0);
+  expect(visible.every(Boolean)).toBe(true);
+
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth
+  );
+
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('english home has no hero button and the Glass mode block comes first', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: WIDE_PX, height: HEIGHT_PX });
+  await page.goto('/en');
+  await revealAll(page);
+
+  await expect(page.locator('#intro button')).toHaveCount(0);
+  await expect(
+    page.locator('#glass').getByRole('heading', { level: 2 })
+  ).toHaveText('What Glass mode is');
+
+  const order = await sectionOrder(page);
+
+  expect(order.indexOf('glass')).toBeLessThan(order.indexOf('how'));
+});
+
+for (const { name, prefix } of LOCALES) {
   for (const colorScheme of SCHEMES) {
-    test(`${path} has no axe violations with glass mode on from the hero button in ${colorScheme} theme`, async ({
+    test(`${name} home has no axe violations with glass mode on in ${colorScheme} theme`, async ({
       page
     }) => {
-      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.setViewportSize({ width: WIDE_PX, height: 900 });
       await page.emulateMedia({ colorScheme });
-      await page.goto(path);
+      await page.goto(prefix || '/');
       await revealAll(page);
-      await heroButton(page).click();
-      await expect(page.locator(NOTE_SELECTOR).first()).toBeVisible({
-        timeout: SCAN_TIMEOUT_MS
-      });
+      await enableGlass(page);
       await settleAnimations(page);
 
       const results = await new AxeBuilder({ page })
