@@ -21,6 +21,7 @@ const typographyVariants = cva('m-0', {
       inherit: '',
       text: 'text-text',
       muted: 'text-muted',
+      accent: 'text-accent-text',
       error: 'text-error',
       onStatus: 'text-on-status',
       onAccentFill: 'text-on-accent-fill'

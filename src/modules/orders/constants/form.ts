@@ -6,6 +6,8 @@ export const ORDER_FORM_LIMITS = {
   messageMax: 1000
 } as const;
 
+export const MESSAGE_WARN_RATIO = 0.9;
+
 export const ORDER_ERROR_CODES = [
   'nameRequired',
   'nameShort',

@@ -34,7 +34,8 @@ export const OrderForm = () => {
     isSubmitting,
     errorCount,
     hasAttempted,
-    messageLength
+    messageLength,
+    counterTone
   } = useOrderForm();
   const isSummaryOpen = hasAttempted && errorCount > 0;
   const summaryCount = useHeldValue(isSummaryOpen ? errorCount : null);
@@ -107,6 +108,8 @@ export const OrderForm = () => {
             max: ORDER_FORM_LIMITS.messageMax
           })}
           placeholder={t('orders.form.fields.message.placeholder')}
+          counterTone={counterTone}
+          maxLength={ORDER_FORM_LIMITS.messageMax}
           rows={5}
           error={getError(errors.message?.message)}
           {...register('message')}

@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentProps, ComponentPropsWithoutRef } from 'react';
 
 import { cn } from '@/lib/cn';
 
@@ -12,6 +12,7 @@ interface ITextareaFieldProps extends Omit<
   label: string;
   hint?: string;
   counter?: string;
+  counterTone?: ComponentProps<typeof FieldFrame>['counterTone'];
   error?: string;
 }
 
@@ -19,6 +20,7 @@ export const TextareaField = ({
   label,
   hint,
   counter,
+  counterTone,
   error,
   className,
   ...props
@@ -27,6 +29,7 @@ export const TextareaField = ({
     label={label}
     hint={hint}
     counter={counter}
+    counterTone={counterTone}
     error={error}
     className={className}
   >

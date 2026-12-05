@@ -22,6 +22,7 @@ interface IFieldFrameProps {
   label: string;
   hint?: string;
   counter?: string;
+  counterTone?: 'muted' | 'accent' | 'error';
   error?: string;
   className?: string;
   children: (control: IFieldControl) => ReactNode;
@@ -31,6 +32,7 @@ export const FieldFrame = ({
   label,
   hint,
   counter,
+  counterTone,
   error,
   className,
   children
@@ -71,6 +73,7 @@ export const FieldFrame = ({
               <Typography
                 id={counterId}
                 variant='caption'
+                tone={counterTone === 'muted' ? undefined : counterTone}
                 className='ml-auto tabular-nums'
               >
                 {counter}
