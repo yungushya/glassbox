@@ -13,7 +13,6 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "contrast": "node scripts/contrast.mjs",
-    "check:privacy": "node scripts/check-privacy.mjs",
     "gen:commits": "node scripts/gen-commits.mjs",
     "test:watch": "vitest",
     "test:e2e": "playwright test",

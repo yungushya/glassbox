@@ -43,6 +43,17 @@ describe('parseWorklogEntry', () => {
     expect(entry?.tokens).toBeNull();
   });
 
+  it('drops hidden placeholders from displayed lists', () => {
+    const entry = parseWorklogEntry({
+      ...valid,
+      ownerFixes: ['[скрыто]', ' [скрыто] '],
+      aiMistakes: ['real', '[скрыто]']
+    });
+
+    expect(entry?.ownerFixes).toEqual([]);
+    expect(entry?.aiMistakes).toEqual(['real']);
+  });
+
   it('keeps a non-empty promptShort and nulls the rest', () => {
     expect(
       parseWorklogEntry({ ...valid, promptShort: 'Кратко' })?.promptShort

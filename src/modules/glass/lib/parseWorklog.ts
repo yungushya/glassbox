@@ -22,8 +22,12 @@ const toStrings = (value: unknown): string[] =>
     ? value.filter((item): item is string => typeof item === 'string')
     : [];
 
+const HIDDEN_PLACEHOLDER = '[скрыто]';
+
 const toDisplayStrings = (value: unknown): string[] =>
-  toStrings(value).map(replaceIsoDates);
+  toStrings(value)
+    .filter((item) => item.trim() !== HIDDEN_PLACEHOLDER)
+    .map(replaceIsoDates);
 
 const toAgents = (value: unknown): IWorklogAgent[] => {
   if (!Array.isArray(value)) return [];
