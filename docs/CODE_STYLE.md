@@ -133,3 +133,19 @@ typescript-eslint, react-hooks, jsx-a11y, eslint-plugin-react только с п
 3. тип проверит остальное: `INTL_TAGS` и `OG_LOCALES` в `src/constants/intl.ts` и `ZONE_LABELS` в `src/lib/formatDateTime.ts` требуют записи для нового языка; имена клиентов в `src/data/orderClients.ts` необязательны (без них берется русский вариант), их добавить вручную
 
 Новых папок и страниц, sitemap и hreflang руками править не нужно.
+
+## Стек проекта
+
+- pnpm, поле packageManager в package.json, настройка задержки свежих версий пакетов (minimumReleaseAge, проверить актуальное имя в документации pnpm)
+- Next.js (App Router, src, Turbopack по умолчанию, отдельных файлов конфигурации Turbopack не создавать), React с включенным React Compiler (reactCompiler: true), TypeScript strict
+- Tailwind, cva, clsx и tailwind-merge (функция cn), Typography как единая типографика
+- Zustand, React Hook Form, Zod
+- Radix или shadcn: брать только нужные компоненты (Dialog, Popover, Tooltip, Switch, Slider, Tabs, DropdownMenu) и полностью перерабатывать под нашу дизайн-систему
+- Motion для переходов интерфейса, GSAP для таймлайна сканирования и сцен лендинга, оба грузить лениво. Перед использованием GSAP проверить актуальную лицензию
+- Floating UI для позиционирования подсказок
+- lucide-react для иконок (только используемые, никаких самодельных значков)
+- Lenis для плавного тяжелого скролла (правила в docs/DESIGN.md)
+- next-themes для темы, next-intl для локализации
+- Vitest, Testing Library, Playwright, axe
+- ESLint (typescript-eslint, react-hooks, jsx-a11y, naming-convention), eslint-plugin-simple-import-sort (порядок импортов по группам из docs/CODE_STYLE.md), Prettier с prettier-plugin-tailwindcss (форматирование и сортировка классов Tailwind), Lefthook, commitlint
+- Деплой статикой на Vercel
