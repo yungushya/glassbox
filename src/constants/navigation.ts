@@ -32,6 +32,5 @@ export const NAV_ITEMS = [
   },
   { id: 'orders', href: ROUTES.orders, label: 'nav.orders' },
   { id: 'workflow', href: ROUTES.workflow, label: 'nav.workflow' },
-  { id: 'stack', href: ROUTES.stack, label: 'nav.stack' },
-  { id: 'design', href: ROUTES.design, label: 'nav.design', isSecondary: true }
+  { id: 'stack', href: ROUTES.stack, label: 'nav.stack' }
 ] as const satisfies readonly INavItem[];

@@ -9,6 +9,7 @@ interface IPageMetadataInput {
   path: string;
   title?: string;
   description?: string;
+  noIndex?: boolean;
 }
 
 export const buildAlternates = (
@@ -31,9 +32,11 @@ export const buildPageMetadata = ({
   locale,
   path,
   title,
-  description
+  description,
+  noIndex
 }: IPageMetadataInput): Metadata => ({
   ...(title ? { title } : {}),
   ...(description ? { description } : {}),
+  ...(noIndex ? { robots: { index: false, follow: false } } : {}),
   alternates: buildAlternates(locale, path)
 });

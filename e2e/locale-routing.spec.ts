@@ -132,7 +132,7 @@ test('sitemap lists every route in both languages with alternates', async ({
 
   expect(response.status()).toBe(200);
 
-  for (const route of ROUTES) {
+  for (const route of ROUTES.filter((item) => item !== '/design')) {
     const ru = route === '/' ? '/' : route;
     const en = withPrefix(route);
 
@@ -142,6 +142,7 @@ test('sitemap lists every route in both languages with alternates', async ({
   }
 
   expect(xml).not.toContain('/ru/');
+  expect(xml).not.toContain('/design');
 });
 
 test('robots and manifest respond', async ({ request }) => {

@@ -18,7 +18,8 @@ export const buildDesignMetadata = async (
   return buildPageMetadata({
     locale,
     path: ROUTES.design,
-    title: messages.meta.designTitle
+    title: messages.meta.designTitle,
+    noIndex: true
   });
 };
 
