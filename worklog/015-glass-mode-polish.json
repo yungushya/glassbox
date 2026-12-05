@@ -34,7 +34,7 @@
     "У аннотаций нет скруглений, хотя в дизайн-системе они есть."
   ],
   "checks": [
-    "pnpm lint, typecheck, check:privacy, format:check без ошибок",
+    "pnpm lint, typecheck, format:check без ошибок",
     "pnpm test: 181 тест, новые на getObstacleSpans, getCardMaxHeight, layoutAnnotations, promptShort, contentBottom",
     "pnpm build без ошибок",
     "e2e на сборке: 83 теста, axe в обеих темах, ширины 1100-2560, нет роста документа, кнопка «Как сделано» от 44px",

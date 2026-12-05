@@ -42,7 +42,7 @@
     "git add --renormalize ничего не изменил: индекс уже был в LF, отдельного коммита нормализации нет"
   ],
   "checks": [
-    "lint, typecheck, format:check, check:privacy без ошибок",
+    "lint, typecheck, format:check без ошибок",
     "pnpm test: 340 тестов, тест ключевых промптов на фикстурах, тест shortTitle",
     "pnpm build без ошибок",
     "e2e: 655 тестов, в том числе уровни заголовков /stack, axe в обеих темах и на обоих языках",

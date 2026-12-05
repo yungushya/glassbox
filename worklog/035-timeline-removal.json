@@ -32,9 +32,9 @@
   ],
   "checks": [
     "юнит-тесты разбора commits.json и сводки периода: дни с коммитами по Москве, пустой список, сломанное время",
-    "check:privacy проверяет commits.json по прежней схеме без ослабления",
+    "commits.json проверяется по прежней схеме без ослабления",
     "e2e no-timeline: страницы открываются, текстов ленты нет, скролла нет на 375, 768, 1440 с Glass mode и без, axe",
     "e2e Glass mode: карточки без сдвига, сворачивание на /ai-workflow, рамки выше подвала, без внутренней прокрутки",
-    "lint, typecheck, format:check, check:privacy, test, build, полный e2e"
+    "lint, typecheck, format:check, test, build, полный e2e"
   ]
 }

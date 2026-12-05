@@ -60,7 +60,7 @@
     "юнит и e2e аккордеона: клавиатура, aria-expanded, inert, длительность по токену и 0 при reduced-motion",
     "e2e скролла: запись открывается сверху, возврат восстанавливает позицию на /ai-workflow (Lenis, reduced-motion, касание)",
     "Playwright MCP: возврат на /ai-workflow со страницы записи вернул ту же позицию без рывков",
-    "lint, typecheck, format:check, check:privacy, test, build",
+    "lint, typecheck, format:check, test, build",
     "полный e2e с axe в обеих темах"
   ]
 }

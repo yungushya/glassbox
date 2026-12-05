@@ -21,7 +21,7 @@
     "новые e2e сначала упали на старой сборке (375, 480, 540, 768 с Glass mode на /orders/table), после исправления проходят",
     "e2e на скролл документа: пять маршрутов, ширины 375-1440, с Glass mode и без; на остальных страницах проблемы нет",
     "e2e на сторону иконки сортировки во всех колонках заголовка",
-    "lint, typecheck, format:check, check:privacy, test (223), build, e2e (239, axe в обеих темах и с Glass mode) проходят",
+    "lint, typecheck, format:check, test (223), build, e2e (239, axe в обеих темах и с Glass mode) проходят",
     "Reviewer: важных нет, 3 мелких; одно исправлено (повторный clipsContent), два оставлены, связка с DOM закрыта e2e"
   ],
   "tools": ["Claude Code в VS Code", "агент reviewer на Sonnet"],

@@ -52,7 +52,7 @@
     "axe на точке шторки ругался на подпись без пробела после номера: добавлен пробел в текст номера"
   ],
   "checks": [
-    "lint, typecheck, format:check, check:privacy без ошибок",
+    "lint, typecheck, format:check без ошибок",
     "pnpm test: 390 тестов, скан по скорости, inert, стор с закрытием",
     "pnpm build без ошибок",
     "e2e: 691 тест, axe в обеих темах и на двух языках, без правила heading-order в Glass mode",

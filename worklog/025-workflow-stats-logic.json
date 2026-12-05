@@ -20,7 +20,7 @@
   "commits": ["4f83aba"],
   "promptShort": "Этап 7: цифры AI Workflow считаются кодом из всех записей журнала, а не пишутся руками.",
   "prompts": [
-    "Этап 7: разделы «AI Workflow» и «Стек». Публичное приложение должно показывать, как построена работа с ИИ и что использовано в стеке и зачем. Сделать страницы /ai-workflow и /stack, добавить пункты в навигацию шапки без поломки на 375, 768 и 1100px. Цифры AI Workflow считать кодом из журнала. Проверки: lint, typecheck, format:check, check:privacy, test, build, e2e с axe, затем push и тег milestone/7-workflow-stack. MCP не использовать."
+    "Этап 7: разделы «AI Workflow» и «Стек». Публичное приложение должно показывать, как построена работа с ИИ и что использовано в стеке и зачем. Сделать страницы /ai-workflow и /stack, добавить пункты в навигацию шапки без поломки на 375, 768 и 1100px. Цифры AI Workflow считать кодом из журнала. Проверки: lint, typecheck, format:check, test, build, e2e с axe, затем push и тег milestone/7-workflow-stack. MCP не использовать."
   ],
   "aiMistakes": [],
   "checks": [

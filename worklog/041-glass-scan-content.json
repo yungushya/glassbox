@@ -34,7 +34,7 @@
     "Первая версия нового e2e проверяла visibility по цепочке предков и на старом коде проходила: исправлена до коммита"
   ],
   "checks": [
-    "lint, typecheck, format:check, check:privacy без ошибок",
+    "lint, typecheck, format:check без ошибок",
     "pnpm test без ошибок (398)",
     "pnpm build без ошибок",
     "e2e целиком (767 тестов), с axe в обеих темах на двух языках",

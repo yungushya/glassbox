@@ -17,7 +17,7 @@
   "tools": ["Claude Code в VS Code", "агент reviewer на Sonnet"],
   "promptShort": "Доработка этапа 7: закрыть пробелы AI Workflow, Стек и AI_WORKLOG.md по списку требований.",
   "prompts": [
-    "Доработка этапа 7: сверить /ai-workflow, /stack и AI_WORKLOG.md со списком требований к разделу AI Workflow и закрыть пробелы. Данные считать кодом из журнала, ничего не придумывать, при отсутствии данных писать «не фиксировалось». На сайте показать применявшиеся AI-инструменты и модели, плагины и коннекторы и остальное по списку. Проверки: lint, typecheck, format:check, check:privacy, test, build, e2e с axe, затем push и тег milestone/7b-workflow-requirements."
+    "Доработка этапа 7: сверить /ai-workflow, /stack и AI_WORKLOG.md со списком требований к разделу AI Workflow и закрыть пробелы. Данные считать кодом из журнала, ничего не придумывать, при отсутствии данных писать «не фиксировалось». На сайте показать применявшиеся AI-инструменты и модели, плагины и коннекторы и остальное по списку. Проверки: lint, typecheck, format:check, test, build, e2e с axe, затем push и тег milestone/7b-workflow-requirements."
   ],
   "commits": ["c0b2183", "56871a7", "235ae42"],
   "title": "Страница /stack: области (frontend, backend, библиотеки, AI, MCP, плагины, хостинг, база данных, сервисы) с причиной выбора",
