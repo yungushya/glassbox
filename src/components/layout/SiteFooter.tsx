@@ -1,7 +1,3 @@
-'use client';
-
-import { IntlText } from '@/contexts/intl';
-
 import { SITE_NAME } from '@/constants/site';
 
 import { Typography } from '@/components/ui';
@@ -13,23 +9,14 @@ export const SiteFooter = () => (
   <Container
     as='footer'
     className='border-t border-border bg-surface py-10'
-    innerClassName='grid gap-8 md:grid-cols-[1fr_auto] md:items-end'
+    innerClassName='grid gap-8 md:grid-cols-[1fr_auto] md:items-center'
   >
-    <div className='grid gap-3'>
-      <Typography
-        as='p'
-        variant='h3'
-      >
-        {SITE_NAME}
-      </Typography>
-
-      <Typography
-        variant='body'
-        tone='muted'
-      >
-        <IntlText path='layout.footerAbout' />
-      </Typography>
-    </div>
+    <Typography
+      as='p'
+      variant='h3'
+    >
+      {SITE_NAME}
+    </Typography>
 
     <SiteNav
       label='nav.footerLabel'

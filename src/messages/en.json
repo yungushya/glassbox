@@ -56,15 +56,14 @@
   "nav": {
     "label": "Main navigation",
     "footerLabel": "Footer navigation",
-    "how": "How it works",
     "orders": "Orders",
     "workflow": "AI Workflow",
     "stack": "Stack"
   },
   "layout": {
     "skip": "Skip to content",
+    "menu": "Menu",
     "brand": "Glassbox, home",
-    "footerAbout": "An independent project about transparent work with AI.",
     "language": {
       "switchTo": {
         "en": "EN, switch to English",
@@ -680,7 +679,7 @@
         "ai": {
           "title": "AI models and development environment",
           "what": "Claude Sonnet 5.5 and Claude Opus 5.5 in Claude Code in VS Code, with the reviewer and implementer agents.",
-          "why": "The main work runs on Sonnet to save the usage limit. Opus is switched on manually for planning and hard decisions. Details are in the AI Workflow section."
+          "why": "At the start of the project the main session and the reviewer agent ran on Opus 5.5. Then, to save the Claude Pro usage limit, the main session and the agents were moved to Sonnet 5.5, and Opus was switched on manually only rarely. Details are in the AI Workflow section."
         },
         "mcp": {
           "title": "MCP",
@@ -802,10 +801,10 @@
         "claudeCode": "Main work: code, tests, documentation and the journal."
       },
       "models": {
-        "sonnet": "The main session and the reviewer and implementer agents: code, tests, documentation, journal entries.",
-        "opus": "Switched on manually by the owner for planning and hard decisions. The journal did not record which tasks exactly."
+        "sonnet": "After the switch made to save the Claude Pro usage limit (commit \"adjust agent models for Pro plan\"): the main session and all agents except explorer, which runs on Haiku. Code, tests, documentation, journal entries.",
+        "opus": "At the start of the project: the main session and the reviewer agent. After the switch to Sonnet it was switched on manually only rarely: planning of stage 1 and hard decisions. The local logs of stages 0-7 show 283 Opus 5.5 responses and 1371 Sonnet 5.5 responses; no breakdown by stage or task was kept."
       },
-      "browserNote": "The use of Claude in the browser for planning and refining prompts was not recorded in the journal."
+      "browserNote": "Claude in the browser (claude.ai, chat) was used to plan the stages and prepare prompts. Tokens of that part are not counted: the tokens in this section are counted from the local Claude Code logs."
     },
     "integrations": {
       "title": "MCP, skills, plugins and connectors",

@@ -20,16 +20,9 @@ interface INavItem {
   id: string;
   href: string;
   label: MessagePath;
-  isSecondary?: true;
 }
 
 export const NAV_ITEMS = [
-  {
-    id: SECTION_IDS.how,
-    href: `${ROUTES.home}#${SECTION_IDS.how}`,
-    label: 'nav.how',
-    isSecondary: true
-  },
   { id: 'orders', href: ROUTES.orders, label: 'nav.orders' },
   { id: 'workflow', href: ROUTES.workflow, label: 'nav.workflow' },
   { id: 'stack', href: ROUTES.stack, label: 'nav.stack' }

@@ -11,7 +11,7 @@ const WORKFLOW_PATH = '/ai-workflow';
 const STACK_PATH = '/stack';
 const SCAN_TIMEOUT_MS = 15_000;
 const WIDTHS = [375, 480, 540, 768, 1100, 1440, 1920] as const;
-const HEADER_WIDTHS = [768, 1100, 1440] as const;
+const HEADER_WIDTHS = [1024, 1100, 1440] as const;
 
 const readManifest = () =>
   JSON.parse(
@@ -133,7 +133,7 @@ for (const width of HEADER_WIDTHS) {
       };
     });
 
-    expect(metrics.linkCount).toBeGreaterThanOrEqual(width >= 1024 ? 4 : 3);
+    expect(metrics.linkCount).toBeGreaterThanOrEqual(3);
     expect(metrics.headerScroll).toBeLessThanOrEqual(metrics.headerClient);
     expect(new Set(metrics.tops.map((top) => Math.round(top))).size).toBe(1);
     expect(metrics.firstLeft).toBeGreaterThanOrEqual(metrics.brandRight);

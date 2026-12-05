@@ -14,14 +14,14 @@ interface ISiteNavProps {
   label: MessagePath;
   className?: string;
   listClassName?: string;
-  hideSecondaryBelowLg?: boolean;
+  onNavigate?: () => void;
 }
 
 export const SiteNav = ({
   label,
   className,
   listClassName,
-  hideSecondaryBelowLg = false
+  onNavigate
 }: ISiteNavProps) => {
   const { t } = useIntl();
   const pathname = usePathname();
@@ -33,14 +33,10 @@ export const SiteNav = ({
     >
       <ul className={cn('m-0 flex list-none gap-1 p-0', listClassName)}>
         {NAV_ITEMS.map((item) => (
-          <li
-            key={item.id}
-            className={cn(
-              hideSecondaryBelowLg && 'isSecondary' in item && 'hidden lg:block'
-            )}
-          >
+          <li key={item.id}>
             <Link
               href={item.href}
+              onClick={onNavigate}
               aria-current={
                 pathname === item.href || pathname.startsWith(`${item.href}/`)
                   ? 'page'

@@ -1,0 +1,204 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, type Page, test } from '@playwright/test';
+
+const BURGER_WIDTHS = [375, 768, 1023] as const;
+const DESKTOP_WIDTHS = [1024, 1440] as const;
+const HEIGHT = 800;
+const MENU_ID = 'site-menu';
+
+const burger = (page: Page, name: string) =>
+  page.getByRole('button', { name, exact: true });
+
+const hasHorizontalScroll = (page: Page) =>
+  page.evaluate(
+    () =>
+      document.documentElement.scrollWidth >
+      document.documentElement.clientWidth
+  );
+
+for (const width of BURGER_WIDTHS) {
+  test(`header at ${width}px has a burger and no anchor links`, async ({
+    page
+  }) => {
+    await page.setViewportSize({ width, height: HEIGHT });
+    await page.goto('/');
+
+    const button = burger(page, 'Меню');
+    const nav = page.getByRole('navigation', { name: 'Основная навигация' });
+
+    await expect(button).toBeVisible();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toHaveAttribute('aria-controls', MENU_ID);
+    await expect(nav).toBeHidden();
+    await expect(page.locator(`#${MENU_ID}`)).toHaveAttribute('inert', '');
+    await expect(page.locator('[data-site-header] a[href*="#"]')).toHaveCount(
+      0
+    );
+    expect(await hasHorizontalScroll(page)).toBe(false);
+
+    await button.click();
+
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav.getByRole('link')).toHaveCount(3);
+    await expect(nav.getByRole('link', { name: 'Заказы' })).toBeVisible();
+    await expect(
+      page.locator('[data-site-header]').getByRole('link', { name: /EN/ })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Переключить тему' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: /Glass mode/i }).first()
+    ).toBeVisible();
+
+    const box = await page.locator(`#${MENU_ID}`).boundingBox();
+    const header = await page.locator('[data-site-header]').boundingBox();
+
+    expect(box?.width ?? 0).toBeLessThanOrEqual(width);
+    expect(box?.y ?? 0).toBeGreaterThanOrEqual(
+      (header?.y ?? 0) + (header?.height ?? 0) - 2
+    );
+    expect(await hasHorizontalScroll(page)).toBe(false);
+  });
+}
+
+for (const width of DESKTOP_WIDTHS) {
+  test(`header at ${width}px shows inline navigation without a burger`, async ({
+    page
+  }) => {
+    await page.setViewportSize({ width, height: HEIGHT });
+    await page.goto('/');
+
+    const nav = page.getByRole('navigation', { name: 'Основная навигация' });
+
+    await expect(burger(page, 'Меню')).toBeHidden();
+    await expect(nav.getByRole('link')).toHaveCount(3);
+    await expect(nav.getByRole('link', { name: 'Заказы' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'AI Workflow' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Стек' })).toBeVisible();
+    await expect(page.locator(`#${MENU_ID}`)).not.toHaveAttribute('inert', '');
+    expect(await hasHorizontalScroll(page)).toBe(false);
+
+    const heights = await page.evaluate(() => {
+      const header = document.querySelector('[data-site-header]');
+
+      return header?.getBoundingClientRect().height ?? 0;
+    });
+
+    expect(heights).toBe(64);
+  });
+}
+
+test('burger opens, closes with Escape and returns focus', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: HEIGHT });
+  await page.goto('/');
+
+  const button = burger(page, 'Меню');
+
+  await button.click();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator(`#${MENU_ID}`)).not.toHaveAttribute('inert', '');
+
+  await page.waitForTimeout(400);
+  await page.keyboard.press('Tab');
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Основная навигация' })
+      .getByRole('link')
+      .first()
+  ).toBeFocused();
+
+  await page.keyboard.press('Escape');
+
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(button).toBeFocused();
+  await expect(page.locator(`#${MENU_ID}`)).toHaveAttribute('inert', '');
+});
+
+test('burger toggles by a second click without layout shift', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 375, height: HEIGHT });
+  await page.goto('/');
+
+  const button = burger(page, 'Меню');
+  const before = await page.evaluate(() => document.body.scrollHeight);
+
+  await button.click();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+
+  const during = await page.evaluate(() => document.body.scrollHeight);
+
+  await button.click();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+
+  expect(during).toBe(before);
+});
+
+test('menu closes after following a link', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: HEIGHT });
+  await page.goto('/');
+
+  const button = burger(page, 'Меню');
+
+  await button.click();
+  await page
+    .getByRole('navigation', { name: 'Основная навигация' })
+    .getByRole('link', { name: 'Заказы' })
+    .click();
+
+  await expect(page).toHaveURL(/\/orders$/);
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator(`#${MENU_ID}`)).toHaveAttribute('inert', '');
+});
+
+test('burger label is english on the english version', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: HEIGHT });
+  await page.goto('/en');
+
+  const button = burger(page, 'Menu');
+
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+
+  await button.click();
+
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Main navigation' })
+      .getByRole('link', { name: 'Orders' })
+  ).toBeVisible();
+});
+
+test('footer has no tagline', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.locator('footer p')).toHaveCount(1);
+});
+
+const AXE_CASES = [
+  { path: '/', label: 'Меню' },
+  { path: '/en', label: 'Menu' }
+] as const;
+
+for (const { path, label } of AXE_CASES) {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`open menu on ${path} has no axe violations in ${colorScheme} theme`, async ({
+      page
+    }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize({ width: 375, height: HEIGHT });
+      await page.goto(path);
+
+      await burger(page, label).click();
+      await expect(burger(page, label)).toHaveAttribute(
+        'aria-expanded',
+        'true'
+      );
+      await page.waitForTimeout(400);
+
+      const results = await new AxeBuilder({ page }).analyze();
+
+      expect(results.violations).toEqual([]);
+    });
+  }
+}
