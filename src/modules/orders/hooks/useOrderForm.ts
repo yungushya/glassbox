@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
+import { toast } from 'sonner';
 
 import { useIntl } from '@/contexts/intl';
 
-import { useToast } from '@/components/ui';
-
 import { ORDER_FORM_LIMITS } from '../constants/form';
+import { getCounterTone } from '../lib/getCounterTone';
 import {
   isOrderErrorCode,
   orderFormSchema,
@@ -23,6 +23,8 @@ const DEFAULT_VALUES: TOrderFormInput = {
   consent: false
 };
 
+const TOAST_ID = 'order-sent';
+
 const LIMIT_VALUES = {
   min: ORDER_FORM_LIMITS.nameMin,
   max: ORDER_FORM_LIMITS.nameMax,
@@ -31,7 +33,6 @@ const LIMIT_VALUES = {
 
 export const useOrderForm = () => {
   const { t } = useIntl();
-  const { show } = useToast();
   const [submitted, setSubmitted] = useState<TOrderFormValues | null>(null);
   const shouldFocusNameRef = useRef(false);
 
@@ -70,7 +71,7 @@ export const useOrderForm = () => {
 
   const onSubmit = handleSubmit((values) => {
     setSubmitted(values);
-    show(t('orders.form.toast.sent'));
+    toast.success(t('orders.form.toast.sent'), { id: TOAST_ID });
   });
 
   const onRestart = () => {
@@ -92,6 +93,7 @@ export const useOrderForm = () => {
     isSubmitting,
     errorCount,
     messageLength: message.length,
+    counterTone: getCounterTone(message.length),
     hasAttempted: submitCount > 0
   };
 };

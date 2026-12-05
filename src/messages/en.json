@@ -578,6 +578,14 @@
         "where": "Icons",
         "why": "The only icon set in the project"
       },
+      "sonner": {
+        "where": "Order: request form",
+        "why": "Toasts without a custom queue, own look"
+      },
+      "floatingUi": {
+        "where": "Order: select lists",
+        "why": "List placement near screen edges: flip, shift, height"
+      },
       "motion": {
         "where": "Blocks appearing on scroll",
         "why": "Interface animations, loaded lazily"
@@ -977,6 +985,6 @@
     }
   },
   "toast": {
-    "close": "Close notification"
+    "label": "Notifications"
   }
 }

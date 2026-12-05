@@ -23,7 +23,7 @@ import {
   SkipLink,
   SmoothScroll
 } from '@/components/layout';
-import { ToastProvider } from '@/components/ui';
+import { Toaster } from '@/components/ui';
 
 import '@/styles/globals.css';
 import 'lenis/dist/lenis.css';
@@ -50,21 +50,21 @@ export const RootShell = async ({ locale, children }: IRootShellProps) => {
           messages={messages}
         >
           <ThemeProvider>
-            <ToastProvider>
-              <SmoothScroll />
+            <SmoothScroll />
 
-              <GlassRoot />
+            <GlassRoot />
 
-              <SkipLink />
+            <SkipLink />
 
-              <SiteHeader actions={<GlassToggle />} />
+            <SiteHeader actions={<GlassToggle />} />
 
-              {children}
+            {children}
 
-              <GlassLayer annotations={annotations} />
+            <GlassLayer annotations={annotations} />
 
-              <SiteFooter />
-            </ToastProvider>
+            <Toaster />
+
+            <SiteFooter />
           </ThemeProvider>
         </IntlProvider>
       </body>
