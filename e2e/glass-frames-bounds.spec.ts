@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 
+import { SCAN_SPEED_PX_PER_S } from '../src/modules/glass/constants/scan';
 import {
   enableGlass,
   findEntryPath,
@@ -10,6 +11,17 @@ import { CARDS_PX } from './helpers/glassPolish';
 import { settleAnimations } from './helpers/settleAnimations';
 
 const TOLERANCE_PX = 1;
+const BASE_TIMEOUT_MS = 30_000;
+
+const allowForScan = async (page: Page) => {
+  const height = await page.evaluate(
+    () => document.documentElement.scrollHeight
+  );
+
+  test.setTimeout(
+    BASE_TIMEOUT_MS + Math.ceil(height / SCAN_SPEED_PX_PER_S) * 1000
+  );
+};
 const STATIC_PATHS = [
   '/',
   '/design',
@@ -65,6 +77,7 @@ for (const { path, width } of [
     page
   }) => {
     await openPage(page, path, width);
+    await allowForScan(page);
     await enableGlass(page);
     await expectFramesInsideMain(page);
 
@@ -82,6 +95,7 @@ for (const width of [375, CARDS_PX]) {
     const entryPath = await findEntryPath(page);
 
     await openPage(page, entryPath, width);
+    await allowForScan(page);
     await enableGlass(page);
     await expectFramesInsideMain(page);
   });
