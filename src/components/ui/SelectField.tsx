@@ -1,12 +1,14 @@
-import { ChevronDown } from 'lucide-react';
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentProps } from 'react';
 
 import { FieldFrame } from './FieldFrame';
+import { Select } from './Select';
 
-interface ISelectFieldProps extends Omit<
-  ComponentPropsWithoutRef<'select'>,
-  'id'
-> {
+type TSelectProps = Omit<
+  ComponentProps<typeof Select>,
+  'id' | 'aria-invalid' | 'aria-describedby'
+>;
+
+interface ISelectFieldProps extends TSelectProps {
   label: string;
   hint?: string;
   error?: string;
@@ -17,7 +19,6 @@ export const SelectField = ({
   hint,
   error,
   className,
-  children,
   ...props
 }: ISelectFieldProps) => (
   <FieldFrame
@@ -27,22 +28,12 @@ export const SelectField = ({
     className={className}
   >
     {({ id, describedBy, invalid }) => (
-      <div className='relative grid'>
-        <select
-          id={id}
-          aria-invalid={invalid}
-          aria-describedby={describedBy}
-          className='min-h-11 appearance-none rounded-sm border border-border-strong bg-raised pr-10 pl-3 text-text aria-invalid:border-error'
-          {...props}
-        >
-          {children}
-        </select>
-
-        <ChevronDown
-          aria-hidden='true'
-          className='pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted'
-        />
-      </div>
+      <Select
+        id={id}
+        aria-invalid={invalid}
+        aria-describedby={describedBy}
+        {...props}
+      />
     )}
   </FieldFrame>
 );
