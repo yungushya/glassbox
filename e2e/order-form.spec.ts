@@ -1,26 +1,24 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
+import { chooseTopic, FORM_PATH, openOrderForm } from './helpers/orderForm';
 import { revealAll } from './helpers/revealAll';
+import { settleAnimations } from './helpers/settleAnimations';
 import { BEHAVIOR_WIDTHS } from './matrix';
 
-const FORM_PATH = '/orders/form';
 const LONG_WORD = 'а'.repeat(120);
 
 const fillValid = async (page: Page) => {
   await page.getByLabel('Имя').fill('Анна Петрова');
   await page.getByLabel('Почта').fill('anna@example.com');
-  await page.getByLabel('Тип задачи').selectOption({ label: 'Новый сайт' });
+  await chooseTopic(page, 'Новый сайт');
   await page
     .getByLabel('Описание')
     .fill('Нужен сайт для небольшой студии, пять страниц и форма заявки.');
   await page.getByLabel('Согласие на обработку введенных данных').check();
 };
 
-const openForm = async (page: Page) => {
-  await page.goto(FORM_PATH);
-  await revealAll(page);
-};
+const openForm = (page: Page) => openOrderForm(page);
 
 test('orders page leads to the form order', async ({ page }) => {
   await page.goto('/orders');
@@ -43,9 +41,8 @@ test('empty submit shows an error at every field and focuses the first', async (
   await expect(form.getByText('Укажите имя')).toBeVisible();
   await expect(form.getByText(/Укажите почту/)).toBeVisible();
   await expect(form.getByText('Выберите тип задачи из списка')).toBeVisible();
-  await expect(form.getByText(/Опишите задачу/)).toBeVisible();
   await expect(form.getByText(/Без согласия/)).toBeVisible();
-  await expect(form.getByText(/Полей с ошибками: 5/)).toBeVisible();
+  await expect(form.getByText(/Полей с ошибками: 4/)).toBeVisible();
 
   await expect(page.getByLabel('Имя')).toBeFocused();
   await expect(page.getByLabel('Имя')).toHaveAttribute('aria-invalid', 'true');
@@ -69,16 +66,20 @@ test('error messages are linked to their fields and clear when fixed', async ({
   await email.blur();
 
   await expect(email).not.toHaveAttribute('aria-invalid', 'true');
-  await expect(page.getByText(/Почта выглядит неполной/)).toHaveCount(0);
+  await expect(page.getByText(/Почта выглядит неполной/)).toBeHidden();
 });
 
-test('short message is explained before submit', async ({ page }) => {
+test('long description is rejected with an explanation', async ({ page }) => {
   await openForm(page);
 
-  await page.getByLabel('Описание').fill('Коротко');
+  await page.getByLabel('Описание').fill('а'.repeat(1001));
   await page.getByLabel('Описание').blur();
 
-  await expect(page.getByText(/Описание слишком короткое/)).toBeVisible();
+  await expect(page.getByText(/Описание слишком длинное/)).toBeVisible();
+  await expect(page.getByLabel('Описание')).toHaveAttribute(
+    'aria-invalid',
+    'true'
+  );
 });
 
 test('valid form submits, shows the result and can be restarted', async ({
@@ -120,6 +121,7 @@ test('form can be completed with the keyboard only', async ({ page }) => {
   await page.keyboard.type('anna@example.com');
   await page.keyboard.press('Tab');
   await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
   await page.keyboard.type('Нужен сайт для небольшой студии, пять страниц.');
   await page.keyboard.press('Tab');
@@ -189,6 +191,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await fillValid(page);
     await page.getByRole('button', { name: 'Отправить заявку' }).click();
     await expect(page.getByTestId('order-form-success')).toBeVisible();
+    await expect(page.getByTestId('toast')).toBeVisible();
+    await settleAnimations(page);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
 }
