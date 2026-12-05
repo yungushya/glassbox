@@ -1,6 +1,6 @@
 import { useIntl } from '@/contexts/intl';
 
-import { Button, Field, NativeSelectField } from '@/components/ui';
+import { Button, Field, SelectField } from '@/components/ui';
 
 import { ORDER_TOPICS } from '../constants/form';
 import { ORDER_STATUSES } from '../constants/table';
@@ -25,6 +25,22 @@ export const OrderTableControls = ({
 }: IOrderTableControlsProps) => {
   const { t } = useIntl();
 
+  const allOption = { value: 'all', label: t('orders.table.filters.all') };
+  const statusOptions = [
+    allOption,
+    ...ORDER_STATUSES.map((status) => ({
+      value: status,
+      label: t(`orders.table.status.${status}`)
+    }))
+  ];
+  const topicOptions = [
+    allOption,
+    ...ORDER_TOPICS.map((topic) => ({
+      value: topic,
+      label: t(`orders.form.topics.${topic}`)
+    }))
+  ];
+
   return (
     <div
       role='search'
@@ -42,47 +58,25 @@ export const OrderTableControls = ({
         className='sm:col-span-2 lg:col-span-1'
       />
 
-      <NativeSelectField
+      <SelectField
         label={t('orders.table.filters.status')}
+        placeholder={t('orders.table.filters.all')}
+        options={statusOptions}
         value={state.status}
-        onChange={(event) =>
-          onStatusChange(
-            ORDER_STATUSES.find((item) => item === event.target.value) ?? 'all'
-          )
+        onChange={(value) =>
+          onStatusChange(ORDER_STATUSES.find((item) => item === value) ?? 'all')
         }
-      >
-        <option value='all'>{t('orders.table.filters.all')}</option>
+      />
 
-        {ORDER_STATUSES.map((status) => (
-          <option
-            key={status}
-            value={status}
-          >
-            {t(`orders.table.status.${status}`)}
-          </option>
-        ))}
-      </NativeSelectField>
-
-      <NativeSelectField
+      <SelectField
         label={t('orders.table.filters.topic')}
+        placeholder={t('orders.table.filters.all')}
+        options={topicOptions}
         value={state.topic}
-        onChange={(event) =>
-          onTopicChange(
-            ORDER_TOPICS.find((item) => item === event.target.value) ?? 'all'
-          )
+        onChange={(value) =>
+          onTopicChange(ORDER_TOPICS.find((item) => item === value) ?? 'all')
         }
-      >
-        <option value='all'>{t('orders.table.filters.all')}</option>
-
-        {ORDER_TOPICS.map((topic) => (
-          <option
-            key={topic}
-            value={topic}
-          >
-            {t(`orders.form.topics.${topic}`)}
-          </option>
-        ))}
-      </NativeSelectField>
+      />
 
       {hasFilters && (
         <Button

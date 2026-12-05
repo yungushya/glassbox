@@ -1,16 +1,25 @@
 'use client';
 
-import { useId } from 'react';
+import { useEffect, useId, useRef, useSyncExternalStore } from 'react';
 
 import { Check, ChevronDown } from 'lucide-react';
 import type { MouseEvent, Ref } from 'react';
+import { createPortal } from 'react-dom';
 
 import { cn } from '@/lib/cn';
 
 import { type ISelectOption, useSelect } from '@/hooks/useSelect';
+import { useSelectFloating } from '@/hooks/useSelectFloating';
 
 import { fieldControlClassName } from './fieldControl';
 import { Typography } from './Typography';
+
+const subscribe = () => () => undefined;
+
+const getContainer = () =>
+  document.querySelector<HTMLElement>('main') ?? document.body;
+
+const getServerContainer = () => null;
 
 interface ISelectProps {
   id: string;
@@ -42,17 +51,24 @@ export const Select = ({
   'aria-describedby': ariaDescribedBy
 }: ISelectProps) => {
   const listId = useId();
+  const listRef = useRef<HTMLUListElement>(null);
   const {
     isOpen,
     activeIndex,
     selectedIndex,
-    rootRef,
     onToggle,
     onSelect,
     onKeyDown,
     onTriggerBlur,
     onHover
   } = useSelect({ options, value, onChange, onBlur });
+  const { setReference, setFloating, floatingStyles, side } =
+    useSelectFloating(isOpen);
+  const container = useSyncExternalStore(
+    subscribe,
+    getContainer,
+    getServerContainer
+  );
 
   const onListClick = (event: MouseEvent<HTMLUListElement>) => {
     const item =
@@ -66,13 +82,89 @@ export const Select = ({
   const selected = options[selectedIndex];
   const optionId = (index: number) => `${listId}-option-${index}`;
 
-  return (
+  useEffect(() => {
+    if (!isOpen || activeIndex < 0) return;
+
+    const listElement = listRef.current;
+    const item = document.getElementById(`${listId}-option-${activeIndex}`);
+
+    if (!listElement || !item) return;
+
+    const top = item.offsetTop;
+    const bottom = top + item.offsetHeight;
+
+    if (top < listElement.scrollTop) listElement.scrollTop = top;
+    else if (bottom > listElement.scrollTop + listElement.clientHeight) {
+      listElement.scrollTop = bottom - listElement.clientHeight;
+    }
+  }, [isOpen, activeIndex, listId]);
+
+  const list = (
     <div
-      ref={rootRef}
-      className={cn('relative grid', className)}
+      ref={setFloating}
+      style={floatingStyles}
+      inert={!isOpen}
+      data-side={side}
+      data-collapse={isOpen ? 'open' : 'closed'}
+      className={cn(
+        'z-(--z-popover) flex flex-col rounded-sm transition-[opacity,translate,visibility] duration-(--duration-base) ease-base',
+        isOpen
+          ? 'translate-y-0 opacity-100'
+          : 'invisible opacity-0 data-[side=bottom]:-translate-y-2 data-[side=top]:translate-y-2'
+      )}
     >
+      <ul
+        ref={listRef}
+        id={listId}
+        role='listbox'
+        aria-labelledby={id}
+        onMouseDown={(event) => event.preventDefault()}
+        onMouseUp={onListClick}
+        className='relative m-0 grid min-h-0 list-none gap-1 overflow-y-auto overscroll-contain rounded-sm border border-border-strong bg-raised p-1 shadow-hard'
+      >
+        {options.map((option, index) => (
+          <li
+            key={option.value}
+            id={optionId(index)}
+            role='option'
+            aria-selected={index === selectedIndex}
+            data-index={index}
+            onMouseEnter={() => onHover(index)}
+            className={cn(
+              'flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-sm px-3 transition-swap',
+              index === activeIndex && 'bg-surface text-accent-text'
+            )}
+          >
+            <Typography
+              as='span'
+              variant='body'
+              tone='inherit'
+              className='min-w-0'
+            >
+              {option.label}
+            </Typography>
+
+            {index === selectedIndex && (
+              <Check
+                aria-hidden='true'
+                className='size-4 shrink-0'
+              />
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+
+  return (
+    <div className={cn('grid', className)}>
       <button
-        ref={ref}
+        ref={(node) => {
+          setReference(node);
+
+          if (typeof ref === 'function') ref(node);
+          else if (ref) ref.current = node;
+        }}
         id={id}
         name={name}
         type='button'
@@ -108,58 +200,7 @@ export const Select = ({
         />
       </button>
 
-      <div
-        inert={!isOpen}
-        data-collapse={isOpen ? 'open' : 'closed'}
-        className={cn(
-          'absolute top-full right-0 left-0 z-(--z-popover) grid pt-2 transition-[grid-template-rows,opacity,visibility] duration-(--duration-base) ease-base',
-          isOpen
-            ? '[visibility:inherit] grid-rows-[1fr] opacity-100'
-            : 'invisible grid-rows-[0fr] opacity-0'
-        )}
-      >
-        <div className='min-h-0 overflow-hidden rounded-sm'>
-          <ul
-            id={listId}
-            role='listbox'
-            aria-labelledby={id}
-            onMouseDown={(event) => event.preventDefault()}
-            onMouseUp={onListClick}
-            className='m-0 grid list-none gap-1 rounded-sm border border-border-strong bg-raised p-1 shadow-hard'
-          >
-            {options.map((option, index) => (
-              <li
-                key={option.value}
-                id={optionId(index)}
-                role='option'
-                aria-selected={index === selectedIndex}
-                data-index={index}
-                onMouseEnter={() => onHover(index)}
-                className={cn(
-                  'flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-sm px-3 transition-swap',
-                  index === activeIndex && 'bg-surface text-accent-text'
-                )}
-              >
-                <Typography
-                  as='span'
-                  variant='body'
-                  tone='inherit'
-                  className='min-w-0'
-                >
-                  {option.label}
-                </Typography>
-
-                {index === selectedIndex && (
-                  <Check
-                    aria-hidden='true'
-                    className='size-4 shrink-0'
-                  />
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      {container && createPortal(list, container)}
     </div>
   );
 };

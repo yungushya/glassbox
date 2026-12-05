@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useRef, useState } from 'react';
+import { type KeyboardEvent, useState } from 'react';
 
 import { resolveSelectKey } from '@/lib/selectNavigation';
 
@@ -22,7 +22,6 @@ export const useSelect = ({
 }: IUseSelectArgs) => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
-  const rootRef = useRef<HTMLDivElement>(null);
 
   const selectedIndex = options.findIndex((option) => option.value === value);
   const labels = options.map((option) => option.label);
@@ -86,7 +85,6 @@ export const useSelect = ({
     isOpen,
     activeIndex,
     selectedIndex,
-    rootRef,
     onToggle,
     onSelect,
     onKeyDown,

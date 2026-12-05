@@ -17,8 +17,6 @@ export const THEME_TOKENS = {
     'enter-x',
     'sheet-in',
     'sheet-out',
-    'toast-in',
-    'toast-out',
     'dim-in',
     'glass-out',
     'row'

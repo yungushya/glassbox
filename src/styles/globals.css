@@ -55,7 +55,7 @@
   --z-glass: 5;
   --z-sheet: 30;
   --z-toast: 40;
-  --z-popover: 4;
+  --z-popover: 15;
   --glass-card-width: clamp(
     21.25rem,
     calc(21.25rem + (100vw - 64rem) * 0.24),
@@ -111,8 +111,6 @@
   --animate-enter-x: enter-x var(--duration-reveal) var(--ease-reveal) both;
   --animate-sheet-in: sheet-in var(--duration-slow) var(--ease-reveal) both;
   --animate-sheet-out: sheet-out var(--duration-base) var(--ease-base) both;
-  --animate-toast-in: toast-in var(--duration-base) var(--ease-reveal) both;
-  --animate-toast-out: toast-out var(--duration-base) var(--ease-base) both;
   --animate-dim-in: dim-in var(--duration-slow) var(--ease-base) both;
   --animate-glass-out: glass-out var(--duration-slow) var(--ease-base) both;
   --animate-row: row var(--duration-base) var(--ease-base) backwards;
@@ -164,20 +162,6 @@
   @keyframes glass-out {
     to {
       opacity: 0;
-    }
-  }
-
-  @keyframes toast-in {
-    from {
-      opacity: 0;
-      transform: translateY(0.5rem);
-    }
-  }
-
-  @keyframes toast-out {
-    to {
-      opacity: 0;
-      transform: translateY(0.5rem);
     }
   }
 
