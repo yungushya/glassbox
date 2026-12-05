@@ -1,5 +1,8 @@
 import type { ComponentPropsWithoutRef } from 'react';
 
+import { cn } from '@/lib/cn';
+
+import { fieldControlClassName } from './fieldControl';
 import { FieldFrame } from './FieldFrame';
 
 interface ITextareaFieldProps extends Omit<
@@ -8,12 +11,14 @@ interface ITextareaFieldProps extends Omit<
 > {
   label: string;
   hint?: string;
+  counter?: string;
   error?: string;
 }
 
 export const TextareaField = ({
   label,
   hint,
+  counter,
   error,
   className,
   ...props
@@ -21,6 +26,7 @@ export const TextareaField = ({
   <FieldFrame
     label={label}
     hint={hint}
+    counter={counter}
     error={error}
     className={className}
   >
@@ -29,7 +35,7 @@ export const TextareaField = ({
         id={id}
         aria-invalid={invalid}
         aria-describedby={describedBy}
-        className='min-h-32 resize-y rounded-sm border border-border-strong bg-raised px-3 py-2 text-text placeholder:text-muted aria-invalid:border-error'
+        className={cn(fieldControlClassName, 'min-h-32 resize-y py-2')}
         {...props}
       />
     )}

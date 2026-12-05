@@ -1,3 +1,5 @@
+'use client';
+
 import { useId } from 'react';
 
 import { CircleAlert } from 'lucide-react';
@@ -5,6 +7,9 @@ import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
 
+import { useHeldValue } from '@/hooks/useHeldValue';
+
+import { Collapse } from './Collapse';
 import { Typography } from './Typography';
 
 export interface IFieldControl {
@@ -16,6 +21,7 @@ export interface IFieldControl {
 interface IFieldFrameProps {
   label: string;
   hint?: string;
+  counter?: string;
   error?: string;
   className?: string;
   children: (control: IFieldControl) => ReactNode;
@@ -24,37 +30,60 @@ interface IFieldFrameProps {
 export const FieldFrame = ({
   label,
   hint,
+  counter,
   error,
   className,
   children
 }: IFieldFrameProps) => {
   const id = useId();
   const hintId = `${id}-hint`;
+  const counterId = `${id}-counter`;
   const errorId = `${id}-error`;
-  const describedBy = cn(error && errorId, hint && hintId) || undefined;
+  const heldError = useHeldValue(error);
+  const describedBy =
+    cn(error && errorId, hint && hintId, counter && counterId) || undefined;
 
   return (
-    <div className={cn('grid gap-2', className)}>
-      <Typography
-        as='label'
-        variant='label'
-        htmlFor={id}
-      >
-        {label}
-      </Typography>
-
-      {children({ id, describedBy, invalid: error ? true : undefined })}
-
-      {hint && (
+    <div className={cn('grid', className)}>
+      <div className='grid gap-2'>
         <Typography
-          id={hintId}
-          variant='caption'
+          as='label'
+          variant='label'
+          htmlFor={id}
         >
-          {hint}
+          {label}
         </Typography>
-      )}
 
-      {error && (
+        {children({ id, describedBy, invalid: error ? true : undefined })}
+
+        {(hint || counter) && (
+          <div className='flex justify-between gap-3'>
+            {hint && (
+              <Typography
+                id={hintId}
+                variant='caption'
+              >
+                {hint}
+              </Typography>
+            )}
+
+            {counter && (
+              <Typography
+                id={counterId}
+                variant='caption'
+                className='ml-auto tabular-nums'
+              >
+                {counter}
+              </Typography>
+            )}
+          </div>
+        )}
+      </div>
+
+      <Collapse
+        isOpen={Boolean(error)}
+        innerClassName='pt-2'
+      >
         <Typography
           id={errorId}
           variant='caption'
@@ -66,9 +95,9 @@ export const FieldFrame = ({
             className='size-4 shrink-0'
           />
 
-          {error}
+          {heldError}
         </Typography>
-      )}
+      </Collapse>
     </div>
   );
 };

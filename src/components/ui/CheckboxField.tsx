@@ -1,3 +1,5 @@
+'use client';
+
 import { useId } from 'react';
 
 import { Check, CircleAlert } from 'lucide-react';
@@ -5,6 +7,9 @@ import type { ComponentPropsWithoutRef } from 'react';
 
 import { cn } from '@/lib/cn';
 
+import { useHeldValue } from '@/hooks/useHeldValue';
+
+import { Collapse } from './Collapse';
 import { Typography } from './Typography';
 
 interface ICheckboxFieldProps extends Omit<
@@ -23,9 +28,10 @@ export const CheckboxField = ({
 }: ICheckboxFieldProps) => {
   const id = useId();
   const errorId = `${id}-error`;
+  const heldError = useHeldValue(error);
 
   return (
-    <div className={cn('grid gap-2', className)}>
+    <div className={cn('grid', className)}>
       <label
         htmlFor={id}
         className='flex min-h-11 cursor-pointer items-center gap-3'
@@ -55,7 +61,10 @@ export const CheckboxField = ({
         </Typography>
       </label>
 
-      {error && (
+      <Collapse
+        isOpen={Boolean(error)}
+        innerClassName='pt-2'
+      >
         <Typography
           id={errorId}
           variant='caption'
@@ -67,9 +76,9 @@ export const CheckboxField = ({
             className='size-4 shrink-0'
           />
 
-          {error}
+          {heldError}
         </Typography>
-      )}
+      </Collapse>
     </div>
   );
 };
