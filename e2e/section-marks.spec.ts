@@ -19,7 +19,9 @@ for (const path of SITE_PATHS) {
       if (width <= MOBILE_MAX_WIDTH) {
         const hidden = await page.evaluate(() =>
           Array.from(
-            document.querySelectorAll('main section [data-active]')
+            document.querySelectorAll(
+              'main section > div > div > p[data-active]'
+            )
           ).map((mark) => mark.checkVisibility())
         );
 
