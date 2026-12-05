@@ -48,7 +48,7 @@ worklog/          записи журнала
 
 Каждый контекст это мини-модуль с `index.ts` и публичным API.
 - `contexts/intl`: `IntlProvider.tsx` (клиентская обертка), `useIntl.ts` (переэкспорт под тем же именем), `IntlText.tsx` (текст по типизированному ключу `MessagePath`, values, html), `helpers/getDictionary.ts` (server-only, динамический import словаря), `index.ts`. Типы `Locale` и `MessagePath` в `@types/intl.d.ts`, ключи берутся из `ru.json`. Под капотом next-intl, снаружи API остается нашим
-- `contexts/intl` маршрутизация: `routing.ts` (defineRouting: список локалей, defaultLocale ru, localePrefix as-needed, без определения языка по заголовкам и cookie, чтобы адреса были статичными), `navigation.ts` (Link, useRouter, usePathname, redirect, getPathname через createNavigation), `request.ts` (конфигурация сервера для плагина в next.config.ts), `helpers/resolveLocale.ts` (проверка локали из params, notFound и setRequestLocale). Нативные Link и роутер Next не использовать, только из `@/contexts/intl`
+- `contexts/intl` маршрутизация: `routing.ts` (defineRouting: список локалей, defaultLocale ru, localePrefix as-needed, без определения языка по заголовкам и cookie, чтобы адреса были статичными), `navigation.ts` (Link, usePathname, getPathname через createNavigation; useRouter и redirect добавлять при первом использовании), `request.ts` (конфигурация сервера для плагина в next.config.ts), `helpers/resolveLocale.ts` (проверка локали из params, notFound и setRequestLocale). Нативные Link и роутер Next не использовать, только из `@/contexts/intl`
 - `contexts/theme`: обертка над next-themes, `useTheme`, режимы light, dark, system, анимация круга через View Transitions из точки клика. Без вспышки темы при загрузке
 
 ## Именование и код
@@ -130,6 +130,6 @@ typescript-eslint, react-hooks, jsx-a11y, eslint-plugin-react только с п
 Чтобы добавить язык:
 1. дописать код языка в `locales` в `src/contexts/intl/routing.ts`
 2. добавить словарь `src/messages/<код>.json` с теми же ключами, что в `ru.json`, включая `layout.language.short.<код>` и `layout.language.switchTo.<код>` во всех словарях
-3. тип проверит остальное: `INTL_TAGS` и `OG_LOCALES` в `src/constants/intl.ts` и `ZONE_LABELS` в `src/lib/formatDateTime.ts` требуют записи для нового языка
+3. тип проверит остальное: `INTL_TAGS` и `OG_LOCALES` в `src/constants/intl.ts` и `ZONE_LABELS` в `src/lib/formatDateTime.ts` требуют записи для нового языка; имена клиентов в `src/data/orderClients.ts` необязательны (без них берется русский вариант), их добавить вручную
 
 Новых папок и страниц, sitemap и hreflang руками править не нужно.
