@@ -1,0 +1,31 @@
+{
+  "id": "select-sonner",
+  "stage": 20,
+  "blockIds": [],
+  "title": "Этап 20: Select везде и тост на sonner",
+  "shortTitle": "Select, sonner",
+  "author": "ai",
+  "review": "accepted",
+  "startedAt": "2026-12-06T02:40:58+06:00",
+  "endedAt": "2026-12-06T03:00:35+06:00",
+  "commits": ["76f544c", "9f0c256", "00a3843", "1307ac2", "94782c7"],
+  "agents": [],
+  "prompts": [
+    "Форма, Select везде и тост на библиотеке: запретить ввод описания сверх лимита, заменить все нативные select своим Select с порталом и @floating-ui/react-dom, заменить самописный тост на sonner, добавить обе библиотеки в Стек и документы, обновить e2e и unit, записать этап."
+  ],
+  "promptShort": "Лимит описания, Select с порталом и Floating UI везде, тост на sonner.",
+  "aiMistakes": [
+    "Скрипт правок на Python не запустился (в системе заглушка), правки переписаны на Node",
+    "Select использовал scrollIntoView, которого нет в jsdom, юнит-тесты упали, прокрутка списка переписана на scrollTop",
+    "Список в портале вне main дал нарушение axe region, портал перенесен в main",
+    "Заготовка размера compact для Select не использовалась, удалена как мертвый код"
+  ],
+  "ownerFixes": [],
+  "checks": [
+    "lint, typecheck, format:check без ошибок, pnpm test: 409 из 409",
+    "e2e по форме, таблице, стеку, no-overflow, английской версии и axe: 172 из 172 после двух правок тестов, ширины 375 и 1440",
+    "Playwright MCP не использовался, вид проверен тестами: границы списка, открытие вверх, клавиатура, положение тоста, axe"
+  ],
+  "tools": ["Claude Code в VS Code"],
+  "tokens": null
+}
