@@ -4,7 +4,7 @@ import { createStore } from 'zustand/vanilla';
 
 export type TGlassPhase = 'idle' | 'scanning' | 'ready';
 
-export interface IGlassState {
+interface IGlassStates {
   isActive: boolean;
   isClosing: boolean;
   phase: TGlassPhase;
@@ -12,6 +12,9 @@ export interface IGlassState {
   collapsedIds: string[];
   sheetId: string | null;
   noteIds: Record<string, string>;
+}
+
+interface IGlassActions {
   activate: () => void;
   deactivate: () => void;
   finishClose: () => void;
@@ -27,14 +30,17 @@ export interface IGlassState {
   setNoteIds: (ids: Record<string, string>) => void;
 }
 
-const INITIAL_STATE = {
+export interface IGlassStore extends IGlassStates, IGlassActions {}
+
+const initStates: IGlassStates = {
   isActive: false,
   isClosing: false,
   phase: 'idle',
   areNotesVisible: true,
   collapsedIds: [],
-  sheetId: null
-} as const;
+  sheetId: null,
+  noteIds: {}
+};
 
 const isSameRecord = (a: Record<string, string>, b: Record<string, string>) => {
   const keys = Object.keys(a);
@@ -45,14 +51,9 @@ const isSameRecord = (a: Record<string, string>, b: Record<string, string>) => {
   );
 };
 
-const creator: StateCreator<IGlassState> = (set, get) => ({
-  isActive: INITIAL_STATE.isActive,
-  isClosing: INITIAL_STATE.isClosing,
-  phase: INITIAL_STATE.phase,
-  areNotesVisible: INITIAL_STATE.areNotesVisible,
-  collapsedIds: [],
-  sheetId: INITIAL_STATE.sheetId,
-  noteIds: {},
+const creator: StateCreator<IGlassStore> = (set, get) => ({
+  ...initStates,
+
   activate: () =>
     set({
       isActive: true,
@@ -114,6 +115,6 @@ const creator: StateCreator<IGlassState> = (set, get) => ({
   }
 });
 
-export const createGlassStore = () => createStore<IGlassState>()(creator);
+export const createGlassStore = () => createStore<IGlassStore>()(creator);
 
-export const useGlassStore = create<IGlassState>()(creator);
+export const useGlassStore = create<IGlassStore>()(creator);
