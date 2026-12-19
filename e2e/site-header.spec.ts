@@ -97,8 +97,6 @@ test('burger opens, closes with Escape and returns focus', async ({ page }) => {
   await expect(button).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator(`#${MENU_ID}`)).not.toHaveAttribute('inert', '');
 
-  await page.waitForTimeout(400);
-  await page.keyboard.press('Tab');
   await expect(
     page
       .getByRole('navigation', { name: 'Основная навигация' })
