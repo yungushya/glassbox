@@ -20,8 +20,7 @@ export const SITE_PATHS = [
   '/orders',
   '/orders/form',
   '/orders/table',
-  '/orders/dashboard',
-  '/design'
+  '/orders/dashboard'
 ] as const;
 
 export const toLocalePath = (prefix: string, path: string) =>

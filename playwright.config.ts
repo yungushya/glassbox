@@ -5,7 +5,9 @@ const PORT = Number(process.env.PORT ?? 3000);
 export default defineConfig({
   testDir: './e2e',
   testIgnore: [
-    // hidden pages (/stack, /ai-workflow and journal entries) are not shown on the site, specs that cover only them are kept but not run
+    // hidden pages (/stack, /ai-workflow, journal entries and /design) answer 404 while HIDDEN_PAGES_ENABLED is false, specs that cover only them are kept but not run
+    '**/accordion.spec.ts',
+    '**/design.spec.ts',
     '**/english-hidden.spec.ts',
     '**/entry-titles.spec.ts',
     '**/no-timeline.spec.ts',

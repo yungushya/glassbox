@@ -1,22 +1,14 @@
 import { expect, type Page, test } from '@playwright/test';
 
-import {
-  enableGlass,
-  findEntryPath,
-  openPage,
-  WORKFLOW_PATH
-} from './helpers/glass';
+import { enableGlass, openPage } from './helpers/glass';
 
 const MIN_PADDING_PX = 6;
 const PATHS = [
   '/',
-  '/design',
   '/orders',
   '/orders/form',
   '/orders/table',
-  '/orders/dashboard',
-  WORKFLOW_PATH,
-  '/stack'
+  '/orders/dashboard'
 ] as const;
 
 const findTightButtons = (page: Page) =>
@@ -62,18 +54,3 @@ for (const path of PATHS) {
     expect(await findTightButtons(page)).toEqual([]);
   });
 }
-
-test('buttons have horizontal padding on a journal entry and narrow glass', async ({
-  page
-}) => {
-  test.setTimeout(60_000);
-
-  const entryPath = await findEntryPath(page);
-
-  await openPage(page, entryPath);
-  expect(await findTightButtons(page)).toEqual([]);
-
-  await openPage(page, WORKFLOW_PATH, 375);
-  await enableGlass(page);
-  expect(await findTightButtons(page)).toEqual([]);
-});

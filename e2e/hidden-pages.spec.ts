@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import { enableGlass } from './helpers/glass';
 import { HIDDEN_PATHS, LOCALES, toLocalePath } from './matrix';
@@ -6,6 +8,21 @@ import { HIDDEN_PATHS, LOCALES, toLocalePath } from './matrix';
 const HIDDEN_LINK_SELECTOR = HIDDEN_PATHS.map(
   (path) => `a[href$="${path}"], a[href*="${path}/"]`
 ).join(', ');
+
+const readFirstEntryId = () => {
+  const dir = join(process.cwd(), 'worklog');
+  const first = readdirSync(dir)
+    .filter((name) => name.endsWith('.json'))
+    .sort()[0];
+
+  return (
+    JSON.parse(readFileSync(join(dir, first ?? ''), 'utf8')) as {
+      id: string;
+    }
+  ).id;
+};
+
+const ENTRY_PATH = `/ai-workflow/entries/${readFirstEntryId()}`;
 
 const PAGES = [
   '/',
@@ -33,18 +50,11 @@ for (const locale of LOCALES) {
     }
   });
 
-  test(`${locale.name}: hidden pages are noindex and open by direct address`, async ({
-    page
-  }) => {
-    for (const path of HIDDEN_PATHS) {
+  test(`${locale.name}: hidden pages answer 404`, async ({ page }) => {
+    for (const path of [...HIDDEN_PATHS, ENTRY_PATH]) {
       const response = await page.goto(toLocalePath(locale.prefix, path));
 
-      expect(response?.status()).toBe(200);
-      await expect(page.locator('main h1').first()).toBeVisible();
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-        'content',
-        /noindex/
-      );
+      expect(response?.status(), path).toBe(404);
     }
   });
 }

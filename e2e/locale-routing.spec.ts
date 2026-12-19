@@ -7,13 +7,10 @@ const HIDDEN_ROUTES = ['/design', '/ai-workflow', '/stack'];
 
 const ROUTES = [
   '/',
-  '/design',
   '/orders',
   '/orders/form',
   '/orders/table',
-  '/orders/dashboard',
-  '/ai-workflow',
-  '/stack'
+  '/orders/dashboard'
 ] as const;
 
 const withPrefix = (route: string) => (route === '/' ? '/en' : `/en${route}`);
@@ -134,7 +131,7 @@ test('sitemap lists every route in both languages with alternates', async ({
 
   expect(response.status()).toBe(200);
 
-  for (const route of ROUTES.filter((item) => !HIDDEN_ROUTES.includes(item))) {
+  for (const route of ROUTES) {
     const ru = route === '/' ? '/' : route;
     const en = withPrefix(route);
 

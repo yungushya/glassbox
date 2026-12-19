@@ -2,13 +2,10 @@ import type { Page } from '@playwright/test';
 
 export const EN_PATHS = [
   '/en',
-  '/en/design',
   '/en/orders',
   '/en/orders/form',
   '/en/orders/table',
-  '/en/orders/dashboard',
-  '/en/ai-workflow',
-  '/en/stack'
+  '/en/orders/dashboard'
 ] as const;
 
 export const toRuPath = (path: string) => path.replace(/^\/en/, '') || '/';

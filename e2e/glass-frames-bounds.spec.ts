@@ -1,14 +1,8 @@
 import { expect, type Page, test } from '@playwright/test';
 
 import { SCAN_SPEED_PX_PER_S } from '../src/modules/glass/constants/scan';
-import {
-  enableGlass,
-  findEntryPath,
-  openPage,
-  WORKFLOW_PATH
-} from './helpers/glass';
+import { enableGlass, openPage } from './helpers/glass';
 import { CARDS_PX } from './helpers/glassPolish';
-import { settleAnimations } from './helpers/settleAnimations';
 
 const TOLERANCE_PX = 1;
 const BASE_TIMEOUT_MS = 30_000;
@@ -24,15 +18,12 @@ const allowForScan = async (page: Page) => {
 };
 const STATIC_PATHS = [
   '/',
-  '/design',
   '/orders',
   '/orders/form',
   '/orders/table',
-  '/orders/dashboard',
-  WORKFLOW_PATH,
-  '/stack'
+  '/orders/dashboard'
 ] as const;
-const NARROW_PATHS = ['/', '/orders/table', WORKFLOW_PATH] as const;
+const NARROW_PATHS = ['/', '/orders/table'] as const;
 
 const expectFramesInsideMain = async (page: Page) => {
   const overflow = await page.evaluate((tolerance) => {
@@ -56,19 +47,6 @@ const expectFramesInsideMain = async (page: Page) => {
   expect(overflow).toEqual([]);
 };
 
-const openAllAccordions = async (page: Page) => {
-  const closed = page.locator('button[aria-expanded="false"][aria-controls]');
-  const total = await page.locator('[data-notes-stage] > button').count();
-
-  for (let index = 0; index < total; index += 1) {
-    await page.locator('[data-notes-stage] > button').nth(index).click();
-  }
-
-  expect(await closed.count()).toBeGreaterThanOrEqual(0);
-  await page.waitForTimeout(500);
-  await settleAnimations(page);
-};
-
 for (const { path, width } of [
   ...STATIC_PATHS.map((path) => ({ path, width: CARDS_PX })),
   ...NARROW_PATHS.map((path) => ({ path, width: 375 }))
@@ -77,24 +55,6 @@ for (const { path, width } of [
     page
   }) => {
     await openPage(page, path, width);
-    await allowForScan(page);
-    await enableGlass(page);
-    await expectFramesInsideMain(page);
-
-    if (path === WORKFLOW_PATH) {
-      await openAllAccordions(page);
-      await expectFramesInsideMain(page);
-    }
-  });
-}
-
-for (const width of [375, CARDS_PX]) {
-  test(`glass frames stay above the footer on a journal entry at ${width}px`, async ({
-    page
-  }) => {
-    const entryPath = await findEntryPath(page);
-
-    await openPage(page, entryPath, width);
     await allowForScan(page);
     await enableGlass(page);
     await expectFramesInsideMain(page);
