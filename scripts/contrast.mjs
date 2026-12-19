@@ -31,7 +31,8 @@ export const PAIRS = [
   ['accent', 'bg', AA_NON_TEXT],
   ['accent', 'surface', AA_NON_TEXT],
   ['accent', 'raised', AA_NON_TEXT],
-  ['accent-fill', 'bg', AA_NON_TEXT],
+  ['shadow', 'bg', AA_NON_TEXT],
+  ['shadow-accent', 'bg', AA_NON_TEXT],
   ['border-strong', 'bg', AA_NON_TEXT],
   ['border-strong', 'surface', AA_NON_TEXT],
   ['border-strong', 'raised', AA_NON_TEXT]
@@ -99,19 +100,35 @@ const readBlock = (css, opener) => {
   throw new Error(`Unclosed block: ${opener}`);
 };
 
-const readColors = (block) => {
+const readPalette = (css) => {
+  const palette = {};
+  for (const match of readBlock(css, ':root {').matchAll(
+    /--palette-([a-z-]+):\s*([^;]+);/g
+  )) {
+    palette[match[1]] = match[2].trim();
+  }
+
+  return palette;
+};
+
+const readColors = (block, palette) => {
   const colors = {};
   for (const match of block.matchAll(/--color-([a-z-]+):\s*([^;]+);/g)) {
     if (match[2].startsWith('color-mix') || match[2] === 'initial') continue;
-    colors[match[1]] = parseColor(match[2]);
+    const ref = /^var\(--palette-([a-z-]+)\)$/.exec(match[2].trim());
+    colors[match[1]] = parseColor(ref ? palette[ref[1]] : match[2]);
   }
 
   return colors;
 };
 
 export const readThemes = (css) => {
-  const light = readColors(readBlock(css, '@theme static'));
-  const dark = { ...light, ...readColors(readBlock(css, '.dark {')) };
+  const palette = readPalette(css);
+  const light = readColors(readBlock(css, '@theme static'), palette);
+  const dark = {
+    ...light,
+    ...readColors(readBlock(css, ".dark,\n[data-surface='dark'] {"), palette)
+  };
 
   return { light, dark };
 };
@@ -128,6 +145,19 @@ export const checkTheme = (colors) => {
 
   PAIRS.forEach(([fg, bg, min]) => {
     check(fg, bg, min, 'base');
+  });
+
+  const edge = Math.max(
+    contrastRatio(colors['accent-fill'], colors.bg),
+    contrastRatio(colors['on-accent-fill'], colors.bg)
+  );
+  results.push({
+    label: 'edge',
+    fg: 'accent-fill|on-accent-fill',
+    bg: 'bg',
+    min: AA_NON_TEXT,
+    ratio: edge,
+    ok: edge >= AA_NON_TEXT
   });
 
   const scrim = colors.scrim;

@@ -1,5 +1,5 @@
 export const THEME_TOKENS = {
-  text: ['caption', 'body', 'lead', 'h1', 'h2', 'h3'],
+  text: ['caption', 'button', 'body', 'lead', 'h1', 'h2', 'h3'],
   shadow: [
     'hard',
     'hard-lift',
@@ -10,7 +10,7 @@ export const THEME_TOKENS = {
     'scan'
   ],
   radius: ['sm', 'md', 'pill'],
-  ease: ['base', 'hard', 'reveal'],
+  ease: ['base', 'hard', 'reveal', 'spring'],
   animate: [
     'scan',
     'enter',
@@ -22,7 +22,7 @@ export const THEME_TOKENS = {
     'row'
   ],
   container: ['lead'],
-  tracking: ['eyebrow'],
+  tracking: ['heading', 'eyebrow'],
   font: ['heading', 'body', 'mono']
 } as const;
 

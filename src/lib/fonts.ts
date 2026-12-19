@@ -1,22 +1,25 @@
-import { Handjet, Overpass, Overpass_Mono } from 'next/font/google';
+import { JetBrains_Mono, Jost, Unbounded } from 'next/font/google';
 
-const handjet = Handjet({
+const unbounded = Unbounded({
   subsets: ['latin', 'cyrillic'],
-  variable: '--font-handjet'
+  display: 'swap',
+  variable: '--font-unbounded'
 });
 
-const overpass = Overpass({
+const jost = Jost({
   subsets: ['latin', 'cyrillic'],
-  variable: '--font-overpass'
+  display: 'swap',
+  variable: '--font-jost'
 });
 
-const overpassMono = Overpass_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin', 'cyrillic'],
-  variable: '--font-overpass-mono'
+  display: 'swap',
+  variable: '--font-jetbrains-mono'
 });
 
 export const FONT_VARIABLES = [
-  handjet.variable,
-  overpass.variable,
-  overpassMono.variable
+  unbounded.variable,
+  jost.variable,
+  jetbrainsMono.variable
 ].join(' ');
