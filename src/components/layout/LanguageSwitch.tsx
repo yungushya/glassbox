@@ -40,7 +40,7 @@ export const LanguageSwitch = () => {
       className={cn(
         buttonVariants({ variant: 'secondary' }),
         iconButtonClassName,
-        'no-underline'
+        'px-2 no-underline'
       )}
     >
       <Typography
