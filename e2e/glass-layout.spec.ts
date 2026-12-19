@@ -493,6 +493,8 @@ test('an expanded card scrolls inside itself and stays within the page', async (
     await toggles.first().click();
   }
 
+  await settleAnimations(page);
+
   const result = await card.evaluate((node) => {
     const body = node.querySelector<HTMLElement>('[data-lenis-prevent]');
     const main = document.querySelector('main')?.getBoundingClientRect();
