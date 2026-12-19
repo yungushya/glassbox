@@ -1,9 +1,8 @@
+import { moscowDayKey } from '@/modules/workflow/lib/moscowDay';
 import type {
   ICommit,
   ICommitSummary
 } from '@/modules/workflow/types/workflow.types';
-
-import { moscowDayKey } from './moscowDay';
 
 const byTime = (a: ICommit, b: ICommit) =>
   Date.parse(a.time) - Date.parse(b.time);

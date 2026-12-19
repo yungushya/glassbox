@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { getDocumentRect } from '@/modules/glass/lib/getDocumentRect';
+import { isSameMeasure } from '@/modules/glass/lib/isSameMeasure';
 import type { IBlocksMeasure } from '@/modules/glass/types/glass.types';
-
-import { getDocumentRect } from './getDocumentRect';
-import { isSameMeasure } from './isSameMeasure';
 
 const box = (
   offsets: { top: number; left: number; width: number; height: number },

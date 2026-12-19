@@ -9,6 +9,8 @@ import {
   CARD_ESTIMATE_HEIGHT_PX,
   CARD_GAP_PX
 } from '@/modules/glass/constants/layout';
+import { useBlockRects } from '@/modules/glass/hooks/useBlockRects';
+import { useGlassScan } from '@/modules/glass/hooks/useGlassScan';
 import { getCardMaxHeight } from '@/modules/glass/lib/getCardMaxHeight';
 import { getObstacleSpans } from '@/modules/glass/lib/getObstacleSpans';
 import { groupAnnotations } from '@/modules/glass/lib/groupAnnotations';
@@ -22,9 +24,6 @@ import type {
   IOverlayBlock
 } from '@/modules/glass/types/glass.types';
 import type { IOverlayGroup } from '@/modules/glass/types/group.types';
-
-import { useBlockRects } from './useBlockRects';
-import { useGlassScan } from './useGlassScan';
 
 const EMPTY_TOKENS: IGlassTokens = {
   frameInset: 0,

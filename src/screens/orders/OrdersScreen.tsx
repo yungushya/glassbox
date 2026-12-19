@@ -8,7 +8,7 @@ import { OrderList } from '@/modules/orders';
 import { RouteMain, Section } from '@/components/layout';
 import { Typography } from '@/components/ui';
 
-import { useOrdersScreen } from './hooks/useOrdersScreen';
+import { useOrdersScreen } from '@/screens/orders/hooks/useOrdersScreen';
 
 const SECTION_IDS = ['orders-list'] as const;
 

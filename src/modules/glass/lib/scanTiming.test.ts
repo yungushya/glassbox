@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { SCAN_SPEED_PX_PER_S } from '@/modules/glass/constants/scan';
-
 import {
   getPassedIds,
   getReachedIds,
   getScanStep,
   hasLinePassed,
   hasLineReached
-} from './scanTiming';
+} from '@/modules/glass/lib/scanTiming';
 
 describe('getScanStep', () => {
   it('is the constant speed times the elapsed time', () => {

@@ -8,7 +8,7 @@ import {
   SegmentedGroup,
   SegmentedItemContent,
   segmentedItemVariants
-} from './SegmentedParts';
+} from '@/components/ui/SegmentedParts';
 
 interface ISegmentedOption<T extends string> {
   value: T;

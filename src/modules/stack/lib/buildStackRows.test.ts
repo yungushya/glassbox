@@ -8,14 +8,14 @@ import {
   STACK_ITEMS
 } from '@/data/stack';
 
-import type { IPackageManifest } from '@/modules/stack/types/stack.types';
-
-import manifest from '../../../../package.json';
 import {
   buildStackRows,
   cleanVersion,
   findUncoveredPackages
-} from './buildStackRows';
+} from '@/modules/stack/lib/buildStackRows';
+import type { IPackageManifest } from '@/modules/stack/types/stack.types';
+
+import manifest from '../../../../package.json';
 
 const item = (patch: Partial<IStackItem>): IStackItem => ({
   id: 'x',

@@ -15,9 +15,8 @@ vi.mock('gsap', () => {
   return { gsap: { ticker } };
 });
 
+import { useGlassScan } from '@/modules/glass/hooks/useGlassScan';
 import { useGlassStore } from '@/modules/glass/store/glassStore';
-
-import { useGlassScan } from './useGlassScan';
 
 const RECTS: IBlockRect[] = [
   { id: 'a', top: 0, left: 0, width: 100, height: 100 },

@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 
 import { cn } from '@/lib/cn';
 
-import { buttonVariants } from './Button';
+import { buttonVariants } from '@/components/ui/Button';
 
 interface IIconButtonProps extends Omit<ComponentProps<'button'>, 'children'> {
   'aria-label': string;

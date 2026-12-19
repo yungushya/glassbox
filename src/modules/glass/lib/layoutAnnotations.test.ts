@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { layoutAnnotations } from '@/modules/glass/lib/layoutAnnotations';
 import type { ILayoutItem } from '@/modules/glass/types/glass.types';
-
-import { layoutAnnotations } from './layoutAnnotations';
 
 const item = (
   id: string,

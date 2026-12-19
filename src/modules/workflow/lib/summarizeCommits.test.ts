@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { moscowDayKey } from '@/modules/workflow/lib/moscowDay';
+import { summarizeCommits } from '@/modules/workflow/lib/summarizeCommits';
 import type { ICommit } from '@/modules/workflow/types/workflow.types';
-
-import { moscowDayKey } from './moscowDay';
-import { summarizeCommits } from './summarizeCommits';
 
 const make = (time: string): ICommit => ({ hash: 'abcdef0', time });
 

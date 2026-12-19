@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 
 import { useHeaderVisibility } from '@/hooks/useHeaderVisibility';
 
-import { Container } from './Container';
+import { Container } from '@/components/layout/Container';
 
 interface IHeaderProps {
   children: ReactNode;

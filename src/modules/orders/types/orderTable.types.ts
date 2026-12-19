@@ -3,8 +3,7 @@ import type {
   ORDER_SORT_KEYS,
   ORDER_STATUSES
 } from '@/modules/orders/constants/table';
-
-import type { TOrderTopic } from './order.types';
+import type { TOrderTopic } from '@/modules/orders/types/order.types';
 
 export type TOrderStatus = (typeof ORDER_STATUSES)[number];
 

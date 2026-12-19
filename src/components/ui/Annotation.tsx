@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 
 import { DURATION_MS } from '@/constants/motion';
 
-import { Typography } from './Typography';
+import { Typography } from '@/components/ui/Typography';
 
 interface IAnnotationCardProps extends ComponentProps<'aside'> {
   as?: ElementType;

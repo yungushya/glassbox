@@ -2,17 +2,16 @@ import { useIntl } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
+import { GlassCard } from '@/modules/glass/components/GlassCard';
+import { GlassDim } from '@/modules/glass/components/GlassDim';
+import { GlassDock } from '@/modules/glass/components/GlassDock';
+import { GlassDot } from '@/modules/glass/components/GlassDot';
+import { GlassFrame } from '@/modules/glass/components/GlassFrame';
+import { GlassLeaders } from '@/modules/glass/components/GlassLeaders';
+import { GlassScanLine } from '@/modules/glass/components/GlassScanLine';
+import { GlassSheet } from '@/modules/glass/components/GlassSheet';
 import { useGlassOverlay } from '@/modules/glass/hooks/useGlassOverlay';
 import type { IAnnotation } from '@/modules/glass/types/glass.types';
-
-import { GlassCard } from './GlassCard';
-import { GlassDim } from './GlassDim';
-import { GlassDock } from './GlassDock';
-import { GlassDot } from './GlassDot';
-import { GlassFrame } from './GlassFrame';
-import { GlassLeaders } from './GlassLeaders';
-import { GlassScanLine } from './GlassScanLine';
-import { GlassSheet } from './GlassSheet';
 
 interface IGlassOverlayProps {
   annotations: Record<string, IAnnotation>;

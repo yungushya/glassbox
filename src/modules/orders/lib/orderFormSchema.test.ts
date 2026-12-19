@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { ORDER_FORM_LIMITS } from '@/modules/orders/constants/form';
-
-import { isOrderErrorCode, orderFormSchema } from './orderFormSchema';
+import {
+  isOrderErrorCode,
+  orderFormSchema
+} from '@/modules/orders/lib/orderFormSchema';
 
 const VALID = {
   name: 'Анна Петрова',

@@ -3,8 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { getOrderRows, ORDER_ROWS } from '@/data/orders';
 
 import { ORDER_TABLE_DEFAULT } from '@/modules/orders/constants/table';
-import type { IOrderRow } from '@/modules/orders/types/orderTable.types';
-
 import {
   filterRows,
   getOrderTableView,
@@ -13,7 +11,8 @@ import {
   normalizeQuery,
   paginateRows,
   sortRows
-} from './orderTable';
+} from '@/modules/orders/lib/orderTable';
+import type { IOrderRow } from '@/modules/orders/types/orderTable.types';
 
 const row = (patch: Partial<IOrderRow>): IOrderRow => ({
   id: 1,

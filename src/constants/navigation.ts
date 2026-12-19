@@ -1,6 +1,6 @@
 import type { TMessagePath } from '@/types/intl';
 
-import { ROUTES } from './routes';
+import { ROUTES } from '@/constants/routes';
 
 export const MAIN_ID = 'main';
 

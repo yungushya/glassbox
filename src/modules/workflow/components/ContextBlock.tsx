@@ -1,13 +1,12 @@
 import { IntlText } from '@/contexts/intl';
 
+import { BulletList } from '@/modules/workflow/components/BulletList';
 import {
   CONTEXT_ITEMS,
   PROMPT_FORMAT_ITEMS
 } from '@/modules/workflow/constants/workflow';
 
 import { Typography } from '@/components/ui';
-
-import { BulletList } from './BulletList';
 
 interface IContextBlockProps {
   clearCommands: number | null;

@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef } from 'react';
 
 import { cn } from '@/lib/cn';
 
-import { fieldControlClassName } from './fieldControl';
+import { fieldControlClassName } from '@/components/ui/fieldControl';
 
 type TInputProps = ComponentPropsWithoutRef<'input'>;
 

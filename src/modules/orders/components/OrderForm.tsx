@@ -6,6 +6,7 @@ import { IntlText, useIntl } from '@/contexts/intl';
 
 import { useHeldValue } from '@/hooks/useHeldValue';
 
+import { OrderFormSuccess } from '@/modules/orders/components/OrderFormSuccess';
 import {
   ORDER_FORM_LIMITS,
   ORDER_TOPICS
@@ -22,8 +23,6 @@ import {
   TextareaField,
   Typography
 } from '@/components/ui';
-
-import { OrderFormSuccess } from './OrderFormSuccess';
 
 export const OrderForm = () => {
   const { t } = useIntl();

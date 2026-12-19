@@ -2,8 +2,8 @@ import type { ComponentProps, ComponentPropsWithoutRef } from 'react';
 
 import { cn } from '@/lib/cn';
 
-import { fieldControlClassName } from './fieldControl';
-import { FieldFrame } from './FieldFrame';
+import { fieldControlClassName } from '@/components/ui/fieldControl';
+import { FieldFrame } from '@/components/ui/FieldFrame';
 
 interface ITextareaFieldProps extends Omit<
   ComponentPropsWithoutRef<'textarea'>,

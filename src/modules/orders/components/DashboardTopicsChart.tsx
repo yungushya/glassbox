@@ -15,6 +15,12 @@ import { useIntl } from '@/contexts/intl';
 
 import { DURATION_MS } from '@/constants/motion';
 
+import {
+  ChartPatterns,
+  ChartTooltipBox,
+  getPatternId,
+  useChartPrefix
+} from '@/modules/orders/components/DashboardChartParts';
 import { DASHBOARD_CHART_HEIGHT } from '@/modules/orders/constants/dashboard';
 import {
   CHART_AXIS_STROKE,
@@ -24,13 +30,6 @@ import {
   CHART_Y_AXIS_WIDTH
 } from '@/modules/orders/constants/dashboardChart';
 import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
-
-import {
-  ChartPatterns,
-  ChartTooltipBox,
-  getPatternId,
-  useChartPrefix
-} from './DashboardChartParts';
 
 interface ITopicsPoint {
   key: string;

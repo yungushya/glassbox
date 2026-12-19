@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { DASHBOARD_DAYS } from '@/data/dashboard';
 
 import { DASHBOARD_PERIODS } from '@/modules/orders/constants/dashboard';
-
 import {
   formatShortDate,
   getBuckets,
@@ -11,7 +10,7 @@ import {
   getDelta,
   getPeriodDays,
   getTotals
-} from './dashboard';
+} from '@/modules/orders/lib/dashboard';
 
 const sum = (values: readonly number[]) =>
   values.reduce((total, value) => total + value, 0);

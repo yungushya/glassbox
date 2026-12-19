@@ -1,9 +1,8 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { useGlassRoot } from '@/modules/glass/hooks/useGlassRoot';
 import { useGlassStore } from '@/modules/glass/store/glassStore';
-
-import { useGlassRoot } from './useGlassRoot';
 
 const pressEscape = (cancel = false) => {
   const event = new KeyboardEvent('keydown', {

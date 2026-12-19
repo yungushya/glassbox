@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 
 import { cn } from '@/lib/cn';
 
-import { Typography } from './Typography';
+import { Typography } from '@/components/ui/Typography';
 
 type TCodeBlockProps = ComponentProps<'code'>;
 

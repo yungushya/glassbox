@@ -11,7 +11,7 @@ import {
   SegmentedGroup,
   SegmentedItemContent,
   segmentedItemVariants
-} from './SegmentedParts';
+} from '@/components/ui/SegmentedParts';
 
 const ActiveTabContext = createContext<string | undefined>(undefined);
 

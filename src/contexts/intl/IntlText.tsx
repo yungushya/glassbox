@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
-import type { TMessagePath } from '@/types/intl';
+import { useIntl } from '@/contexts/intl/useIntl';
 
-import { useIntl } from './useIntl';
+import type { TMessagePath } from '@/types/intl';
 
 type TValues = Record<string, string | number>;
 

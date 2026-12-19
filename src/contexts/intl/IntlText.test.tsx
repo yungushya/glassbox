@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import ru from '@/messages/ru.json';
+import { IntlProvider } from '@/contexts/intl/IntlProvider';
+import { IntlText } from '@/contexts/intl/IntlText';
 
-import { IntlProvider } from './IntlProvider';
-import { IntlText } from './IntlText';
+import ru from '@/messages/ru.json';
 
 const renderText = (ui: React.ReactNode) =>
   render(

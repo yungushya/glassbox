@@ -1,5 +1,10 @@
 import { IntlText } from '@/contexts/intl';
 
+import { AnnotationList } from '@/modules/glass/components/AnnotationList';
+import { ClampedCode } from '@/modules/glass/components/ClampedCode';
+import { GroupBlocks } from '@/modules/glass/components/GroupBlocks';
+import { NoDataBadge } from '@/modules/glass/components/NoDataBadge';
+import { PromptField } from '@/modules/glass/components/PromptField';
 import type { IAnnotation } from '@/modules/glass/types/glass.types';
 
 import {
@@ -8,12 +13,6 @@ import {
   StatusBadge,
   Typography
 } from '@/components/ui';
-
-import { AnnotationList } from './AnnotationList';
-import { ClampedCode } from './ClampedCode';
-import { GroupBlocks } from './GroupBlocks';
-import { NoDataBadge } from './NoDataBadge';
-import { PromptField } from './PromptField';
 
 interface IAnnotationBodyProps {
   annotation: IAnnotation | null;

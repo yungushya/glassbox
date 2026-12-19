@@ -4,13 +4,12 @@ import { SearchX } from 'lucide-react';
 
 import { useIntl } from '@/contexts/intl';
 
+import { OrderTableControls } from '@/modules/orders/components/OrderTableControls';
+import { OrderTableGrid } from '@/modules/orders/components/OrderTableGrid';
+import { OrderTablePager } from '@/modules/orders/components/OrderTablePager';
 import { useOrderTable } from '@/modules/orders/hooks/useOrderTable';
 
 import { Button, Card, Typography } from '@/components/ui';
-
-import { OrderTableControls } from './OrderTableControls';
-import { OrderTableGrid } from './OrderTableGrid';
-import { OrderTablePager } from './OrderTablePager';
 
 export const OrderTable = () => {
   const { t } = useIntl();

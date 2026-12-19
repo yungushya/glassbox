@@ -7,7 +7,7 @@ import { ThemeProvider } from '@/contexts/theme';
 
 import ru from '@/messages/ru.json';
 
-import { ThemeToggle } from './ThemeToggle';
+import { ThemeToggle } from '@/components/layout/ThemeToggle';
 
 beforeEach(() => {
   localStorage.clear();

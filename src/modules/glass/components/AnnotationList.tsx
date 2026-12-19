@@ -6,9 +6,9 @@ import type { TMessagePath } from '@/types/intl';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
-import { AnnotationRow, Typography } from '@/components/ui';
+import { ExpandToggle } from '@/modules/glass/components/ExpandToggle';
 
-import { ExpandToggle } from './ExpandToggle';
+import { AnnotationRow, Typography } from '@/components/ui';
 
 const LIST_PREVIEW_COUNT = 2;
 

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetScrollMemory, saveScrollPosition } from '@/lib/scrollMemory';
 import { registerLenis } from '@/lib/smoothScroll';
 
-import { useRouteScroll } from './useRouteScroll';
+import { useRouteScroll } from '@/hooks/useRouteScroll';
 
 const navigation = vi.hoisted(() => ({ pathname: '/' }));
 

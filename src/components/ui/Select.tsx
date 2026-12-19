@@ -11,8 +11,8 @@ import { cn } from '@/lib/cn';
 import { type ISelectOption, useSelect } from '@/hooks/useSelect';
 import { useSelectFloating } from '@/hooks/useSelectFloating';
 
-import { fieldControlClassName } from './fieldControl';
-import { Typography } from './Typography';
+import { fieldControlClassName } from '@/components/ui/fieldControl';
+import { Typography } from '@/components/ui/Typography';
 
 const subscribe = () => () => undefined;
 

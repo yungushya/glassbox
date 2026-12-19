@@ -1,8 +1,7 @@
+import { BulletList } from '@/modules/workflow/components/BulletList';
+import { CountList } from '@/modules/workflow/components/CountList';
 import { VERIFICATION_ITEMS } from '@/modules/workflow/constants/workflow';
 import type { IWorkflowStats } from '@/modules/workflow/types/workflow.types';
-
-import { BulletList } from './BulletList';
-import { CountList } from './CountList';
 
 interface IVerificationBlockProps {
   stats: IWorkflowStats;

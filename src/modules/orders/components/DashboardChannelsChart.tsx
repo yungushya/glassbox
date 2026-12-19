@@ -6,18 +6,17 @@ import { useIntl } from '@/contexts/intl';
 
 import { DURATION_MS } from '@/constants/motion';
 
-import { DASHBOARD_CHART_HEIGHT } from '@/modules/orders/constants/dashboard';
-import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
-
-import { Typography } from '@/components/ui';
-
 import {
   ChartPatterns,
   ChartSwatch,
   ChartTooltipBox,
   getPatternId,
   useChartPrefix
-} from './DashboardChartParts';
+} from '@/modules/orders/components/DashboardChartParts';
+import { DASHBOARD_CHART_HEIGHT } from '@/modules/orders/constants/dashboard';
+import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
+
+import { Typography } from '@/components/ui';
 
 interface IChannelsPoint {
   key: string;

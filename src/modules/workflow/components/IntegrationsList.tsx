@@ -4,9 +4,9 @@ import type { IUsageStats } from '@/types/usage.types';
 
 import { INTEGRATIONS_USED, UNUSED_INTEGRATIONS } from '@/data/tooling';
 
-import { Typography } from '@/components/ui';
+import { BulletList } from '@/modules/workflow/components/BulletList';
 
-import { BulletList } from './BulletList';
+import { Typography } from '@/components/ui';
 
 interface IIntegrationsListProps {
   usage: IUsageStats | null;

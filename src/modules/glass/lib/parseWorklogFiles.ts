@@ -1,6 +1,5 @@
+import { parseWorklogEntry } from '@/modules/glass/lib/parseWorklog';
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
-
-import { parseWorklogEntry } from './parseWorklog';
 
 export interface IWorklogFile {
   name: string;

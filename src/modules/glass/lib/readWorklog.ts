@@ -1,9 +1,11 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import {
+  parseAllWorklogFiles,
+  parseWorklogFiles
+} from '@/modules/glass/lib/parseWorklogFiles';
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
-
-import { parseAllWorklogFiles, parseWorklogFiles } from './parseWorklogFiles';
 
 import 'server-only';
 

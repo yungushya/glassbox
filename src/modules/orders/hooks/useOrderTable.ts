@@ -13,6 +13,7 @@ import {
   ORDER_TABLE_DEFAULT,
   ORDER_TABLE_FEATURES
 } from '@/modules/orders/constants/table';
+import { useOrderColumns } from '@/modules/orders/hooks/useOrderColumns';
 import {
   getOrderTableView,
   hasActiveFilters
@@ -26,8 +27,6 @@ import type {
   IOrderTableState,
   TOrderSortKey
 } from '@/modules/orders/types/orderTable.types';
-
-import { useOrderColumns } from './useOrderColumns';
 
 const isSortKey = (value: string): value is TOrderSortKey =>
   ORDER_SORT_KEYS.some((key) => key === value);

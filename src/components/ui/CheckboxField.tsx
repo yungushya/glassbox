@@ -9,8 +9,8 @@ import { cn } from '@/lib/cn';
 
 import { useHeldValue } from '@/hooks/useHeldValue';
 
-import { Collapse } from './Collapse';
-import { Typography } from './Typography';
+import { Collapse } from '@/components/ui/Collapse';
+import { Typography } from '@/components/ui/Typography';
 
 interface ICheckboxFieldProps extends Omit<
   ComponentPropsWithoutRef<'input'>,

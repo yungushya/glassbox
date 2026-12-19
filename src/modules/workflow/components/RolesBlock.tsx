@@ -1,5 +1,7 @@
 import { IntlText } from '@/contexts/intl';
 
+import { BulletList } from '@/modules/workflow/components/BulletList';
+import { CountList } from '@/modules/workflow/components/CountList';
 import {
   ROLE_AI_ITEMS,
   ROLE_OWNER_ITEMS
@@ -7,9 +9,6 @@ import {
 import type { IWorkflowStats } from '@/modules/workflow/types/workflow.types';
 
 import { Typography } from '@/components/ui';
-
-import { BulletList } from './BulletList';
-import { CountList } from './CountList';
 
 interface IRolesBlockProps {
   stats: IWorkflowStats;

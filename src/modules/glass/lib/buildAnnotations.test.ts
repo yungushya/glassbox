@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { buildAnnotations } from '@/modules/glass/lib/buildAnnotations';
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
-
-import { buildAnnotations } from './buildAnnotations';
 
 const entry = (over: Partial<IWorklogEntry>): IWorklogEntry => ({
   id: 'e',

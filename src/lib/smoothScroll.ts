@@ -1,8 +1,8 @@
 import type Lenis from 'lenis';
 
-import { REDUCED_MOTION_QUERY } from '@/constants/motion-queries';
+import { getHeaderHeight } from '@/lib/header';
 
-import { getHeaderHeight } from './header';
+import { REDUCED_MOTION_QUERY } from '@/constants/motion-queries';
 
 let instance: Lenis | null = null;
 

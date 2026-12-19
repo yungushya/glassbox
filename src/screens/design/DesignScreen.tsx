@@ -7,12 +7,12 @@ import { XRAY_IDS, XRayBlock } from '@/modules/glass';
 import { RouteMain, Section } from '@/components/layout';
 import { Button, Typography } from '@/components/ui';
 
-import { GlassDemo } from './components/GlassDemo';
-import { RouteNav } from './components/RouteNav';
-import { TokensSection } from './components/TokensSection';
-import { TypeSection } from './components/TypeSection';
-import { UiSection } from './components/UiSection';
-import { useDesignScreen } from './hooks/useDesignScreen';
+import { GlassDemo } from '@/screens/design/components/GlassDemo';
+import { RouteNav } from '@/screens/design/components/RouteNav';
+import { TokensSection } from '@/screens/design/components/TokensSection';
+import { TypeSection } from '@/screens/design/components/TypeSection';
+import { UiSection } from '@/screens/design/components/UiSection';
+import { useDesignScreen } from '@/screens/design/hooks/useDesignScreen';
 
 export const DesignScreen = () => {
   const { rootRef, activeId } = useDesignScreen();

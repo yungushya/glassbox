@@ -14,7 +14,7 @@ import {
 import { RouteMain, Section } from '@/components/layout';
 import { ButtonLink } from '@/components/ui';
 
-import { useOrdersScreen } from './hooks/useOrdersScreen';
+import { useOrdersScreen } from '@/screens/orders/hooks/useOrdersScreen';
 
 const SECTION_IDS = ['order-table-brief', 'order-table-work'] as const;
 

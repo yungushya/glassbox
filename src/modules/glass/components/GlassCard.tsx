@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
+import { AnnotationBody } from '@/modules/glass/components/AnnotationBody';
 import { useBlockTitle } from '@/modules/glass/hooks/useBlockTitle';
 import { useGlassCard } from '@/modules/glass/hooks/useGlassCard';
 import { useGroupTitle } from '@/modules/glass/hooks/useGroupTitle';
@@ -17,8 +18,6 @@ import {
   IconButton,
   Typography
 } from '@/components/ui';
-
-import { AnnotationBody } from './AnnotationBody';
 
 interface IGlassCardProps {
   group: IOverlayGroup;

@@ -6,9 +6,9 @@ import type { TMessagePath } from '@/types/intl';
 
 import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
-import { AnnotationRow, CodeBlock, Typography } from '@/components/ui';
+import { ExpandToggle } from '@/modules/glass/components/ExpandToggle';
 
-import { ExpandToggle } from './ExpandToggle';
+import { AnnotationRow, CodeBlock, Typography } from '@/components/ui';
 
 const TERM: TMessagePath = 'glass.note.promptShort';
 const FULL_TERM: TMessagePath = 'glass.note.prompt';

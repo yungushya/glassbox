@@ -12,7 +12,7 @@ import { IntlText } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import { Typography } from './Typography';
+import { Typography } from '@/components/ui/Typography';
 
 const STATUS_ICONS = {
   accepted: Check,

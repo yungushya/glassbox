@@ -11,12 +11,11 @@ import { HEADER_MENU_ID } from '@/constants/header';
 import { ROUTES } from '@/constants/routes';
 import { SITE_NAME } from '@/constants/site';
 
+import { Header } from '@/components/layout/Header';
+import { LanguageSwitch } from '@/components/layout/LanguageSwitch';
+import { SiteNav } from '@/components/layout/SiteNav';
+import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { Collapse, IconButton, Typography } from '@/components/ui';
-
-import { Header } from './Header';
-import { LanguageSwitch } from './LanguageSwitch';
-import { SiteNav } from './SiteNav';
-import { ThemeToggle } from './ThemeToggle';
 
 interface ISiteHeaderProps {
   actions?: ReactNode;

@@ -7,7 +7,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
 
-import { Collapse } from './Collapse';
+import { Collapse } from '@/components/ui/Collapse';
 
 type TAccordionProps = ComponentPropsWithoutRef<'div'>;
 

@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
-
-import { computeWorkflowStats } from './computeWorkflowStats';
+import { computeWorkflowStats } from '@/modules/workflow/lib/computeWorkflowStats';
 
 const entry = (patch: Partial<IWorklogEntry>): IWorklogEntry => ({
   id: 'e',

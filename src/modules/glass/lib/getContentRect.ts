@@ -2,11 +2,10 @@ import {
   VISIBLE_BOX_TAGS,
   XRAY_IGNORE_ATTRIBUTE
 } from '@/modules/glass/constants/layout';
+import { clipRect } from '@/modules/glass/lib/clipRect';
+import { getDocumentRect } from '@/modules/glass/lib/getDocumentRect';
+import { unionRects } from '@/modules/glass/lib/unionRects';
 import type { IRect } from '@/modules/glass/types/glass.types';
-
-import { clipRect } from './clipRect';
-import { getDocumentRect } from './getDocumentRect';
-import { unionRects } from './unionRects';
 
 const BORDER_SIDES = ['Top', 'Right', 'Bottom', 'Left'] as const;
 

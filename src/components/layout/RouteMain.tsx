@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { MAIN_ID } from '@/constants/navigation';
 
-import { Container } from './Container';
+import { Container } from '@/components/layout/Container';
 
 interface IRouteMainProps {
   children: ReactNode;

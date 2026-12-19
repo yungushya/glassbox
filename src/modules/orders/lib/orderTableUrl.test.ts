@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { ORDER_TABLE_DEFAULT } from '@/modules/orders/constants/table';
-
 import {
   parseOrderTableState,
   serializeOrderTableState
-} from './orderTableUrl';
+} from '@/modules/orders/lib/orderTableUrl';
 
 describe('parseOrderTableState', () => {
   it('returns defaults for an empty string', () => {

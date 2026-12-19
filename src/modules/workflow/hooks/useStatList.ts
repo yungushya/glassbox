@@ -3,9 +3,8 @@ import { useIntl } from '@/contexts/intl';
 import type { TMessagePath } from '@/types/intl';
 
 import type { TStatKey } from '@/modules/workflow/constants/workflow';
+import { useFormatDuration } from '@/modules/workflow/hooks/useFormatDuration';
 import type { IWorkflowStats } from '@/modules/workflow/types/workflow.types';
-
-import { useFormatDuration } from './useFormatDuration';
 
 export interface IStatItem {
   key: TStatKey;

@@ -6,9 +6,9 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
 
-import { buttonVariants } from './Button';
-import { iconButtonClassName } from './IconButton';
-import { Typography } from './Typography';
+import { buttonVariants } from '@/components/ui/Button';
+import { iconButtonClassName } from '@/components/ui/IconButton';
+import { Typography } from '@/components/ui/Typography';
 
 export const Sheet = DialogPrimitive.Root;
 

@@ -1,11 +1,13 @@
 import { getHeaderHeight } from '@/lib/header';
 
 import { XRAY_SELECTOR } from '@/modules/glass/constants/layout';
+import {
+  getContentRect,
+  getContentRects
+} from '@/modules/glass/lib/getContentRect';
+import { getDocumentRect } from '@/modules/glass/lib/getDocumentRect';
+import { readTokenPx } from '@/modules/glass/lib/readTokenPx';
 import type { IBlocksMeasure } from '@/modules/glass/types/glass.types';
-
-import { getContentRect, getContentRects } from './getContentRect';
-import { getDocumentRect } from './getDocumentRect';
-import { readTokenPx } from './readTokenPx';
 
 export function measureBlocks(body: HTMLElement): IBlocksMeasure {
   const items = Array.from(

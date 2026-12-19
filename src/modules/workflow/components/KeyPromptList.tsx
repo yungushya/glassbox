@@ -1,10 +1,9 @@
 import { IntlText } from '@/contexts/intl';
 
+import { KeyPromptItem } from '@/modules/workflow/components/KeyPromptItem';
 import type { IKeyPrompt } from '@/modules/workflow/types/workflow.types';
 
 import { JournalNote, Typography } from '@/components/ui';
-
-import { KeyPromptItem } from './KeyPromptItem';
 
 interface IKeyPromptListProps {
   items: readonly IKeyPrompt[];

@@ -10,7 +10,7 @@ import { ORDER_BRIEF_POINTS, OrderBrief, OrderForm } from '@/modules/orders';
 import { RouteMain, Section } from '@/components/layout';
 import { ButtonLink } from '@/components/ui';
 
-import { useOrdersScreen } from './hooks/useOrdersScreen';
+import { useOrdersScreen } from '@/screens/orders/hooks/useOrdersScreen';
 
 const SECTION_IDS = ['order-brief', 'order-form'] as const;
 

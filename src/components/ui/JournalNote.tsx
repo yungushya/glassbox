@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn';
 
 import { DEFAULT_LOCALE } from '@/constants/intl';
 
-import { Typography } from './Typography';
+import { Typography } from '@/components/ui/Typography';
 
 interface IJournalNoteProps {
   className?: string;

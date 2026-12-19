@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
-
-import { groupNotesByStage } from './groupNotesByStage';
+import { groupNotesByStage } from '@/modules/workflow/lib/groupNotesByStage';
 
 const entry = (patch: Partial<IWorklogEntry>): IWorklogEntry => ({
   id: 'e',

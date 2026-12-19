@@ -14,6 +14,11 @@ import { useIntl } from '@/contexts/intl';
 
 import { DURATION_MS } from '@/constants/motion';
 
+import {
+  ChartPatterns,
+  ChartTooltipBox,
+  useChartPrefix
+} from '@/modules/orders/components/DashboardChartParts';
 import { DASHBOARD_CHART_HEIGHT } from '@/modules/orders/constants/dashboard';
 import {
   CHART_ACTIVE_DOT,
@@ -25,12 +30,6 @@ import {
   CHART_X_PADDING
 } from '@/modules/orders/constants/dashboardChart';
 import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
-
-import {
-  ChartPatterns,
-  ChartTooltipBox,
-  useChartPrefix
-} from './DashboardChartParts';
 
 interface IVisitsPoint {
   label: string;

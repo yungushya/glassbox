@@ -7,6 +7,7 @@ import type { TLocale } from '@/types/intl';
 import { DASHBOARD_DAYS } from '@/data/dashboard';
 
 import { DASHBOARD_DEFAULT_PERIOD } from '@/modules/orders/constants/dashboard';
+import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
 import {
   formatShortDate,
   getDashboardView,
@@ -17,8 +18,6 @@ import type {
   TDashboardMetricKey,
   TDashboardPeriod
 } from '@/modules/orders/types/dashboard.types';
-
-import { useDashboardFormat } from './useDashboardFormat';
 
 const getRangeLabel = (start: string, end: string, locale: TLocale) =>
   start === end

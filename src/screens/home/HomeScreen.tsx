@@ -7,7 +7,7 @@ import { GlassIntroSection, HeroSection, HowSection } from '@/modules/landing';
 
 import { RouteMain } from '@/components/layout';
 
-import { useHomeScreen } from './hooks/useHomeScreen';
+import { useHomeScreen } from '@/screens/home/hooks/useHomeScreen';
 
 export const HomeScreen = () => {
   const { rootRef, activeId } = useHomeScreen();

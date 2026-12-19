@@ -1,9 +1,8 @@
 import { SITE_NAME } from '@/constants/site';
 
+import { Container } from '@/components/layout/Container';
+import { SiteNav } from '@/components/layout/SiteNav';
 import { Typography } from '@/components/ui';
-
-import { Container } from './Container';
-import { SiteNav } from './SiteNav';
 
 export const SiteFooter = () => (
   <Container

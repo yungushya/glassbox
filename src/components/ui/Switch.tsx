@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
 
-import { Typography } from './Typography';
+import { Typography } from '@/components/ui/Typography';
 
 interface ISwitchProps extends ComponentPropsWithoutRef<
   typeof SwitchPrimitive.Root

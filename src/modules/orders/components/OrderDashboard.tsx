@@ -3,19 +3,18 @@
 import { useIntl } from '@/contexts/intl';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
+import { DashboardChartCard } from '@/modules/orders/components/DashboardChartCard';
+import {
+  LazyChannelsChart,
+  LazyTopicsChart,
+  LazyVisitsChart
+} from '@/modules/orders/components/DashboardCharts';
+import { DashboardMetrics } from '@/modules/orders/components/DashboardMetrics';
 import { DASHBOARD_PERIODS } from '@/modules/orders/constants/dashboard';
 import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
 import { useOrderDashboard } from '@/modules/orders/hooks/useOrderDashboard';
 
 import { SegmentedControl, Typography } from '@/components/ui';
-
-import { DashboardChartCard } from './DashboardChartCard';
-import {
-  LazyChannelsChart,
-  LazyTopicsChart,
-  LazyVisitsChart
-} from './DashboardCharts';
-import { DashboardMetrics } from './DashboardMetrics';
 
 export const OrderDashboard = () => {
   const { t } = useIntl();

@@ -5,7 +5,7 @@ import { IntlProvider } from '@/contexts/intl';
 
 import ru from '@/messages/ru.json';
 
-import { StatusBadge, type TGlassStatus } from './StatusBadge';
+import { StatusBadge, type TGlassStatus } from '@/components/ui/StatusBadge';
 
 const STATUSES: TGlassStatus[] = ['accepted', 'fixed', 'rewritten'];
 

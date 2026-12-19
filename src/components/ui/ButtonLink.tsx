@@ -7,7 +7,7 @@ import { Link } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import { buttonVariants } from './Button';
+import { buttonVariants } from '@/components/ui/Button';
 
 interface IButtonLinkProps
   extends

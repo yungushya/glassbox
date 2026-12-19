@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import { USAGE_STATS } from '@/data/usage';
 
-import { isUsageConsistent, sumUsage } from './summarizeUsage';
+import {
+  isUsageConsistent,
+  sumUsage
+} from '@/modules/workflow/lib/summarizeUsage';
 
 const totals = (input: number, output: number, messages = 1) => ({
   input,
