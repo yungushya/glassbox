@@ -46,7 +46,7 @@ export const GlassCard = ({
     isCollapsed,
     onToggle,
     onToBlock
-  } = useGlassCard(group.id, group.topBlock.id, onHeight);
+  } = useGlassCard(group.id, group.topBlock.id, onHeight, isVisible);
 
   return (
     <AnnotationCard
@@ -55,6 +55,7 @@ export const GlassCard = ({
       id={group.noteId}
       aria-labelledby={titleId}
       data-glass-note=''
+      data-settle-scope=''
       isPending={!isVisible}
       data-visible={isVisible}
       inert={!isVisible}
@@ -123,7 +124,7 @@ export const GlassCard = ({
         <div
           ref={scrollRef}
           data-lenis-prevent
-          className='min-h-0 overflow-y-auto overscroll-contain pt-3'
+          className='min-h-0 overflow-y-auto overscroll-contain pt-3 data-settling:overflow-y-hidden'
         >
           <AnnotationBody
             annotation={group.annotation}

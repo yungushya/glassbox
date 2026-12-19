@@ -2,13 +2,16 @@ import { useEffect, useId, useRef } from 'react';
 
 import { scrollToTarget } from '@/lib/smoothScroll';
 
+import { useSettleScroll } from '@/hooks/useSettleScroll';
+
 import { XRAY_SELECTOR } from '@/modules/glass/constants/layout';
 import { useGlassStore } from '@/modules/glass/store/glassStore';
 
 export const useGlassCard = (
   groupId: string,
   firstBlockId: string,
-  onHeight: (id: string, height: number) => void
+  onHeight: (id: string, height: number) => void,
+  isVisible: boolean
 ) => {
   const ref = useRef<HTMLElement>(null);
   const collapseRef = useRef<HTMLDivElement>(null);
@@ -53,6 +56,8 @@ export const useGlassCard = (
       collapse.removeEventListener('transitionend', onTransitionEnd);
     };
   }, [groupId, isCollapsed, onHeight]);
+
+  useSettleScroll(scrollRef, `${isVisible}-${isCollapsed}`);
 
   const onToggle = () => toggleCollapsed(groupId);
 
