@@ -28,7 +28,7 @@
     "Время убрано из карточек и шторки Glass mode, поля времени в данных не менялись",
     "e2e: нет ссылок на скрытые страницы, noindex и ответ 200 на скрытых страницах в обеих локалях, нет скрытых адресов в sitemap, нет блока с цифрами на главной, нет времени в карточках",
     "Спеки только для скрытых страниц исключены через testIgnore в playwright.config",
-    "lint, typecheck, format:check, pnpm test: 414 из 414, build успешен",
+    "lint, typecheck, format:check, pnpm test: 415 из 415, build успешен",
     "e2e по главной, шапке, навигации, подвалу, sitemap, glass, glass-layout, glass-threshold, home-glass, no-overflow, английской версии, заказам и доступности: прошли"
   ],
   "tools": ["Claude Code в VS Code"],
