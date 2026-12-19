@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test';
 import { enableGlass } from './helpers/glass';
 import { revealAll } from './helpers/revealAll';
 
+const HIDDEN_ROUTES = ['/design', '/ai-workflow', '/stack'];
+
 const ROUTES = [
   '/',
   '/design',
@@ -132,7 +134,7 @@ test('sitemap lists every route in both languages with alternates', async ({
 
   expect(response.status()).toBe(200);
 
-  for (const route of ROUTES.filter((item) => item !== '/design')) {
+  for (const route of ROUTES.filter((item) => !HIDDEN_ROUTES.includes(item))) {
     const ru = route === '/' ? '/' : route;
     const en = withPrefix(route);
 
@@ -142,7 +144,10 @@ test('sitemap lists every route in both languages with alternates', async ({
   }
 
   expect(xml).not.toContain('/ru/');
-  expect(xml).not.toContain('/design');
+
+  for (const route of HIDDEN_ROUTES) {
+    expect(xml).not.toContain(route);
+  }
 });
 
 test('robots and manifest respond', async ({ request }) => {

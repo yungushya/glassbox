@@ -13,8 +13,7 @@ const AXE_GLASS_PATHS = [
   '/',
   '/orders/form',
   '/orders/table',
-  '/orders/dashboard',
-  '/ai-workflow'
+  '/orders/dashboard'
 ] as const;
 
 const enableGlass = async (page: Page) => {

@@ -13,7 +13,7 @@ export const THRESHOLD_BELOW_PX = 1023;
 
 export const THRESHOLD_PX = 1024;
 
-export const GLASS_PATHS = ['/', '/orders/table', '/ai-workflow'] as const;
+export const GLASS_PATHS = ['/', '/orders/table'] as const;
 
 export const SITE_PATHS = [
   '/',
@@ -21,8 +21,6 @@ export const SITE_PATHS = [
   '/orders/form',
   '/orders/table',
   '/orders/dashboard',
-  '/ai-workflow',
-  '/stack',
   '/design'
 ] as const;
 
@@ -47,7 +45,6 @@ export const GLASS_CASES: IGlassCase[] = [
   })),
   { colorScheme: 'light', locale: RU, path: '/orders/table', width: 375 },
   { colorScheme: 'light', locale: RU, path: '/orders/table', width: 1440 },
-  { colorScheme: 'light', locale: RU, path: '/ai-workflow', width: 1024 },
   { colorScheme: 'dark', locale: RU, path: '/', width: 1440 },
   { colorScheme: 'light', locale: EN, path: '/', width: 1440 }
 ];
@@ -59,3 +56,5 @@ export const WIDE_PX = 1440;
 export const DESKTOP_WIDTHS = [THRESHOLD_PX, WIDE_PX] as const;
 
 export const MOBILE_WIDTHS = [NARROW_PX, WIDE_PX] as const;
+
+export const HIDDEN_PATHS = ['/stack', '/ai-workflow', '/design'] as const;

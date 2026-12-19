@@ -39,7 +39,7 @@ for (const width of BURGER_WIDTHS) {
     await button.click();
 
     await expect(button).toHaveAttribute('aria-expanded', 'true');
-    await expect(nav.getByRole('link')).toHaveCount(3);
+    await expect(nav.getByRole('link')).toHaveCount(1);
     await expect(nav.getByRole('link', { name: 'Заказы' })).toBeVisible();
     await expect(
       page.locator('[data-site-header]').getByRole('link', { name: /EN/ })
@@ -72,10 +72,8 @@ for (const width of DESKTOP_WIDTHS) {
     const nav = page.getByRole('navigation', { name: 'Основная навигация' });
 
     await expect(burger(page, 'Меню')).toBeHidden();
-    await expect(nav.getByRole('link')).toHaveCount(3);
+    await expect(nav.getByRole('link')).toHaveCount(1);
     await expect(nav.getByRole('link', { name: 'Заказы' })).toBeVisible();
-    await expect(nav.getByRole('link', { name: 'AI Workflow' })).toBeVisible();
-    await expect(nav.getByRole('link', { name: 'Стек' })).toBeVisible();
     await expect(page.locator(`#${MENU_ID}`)).not.toHaveAttribute('inert', '');
     expect(await hasHorizontalScroll(page)).toBe(false);
 

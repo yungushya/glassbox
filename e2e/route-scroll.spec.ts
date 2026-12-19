@@ -5,7 +5,7 @@ import { revealAll } from './helpers/revealAll';
 const SETTLE_MS = 3_000;
 const SAMPLE_MS = 100;
 
-const scrollToBottom = async (page: Page) => {
+const scrollToBottom = async (page: Page, minScroll = 500) => {
   await page.evaluate(() =>
     window.scrollTo({
       top: document.documentElement.scrollHeight,
@@ -14,7 +14,7 @@ const scrollToBottom = async (page: Page) => {
   );
   await expect
     .poll(() => page.evaluate(() => window.scrollY))
-    .toBeGreaterThan(500);
+    .toBeGreaterThan(minScroll);
 };
 
 const collectScrollAfter = (page: Page) =>
@@ -47,13 +47,13 @@ const checkBothDirections = async (page: Page) => {
   await revealAll(page);
   await scrollToBottom(page);
 
-  await goThroughLink(page, 'AI Workflow', /\/ai-workflow$/);
+  await goThroughLink(page, 'Заказы', /\/orders$/);
   expect((await collectScrollAfter(page)).every((value) => value === 0)).toBe(
     true
   );
 
   await revealAll(page);
-  await scrollToBottom(page);
+  await scrollToBottom(page, 100);
 
   await page
     .getByRole('link', { name: 'Glassbox, на главную' })

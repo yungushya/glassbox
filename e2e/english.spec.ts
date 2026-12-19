@@ -7,17 +7,12 @@ import {
   findIsoDatesOutsideJournal,
   toRuPath
 } from './helpers/english';
-import { enableGlass, findEntryPath } from './helpers/glass';
+import { enableGlass } from './helpers/glass';
 import { revealAll } from './helpers/revealAll';
 import { SCHEMES } from './matrix';
 
 const EN_GLASS_PATHS = ['/en', '/en/orders/table'] as const;
-const EN_AXE_PATHS = [
-  '/en',
-  '/en/orders/form',
-  '/en/orders/table',
-  '/en/ai-workflow'
-] as const;
+const EN_AXE_PATHS = ['/en', '/en/orders/form', '/en/orders/table'] as const;
 
 const openEn = async (page: Page, path: string) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -73,61 +68,6 @@ for (const path of EN_GLASS_PATHS) {
     expect(await findCyrillicOutsideJournal(page)).toEqual([]);
   });
 }
-
-test('journal entry page in english keeps the journal original and says so', async ({
-  page
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/en/ai-workflow');
-  await revealAll(page);
-
-  const href = await page
-    .locator('a[href^="/en/ai-workflow/entries/"]')
-    .first()
-    .getAttribute('href');
-
-  expect(href).toBeTruthy();
-
-  await page.goto(href ?? '');
-  await revealAll(page);
-
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('[data-journal-original]').first()).toBeVisible();
-  await expect(page.locator('[data-journal-note]').first()).toContainText(
-    'original language'
-  );
-  expect(await findCyrillicOutsideJournal(page)).toEqual([]);
-
-  const ruPath = href?.replace(/^\/en/, '') ?? '';
-
-  await expect(
-    page.getByRole('link', { name: 'Switch to Russian' })
-  ).toHaveAttribute('href', ruPath);
-});
-
-test('russian entry link and english entry link point to the same entry', async ({
-  page
-}) => {
-  const ruHref = await findEntryPath(page);
-
-  await page.goto(`/en${ruHref}`);
-
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-});
-
-test('workflow page in english marks journal blocks and shows the note', async ({
-  page
-}) => {
-  await openEn(page, '/en/ai-workflow');
-
-  await expect(page.locator('[data-journal-original]').first()).toBeAttached();
-  await expect(page.locator('[data-journal-note]').first()).toBeAttached();
-  await expect(page.locator('[data-stat-period]')).toContainText('MSK');
-  await expect(page.locator('[data-stat-period]')).toContainText(
-    'Days with commits'
-  );
-});
 
 test('internal links on english pages keep the language', async ({ page }) => {
   for (const path of EN_PATHS) {

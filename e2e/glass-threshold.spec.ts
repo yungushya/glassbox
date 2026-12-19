@@ -12,7 +12,7 @@ const GLASS_WIDTHS = [
   THRESHOLD_PX,
   THRESHOLD_BELOW_PX
 ];
-const PATHS = [...SITE_PATHS, 'entry'] as const;
+const PATHS = SITE_PATHS;
 const SETTLE_TIMEOUT_MS = 10_000;
 const STABLE_READS = 3;
 
@@ -83,20 +83,6 @@ const readGlass = (page: Page) =>
     };
   });
 
-const findEntry = async (page: Page, prefix: string) => {
-  await page.goto(`${prefix}/ai-workflow`);
-  await revealAll(page);
-
-  const href = await page
-    .locator('a[href*="/ai-workflow/entries/"]')
-    .first()
-    .getAttribute('href');
-
-  expect(href).toBeTruthy();
-
-  return href ?? '';
-};
-
 const resizeTo = async (page: Page, width: number) => {
   await page.setViewportSize({ width, height: 900 });
   await page.evaluate(async (target) => {
@@ -138,8 +124,7 @@ const CASES = [
     colorScheme: 'light' as const
   })),
   { path: '/', prefix: '/en', colorScheme: 'light' as const },
-  { path: '/orders/table', prefix: '', colorScheme: 'dark' as const },
-  { path: '/ai-workflow', prefix: '/en', colorScheme: 'dark' as const }
+  { path: '/orders/table', prefix: '', colorScheme: 'dark' as const }
 ];
 
 test.describe('glass mode around the threshold', () => {
@@ -152,10 +137,7 @@ test.describe('glass mode around the threshold', () => {
     }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
 
-      const url =
-        path === 'entry'
-          ? await findEntry(page, prefix)
-          : `${prefix}${path === '/' && prefix ? '' : path}`;
+      const url = `${prefix}${path === '/' && prefix ? '' : path}`;
       const at = `${prefix}${path}`;
 
       await page.setViewportSize({ width: 1920, height: 900 });

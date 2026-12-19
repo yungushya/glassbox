@@ -4,6 +4,16 @@ const PORT = Number(process.env.PORT ?? 3000);
 
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: [
+    // hidden pages (/stack, /ai-workflow and journal entries) are not shown on the site, specs that cover only them are kept but not run
+    '**/english-hidden.spec.ts',
+    '**/entry-titles.spec.ts',
+    '**/no-timeline.spec.ts',
+    '**/time-format.spec.ts',
+    '**/workflow-scroll.spec.ts',
+    '**/workflow-stack.spec.ts',
+    '**/glass-collapse.spec.ts'
+  ],
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,

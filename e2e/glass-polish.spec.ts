@@ -10,12 +10,7 @@ import {
 import { revealAll } from './helpers/revealAll';
 import { BEHAVIOR_WIDTHS } from './matrix';
 
-const ICON_PATHS = [
-  '/',
-  '/orders/table',
-  '/orders/dashboard',
-  '/ai-workflow'
-] as const;
+const ICON_PATHS = ['/', '/orders/table', '/orders/dashboard'] as const;
 
 const open = async (page: Page, path: string, width = CARDS_PX) => {
   await page.setViewportSize({ width, height: 900 });
