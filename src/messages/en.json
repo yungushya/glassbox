@@ -153,7 +153,6 @@
       "fixes": "What the owner checked and fixed",
       "checks": "Checks",
       "empty": "Nothing recorded in the journal",
-      "entriesCount": "Journal entries for this block: {count}, the latest is shown",
       "blocksCount": "Blocks: {count}",
       "showMore": "Show in full",
       "showAll": "Show all",

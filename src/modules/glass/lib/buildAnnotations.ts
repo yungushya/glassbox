@@ -21,12 +21,9 @@ export function buildAnnotations(
   entries: IWorklogEntry[]
 ): Record<string, IAnnotation> {
   const latest = new Map<string, IWorklogEntry>();
-  const counts = new Map<string, number>();
 
   for (const entry of entries) {
     for (const blockId of new Set(entry.blockIds)) {
-      counts.set(blockId, (counts.get(blockId) ?? 0) + 1);
-
       const current = latest.get(blockId);
 
       if (!current || toTime(entry.startedAt) > toTime(current.startedAt)) {
@@ -50,8 +47,7 @@ export function buildAnnotations(
       promptShort: entry.promptShort,
       aiMistakes: entry.aiMistakes,
       ownerFixes: entry.ownerFixes,
-      checks: entry.checks,
-      entriesCount: counts.get(blockId) ?? 1
+      checks: entry.checks
     };
   }
 

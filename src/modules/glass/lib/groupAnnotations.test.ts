@@ -18,8 +18,7 @@ const makeAnnotation = (blockId: string, entryId: string): IAnnotation => ({
   promptShort: null,
   aiMistakes: [],
   ownerFixes: [],
-  checks: [],
-  entriesCount: 1
+  checks: []
 });
 
 describe('groupAnnotations', () => {

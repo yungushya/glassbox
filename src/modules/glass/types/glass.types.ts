@@ -43,7 +43,6 @@ export interface IAnnotation {
   aiMistakes: string[];
   ownerFixes: string[];
   checks: string[];
-  entriesCount: number;
 }
 
 export interface IBlockRect {

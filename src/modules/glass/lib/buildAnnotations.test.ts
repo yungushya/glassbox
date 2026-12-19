@@ -58,14 +58,13 @@ describe('buildAnnotations', () => {
       promptShort: 'short',
       aiMistakes: ['m'],
       ownerFixes: ['f'],
-      checks: ['c'],
-      entriesCount: 1
+      checks: ['c']
     });
     expect(result['x']?.status).toBe('rewritten');
     expect(result['x']?.prompt).toBeNull();
   });
 
-  it('picks the latest entry per block and counts entries', () => {
+  it('picks the latest entry per block', () => {
     const entries = [
       entry({
         id: 'old',
@@ -87,8 +86,7 @@ describe('buildAnnotations', () => {
     const result = buildAnnotations(entries);
 
     expect(result['hero']?.entryId).toBe('new');
-    expect(result['hero']?.entriesCount).toBe(3);
-    expect(result['footer']?.entriesCount).toBe(1);
+    expect(result['footer']?.entryId).toBe('new');
     expect(buildAnnotations([...entries].reverse())).toEqual(result);
   });
 });

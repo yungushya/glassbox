@@ -98,15 +98,6 @@ export const AnnotationBody = ({
       </dl>
 
       <JournalNote />
-
-      {annotation.entriesCount > 1 && (
-        <Typography variant='caption'>
-          <IntlText
-            path='glass.note.entriesCount'
-            values={{ count: annotation.entriesCount }}
-          />
-        </Typography>
-      )}
     </div>
   );
 };
