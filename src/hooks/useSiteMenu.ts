@@ -6,8 +6,7 @@ import { FOCUSABLE_SELECTOR, getTrapTarget } from '@/lib/focusTrap';
 
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
-import { DESKTOP_QUERY } from '@/constants/glass';
-import { HEADER_MENU_ID } from '@/constants/header';
+import { HEADER_MENU_ID, RAIL_QUERY } from '@/constants/header';
 
 const MAX_FOCUS_FRAMES = 12;
 
@@ -20,7 +19,7 @@ const getPanelItems = () =>
 
 export const useSiteMenu = () => {
   const pathname = usePathname();
-  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const isDesktop = useMediaQuery(RAIL_QUERY);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [state, setState] = useState({ path: pathname, isOpen: false });
 

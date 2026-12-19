@@ -12,6 +12,7 @@ import { Typography } from '@/components/ui';
 
 interface ISiteNavProps {
   label: TMessagePath;
+  variant?: 'inline' | 'header';
   className?: string;
   listClassName?: string;
   onNavigate?: () => void;
@@ -19,12 +20,14 @@ interface ISiteNavProps {
 
 export const SiteNav = ({
   label,
+  variant = 'inline',
   className,
   listClassName,
   onNavigate
 }: ISiteNavProps) => {
   const { t } = useIntl();
   const pathname = usePathname();
+  const isHeader = variant === 'header';
 
   return (
     <nav
@@ -42,11 +45,29 @@ export const SiteNav = ({
                   ? 'page'
                   : undefined
               }
-              className='inline-flex min-h-11 items-center rounded-pill px-3 text-text no-underline transition-colors duration-(--duration-fast) ease-base hover:text-accent-text aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4'
+              className={cn(
+                'group/nav inline-flex min-h-11 items-center rounded-pill text-text no-underline transition-colors duration-(--duration-fast) ease-base',
+                isHeader
+                  ? 'gap-3 rail:grid rail:justify-items-center rail:gap-1'
+                  : 'px-3 hover:text-accent-text aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4'
+              )}
             >
+              {isHeader && (
+                <span className='grid size-11 place-items-center rounded-full frame-control border-border-strong transition-lift group-hover/nav:border-accent group-aria-[current=page]/nav:border-accent-fill group-aria-[current=page]/nav:bg-accent-fill group-aria-[current=page]/nav:text-on-accent-fill'>
+                  <item.icon
+                    aria-hidden='true'
+                    className='size-5'
+                  />
+                </span>
+              )}
+
               <Typography
                 as='span'
-                variant='label'
+                variant={isHeader ? 'caption' : 'label'}
+                tone={isHeader ? 'text' : 'inherit'}
+                className={cn(
+                  isHeader && 'text-body font-semibold rail:text-caption'
+                )}
               >
                 <IntlText path={item.label} />
               </Typography>

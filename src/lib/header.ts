@@ -1,7 +1,20 @@
-import { ACTIVE_LINE_SHARE, HEADER_SELECTOR } from '@/constants/header';
+import {
+  ACTIVE_LINE_SHARE,
+  HEADER_SELECTOR,
+  RAIL_QUERY
+} from '@/constants/header';
 
-export const getHeaderHeight = () =>
-  document.querySelector<HTMLElement>(HEADER_SELECTOR)?.offsetHeight ?? 0;
+const isRailLayout = () =>
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia(RAIL_QUERY).matches;
+
+export const getHeaderHeight = () => {
+  if (isRailLayout()) return 0;
+
+  return (
+    document.querySelector<HTMLElement>(HEADER_SELECTOR)?.offsetHeight ?? 0
+  );
+};
 
 export const getActiveLine = (
   headerHeight: number,
