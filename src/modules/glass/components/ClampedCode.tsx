@@ -26,9 +26,7 @@ export const ClampedCode = ({ term, children }: IClampedCodeProps) => {
         id={bodyId}
         data-expanded={isExpanded}
         className={cn(
-          'w-full',
-          !isExpanded &&
-            'max-h-[calc(var(--glass-clamp-lines)*1lh+1.5rem+2px)] overflow-hidden'
+          'max-h-[calc(var(--glass-clamp-lines)*1lh+1.5rem+2px)] w-full overflow-hidden transition-[max-height] duration-(--duration-base) ease-base'
         )}
         {...JOURNAL_ORIGINAL}
       >

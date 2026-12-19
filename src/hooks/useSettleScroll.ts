@@ -3,13 +3,13 @@ import { type RefObject, useLayoutEffect } from 'react';
 export const SETTLING_ATTRIBUTE = 'data-settling';
 export const SETTLE_SCOPE_ATTRIBUTE = 'data-settle-scope';
 
-const COLLAPSE_PROPERTY = 'grid-template-rows';
+const LAYOUT_PROPERTIES = ['grid-template-rows', 'max-height'];
 
 const isLayoutAnimation = (animation: Animation) =>
   (animation.playState === 'running' || animation.playState === 'paused') &&
   (animation instanceof CSSAnimation ||
     (animation instanceof CSSTransition &&
-      animation.transitionProperty === COLLAPSE_PROPERTY));
+      LAYOUT_PROPERTIES.includes(animation.transitionProperty)));
 
 export const useSettleScroll = (
   targetRef: RefObject<HTMLElement | null>,
@@ -51,11 +51,13 @@ export const useSettleScroll = (
     };
 
     scope.addEventListener('animationstart', onAnimationStart);
+    scope.addEventListener('transitionrun', onAnimationStart);
     settle();
 
     return () => {
       isCancelled = true;
       scope.removeEventListener('animationstart', onAnimationStart);
+      scope.removeEventListener('transitionrun', onAnimationStart);
     };
   }, [targetRef, stateKey]);
 };

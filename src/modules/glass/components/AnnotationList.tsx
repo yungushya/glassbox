@@ -8,7 +8,7 @@ import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
 import { ExpandToggle } from '@/modules/glass/components/ExpandToggle';
 
-import { AnnotationRow, Typography } from '@/components/ui';
+import { AnnotationRow, Collapse, Typography } from '@/components/ui';
 
 const LIST_PREVIEW_COUNT = 2;
 
@@ -26,7 +26,8 @@ export const AnnotationList = ({
   const bodyId = useId();
   const [isExpanded, setIsExpanded] = useState(false);
   const canToggle = items.length > LIST_PREVIEW_COUNT;
-  const visible = isExpanded ? items : items.slice(0, LIST_PREVIEW_COUNT);
+  const preview = items.slice(0, LIST_PREVIEW_COUNT);
+  const rest = items.slice(LIST_PREVIEW_COUNT);
 
   return (
     <AnnotationRow
@@ -50,22 +51,43 @@ export const AnnotationList = ({
       {items.length === 0 ? (
         <IntlText path='glass.note.empty' />
       ) : (
-        <ul
-          id={bodyId}
-          className='m-0 grid list-disc gap-1 pl-4'
-          {...JOURNAL_ORIGINAL}
-        >
-          {visible.map((item, index) => (
-            <Typography
-              as='li'
-              variant='caption'
-              tone='text'
-              key={`${index}-${item}`}
-            >
-              {item}
-            </Typography>
-          ))}
-        </ul>
+        <div id={bodyId}>
+          <ul
+            className='m-0 grid list-disc gap-1 pl-4'
+            {...JOURNAL_ORIGINAL}
+          >
+            {preview.map((item, index) => (
+              <Typography
+                as='li'
+                variant='caption'
+                tone='text'
+                key={`${index + 0}-${item}`}
+              >
+                {item}
+              </Typography>
+            ))}
+          </ul>
+
+          {rest.length > 0 && (
+            <Collapse isOpen={isExpanded}>
+              <ul
+                className='m-0 grid list-disc gap-1 pt-1 pl-4'
+                {...JOURNAL_ORIGINAL}
+              >
+                {rest.map((item, index) => (
+                  <Typography
+                    as='li'
+                    variant='caption'
+                    tone='text'
+                    key={`${index + LIST_PREVIEW_COUNT}-${item}`}
+                  >
+                    {item}
+                  </Typography>
+                ))}
+              </ul>
+            </Collapse>
+          )}
+        </div>
       )}
     </AnnotationRow>
   );

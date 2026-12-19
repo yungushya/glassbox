@@ -8,7 +8,12 @@ import { JOURNAL_ORIGINAL } from '@/constants/intl';
 
 import { ExpandToggle } from '@/modules/glass/components/ExpandToggle';
 
-import { AnnotationRow, CodeBlock, Typography } from '@/components/ui';
+import {
+  AnnotationRow,
+  CodeBlock,
+  Collapse,
+  Typography
+} from '@/components/ui';
 
 const TERM: TMessagePath = 'glass.note.promptShort';
 const FULL_TERM: TMessagePath = 'glass.note.prompt';
@@ -42,10 +47,7 @@ export const PromptField = ({ short, full, index }: IPromptFieldProps) => {
         )
       }
     >
-      <div
-        className='grid gap-2'
-        {...JOURNAL_ORIGINAL}
-      >
+      <div {...JOURNAL_ORIGINAL}>
         <Typography
           as='span'
           variant='caption'
@@ -55,12 +57,14 @@ export const PromptField = ({ short, full, index }: IPromptFieldProps) => {
         </Typography>
 
         {full && (
-          <div
+          <Collapse
             id={bodyId}
-            hidden={!isExpanded}
+            isOpen={isExpanded}
           >
-            <CodeBlock>{full}</CodeBlock>
-          </div>
+            <div className='pt-2'>
+              <CodeBlock>{full}</CodeBlock>
+            </div>
+          </Collapse>
         )}
       </div>
     </AnnotationRow>
