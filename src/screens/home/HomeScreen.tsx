@@ -3,23 +3,13 @@
 import { SECTION_IDS } from '@/constants/navigation';
 
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
-import {
-  GlassIntroSection,
-  HeroSection,
-  HowSection,
-  ProofSection
-} from '@/modules/landing';
-import type { IWorkflowStats } from '@/modules/workflow';
+import { GlassIntroSection, HeroSection, HowSection } from '@/modules/landing';
 
 import { RouteMain } from '@/components/layout';
 
 import { useHomeScreen } from './hooks/useHomeScreen';
 
-interface IHomeScreenProps {
-  stats: IWorkflowStats;
-}
-
-export const HomeScreen = ({ stats }: IHomeScreenProps) => {
+export const HomeScreen = () => {
   const { rootRef, activeId } = useHomeScreen();
 
   return (
@@ -43,12 +33,6 @@ export const HomeScreen = ({ stats }: IHomeScreenProps) => {
         <HowSection
           id={SECTION_IDS.how}
           isActive={activeId === SECTION_IDS.how}
-        />
-
-        <ProofSection
-          id={SECTION_IDS.proof}
-          isActive={activeId === SECTION_IDS.proof}
-          stats={stats}
         />
       </RouteMain>
     </div>

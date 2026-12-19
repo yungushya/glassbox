@@ -15,7 +15,5 @@ export const SITEMAP_ROUTES = [
   ROUTES.orders,
   ROUTES.orderForm,
   ROUTES.orderTable,
-  ROUTES.orderDashboard,
-  ROUTES.workflow,
-  ROUTES.stack
+  ROUTES.orderDashboard
 ] as const;

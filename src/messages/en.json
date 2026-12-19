@@ -35,7 +35,7 @@
         },
         "note": {
           "title": "What the annotation holds",
-          "text": "Author, prompt, time, AI mistakes, what the owner checked and fixed, checks."
+          "text": "Author, prompt, AI mistakes, what the owner checked and fixed, checks."
         },
         "use": {
           "title": "How to use it",
@@ -64,18 +64,6 @@
           "title": "Switch on Glass mode",
           "text": "The page turns transparent: every block shows its author, the prompt, the AI mistakes and what the owner checked and fixed."
         }
-      }
-    },
-    "proof": {
-      "title": "What the data shows",
-      "lead": "The figures are calculated from the journal entries at build time. Glass mode shows the same entries.",
-      "link": "Open AI Workflow",
-      "orders": "Open the orders",
-      "notes": {
-        "mistakes": "An AI mistake goes into the journal as soon as it is found.",
-        "owner": "Owner fixes reflect the owner's remarks, worded neutrally. Until there are any, the number stays at zero.",
-        "build": "The figures are recalculated on every build and never edited by hand.",
-        "time": "Time in the entries is counted by intervals, and overlapping intervals are counted once."
       }
     }
   },
@@ -161,10 +149,6 @@
       },
       "prompt": "Prompt",
       "promptShort": "Short",
-      "time": "Time",
-      "timeValue": "{date}, {start} to {end} MSK, {minutes} min",
-      "timeValueSpan": "{date} {start} to {endDate} {end} MSK, {minutes} min",
-      "noTime": "no data",
       "mistakes": "AI mistakes",
       "fixes": "What the owner checked and fixed",
       "checks": "Checks",

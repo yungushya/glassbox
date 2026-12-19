@@ -26,7 +26,8 @@ export const buildStackMetadata = async (
     locale,
     path: ROUTES.stack,
     title: messages.meta.stackTitle,
-    description: messages.meta.stackDescription
+    description: messages.meta.stackDescription,
+    noIndex: true
   });
 };
 

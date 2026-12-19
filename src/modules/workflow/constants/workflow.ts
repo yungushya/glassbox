@@ -56,8 +56,6 @@ export const STAT_KEYS = [
   'time'
 ] as const;
 
-export const PROOF_STAT_KEYS = ['entries', 'aiMistakes', 'ownerFixes'] as const;
-
 export type TStatKey = (typeof STAT_KEYS)[number];
 
 export const KEY_PROMPT_IDS = [

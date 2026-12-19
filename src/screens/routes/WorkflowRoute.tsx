@@ -30,7 +30,8 @@ export const buildWorkflowMetadata = async (
     locale,
     path: ROUTES.workflow,
     title: messages.meta.workflowTitle,
-    description: messages.meta.workflowDescription
+    description: messages.meta.workflowDescription,
+    noIndex: true
   });
 };
 

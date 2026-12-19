@@ -1,6 +1,5 @@
-import { IntlText, useIntl } from '@/contexts/intl';
+import { IntlText } from '@/contexts/intl';
 
-import { getEntryTime } from '@/modules/glass/lib/formatEntryTime';
 import type { IAnnotation } from '@/modules/glass/types/glass.types';
 
 import {
@@ -25,8 +24,6 @@ export const AnnotationBody = ({
   annotation,
   blockIds
 }: IAnnotationBodyProps) => {
-  const { t, locale } = useIntl();
-
   if (!annotation) {
     return (
       <div className='grid gap-3'>
@@ -44,17 +41,6 @@ export const AnnotationBody = ({
     );
   }
 
-  const time = getEntryTime(annotation.startedAt, annotation.endedAt, locale);
-  const timeText = time
-    ? t(time.endDate ? 'glass.note.timeValueSpan' : 'glass.note.timeValue', {
-        date: time.date,
-        start: time.startTime,
-        end: time.endTime,
-        endDate: time.endDate ?? '',
-        minutes: time.minutes
-      })
-    : t('glass.note.noTime');
-
   return (
     <div className='grid gap-3'>
       <StatusBadge status={annotation.status} />
@@ -70,24 +56,16 @@ export const AnnotationBody = ({
           <IntlText path={`glass.note.authors.${annotation.author}`} />
         </AnnotationRow>
 
-        <AnnotationRow
-          term={<IntlText path='glass.note.time' />}
-          index={1}
-          className='border-t-0 pt-0 pb-3'
-        >
-          {timeText}
-        </AnnotationRow>
-
         {annotation.promptShort ? (
           <PromptField
             short={annotation.promptShort}
             full={annotation.prompt}
-            index={2}
+            index={1}
           />
         ) : (
           <AnnotationRow
             term={<IntlText path='glass.note.prompt' />}
-            index={2}
+            index={1}
             className='col-span-2 py-2'
           >
             {annotation.prompt ? (
@@ -102,19 +80,19 @@ export const AnnotationBody = ({
 
         <AnnotationList
           term='glass.note.mistakes'
-          index={3}
+          index={2}
           items={annotation.aiMistakes}
         />
 
         <AnnotationList
           term='glass.note.fixes'
-          index={4}
+          index={3}
           items={annotation.ownerFixes}
         />
 
         <AnnotationList
           term='glass.note.checks'
-          index={5}
+          index={4}
           items={annotation.checks}
         />
       </dl>

@@ -11,9 +11,6 @@ import type { TLocale } from '@/types/intl';
 import { ROUTES } from '@/constants/routes';
 import { SITE_NAME } from '@/constants/site';
 
-import { readAllWorklogEntries } from '@/modules/glass/lib/readWorklog';
-import { computeWorkflowStats } from '@/modules/workflow/lib/computeWorkflowStats';
-
 import { HomeScreen } from '@/screens/home/HomeScreen';
 
 interface IRouteProps {
@@ -25,7 +22,6 @@ export const buildHomeMetadata = (locale: TLocale): Metadata =>
 
 export const HomeRoute = async ({ locale }: IRouteProps) => {
   const messages = await getDictionary(locale);
-  const stats = computeWorkflowStats(await readAllWorklogEntries());
 
   const jsonLd = buildWebSiteJsonLd({
     siteUrl: SITE_URL,
@@ -41,7 +37,7 @@ export const HomeRoute = async ({ locale }: IRouteProps) => {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <HomeScreen stats={stats} />
+      <HomeScreen />
     </>
   );
 };

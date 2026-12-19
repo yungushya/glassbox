@@ -44,7 +44,8 @@ export const buildWorkflowEntryMetadata = async (
     locale,
     path: `${ROUTES.workflowEntries}/${id}`,
     title,
-    description: messages.meta.workflowEntryDescription
+    description: messages.meta.workflowEntryDescription,
+    noIndex: true
   });
 };
 
