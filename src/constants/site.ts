@@ -7,3 +7,8 @@ export const OG_IMAGE = {
   width: 1200,
   height: 630
 } as const;
+
+export const THEME_COLORS = {
+  light: '#eef0ff',
+  dark: '#0a0c24'
+} as const;
