@@ -7,6 +7,7 @@ export * from './Card';
 export * from './CheckboxField';
 export * from './CodeBlock';
 export * from './Collapse';
+export * from './CountUp';
 export * from './Field';
 export * from './IconButton';
 export * from './Input';

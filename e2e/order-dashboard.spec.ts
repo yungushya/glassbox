@@ -18,7 +18,7 @@ const toNumber = (text: string) => Number(text.replace(/\D/g, ''));
 
 const readMetric = async (page: Page, key: string) =>
   toNumber(
-    await page.locator(`[data-metric="${key}"] [data-metric-value]`).innerText()
+    await page.locator(`[data-metric="${key}"] [data-count-value]`).innerText()
   );
 
 const openData = async (page: Page, testId: string) => {

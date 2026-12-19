@@ -42,32 +42,38 @@ export const useOrderDashboard = () => {
 
   const rawMetrics: {
     key: TDashboardMetricKey;
-    value: string;
+    value: number;
+    format: (value: number) => string;
     delta: number | null;
   }[] = [
     {
       key: 'visits',
-      value: formatCount(totals.visits),
+      value: totals.visits,
+      format: (value: number) => formatCount(Math.round(value)),
       delta: getDelta(totals.visits, previous.visits)
     },
     {
       key: 'orders',
-      value: formatCount(totals.orders),
+      value: totals.orders,
+      format: (value: number) => formatCount(Math.round(value)),
       delta: getDelta(totals.orders, previous.orders)
     },
     {
       key: 'revenue',
-      value: formatRevenue(totals.revenue),
+      value: totals.revenue,
+      format: (value: number) => formatRevenue(Math.round(value)),
       delta: getDelta(totals.revenue, previous.revenue)
     },
     {
       key: 'conversion',
-      value: formatConversion(totals.conversion),
+      value: totals.conversion,
+      format: formatConversion,
       delta: getDelta(totals.conversion, previous.conversion)
     },
     {
       key: 'averageCheck',
-      value: formatRevenue(totals.averageCheck),
+      value: totals.averageCheck,
+      format: (value: number) => formatRevenue(Math.round(value)),
       delta: getDelta(totals.averageCheck, previous.averageCheck)
     }
   ];
@@ -78,6 +84,7 @@ export const useOrderDashboard = () => {
     return {
       key: metric.key,
       value: metric.value,
+      format: metric.format,
       trend,
       deltaText:
         trend === 'up' || trend === 'down'

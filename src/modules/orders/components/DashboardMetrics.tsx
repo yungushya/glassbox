@@ -5,11 +5,12 @@ import { useIntl } from '@/contexts/intl';
 import type { TDeltaTrend } from '@/modules/orders/lib/dashboardFormat';
 import type { TDashboardMetricKey } from '@/modules/orders/types/dashboard.types';
 
-import { Typography } from '@/components/ui';
+import { CountUp, Typography } from '@/components/ui';
 
 interface IDashboardMetric {
   key: TDashboardMetricKey;
-  value: string;
+  value: number;
+  format: (value: number) => string;
   trend: TDeltaTrend;
   deltaText: string;
 }
@@ -54,9 +55,11 @@ export const DashboardMetrics = ({ metrics }: IDashboardMetricsProps) => {
               as='dd'
               variant='h3'
               tone='text'
-              data-metric-value
             >
-              {metric.value}
+              <CountUp
+                value={metric.value}
+                format={metric.format}
+              />
             </Typography>
 
             <Typography
