@@ -994,6 +994,13 @@
       }
     }
   },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "lead": "There is no such address, or the page is unavailable.",
+    "home": "Home",
+    "orders": "To orders"
+  },
   "toast": {
     "label": "Notifications"
   }
