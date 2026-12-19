@@ -6,15 +6,15 @@ import { cn } from '@/lib/cn';
 const typographyVariants = cva('m-0', {
   variants: {
     variant: {
-      h1: 'font-heading text-h1 font-bold text-balance',
-      h2: 'font-heading text-h2 font-semibold text-balance',
-      h3: 'font-heading text-h3 font-semibold text-balance',
+      h1: 'font-heading text-h1 font-extrabold tracking-heading text-balance',
+      h2: 'font-heading text-h2 font-bold tracking-heading text-balance',
+      h3: 'font-heading text-h3 font-bold tracking-heading text-balance',
       lead: 'max-w-lead text-lead text-pretty',
       body: 'max-w-(--measure) text-body',
       caption: 'text-caption text-muted',
       label: 'text-body font-semibold',
       eyebrow:
-        'font-mono text-caption tracking-eyebrow text-accent-text uppercase tabular-nums',
+        'font-heading text-caption font-semibold tracking-eyebrow text-accent-text uppercase tabular-nums',
       code: 'font-mono text-[0.875em]'
     },
     tone: {

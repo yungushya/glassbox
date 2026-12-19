@@ -107,7 +107,7 @@ export const Select = ({
       data-side={side}
       data-collapse={isOpen ? 'open' : 'closed'}
       className={cn(
-        'z-(--z-popover) flex flex-col rounded-sm transition-[opacity,translate,visibility] duration-(--duration-base) ease-base',
+        'z-(--z-popover) flex flex-col rounded-md transition-[opacity,translate,visibility] duration-(--duration-base) ease-base',
         isOpen
           ? 'translate-y-0 opacity-100'
           : 'invisible opacity-0 data-[side=bottom]:-translate-y-2 data-[side=top]:translate-y-2'
@@ -120,7 +120,7 @@ export const Select = ({
         aria-labelledby={id}
         onMouseDown={(event) => event.preventDefault()}
         onMouseUp={onListClick}
-        className='relative m-0 grid min-h-0 list-none gap-1 overflow-y-auto overscroll-contain rounded-sm border border-border-strong bg-raised p-1 shadow-hard'
+        className='relative m-0 grid min-h-0 list-none gap-1 overflow-y-auto overscroll-contain rounded-md frame-card border-border-strong bg-raised p-1.5 shadow-hard'
       >
         {options.map((option, index) => (
           <li
@@ -183,7 +183,7 @@ export const Select = ({
         onBlur={onTriggerBlur}
         className={cn(
           fieldControlClassName,
-          'flex cursor-pointer items-center justify-between gap-3 pr-3 text-left aria-expanded:border-accent',
+          'flex cursor-pointer items-center justify-between gap-3 pr-4 text-left aria-expanded:border-accent',
           !selected && 'text-muted'
         )}
       >

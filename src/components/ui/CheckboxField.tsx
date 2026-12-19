@@ -42,7 +42,7 @@ export const CheckboxField = ({
             type='checkbox'
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? errorId : undefined}
-            className='peer size-6 cursor-pointer appearance-none rounded-sm border-2 border-border-strong bg-raised transition-swap checked:border-accent-fill checked:bg-accent-fill aria-invalid:border-error'
+            className='peer size-6 cursor-pointer appearance-none rounded-sm border-(length:--border-width-segment) border-border-strong bg-raised transition-swap checked:border-accent-fill checked:bg-accent-fill aria-invalid:border-error'
             {...props}
           />
 

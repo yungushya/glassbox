@@ -42,7 +42,7 @@ export const Toaster = () => {
         unstyled: true,
         classNames: {
           toast:
-            'flex w-full items-center gap-3 rounded-md border border-border-strong bg-raised p-4 font-body text-body text-text shadow-hard',
+            'frame-card flex w-full items-center gap-3 rounded-md border-border-strong bg-raised p-4 font-body text-body text-text shadow-hard',
           icon: 'flex shrink-0',
           content: 'min-w-0 wrap-anywhere',
           error: 'border-error'

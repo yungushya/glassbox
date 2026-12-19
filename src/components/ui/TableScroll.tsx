@@ -18,7 +18,7 @@ export const TableScroll = ({
     tabIndex={0}
     aria-label={label}
     className={cn(
-      'max-w-full min-w-0 overflow-x-auto rounded-sm border border-border bg-raised',
+      'max-w-full min-w-0 overflow-x-auto rounded-md frame-card border-border bg-raised',
       className
     )}
   >

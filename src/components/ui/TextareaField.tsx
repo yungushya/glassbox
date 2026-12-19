@@ -38,7 +38,10 @@ export const TextareaField = ({
         id={id}
         aria-invalid={invalid}
         aria-describedby={describedBy}
-        className={cn(fieldControlClassName, 'min-h-32 resize-y py-2')}
+        className={cn(
+          fieldControlClassName,
+          'min-h-32 resize-y rounded-md py-3'
+        )}
         {...props}
       />
     )}

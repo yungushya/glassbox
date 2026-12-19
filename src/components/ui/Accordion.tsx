@@ -42,7 +42,7 @@ export const AccordionItem = ({
     <div
       data-open={isOpen}
       className={cn(
-        'group/accordion rounded-sm border border-border bg-surface transition-swap data-[open=true]:border-accent data-[open=true]:bg-raised data-[open=true]:shadow-edge',
+        'group/accordion rounded-md frame-card border-border bg-surface transition-swap data-[open=true]:border-accent data-[open=true]:bg-raised data-[open=true]:shadow-edge',
         className
       )}
       {...props}
@@ -52,7 +52,7 @@ export const AccordionItem = ({
         type='button'
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className='flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-sm px-4 py-2 text-left'
+        className='flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-md px-5 py-3 text-left'
         onClick={() => setIsOpen((value) => !value)}
       >
         <span className='min-w-0'>{summary}</span>

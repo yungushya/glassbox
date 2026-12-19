@@ -30,7 +30,7 @@ export type TGlassStatus = 'accepted' | 'fixed' | 'rewritten';
 export type TRowStatus = Exclude<TStatus, TGlassStatus>;
 
 const statusVariants = cva(
-  'inline-flex items-center gap-2 justify-self-start rounded-pill px-3 py-1 font-bold transition-swap',
+  'inline-flex items-center gap-2 justify-self-start rounded-pill border-(length:--border-width-segment) border-on-status px-3 py-1 font-bold transition-swap',
   {
     variants: {
       status: {

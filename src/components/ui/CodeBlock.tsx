@@ -12,7 +12,7 @@ export const CodeBlock = ({ className, ...props }: TCodeBlockProps) => (
     variant='code'
     tone='text'
     className={cn(
-      'block rounded-sm border border-border bg-bg px-4 py-3 leading-normal whitespace-pre-wrap',
+      'block rounded-sm frame-card border-border bg-bg px-4 py-3 leading-normal whitespace-pre-wrap',
       className
     )}
     {...props}

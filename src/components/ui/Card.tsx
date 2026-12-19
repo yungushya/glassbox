@@ -7,7 +7,7 @@ type TCardProps = ComponentPropsWithoutRef<'article'>;
 export const Card = ({ className, ...props }: TCardProps) => (
   <article
     className={cn(
-      'grid content-start gap-3 rounded-md border border-border bg-surface p-6 shadow-edge',
+      'grid content-start gap-3 rounded-md frame-card border-border bg-surface p-6 shadow-edge',
       className
     )}
     {...props}
