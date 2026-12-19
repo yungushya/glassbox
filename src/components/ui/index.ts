@@ -10,6 +10,7 @@ export * from './Collapse';
 export * from './CountUp';
 export * from './Field';
 export * from './IconButton';
+export * from './IconDefaults';
 export * from './Input';
 export * from './JournalNote';
 export * from './RouteLink';

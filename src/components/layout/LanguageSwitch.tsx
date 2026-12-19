@@ -9,7 +9,11 @@ import { cn } from '@/lib/cn';
 
 import { useUrlSearch } from '@/hooks/useUrlSearch';
 
-import { buttonVariants, Typography } from '@/components/ui';
+import {
+  buttonVariants,
+  iconButtonClassName,
+  Typography
+} from '@/components/ui';
 
 export const LanguageSwitch = () => {
   const { t, locale } = useIntl();
@@ -35,7 +39,8 @@ export const LanguageSwitch = () => {
       aria-label={t(`layout.language.switchTo.${target}`)}
       className={cn(
         buttonVariants({ variant: 'secondary' }),
-        'min-w-11 shrink-0 px-2 no-underline'
+        iconButtonClassName,
+        'no-underline'
       )}
     >
       <Typography
