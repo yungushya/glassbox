@@ -15,7 +15,7 @@ export const DashboardDataTable = ({
     role='region'
     tabIndex={0}
     aria-label={caption}
-    className='max-w-full min-w-0 overflow-x-auto rounded-sm border border-border bg-raised'
+    className='max-w-full min-w-0 overflow-x-auto rounded-md frame-card border-border-strong bg-raised'
   >
     <table className='w-full border-collapse text-left'>
       <caption className='sr-only'>{caption}</caption>
@@ -26,11 +26,12 @@ export const DashboardDataTable = ({
             <th
               key={column}
               scope='col'
-              className='border-b border-border-strong bg-surface px-4 py-2 whitespace-nowrap'
+              className='bg-text px-3 py-2 whitespace-nowrap text-bg sm:px-4'
             >
               <Typography
                 as='span'
                 variant='label'
+                className='font-heading text-caption text-current'
               >
                 {column}
               </Typography>
@@ -43,12 +44,12 @@ export const DashboardDataTable = ({
         {rows.map((row) => (
           <tr
             key={row.join('|')}
-            className='border-b border-border last:border-b-0'
+            className='border-t-2 border-border'
           >
             {row.map((cell, index) => (
               <td
                 key={columns[index]}
-                className='px-4 py-2 whitespace-nowrap tabular-nums'
+                className='px-3 py-2 whitespace-nowrap tabular-nums sm:px-4'
               >
                 <Typography
                   as='span'

@@ -36,7 +36,6 @@ export const OrderDashboard = () => {
     <div data-testid='order-dashboard'>
       <OrderWorkSlab
         id='order-dashboard-work'
-        surface='lime'
         title='orders.dashboard.work.title'
       >
         <XRayBlock
@@ -84,6 +83,7 @@ export const OrderDashboard = () => {
       <PosterSlab
         id='order-dashboard-charts'
         label={t('orders.dashboard.chartsLabel')}
+        className='pt-0'
       >
         <div className={cn(SLAB_BODY, 'grid min-w-0 gap-6')}>
           <XRayBlock

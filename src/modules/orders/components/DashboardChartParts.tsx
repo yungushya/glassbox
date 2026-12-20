@@ -73,9 +73,15 @@ export const ChartPatterns = ({ prefix }: IChartPatternsProps) => (
       height='8'
       patternUnits='userSpaceOnUse'
     >
+      <rect
+        width='8'
+        height='8'
+        fill='var(--palette-lime)'
+      />
+
       <path
         d='M-2 2 L2 -2 M0 8 L8 0 M6 10 L10 6'
-        stroke='var(--color-accent)'
+        stroke='var(--color-text)'
         strokeWidth='1.5'
       />
     </pattern>

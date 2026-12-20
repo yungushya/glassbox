@@ -20,6 +20,7 @@ export const THEME_TOKENS = {
     'hard-echo-lift',
     'edge',
     'annotation',
+    'annotation-sm',
     'sheet',
     'scan'
   ],

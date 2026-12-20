@@ -26,6 +26,7 @@
   --color-on-status: var(--palette-ink);
   --color-inverse: #f4f5ff;
   --color-disabled: #9aa0cc;
+  --color-grid: #5a609a;
   --color-disabled-edge: #5a609a;
   --color-on-inverse: var(--palette-ink);
   --color-scrim: rgb(0 0 0 / 0.5);
@@ -60,6 +61,7 @@
   --shadow-hard-echo-lift: 0.375rem 0.375rem 0 var(--color-shadow);
   --shadow-edge: inset 0.25rem 0 0 var(--color-accent);
   --shadow-annotation: 0.75rem 0.75rem 0 var(--palette-cobalt);
+  --shadow-annotation-sm: 0.375rem 0.375rem 0 var(--palette-cobalt);
   --shadow-sheet: 0 -0.5rem 0 var(--palette-lime);
   --shadow-scan:
     0 0 0.375rem var(--color-accent),
@@ -375,6 +377,7 @@
 
 [data-surface='paper'] {
   --color-disabled: #565b78;
+  --color-grid: #7c809e;
   --color-disabled-edge: #8a8da6;
   --color-bg: var(--palette-white);
   --color-surface: var(--palette-white);

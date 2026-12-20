@@ -192,7 +192,17 @@ export const checkSurface = (colors, name) =>
           ['text', 'raised', AA_TEXT],
           ['muted', 'raised', AA_TEXT],
           ['border-strong', 'raised', AA_NON_TEXT]
-        ])
+        ]),
+    ...(name === 'paper'
+      ? [
+          ['grid', 'raised', AA_NON_TEXT],
+          ['text', 'accent-fill', AA_TEXT],
+          ['text', 'fixed', AA_TEXT],
+          ['text', 'accepted', AA_TEXT],
+          ['disabled', 'raised', AA_NON_TEXT],
+          ['disabled-edge', 'raised', AA_NON_TEXT]
+        ]
+      : [])
   ].map(([fg, bg, min]) => {
     const ratio = contrastRatio(colors[fg], colors[bg]);
 

@@ -10,6 +10,7 @@ export const buttonShellVariants = cva(
       variant: {
         primary: '',
         secondary: '',
+        ink: '',
         link: 'min-h-6 rounded-sm',
         inline: 'min-h-6 rounded-sm'
       },
@@ -19,8 +20,16 @@ export const buttonShellVariants = cva(
       }
     },
     compoundVariants: [
-      { variant: ['primary', 'secondary'], size: 'md', class: 'min-h-14' },
-      { variant: ['primary', 'secondary'], size: 'compact', class: 'min-h-11' }
+      {
+        variant: ['primary', 'secondary', 'ink'],
+        size: 'md',
+        class: 'min-h-14'
+      },
+      {
+        variant: ['primary', 'secondary', 'ink'],
+        size: 'compact',
+        class: 'min-h-11'
+      }
     ],
     defaultVariants: {
       variant: 'primary',
@@ -38,6 +47,7 @@ export const buttonFaceVariants = cva(
           'border-on-accent-fill bg-accent-fill text-on-accent-fill group-hover/button:border-hover-fill group-hover/button:bg-hover-fill group-hover/button:text-on-hover-fill',
         secondary:
           'border-border-strong bg-surface text-text group-hover/button:border-inverse group-hover/button:bg-inverse group-hover/button:text-on-inverse group-disabled/button:border-disabled-edge group-disabled/button:text-disabled group-disabled/button:opacity-100 in-data-site-header:border-(length:--border-width-rail) in-data-site-header:border-text',
+        ink: 'border-border-strong bg-text text-bg group-hover/button:border-hover-fill group-hover/button:bg-hover-fill group-hover/button:text-on-hover-fill',
         inline:
           'min-h-6 border-transparent bg-transparent px-0 font-body text-caption font-semibold text-text underline decoration-accent-text decoration-3 underline-offset-[0.25em] group-hover/button:bg-accent-fill group-hover/button:text-on-accent-fill group-active/button:bg-accent-fill group-active/button:text-on-accent-fill',
         link: 'min-h-6 border-transparent bg-transparent px-1.5 font-body text-body font-semibold text-text underline decoration-accent-text decoration-3 underline-offset-[0.25em] group-hover/button:bg-accent-fill group-hover/button:text-on-accent-fill group-active/button:bg-accent-fill group-active/button:text-on-accent-fill'

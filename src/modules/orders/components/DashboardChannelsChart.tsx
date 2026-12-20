@@ -89,9 +89,9 @@ export const DashboardChannelsChart = ({
               nameKey='name'
               innerRadius='58%'
               outerRadius='92%'
-              paddingAngle={2}
-              stroke='var(--color-bg)'
-              strokeWidth={4}
+              paddingAngle={3}
+              stroke='var(--color-text)'
+              strokeWidth={2.5}
               animationDuration={DURATION_MS.slow}
             >
               {rows.map((row, index) => (
@@ -129,7 +129,7 @@ export const DashboardChannelsChart = ({
         {rows.map((row, index) => (
           <li
             key={row.key}
-            className='flex items-center gap-3'
+            className='flex w-fit items-center gap-3 rounded-pill frame-control border-border-strong px-3 py-1'
           >
             <ChartSwatch index={index} />
 

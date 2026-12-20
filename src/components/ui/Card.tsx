@@ -1,15 +1,33 @@
+import { cva, type VariantProps } from 'class-variance-authority';
 import type { ComponentPropsWithoutRef } from 'react';
 
 import { cn } from '@/lib/cn';
 
-type TCardProps = ComponentPropsWithoutRef<'article'>;
+const cardVariants = cva(
+  'grid content-start gap-3 frame-control border-border-strong p-6',
+  {
+    variants: {
+      tone: {
+        surface: 'rounded-md bg-surface shadow-hard',
+        paper:
+          'rounded-lg bg-raised text-text shadow-annotation-sm sm:shadow-annotation'
+      }
+    },
+    defaultVariants: {
+      tone: 'surface'
+    }
+  }
+);
 
-export const Card = ({ className, ...props }: TCardProps) => (
+interface ICardProps
+  extends
+    ComponentPropsWithoutRef<'article'>,
+    VariantProps<typeof cardVariants> {}
+
+export const Card = ({ tone, className, ...props }: ICardProps) => (
   <article
-    className={cn(
-      'grid content-start gap-3 rounded-md frame-control border-border-strong bg-surface p-6 shadow-hard',
-      className
-    )}
+    data-surface={tone === 'paper' ? 'paper' : undefined}
+    className={cn(cardVariants({ tone }), className)}
     {...props}
   />
 );

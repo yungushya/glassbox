@@ -1,6 +1,6 @@
 export const CHART_SERIES = [
-  { color: 'var(--color-accent)', pattern: 'solid' },
-  { color: 'var(--color-rewritten)', pattern: 'lines' },
+  { color: 'var(--palette-cobalt)', pattern: 'solid' },
+  { color: 'var(--palette-lime)', pattern: 'lines' },
   { color: 'var(--color-fixed)', pattern: 'dots' },
   { color: 'var(--color-accepted)', pattern: 'grid' }
 ] as const;
@@ -15,9 +15,9 @@ export const CHART_TICK_STRONG = {
   style: { fontSize: 'var(--text-caption)' }
 } as const;
 
-export const CHART_GRID_STROKE = 'var(--color-border)';
+export const CHART_GRID_STROKE = 'var(--color-grid)';
 
-export const CHART_AXIS_STROKE = 'var(--color-border-strong)';
+export const CHART_AXIS_STROKE = 'var(--color-text)';
 
 export const CHART_AXIS_WIDTH = 2;
 
@@ -31,8 +31,8 @@ export const CHART_X_PADDING = { left: 20, right: 20 } as const;
 
 export const CHART_DOT = {
   r: 4,
-  stroke: 'var(--color-accent)',
-  strokeWidth: 2,
+  stroke: 'var(--color-text)',
+  strokeWidth: 2.5,
   fill: 'var(--color-raised)'
 } as const;
 

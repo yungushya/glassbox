@@ -121,8 +121,8 @@ export const DashboardVisitsChart = ({
           <Area
             type='monotone'
             dataKey='visits'
-            stroke='var(--color-accent)'
-            strokeWidth={2}
+            stroke='var(--color-text)'
+            strokeWidth={2.5}
             fill={`url(#${prefix}-area)`}
             fillOpacity={1}
             dot={CHART_DOT}

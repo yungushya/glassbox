@@ -34,6 +34,7 @@ export const DashboardChartCard = ({
 
   return (
     <Card
+      tone='paper'
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-desc`}
       data-testid={testId}
@@ -58,7 +59,7 @@ export const DashboardChartCard = ({
 
       <div className='grid justify-items-start gap-3'>
         <Button
-          variant='secondary'
+          variant='ink'
           size='compact'
           aria-expanded={isOpen}
           aria-controls={`${id}-data`}

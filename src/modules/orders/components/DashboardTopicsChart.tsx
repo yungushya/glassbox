@@ -74,6 +74,7 @@ export const DashboardTopicsChart = ({
 
           <XAxis
             type='number'
+            domain={[0, (max: number) => Math.ceil(max * 1.25)]}
             hide
           />
 
@@ -91,7 +92,7 @@ export const DashboardTopicsChart = ({
 
           <Tooltip
             isAnimationActive={false}
-            cursor={{ fill: 'var(--color-scrim)' }}
+            cursor={{ fill: 'var(--color-text)', fillOpacity: 0.08 }}
             content={({ active, payload }) => {
               const point = payload?.[0]?.payload as ITopicsPoint | undefined;
 

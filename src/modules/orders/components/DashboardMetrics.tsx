@@ -28,14 +28,6 @@ const TREND_ICONS = {
   none: Minus
 } as const satisfies Record<TDeltaTrend, unknown>;
 
-const TILE_TONES = [
-  'bg-accent-fill text-on-accent-fill',
-  'bg-raised text-text',
-  'bg-accent text-raised',
-  'bg-surface text-text',
-  'bg-accent-fill text-on-accent-fill'
-] as const;
-
 const TILE_SPANS = [
   'md:col-span-2 xl:col-span-1',
   'md:col-span-2 xl:col-span-1',
@@ -63,9 +55,9 @@ export const DashboardMetrics = ({ metrics }: IDashboardMetricsProps) => {
             className={cn('group @container min-w-0', TILE_SPANS[index])}
           >
             <div
+              data-surface='paper'
               className={cn(
-                'grid h-full min-h-36 content-between gap-6 rounded-md frame-control border-border-strong p-4 transition-pop group-hover:-translate-y-1.5 group-hover:-rotate-1 sm:min-h-44 sm:p-5',
-                TILE_TONES[index]
+                'grid h-full min-h-36 content-between gap-6 rounded-lg frame-control border-border-strong bg-raised p-4 text-text shadow-annotation-sm transition-pop group-hover:-translate-y-1.5 sm:min-h-44 sm:p-5 sm:shadow-annotation'
               )}
             >
               <Typography
