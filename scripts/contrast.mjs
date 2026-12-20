@@ -21,6 +21,10 @@ export const PAIRS = [
   ['on-status', 'accepted', AA_TEXT],
   ['on-status', 'fixed', AA_TEXT],
   ['on-status', 'rewritten', AA_TEXT],
+  ['on-tag-lime', 'tag-lime', AA_TEXT],
+  ['on-tag-ink', 'tag-ink', AA_TEXT],
+  ['on-tag-cobalt', 'tag-cobalt', AA_TEXT],
+  ['on-tag-cobalt', 'tag-cobalt-stripe', AA_TEXT],
   ['on-inverse', 'inverse', AA_TEXT],
   ['on-error', 'error', AA_TEXT],
   ['error', 'bg', AA_TEXT],
@@ -151,7 +155,7 @@ export const readThemes = (css) => {
   return { dark };
 };
 
-const SURFACES = ['cobalt', 'lime'];
+const SURFACES = ['cobalt', 'lime', 'paper'];
 
 export const readSurfaces = (css) => {
   const palette = readPalette(css);
