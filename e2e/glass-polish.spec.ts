@@ -399,10 +399,13 @@ test.describe('text link button', () => {
     const style = await link.evaluate((element) => {
       const css = getComputedStyle(element);
 
+      const face = element.querySelector('[data-button-face]') ?? element;
+      const faceCss = getComputedStyle(face);
+
       return {
-        left: parseFloat(css.paddingLeft),
-        right: parseFloat(css.paddingRight),
-        underline: css.textDecorationLine
+        left: parseFloat(faceCss.paddingLeft),
+        right: parseFloat(faceCss.paddingRight),
+        underline: faceCss.textDecorationLine
       };
     });
 

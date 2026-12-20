@@ -5,57 +5,33 @@ import { MOBILE_WIDTHS, SITE_PATHS } from './matrix';
 
 const ROUTE_PATHS = SITE_PATHS.filter((path) => path !== '/');
 
-const TALL_HEIGHT = 4000;
-const CASES = [
-  ...ROUTE_PATHS.flatMap((path) =>
-    MOBILE_WIDTHS.map((width) => ({ path, width, height: 900 }))
-  ),
-  { path: '/orders/table' as string, width: 1440, height: TALL_HEIGHT }
-];
-const TOLERANCE_PX = 1;
-const MOBILE_MAX_WIDTH = 767;
+const WIDTHS = [...new Set([...MOBILE_WIDTHS, 1440])];
 
-for (const { path, width, height } of CASES) {
-  test(`route line spans from header to footer on (hidden on phones) ${path} at ${width}x${height}`, async ({
-    page
-  }) => {
-    await page.setViewportSize({ width, height });
-    await page.goto(path);
-    await revealAll(page);
+for (const path of ROUTE_PATHS) {
+  for (const width of WIDTHS) {
+    test(`poster layers replace the route line on ${path} at ${width}px`, async ({
+      page
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      await revealAll(page);
 
-    if (width <= MOBILE_MAX_WIDTH) {
-      const display = await page.evaluate(() => {
+      const report = await page.evaluate(() => {
         const inner = document.querySelector<HTMLElement>('main > div');
+        const slabs = document.querySelectorAll('main section[data-surface]');
 
-        return inner ? getComputedStyle(inner, '::before').display : '';
+        return {
+          line: inner ? getComputedStyle(inner, '::before').content : '',
+          slabs: slabs.length,
+          fits:
+            document.documentElement.scrollWidth <=
+            document.documentElement.clientWidth
+        };
       });
 
-      expect(display).toBe('none');
-
-      return;
-    }
-
-    const measure = () =>
-      page.evaluate(() => {
-        const inner = document.querySelector<HTMLElement>('main > div');
-        const header = document.querySelector('[data-site-header]');
-        const footer = document.querySelector('footer');
-
-        if (!inner || !header || !footer) return Number.NaN;
-
-        const line = getComputedStyle(inner, '::before');
-        const lineTop =
-          inner.getBoundingClientRect().top + parseFloat(line.top);
-        const lineBottom = lineTop + parseFloat(line.height);
-        const isRail = getComputedStyle(header).position === 'fixed';
-        const start = isRail ? 0 : header.getBoundingClientRect().bottom;
-
-        return Math.max(
-          Math.abs(lineTop - start),
-          Math.abs(footer.getBoundingClientRect().top - lineBottom)
-        );
-      });
-
-    await expect.poll(measure).toBeLessThanOrEqual(TOLERANCE_PX);
-  });
+      expect(report.line).toBe('none');
+      expect(report.slabs).toBeGreaterThan(0);
+      expect(report.fits).toBe(true);
+    });
+  }
 }
