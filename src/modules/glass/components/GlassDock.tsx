@@ -40,11 +40,12 @@ export const GlassDock = ({
         role='group'
         data-glass-dock=''
         aria-label={t('glass.dock.label')}
-        className='pointer-events-auto flex flex-wrap items-center justify-center gap-3'
+        className='pointer-events-auto flex flex-wrap items-center justify-center gap-4'
       >
         <Button
-          variant='secondary'
+          variant='primary'
           size='compact'
+          data-magnet={undefined}
           onClick={toggleNotes}
         >
           <IntlText
@@ -54,8 +55,9 @@ export const GlassDock = ({
 
         {canCollapse && (
           <Button
-            variant='secondary'
+            variant='primary'
             size='compact'
+            data-magnet={undefined}
             onClick={() =>
               isAllCollapsed ? expandAll() : collapseAll(groupIds)
             }
