@@ -18,6 +18,7 @@ import {
 import { readWorklogEntries } from '@/modules/glass/lib/readWorklog';
 
 import {
+  PosterCursor,
   SiteFooter,
   SiteHeader,
   SkipLink,
@@ -52,6 +53,8 @@ export const RootShell = async ({ locale, children }: IRootShellProps) => {
           <ThemeProvider>
             <IconDefaults>
               <SmoothScroll />
+
+              <PosterCursor />
 
               <GlassRoot />
 
