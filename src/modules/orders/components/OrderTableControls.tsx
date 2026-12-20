@@ -4,24 +4,20 @@ import { ORDER_TOPICS } from '@/modules/orders/constants/form';
 import { ORDER_STATUSES } from '@/modules/orders/constants/table';
 import type { IOrderTableState } from '@/modules/orders/types/orderTable.types';
 
-import { Button, Field, SelectField } from '@/components/ui';
+import { Field, SelectField } from '@/components/ui';
 
 interface IOrderTableControlsProps {
   state: IOrderTableState;
-  hasFilters: boolean;
   onQueryChange: (query: string) => void;
   onStatusChange: (status: IOrderTableState['status']) => void;
   onTopicChange: (topic: IOrderTableState['topic']) => void;
-  onReset: () => void;
 }
 
 export const OrderTableControls = ({
   state,
-  hasFilters,
   onQueryChange,
   onStatusChange,
-  onTopicChange,
-  onReset
+  onTopicChange
 }: IOrderTableControlsProps) => {
   const { t } = useIntl();
 
@@ -45,7 +41,7 @@ export const OrderTableControls = ({
     <div
       role='search'
       aria-label={t('orders.table.controlsLabel')}
-      className='grid grid-cols-[minmax(0,1fr)] items-start gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]'
+      className='grid grid-cols-[minmax(0,1fr)] items-start gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'
     >
       <Field
         type='search'
@@ -77,17 +73,6 @@ export const OrderTableControls = ({
           onTopicChange(ORDER_TOPICS.find((item) => item === value) ?? 'all')
         }
       />
-
-      {hasFilters && (
-        <Button
-          variant='secondary'
-          size='compact'
-          onClick={onReset}
-          className='sm:col-span-2 lg:col-span-1 lg:mt-8'
-        >
-          {t('orders.table.reset')}
-        </Button>
-      )}
     </div>
   );
 };

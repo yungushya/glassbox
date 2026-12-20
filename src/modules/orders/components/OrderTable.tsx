@@ -1,8 +1,12 @@
 'use client';
 
-import { SearchX } from 'lucide-react';
+import { useRef } from 'react';
+
+import { RotateCcw, SearchX } from 'lucide-react';
 
 import { useIntl } from '@/contexts/intl';
+
+import { cn } from '@/lib/cn';
 
 import { OrderTableControls } from '@/modules/orders/components/OrderTableControls';
 import { OrderTableGrid } from '@/modules/orders/components/OrderTableGrid';
@@ -13,6 +17,7 @@ import { Button, Card, Typography } from '@/components/ui';
 
 export const OrderTable = () => {
   const { t } = useIntl();
+  const rootRef = useRef<HTMLDivElement>(null);
   const {
     table,
     state,
@@ -26,28 +31,56 @@ export const OrderTable = () => {
     onPageChange
   } = useOrderTable();
 
+  const onResetClick = () => {
+    onReset();
+    rootRef.current
+      ?.querySelector<HTMLInputElement>('input[type="search"]')
+      ?.focus();
+  };
+
   return (
     <div
+      ref={rootRef}
       className='grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6'
       data-testid='order-table'
     >
       <OrderTableControls
         state={state}
-        hasFilters={hasFilters}
         onQueryChange={onQueryChange}
         onStatusChange={onStatusChange}
         onTopicChange={onTopicChange}
-        onReset={onReset}
       />
 
-      <Typography
-        variant='label'
-        role='status'
-        data-testid='order-table-results'
-        className='w-fit rounded-pill frame-control border-border-strong bg-accent-fill px-4 py-1 font-heading text-caption text-on-accent-fill'
-      >
-        {resultsText}
-      </Typography>
+      <div className='flex min-h-11 flex-wrap items-center gap-x-4 gap-y-2'>
+        <Typography
+          variant='label'
+          role='status'
+          data-testid='order-table-results'
+          className='w-fit rounded-pill frame-control border-border-strong bg-accent-fill px-4 py-1 font-heading text-caption text-on-accent-fill'
+        >
+          {resultsText}
+        </Typography>
+
+        <Button
+          variant='ink'
+          size='compact'
+          data-magnet={undefined}
+          inert={!hasFilters}
+          aria-label={t('orders.table.reset')}
+          onClick={onResetClick}
+          className={cn(
+            'transition-swap',
+            !hasFilters && 'pointer-events-none opacity-0'
+          )}
+        >
+          <RotateCcw
+            aria-hidden='true'
+            className='size-4 text-accent-fill'
+          />
+
+          {t('orders.table.resetShort')}
+        </Button>
+      </div>
 
       {view.total === 0 ? (
         <Card

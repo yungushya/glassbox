@@ -297,6 +297,7 @@
         "text": "No requests match these conditions. Change the query or reset the filters."
       },
       "reset": "Reset filters",
+      "resetShort": "Reset",
       "pager": {
         "label": "Pages",
         "prev": "Back",

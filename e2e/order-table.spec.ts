@@ -189,23 +189,39 @@ test('empty result explains itself and reset brings rows back', async ({
   await expect(page).not.toHaveURL(/[?&]q=/);
 });
 
-test('reset button appears with filters and clears them', async ({ page }) => {
+test('reset button is inert until filters apply, then clears them and focuses search', async ({
+  page
+}) => {
   await openTable(page);
 
-  const reset = page.getByRole('search').getByRole('button', {
-    name: 'Сбросить фильтры'
-  });
+  const reset = page
+    .getByTestId('order-table')
+    .locator('button[aria-label="Сбросить фильтры"]');
+  const row = page.getByTestId('order-table-results').locator('..');
 
-  await expect(reset).toHaveCount(0);
+  await expect(reset).toHaveJSProperty('inert', true);
+  await expect(reset).toHaveCSS('opacity', '0');
+
+  const gapOf = () =>
+    row.evaluate((node) => {
+      const next = node.nextElementSibling?.getBoundingClientRect();
+      const own = node.getBoundingClientRect();
+
+      return [own.height, (next?.top ?? 0) - own.top];
+    });
+  const gapBefore = await gapOf();
 
   await chooseOption(page, 'Статус', 'Готова');
-  await expect(reset).toBeVisible();
+  await expect(reset).toHaveJSProperty('inert', false);
+  await expect(reset).toHaveCSS('opacity', '1');
+  expect(await gapOf()).toEqual(gapBefore);
 
   await reset.click();
   await expect(page.getByRole('combobox', { name: 'Статус' })).toHaveText(
     'Все'
   );
-  await expect(reset).toHaveCount(0);
+  await expect(reset).toHaveJSProperty('inert', true);
+  await expect(page.getByRole('searchbox')).toBeFocused();
 });
 
 test('state in the address bar restores the table and survives reload', async ({
