@@ -37,7 +37,7 @@ const statusVariants = cva(
         accepted: 'bg-accepted',
         fixed: 'bg-fixed',
         rewritten: 'bg-rewritten',
-        new: 'bg-rewritten',
+        new: 'border-dashed bg-rewritten',
         progress: 'bg-fixed',
         done: 'bg-accepted'
       }

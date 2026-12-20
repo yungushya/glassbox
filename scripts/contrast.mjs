@@ -22,6 +22,7 @@ export const PAIRS = [
   ['on-status', 'fixed', AA_TEXT],
   ['on-status', 'rewritten', AA_TEXT],
   ['on-inverse', 'inverse', AA_TEXT],
+  ['on-error', 'error', AA_TEXT],
   ['error', 'bg', AA_TEXT],
   ['error', 'surface', AA_TEXT],
   ['error', 'raised', AA_TEXT],
@@ -177,7 +178,17 @@ export const applyBand = (color, scan) => ({
 export const checkSurface = (colors, name) =>
   [
     ...SURFACE_PAIRS,
-    ...(name === 'cobalt' ? [] : [['numeral', 'bg', AA_NON_TEXT]])
+    ...(name === 'cobalt'
+      ? []
+      : [
+          ['numeral', 'bg', AA_NON_TEXT],
+          ['error', 'bg', AA_TEXT],
+          ['error', 'raised', AA_TEXT],
+          ['on-error', 'error', AA_TEXT],
+          ['text', 'raised', AA_TEXT],
+          ['muted', 'raised', AA_TEXT],
+          ['border-strong', 'raised', AA_NON_TEXT]
+        ])
   ].map(([fg, bg, min]) => {
     const ratio = contrastRatio(colors[fg], colors[bg]);
 

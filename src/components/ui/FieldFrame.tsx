@@ -90,8 +90,8 @@ export const FieldFrame = ({
         <Typography
           id={errorId}
           variant='caption'
-          tone='error'
-          className='flex items-center gap-1'
+          tone='onError'
+          className='inline-flex items-center gap-1.5 rounded-pill bg-error px-3 py-1 font-semibold'
         >
           <CircleAlert
             aria-hidden='true'

@@ -36,13 +36,13 @@ export const CheckboxField = ({
         htmlFor={id}
         className='flex min-h-11 cursor-pointer items-center gap-3'
       >
-        <span className='relative grid size-6 shrink-0 place-items-center'>
+        <span className='relative grid size-7 shrink-0 place-items-center'>
           <input
             id={id}
             type='checkbox'
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? errorId : undefined}
-            className='peer size-6 cursor-pointer appearance-none rounded-sm border-(length:--border-width-segment) border-border-strong bg-raised transition-swap checked:border-accent-fill checked:bg-accent-fill aria-invalid:border-error'
+            className='peer size-7 cursor-pointer appearance-none rounded-sm border-(length:--border-width-control) border-border-strong bg-raised transition-swap checked:border-accent-fill checked:bg-accent-fill aria-invalid:border-error'
             {...props}
           />
 
@@ -68,8 +68,8 @@ export const CheckboxField = ({
         <Typography
           id={errorId}
           variant='caption'
-          tone='error'
-          className='flex items-center gap-1'
+          tone='onError'
+          className='inline-flex items-center gap-1.5 rounded-pill bg-error px-3 py-1 font-semibold'
         >
           <CircleAlert
             aria-hidden='true'

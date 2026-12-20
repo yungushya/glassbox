@@ -17,6 +17,7 @@
   --color-on-accent-fill: var(--palette-ink);
   --color-focus: var(--palette-lime);
   --color-error: #ff7466;
+  --color-on-error: var(--palette-ink);
   --color-accepted: #a8eebb;
   --color-fixed: #ffb450;
   --color-rewritten: #9aaaff;
@@ -237,6 +238,14 @@
   border-width: var(--border-width-card);
 }
 
+@utility field-invalid {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 0.625rem,
+    color-mix(in srgb, var(--color-error) 18%, transparent) 0.625rem 1.25rem
+  );
+}
+
 @utility transition-lift {
   transition:
     translate var(--duration-press) var(--ease-hard),
@@ -287,6 +296,7 @@
   --palette-white: #ffffff;
 }
 
+[data-sonner-toaster],
 [data-surface='cobalt'] {
   --color-bg: var(--palette-cobalt);
   --color-surface: #1a2cd9;
@@ -308,7 +318,7 @@
 [data-surface='lime'] {
   --color-bg: var(--palette-lime);
   --color-surface: #e6ff7d;
-  --color-raised: #f2ffb8;
+  --color-raised: var(--palette-white);
   --color-text: var(--palette-ink);
   --color-muted: #2a2f62;
   --color-border: #7e9a12;
@@ -319,6 +329,8 @@
   --color-on-accent-fill: var(--palette-lime);
   --color-numeral: var(--palette-cobalt);
   --color-focus: var(--palette-cobalt);
+  --color-error: #a8160c;
+  --color-on-error: var(--palette-white);
   --color-inverse: var(--palette-ink);
   --color-on-inverse: var(--palette-lime);
   --color-shadow: var(--palette-ink);

@@ -29,6 +29,7 @@ const typographyVariants = cva('m-0', {
       muted: 'text-muted',
       accent: 'text-accent-text',
       error: 'text-error',
+      onError: 'text-on-error',
       onStatus: 'text-on-status',
       onAccentFill: 'text-on-accent-fill'
     },
