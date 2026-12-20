@@ -26,7 +26,7 @@ Public address: https://glassbox-kappa.vercel.app/
 пишет «нет данных».
 
 Дополнительно: разделы AI Workflow (`/ai-workflow`) и Стек (`/stack`),
-переключатели темы (светлая, темная, системная) и языка (русский, английский).
+переключатель языка (русский, английский).
 
 Цифры считаются из записей журнала при сборке, вручную они не правятся.
 
@@ -64,7 +64,7 @@ src/proxy.ts    подключение языка по правилам next-int
 src/screens/    композиции страниц
 src/modules/    домены: glass, orders, landing, workflow, stack
 src/components/ ui и layout
-src/contexts/   обертки над next-intl и next-themes
+src/contexts/   обертка над next-intl
 src/data/       данные: заказы, стек, коммиты, токены, замеры
 src/messages/   ru.json и en.json, все строки интерфейса
 worklog/        записи журнала, по одному файлу на запись
@@ -91,7 +91,7 @@ docs/           план, дизайн, продукт, протокол жур�
 - Radix UI (Dialog, Switch, Tabs), lucide-react, Sonner (тосты), Floating UI
   (позиционирование списка Select)
 - Motion и GSAP для анимаций, Lenis для прокрутки
-- next-intl и next-themes
+- next-intl
 - Vitest, Testing Library, Playwright, axe-core
 - ESLint, Prettier, Lefthook, commitlint
 - деплой статикой на Vercel
@@ -102,8 +102,7 @@ docs/           план, дизайн, продукт, протокол жур�
   журнала), lint, typecheck, проверка формата, сборка
 - сквозные тесты Playwright: отсутствие горизонтального скролла на ключевых
   ширинах 375, 1024 и 1440 и на границе порога 1023 и 1024px с Glass mode и без,
-  axe в светлой и темной теме, сценарии форм, таблицы, дашборда, Glass mode,
-  темы, языка
+  axe, сценарии форм, таблицы, дашборда, Glass mode, языка
 - Lighthouse на публичном адресе: числа с датой и методом лежат на странице
   `/ai-workflow` (раздел «Как проверялось») и в AI_WORKLOG.md
 - ревью изменений отдельным агентом и ручная проверка владельцем после каждого

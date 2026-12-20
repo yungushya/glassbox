@@ -19,7 +19,6 @@ src/
     layout/       Header, Footer и подобное
   contexts/
     intl/         обертка над next-intl
-    theme/        обертка над next-themes
   hooks/          общие хуки
   constants/      общие константы
   types/          общие типы, файлы *.types.ts
@@ -34,7 +33,7 @@ worklog/          записи журнала
 
 ## Баррели (index.ts)
 
-- Баррель есть там, где папка является публичной границей группы и на нее ссылаются снаружи: `components/ui`, `components/layout`, `contexts/intl`, `contexts/theme`, корень каждого модуля, `screens`
+- Баррель есть там, где папка является публичной границей группы и на нее ссылаются снаружи: `components/ui`, `components/layout`, `contexts/intl`, корень каждого модуля, `screens`
 - Внутри только `export * from './File'`, никакой логики
 - Баррелей нет в `types`, `hooks`, `constants`, `lib`, `data`. Импорт по полному пути: `@/types/message.types`, `@/hooks/usePolling`, `@/constants/routes`
 - Баррель на уровне выше не добавляет дублей: если в папке всего один файл и снаружи его никто не импортирует массово, баррель не нужен
@@ -49,7 +48,6 @@ worklog/          записи журнала
 Каждый контекст это мини-модуль с `index.ts` и публичным API.
 - `contexts/intl`: `IntlProvider.tsx` (клиентская обертка), `useIntl.ts` (переэкспорт под тем же именем), `IntlText.tsx` (текст по типизированному ключу `TMessagePath`, values, html), `helpers/getDictionary.ts` (server-only, динамический import словаря), `index.ts`. Типы `TLocale` и `TMessagePath` в `@types/intl.d.ts`, ключи берутся из `ru.json`. Под капотом next-intl, снаружи API остается нашим
 - `contexts/intl` маршрутизация: `routing.ts` (defineRouting: список локалей, defaultLocale ru, localePrefix as-needed, без определения языка по заголовкам и cookie, чтобы адреса были статичными), `navigation.ts` (Link, usePathname, getPathname через createNavigation; useRouter и redirect добавлять при первом использовании), `request.ts` (конфигурация сервера для плагина в next.config.ts), `helpers/resolveLocale.ts` (проверка локали из params, notFound и setRequestLocale). Нативные Link и роутер Next не использовать, только из `@/contexts/intl`
-- `contexts/theme`: обертка над next-themes, `useTheme`, режимы light, dark, system, анимация круга через View Transitions из точки клика. Без вспышки темы при загрузке
 
 ## Именование и код
 
@@ -81,8 +79,8 @@ worklog/          записи журнала
 - `@theme` для всех токенов дизайн-системы: цвета, шрифты, размеры, отступы, радиусы, тени, брейкпоинты, длительности и кривые анимаций
 - `@layer base` для базовых стилей: размер и сглаживание шрифта на html и body, плавная прокрутка (отключается при reduced-motion), стили фокуса `:focus-visible` из дизайн-системы, выделение текста, цвет схемы для темы
 - `@layer components` только для того, что нельзя выразить компонентом с cva и утилитами
-- `@utility` для собственных утилит, `@custom-variant` для вариантов вроде темной темы
-- переменные темы через `@theme` и переопределение для темной темы, чтобы компоненты не зависели от значений
+- `@utility` для собственных утилит, `@custom-variant` для вариантов для особых состояний
+- переменные через `@theme` (одна тема, новые добавляются блоком токенов), чтобы компоненты не зависели от значений
 - одноразовых значений в компонентах нет, все берется из `@theme`
 
 ## Форматирование (Prettier)
@@ -151,7 +149,7 @@ typescript-eslint, react-hooks, jsx-a11y, eslint-plugin-react только с п
 - Sonner для тостов (один Toaster, оформление под дизайн-систему через unstyled и classNames)
 - lucide-react для иконок (только используемые, никаких самодельных значков)
 - Lenis для плавного тяжелого скролла (правила в docs/DESIGN.md)
-- next-themes для темы, next-intl для локализации
+- next-intl для локализации
 - Vitest, Testing Library, Playwright, axe
 - ESLint (typescript-eslint, react-hooks, jsx-a11y, naming-convention), eslint-plugin-simple-import-sort (порядок импортов по группам из docs/CODE_STYLE.md), Prettier с prettier-plugin-tailwindcss (форматирование и сортировка классов Tailwind), Lefthook, commitlint
 - Деплой статикой на Vercel
