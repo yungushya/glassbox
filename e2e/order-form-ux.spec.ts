@@ -88,6 +88,7 @@ for (const width of MOBILE_WIDTHS) {
       const shrinking = sampleFormHeights(page, 700);
 
       await page.getByLabel('Имя').fill('Анна Петрова');
+      await page.getByLabel('Почта').fill('anna@example.com');
 
       const shrunk = await shrinking;
       const final = shrunk.at(-1) ?? 0;
@@ -123,10 +124,21 @@ for (const width of MOBILE_WIDTHS) {
       await openOrderForm(page);
 
       const form = await page.locator('form').boundingBox();
+      const name = await page.getByLabel('Имя').boundingBox();
+      const email = await page.getByLabel('Почта').boundingBox();
+      const isPaired = (form?.width ?? 0) > 700;
+
+      if (isPaired) {
+        expect(name?.x).toBeCloseTo(form?.x ?? 0, 0);
+        expect((email?.x ?? 0) + (email?.width ?? 0)).toBeCloseTo(
+          (form?.x ?? 0) + (form?.width ?? 0),
+          0
+        );
+        expect(name?.y).toBeCloseTo(email?.y ?? 0, 0);
+      }
 
       for (const locator of [
-        page.getByLabel('Имя'),
-        page.getByLabel('Почта'),
+        ...(isPaired ? [] : [page.getByLabel('Имя'), page.getByLabel('Почта')]),
         page.getByRole('combobox', { name: 'Тип задачи' }),
         page.getByLabel('Описание')
       ]) {
@@ -226,7 +238,7 @@ for (const width of MOBILE_WIDTHS) {
     }) => {
       await openOrderForm(page);
 
-      const accent = await readAccentColor(page);
+      const accent = await readAccentColor(page.getByLabel('Имя'));
       const fields = [
         page.getByLabel('Имя'),
         page.getByLabel('Описание'),

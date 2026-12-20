@@ -53,12 +53,12 @@ export const hasNoHorizontalScroll = (page: Page) =>
     () => document.documentElement.scrollWidth <= window.innerWidth
   );
 
-export const readAccentColor = (page: Page) =>
-  page.evaluate(() => {
+export const readAccentColor = (scope: ReturnType<Page['locator']>) =>
+  scope.evaluate((element) => {
     const probe = document.createElement('span');
 
     probe.style.color = 'var(--color-accent)';
-    document.body.append(probe);
+    (element.parentElement ?? element).append(probe);
 
     const color = getComputedStyle(probe).color;
 

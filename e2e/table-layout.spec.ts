@@ -129,7 +129,10 @@ test('dashboard charts have no native title tooltips and round legend markers', 
 
   expect(titled).toBe(0);
 
-  const swatch = page.locator('ul[aria-label] svg').first();
+  const swatch = page
+    .getByRole('list', { name: 'Легенда' })
+    .locator('svg')
+    .first();
   const box = await swatch.boundingBox();
 
   expect(box).not.toBeNull();

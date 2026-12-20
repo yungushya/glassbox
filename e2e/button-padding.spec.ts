@@ -22,6 +22,10 @@ const findTightButtons = (page: Page) =>
     return Array.from(
       document.querySelectorAll('button, a[href], [role="button"]')
     )
+      .map(
+        (element) =>
+          element.querySelector(':scope > [data-button-face]') ?? element
+      )
       .filter((element) => {
         const style = getComputedStyle(element);
         const hasText = (element.textContent ?? '').trim().length > 0;
