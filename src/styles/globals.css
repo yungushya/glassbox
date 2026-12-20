@@ -160,6 +160,7 @@
   --animate-scan: scan var(--duration-scan) linear both;
   --animate-run: run var(--marquee-duration) linear infinite;
   --animate-spin-slow: spin-slow 22s linear infinite;
+  --animate-stripes: stripes 1.2s linear infinite;
   --animate-enter: enter var(--duration-reveal) var(--ease-reveal) both;
   --animate-enter-x: enter-x var(--duration-reveal) var(--ease-reveal) both;
   --animate-sheet-in: sheet-in var(--duration-slow) var(--ease-reveal) both;
@@ -188,6 +189,12 @@
   @keyframes run {
     to {
       transform: translateX(-50%);
+    }
+  }
+
+  @keyframes stripes {
+    to {
+      background-position: 1.414rem 0;
     }
   }
 
@@ -265,6 +272,7 @@
     var(--color-tag-cobalt-stripe) 0 0.5rem,
     var(--color-tag-cobalt) 0.5rem 1rem
   );
+  background-size: 1.414rem 1.414rem;
 }
 
 @utility field-invalid {

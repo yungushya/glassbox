@@ -37,7 +37,8 @@ export const THEME_TOKENS = {
     'glass-out',
     'row',
     'run',
-    'spin-slow'
+    'spin-slow',
+    'stripes'
   ],
   container: ['lead'],
   tracking: ['heading', 'display', 'eyebrow'],

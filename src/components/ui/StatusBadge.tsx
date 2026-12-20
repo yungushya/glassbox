@@ -28,7 +28,8 @@ const statusVariants = cva(
       kind: {
         lime: 'border-on-tag-lime bg-tag-lime text-on-tag-lime',
         ink: 'border-border-strong bg-tag-ink text-on-tag-ink',
-        hatch: 'border-on-tag-lime tag-hatch text-on-tag-cobalt',
+        hatch:
+          'border-on-tag-lime tag-hatch text-on-tag-cobalt motion-safe:animate-stripes',
         dashed: 'border-dashed border-border-strong bg-transparent text-text'
       }
     }
