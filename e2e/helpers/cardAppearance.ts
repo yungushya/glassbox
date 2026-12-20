@@ -121,7 +121,7 @@ export const sampleAppearance = (page: Page): Promise<IAppearanceReport> =>
             }
 
             const rows = Array.from(
-              card.querySelectorAll<HTMLElement>('dl > div')
+              card.querySelectorAll<HTMLElement>('ol > li')
             );
 
             for (const row of rows) {

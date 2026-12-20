@@ -406,7 +406,7 @@ test.describe('icon buttons', () => {
 test.describe('text link button', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('keeps its size on hover and has padding', async ({ page }) => {
+  test('keeps its size on hover and stays underlined', async ({ page }) => {
     await open(page, '/');
     await glassToggle(page).click();
     await waitScanDone(page);
@@ -425,8 +425,6 @@ test.describe('text link button', () => {
       const faceCss = getComputedStyle(face);
 
       return {
-        left: parseFloat(faceCss.paddingLeft),
-        right: parseFloat(faceCss.paddingRight),
         underline: faceCss.textDecorationLine
       };
     });
@@ -441,8 +439,6 @@ test.describe('text link button', () => {
     expect(after?.x).toBeCloseTo(before?.x ?? 0, 0);
     expect(after?.y).toBeCloseTo(before?.y ?? 0, 0);
     expect(before?.height ?? 0).toBeGreaterThanOrEqual(24);
-    expect(style.left).toBeGreaterThanOrEqual(4);
-    expect(style.right).toBeGreaterThanOrEqual(4);
     expect(style.underline).toContain('underline');
   });
 });

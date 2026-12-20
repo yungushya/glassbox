@@ -524,7 +524,7 @@ test('cards, frames and the sheet use the radius token', async ({ page }) => {
   const radii = await page.evaluate((selector) => {
     const probe = document.createElement('div');
 
-    probe.className = 'rounded-md';
+    probe.className = 'rounded-lg';
     document.body.append(probe);
 
     const token = getComputedStyle(probe).borderTopLeftRadius;

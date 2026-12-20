@@ -1,18 +1,14 @@
 import { IntlText } from '@/contexts/intl';
 
 import { AnnotationList } from '@/modules/glass/components/AnnotationList';
+import { AnnotationSection } from '@/modules/glass/components/AnnotationSection';
 import { ClampedCode } from '@/modules/glass/components/ClampedCode';
 import { GroupBlocks } from '@/modules/glass/components/GroupBlocks';
 import { NoDataBadge } from '@/modules/glass/components/NoDataBadge';
 import { PromptField } from '@/modules/glass/components/PromptField';
 import type { IAnnotation } from '@/modules/glass/types/glass.types';
 
-import {
-  AnnotationRow,
-  JournalNote,
-  StatusBadge,
-  Typography
-} from '@/components/ui';
+import { JournalNote, StatusBadge, Typography } from '@/components/ui';
 
 interface IAnnotationBodyProps {
   annotation: IAnnotation | null;
@@ -46,55 +42,66 @@ export const AnnotationBody = ({
 
       <GroupBlocks blockIds={blockIds} />
 
-      <dl className='m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6'>
-        <AnnotationRow
+      <ol className='m-0 grid list-none border-b-(length:--border-width-card) border-border-strong p-0'>
+        <AnnotationSection
+          number={1}
           term={<IntlText path='glass.note.author' />}
-          index={0}
-          className='border-t-0 pt-0 pb-2'
         >
-          <IntlText path={`glass.note.authors.${annotation.author}`} />
-        </AnnotationRow>
+          <Typography
+            as='span'
+            variant='caption'
+            tone='text'
+          >
+            <IntlText path={`glass.note.authors.${annotation.author}`} />
+          </Typography>
+        </AnnotationSection>
 
         {annotation.promptShort ? (
           <PromptField
             short={annotation.promptShort}
             full={annotation.prompt}
-            index={1}
+            number={2}
           />
         ) : (
-          <AnnotationRow
+          <AnnotationSection
+            number={2}
             term={<IntlText path='glass.note.prompt' />}
-            index={1}
-            className='col-span-2 py-2'
+            defaultOpen
           >
             {annotation.prompt ? (
               <ClampedCode term='glass.note.prompt'>
                 {annotation.prompt}
               </ClampedCode>
             ) : (
-              <IntlText path='glass.note.empty' />
+              <Typography
+                as='span'
+                variant='caption'
+                tone='text'
+              >
+                <IntlText path='glass.note.empty' />
+              </Typography>
             )}
-          </AnnotationRow>
+          </AnnotationSection>
         )}
 
         <AnnotationList
           term='glass.note.mistakes'
-          index={2}
+          number={3}
           items={annotation.aiMistakes}
         />
 
         <AnnotationList
           term='glass.note.fixes'
-          index={3}
+          number={4}
           items={annotation.ownerFixes}
         />
 
         <AnnotationList
           term='glass.note.checks'
-          index={4}
+          number={5}
           items={annotation.checks}
         />
-      </dl>
+      </ol>
 
       <JournalNote />
     </div>

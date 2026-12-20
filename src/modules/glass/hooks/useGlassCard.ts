@@ -16,6 +16,7 @@ export const useGlassCard = (
   const ref = useRef<HTMLElement>(null);
   const collapseRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const bodyId = useId();
   const isCollapsed = useGlassStore((state) =>
@@ -61,6 +62,11 @@ export const useGlassCard = (
 
   const onToggle = () => toggleCollapsed(groupId);
 
+  const onCollapse = () => {
+    toggleCollapsed(groupId);
+    toggleRef.current?.focus();
+  };
+
   const onToBlock = () => {
     const target = Array.from(
       document.querySelectorAll<HTMLElement>(XRAY_SELECTOR)
@@ -73,10 +79,12 @@ export const useGlassCard = (
     ref,
     collapseRef,
     scrollRef,
+    toggleRef,
     titleId,
     bodyId,
     isCollapsed,
     onToggle,
+    onCollapse,
     onToBlock
   };
 };

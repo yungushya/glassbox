@@ -20,7 +20,7 @@ export const ClampedCode = ({ term, children }: IClampedCodeProps) => {
   const { ref, bodyId, isExpanded, canToggle, onToggle } = useClampedField();
 
   return (
-    <div className='grid justify-items-start gap-1'>
+    <div className='grid w-full justify-items-start gap-2'>
       <CodeBlock
         ref={ref}
         id={bodyId}
@@ -35,7 +35,7 @@ export const ClampedCode = ({ term, children }: IClampedCodeProps) => {
 
       {canToggle && (
         <Button
-          variant='link'
+          variant='inline'
           aria-label={t(
             isExpanded
               ? 'glass.note.showLessLabel'

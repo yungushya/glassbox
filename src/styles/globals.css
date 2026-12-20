@@ -37,10 +37,18 @@
   --color-shadow-accent: var(--palette-lime);
   --color-mark-band: var(--palette-cobalt);
   --color-mark-glass: var(--palette-white);
+  --color-tag-lime: var(--palette-lime);
+  --color-on-tag-lime: var(--palette-ink);
+  --color-tag-ink: var(--palette-ink);
+  --color-on-tag-ink: var(--palette-lime);
+  --color-tag-cobalt: var(--palette-cobalt);
+  --color-tag-cobalt-stripe: var(--palette-blue);
+  --color-on-tag-cobalt: var(--palette-white);
 
   --radius-*: initial;
   --radius-sm: 0.75rem;
   --radius-md: 1.5rem;
+  --radius-lg: 2rem;
   --radius-pill: 999px;
 
   --shadow-*: initial;
@@ -244,6 +252,14 @@
   border-width: var(--border-width-card);
 }
 
+@utility tag-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-tag-cobalt-stripe) 0 0.5rem,
+    var(--color-tag-cobalt) 0.5rem 1rem
+  );
+}
+
 @utility field-invalid {
   background-image: repeating-linear-gradient(
     135deg,
@@ -345,6 +361,30 @@
   --color-shadow-accent: var(--palette-cobalt);
 }
 
+[data-surface='paper'] {
+  --color-bg: var(--palette-white);
+  --color-surface: var(--palette-white);
+  --color-raised: var(--palette-white);
+  --color-text: var(--palette-ink);
+  --color-muted: #2a2f62;
+  --color-border: var(--palette-ink);
+  --color-border-strong: var(--palette-ink);
+  --color-accent: var(--palette-cobalt);
+  --color-accent-text: var(--palette-cobalt);
+  --color-accent-fill: var(--palette-lime);
+  --color-on-accent-fill: var(--palette-ink);
+  --color-hover-fill: var(--palette-cobalt);
+  --color-on-hover-fill: var(--palette-white);
+  --color-numeral: var(--palette-cobalt);
+  --color-focus: var(--palette-cobalt);
+  --color-error: #a8160c;
+  --color-on-error: var(--palette-white);
+  --color-inverse: var(--palette-ink);
+  --color-on-inverse: var(--palette-lime);
+  --color-shadow: var(--palette-ink);
+  --color-shadow-accent: var(--palette-cobalt);
+}
+
 @layer base {
   @media (min-width: 48rem) {
     :root {
@@ -375,7 +415,8 @@
   }
 
   [data-surface='cobalt'],
-  [data-surface='lime'] {
+  [data-surface='lime'],
+  [data-surface='paper'] {
     color-scheme: normal;
   }
 

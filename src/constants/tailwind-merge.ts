@@ -23,7 +23,7 @@ export const THEME_TOKENS = {
     'sheet',
     'scan'
   ],
-  radius: ['sm', 'md', 'pill'],
+  radius: ['sm', 'md', 'lg', 'pill'],
   ease: ['base', 'hard', 'reveal', 'spring'],
   animate: [
     'scan',

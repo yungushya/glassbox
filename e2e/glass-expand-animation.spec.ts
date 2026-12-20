@@ -29,7 +29,7 @@ const runToggle = (page: Page, scope: string, index: number) =>
 
       if (!button) return null;
 
-      const row = button.closest('dt, dd')?.parentElement;
+      const row = button.closest('li');
 
       if (!row) return null;
 
@@ -55,7 +55,7 @@ const runToggle = (page: Page, scope: string, index: number) =>
       }
 
       return {
-        label: button.getAttribute('aria-label') ?? '',
+        label: button.getAttribute('aria-label') ?? button.textContent ?? '',
         start,
         frames,
         expanded: button.getAttribute('aria-expanded'),
@@ -78,11 +78,15 @@ const collapseBack = (page: Page, scope: string, label: string) =>
         document
           .querySelector(scopeSelector)
           ?.querySelectorAll<HTMLButtonElement>(toggleSelector) ?? []
-      ).find((item) => item.getAttribute('aria-label')?.includes(name));
+      ).find((item) =>
+        (item.getAttribute('aria-label') ?? item.textContent ?? '').includes(
+          name
+        )
+      );
 
       if (!button) return null;
 
-      const row = button.closest('dt, dd')?.parentElement;
+      const row = button.closest('li');
 
       if (!row) return null;
 

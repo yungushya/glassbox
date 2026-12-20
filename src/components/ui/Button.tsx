@@ -10,7 +10,8 @@ export const buttonShellVariants = cva(
       variant: {
         primary: 'min-h-11',
         secondary: 'min-h-11',
-        link: 'min-h-6 rounded-sm'
+        link: 'min-h-6 rounded-sm',
+        inline: 'min-h-6 rounded-sm'
       }
     },
     defaultVariants: {
@@ -28,7 +29,9 @@ export const buttonFaceVariants = cva(
           'border-on-accent-fill bg-accent-fill text-on-accent-fill group-hover/button:border-hover-fill group-hover/button:bg-hover-fill group-hover/button:text-on-hover-fill',
         secondary:
           'border-border-strong bg-surface text-text group-hover/button:border-inverse group-hover/button:bg-inverse group-hover/button:text-on-inverse in-data-site-header:rail:border-(length:--border-width-rail) in-data-site-header:rail:border-text',
-        link: 'min-h-6 border-transparent bg-transparent px-1.5 font-body text-body font-semibold text-accent-text underline decoration-3 underline-offset-[0.25em] group-hover/button:bg-accent-fill group-hover/button:text-on-accent-fill group-active/button:bg-accent-fill group-active/button:text-on-accent-fill'
+        inline:
+          'min-h-6 border-transparent bg-transparent px-0 font-body text-caption font-semibold text-text underline decoration-accent-text decoration-3 underline-offset-[0.25em] group-hover/button:bg-accent-fill group-hover/button:text-on-accent-fill group-active/button:bg-accent-fill group-active/button:text-on-accent-fill',
+        link: 'min-h-6 border-transparent bg-transparent px-1.5 font-body text-body font-semibold text-text underline decoration-accent-text decoration-3 underline-offset-[0.25em] group-hover/button:bg-accent-fill group-hover/button:text-on-accent-fill group-active/button:bg-accent-fill group-active/button:text-on-accent-fill'
       }
     },
     defaultVariants: {
@@ -51,13 +54,15 @@ export const Button = ({
 }: IButtonProps) => (
   <button
     type={type}
-    data-magnet={variant === 'link' ? undefined : ''}
+    data-magnet={variant === 'link' || variant === 'inline' ? undefined : ''}
     className={cn(buttonShellVariants({ variant }), className)}
     {...props}
   >
     <span
       data-button-face=''
-      data-magnet-layer={variant === 'link' ? undefined : ''}
+      data-magnet-layer={
+        variant === 'link' || variant === 'inline' ? undefined : ''
+      }
       className={cn(buttonFaceVariants({ variant }))}
     >
       {children}

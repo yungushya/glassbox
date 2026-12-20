@@ -25,8 +25,7 @@ export const ExpandToggle = ({
 
   return (
     <Button
-      variant='link'
-      className='-my-1'
+      variant='inline'
       aria-label={t(isExpanded ? 'glass.note.showLessLabel' : expandLabelPath, {
         field: t(term)
       })}
