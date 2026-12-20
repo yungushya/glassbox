@@ -15,7 +15,6 @@ import { useOrderForm } from '@/modules/orders/hooks/useOrderForm';
 
 import {
   Button,
-  Card,
   CheckboxField,
   Collapse,
   Field,
@@ -57,99 +56,101 @@ export const OrderForm = () => {
   }
 
   return (
-    <Card className='gap-6'>
-      <form
-        noValidate
-        aria-label={t('orders.form.formLabel')}
-        onSubmit={onSubmit}
-        className='grid gap-6'
-      >
-        <Field
-          label={t('orders.form.fields.name.label')}
-          hint={t('orders.form.fields.name.hint')}
-          placeholder={t('orders.form.fields.name.placeholder')}
-          autoComplete='name'
-          error={getError(errors.name?.message)}
-          {...register('name')}
-        />
+    <form
+      noValidate
+      aria-label={t('orders.form.formLabel')}
+      onSubmit={onSubmit}
+      className='grid max-w-4xl gap-8 md:grid-cols-2 md:gap-x-10'
+    >
+      <Field
+        label={t('orders.form.fields.name.label')}
+        hint={t('orders.form.fields.name.hint')}
+        placeholder={t('orders.form.fields.name.placeholder')}
+        autoComplete='name'
+        error={getError(errors.name?.message)}
+        {...register('name')}
+      />
 
-        <Field
-          type='email'
-          label={t('orders.form.fields.email.label')}
-          hint={t('orders.form.fields.email.hint')}
-          placeholder={t('orders.form.fields.email.placeholder')}
-          autoComplete='email'
-          inputMode='email'
-          error={getError(errors.email?.message)}
-          {...register('email')}
-        />
+      <Field
+        type='email'
+        label={t('orders.form.fields.email.label')}
+        hint={t('orders.form.fields.email.hint')}
+        placeholder={t('orders.form.fields.email.placeholder')}
+        autoComplete='email'
+        inputMode='email'
+        error={getError(errors.email?.message)}
+        {...register('email')}
+      />
 
-        <Controller
-          control={control}
-          name='topic'
-          render={({ field }) => (
-            <SelectField
-              label={t('orders.form.fields.topic.label')}
-              hint={t('orders.form.fields.topic.hint')}
-              placeholder={t('orders.form.fields.topic.placeholder')}
-              options={topicOptions}
-              error={getError(errors.topic?.message)}
-              name={field.name}
-              value={field.value}
-              ref={field.ref}
-              onChange={field.onChange}
-              onBlur={field.onBlur}
-            />
-          )}
-        />
+      <Controller
+        control={control}
+        name='topic'
+        render={({ field }) => (
+          <SelectField
+            label={t('orders.form.fields.topic.label')}
+            className='md:col-span-2'
+            hint={t('orders.form.fields.topic.hint')}
+            placeholder={t('orders.form.fields.topic.placeholder')}
+            options={topicOptions}
+            error={getError(errors.topic?.message)}
+            name={field.name}
+            value={field.value}
+            ref={field.ref}
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+          />
+        )}
+      />
 
-        <TextareaField
-          label={t('orders.form.fields.message.label')}
-          hint={t('orders.form.fields.message.hint')}
-          counter={t('orders.form.fields.message.counter', {
-            count: messageLength,
-            max: ORDER_FORM_LIMITS.messageMax
-          })}
-          placeholder={t('orders.form.fields.message.placeholder')}
-          counterTone={counterTone}
-          maxLength={ORDER_FORM_LIMITS.messageMax}
-          rows={5}
-          error={getError(errors.message?.message)}
-          {...register('message')}
-        />
+      <TextareaField
+        label={t('orders.form.fields.message.label')}
+        className='md:col-span-2'
+        hint={t('orders.form.fields.message.hint')}
+        counter={t('orders.form.fields.message.counter', {
+          count: messageLength,
+          max: ORDER_FORM_LIMITS.messageMax
+        })}
+        placeholder={t('orders.form.fields.message.placeholder')}
+        counterTone={counterTone}
+        maxLength={ORDER_FORM_LIMITS.messageMax}
+        rows={5}
+        error={getError(errors.message?.message)}
+        {...register('message')}
+      />
 
-        <CheckboxField
-          label={t('orders.form.fields.consent.label')}
-          error={getError(errors.consent?.message)}
-          {...register('consent')}
-        />
+      <CheckboxField
+        className='md:col-span-2'
+        label={t('orders.form.fields.consent.label')}
+        error={getError(errors.consent?.message)}
+        {...register('consent')}
+      />
 
-        <div className='grid gap-3'>
-          <Collapse isOpen={isSummaryOpen}>
-            <Typography
-              variant='caption'
-              tone='error'
-              role='status'
-            >
-              {summaryCount !== null && (
-                <IntlText
-                  path='orders.form.summary'
-                  values={{ count: summaryCount }}
-                />
-              )}
-            </Typography>
-          </Collapse>
+      <div className='grid gap-4 md:col-span-2'>
+        <Collapse isOpen={isSummaryOpen}>
+          <Typography
+            variant='caption'
+            tone='onError'
+            className='w-fit rounded-pill bg-error px-3 py-1 font-semibold'
+            role='status'
+          >
+            {summaryCount !== null && (
+              <IntlText
+                path='orders.form.summary'
+                values={{ count: summaryCount }}
+              />
+            )}
+          </Typography>
+        </Collapse>
 
-          <div>
-            <Button
-              type='submit'
-              disabled={isSubmitting}
-            >
-              <IntlText path='orders.form.submit' />
-            </Button>
-          </div>
+        <div>
+          <Button
+            type='submit'
+            disabled={isSubmitting}
+          >
+            <IntlText path='orders.form.submit' />
+          </Button>
         </div>
-      </form>
-    </Card>
+      </div>
+    </form>
   );
 };

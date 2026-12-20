@@ -470,6 +470,7 @@
         "status": "Period: {days} days. Visitors: {visits}, orders: {orders}."
       },
       "metricsLabel": "Key figures",
+      "chartsLabel": "Charts",
       "metrics": {
         "visits": "Visitors",
         "orders": "Orders",

@@ -470,6 +470,7 @@
         "status": "Период: {days} дней. Посетителей: {visits}, заказов: {orders}."
       },
       "metricsLabel": "Ключевые цифры",
+      "chartsLabel": "Графики",
       "metrics": {
         "visits": "Посетители",
         "orders": "Заказы",

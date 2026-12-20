@@ -39,20 +39,24 @@ const SortHeader = ({ header }: { header: TOrderHeader }) => {
   const Icon = sorted ? SORT_ICONS[sorted] : ChevronsUpDown;
 
   if (!header.column.getCanSort()) {
-    return <FlexRender header={header} />;
+    return (
+      <span className='inline-flex min-h-11 items-center'>
+        <FlexRender header={header} />
+      </span>
+    );
   }
 
   return (
     <button
       type='button'
       onClick={header.column.getToggleSortingHandler()}
-      className='-mx-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm px-2 font-semibold text-text hover:text-accent-text'
+      className='-mx-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm px-2 font-semibold underline-offset-4 outline-on-accent-fill hover:underline'
     >
       <FlexRender header={header} />
 
       <Icon
         aria-hidden='true'
-        className={cn('size-4 shrink-0', !sorted && 'text-muted')}
+        className={cn('size-4 shrink-0', !sorted && 'opacity-60')}
       />
     </button>
   );
@@ -74,7 +78,7 @@ export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
       role='region'
       tabIndex={0}
       aria-label={t('orders.table.scrollLabel')}
-      className='max-w-full min-w-0 overflow-x-auto rounded-md border border-border bg-raised'
+      className='max-w-full min-w-0 overflow-x-auto rounded-md frame-control border-border-strong bg-raised outline-offset-4'
     >
       <table className='w-full min-w-(--table-min) table-fixed border-collapse text-left'>
         <caption className='sr-only'>{t('orders.table.caption')}</caption>
@@ -97,13 +101,15 @@ export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
                   scope='col'
                   aria-sort={getAriaSort(header)}
                   className={cn(
-                    'border-b border-border-strong bg-surface px-4 py-1 align-middle whitespace-nowrap',
+                    'border-b-(length:--border-width-control) border-border-strong bg-accent-fill px-4 py-1 align-middle whitespace-nowrap text-on-accent-fill',
                     NUMERIC_COLUMNS.includes(header.column.id) && 'text-right'
                   )}
                 >
                   <Typography
                     as='span'
                     variant='label'
+                    tone='onAccentFill'
+                    className='font-heading text-caption'
                   >
                     <SortHeader header={header} />
                   </Typography>
@@ -117,7 +123,7 @@ export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
           {table.getRowModel().rows.map((row) => (
             <tr
               key={row.id}
-              className='border-b border-border last:border-b-0'
+              className='border-b-2 border-border transition-swap last:border-b-0 hover:bg-accent-fill hover:text-on-accent-fill'
             >
               {row.getAllCells().map((cell) => (
                 <td

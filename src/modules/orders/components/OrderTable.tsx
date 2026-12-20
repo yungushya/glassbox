@@ -41,9 +41,10 @@ export const OrderTable = () => {
       />
 
       <Typography
-        variant='caption'
+        variant='label'
         role='status'
         data-testid='order-table-results'
+        className='w-fit rounded-pill frame-control border-border-strong px-4 py-1 font-heading text-caption'
       >
         {resultsText}
       </Typography>

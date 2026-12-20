@@ -10,22 +10,29 @@ export const OrderList = () => (
       <li
         key={item.id}
         data-reveal-target
-        className='grid max-w-(--measure) gap-2 border-t border-border py-6 first:border-t-0 first:pt-0'
+        className='grid grid-cols-[clamp(4.5rem,16vw,11rem)_1fr] items-start gap-x-[clamp(1rem,3vw,3rem)] border-t-(length:--border-width-control) border-text py-[clamp(1.5rem,3vw,2.5rem)]'
       >
-        <Typography variant='eyebrow'>{index + 1}</Typography>
-
         <Typography
-          as='h2'
-          variant='h3'
+          as='span'
+          variant='numeral'
+          aria-hidden='true'
+          className='text-text'
         >
-          <IntlText path={item.title} />
+          {index + 1}
         </Typography>
 
-        <Typography variant='body'>
-          <IntlText path={item.text} />
-        </Typography>
+        <div className='grid max-w-(--measure) justify-items-start gap-3'>
+          <Typography
+            as='h2'
+            variant='h3'
+          >
+            <IntlText path={item.title} />
+          </Typography>
 
-        <div className='pt-2'>
+          <Typography variant='body'>
+            <IntlText path={item.text} />
+          </Typography>
+
           <ButtonLink href={item.href}>
             <IntlText path='orders.open' />
           </ButtonLink>

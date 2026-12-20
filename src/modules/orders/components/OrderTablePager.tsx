@@ -25,6 +25,7 @@ export const OrderTablePager = ({
       <Typography
         variant='label'
         aria-hidden='true'
+        className='font-heading text-caption'
       >
         {t('orders.table.pager.current', { page, pages: pageCount })}
       </Typography>
