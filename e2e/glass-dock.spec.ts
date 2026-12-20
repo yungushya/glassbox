@@ -67,3 +67,44 @@ for (const width of [1440, 390]) {
     }
   });
 }
+
+test('hiding annotations keeps cards in the DOM until the exit ends', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/orders/table');
+  await revealAll(page);
+  await glassToggle(page).click();
+  await waitScanDone(page);
+
+  const note = page.locator('article[data-glass-note]').first();
+
+  await expect(note).toBeAttached();
+
+  const state = await page.evaluate(
+    () =>
+      new Promise<{ attached: boolean; inert: boolean; pressed: string }>(
+        (resolve) => {
+          const button = document.querySelector<HTMLButtonElement>(
+            '[data-glass-dock] button'
+          );
+
+          button!.click();
+
+          requestAnimationFrame(() =>
+            resolve({
+              attached: !!document.querySelector('article[data-glass-note]'),
+              inert: !!document.querySelector('[data-glass-notes][inert]'),
+              pressed: button!.textContent ?? ''
+            })
+          );
+        }
+      )
+  );
+
+  expect(state.attached).toBe(true);
+  expect(state.inert).toBe(true);
+  expect(state.pressed).toBe('Показать аннотации');
+
+  await expect(note).not.toBeAttached();
+});
