@@ -77,7 +77,9 @@ for (const width of [NARROW_PX, 768]) {
   });
 }
 
-test('status badge icon and text share a vertical center', async ({ page }) => {
+test('status badge text is centered in its tag and has no icon', async ({
+  page
+}) => {
   await openTable(page, 1440);
 
   const badges = page.locator('tbody [data-status]');
@@ -86,19 +88,22 @@ test('status badge icon and text share a vertical center', async ({ page }) => {
 
   for (let index = 0; index < count; index += 1) {
     const badge = badges.nth(index);
-    const icon = await badge.locator('svg').boundingBox();
-    const label = await badge.boundingBox();
 
     seen.add((await badge.getAttribute('data-status')) ?? '');
-    expect(icon).not.toBeNull();
-    expect(label).not.toBeNull();
+    await expect(badge.locator('svg')).toHaveCount(0);
 
-    const iconCenter = (icon?.y ?? 0) + (icon?.height ?? 0) / 2;
-    const labelCenter = (label?.y ?? 0) + (label?.height ?? 0) / 2;
+    const offset = await badge.evaluate((node) => {
+      const range = document.createRange();
 
-    expect(Math.abs(iconCenter - labelCenter)).toBeLessThanOrEqual(
-      CENTER_TOLERANCE_PX
-    );
+      range.selectNodeContents(node);
+
+      const text = range.getBoundingClientRect();
+      const box = node.getBoundingClientRect();
+
+      return Math.abs(text.top + text.height / 2 - (box.top + box.height / 2));
+    });
+
+    expect(offset).toBeLessThanOrEqual(CENTER_TOLERANCE_PX);
   }
 
   expect(seen.size).toBeGreaterThan(1);
