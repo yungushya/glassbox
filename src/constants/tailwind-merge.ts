@@ -21,6 +21,7 @@ export const THEME_TOKENS = {
     'edge',
     'annotation',
     'annotation-sm',
+    'field-ring',
     'sheet',
     'scan'
   ],
