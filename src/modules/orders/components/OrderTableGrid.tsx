@@ -165,7 +165,7 @@ export const OrderTableGrid = ({
           {table.getRowModel().rows.map((row) => (
             <tr
               key={row.id}
-              className='border-t-2 border-border transition-swap first:border-t-0 hover:bg-text/5 motion-safe:transition-colors'
+              className='border-t-2 border-border transition-swap first:border-t-0 hover:bg-accent-fill hover:text-on-accent-fill'
             >
               {row.getAllCells().map((cell) => (
                 <td
