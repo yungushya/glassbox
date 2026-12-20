@@ -1,9 +1,8 @@
-const out = (text) => process.stdout.write(`${text}\n`);
-
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, extname } from 'node:path';
 
+const out = (text) => process.stdout.write(`${text}\n`);
 const FAST_SLICE = [
   'home.spec.ts',
   'site-header.spec.ts',

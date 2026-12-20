@@ -1,9 +1,8 @@
-const out = (text) => process.stdout.write(`${text}\n`);
-
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
+const out = (text) => process.stdout.write(`${text}\n`);
 const ROOT = process.cwd();
 const MARKER = join(ROOT, '.next', 'BUILD_ID');
 const INPUT_DIRS = ['src', 'public', 'worklog'];

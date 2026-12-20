@@ -1,7 +1,6 @@
-const out = (text) => process.stdout.write(`${text}\n`);
-
 import { spawn } from 'node:child_process';
 
+const out = (text) => process.stdout.write(`${text}\n`);
 const TASKS = [
   { name: 'lint', args: ['lint'] },
   { name: 'typecheck', args: ['typecheck'] },
