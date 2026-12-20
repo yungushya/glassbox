@@ -23,6 +23,7 @@ import { DASHBOARD_CHART_HEIGHT } from '@/modules/orders/constants/dashboard';
 import {
   CHART_ACTIVE_DOT,
   CHART_AXIS_STROKE,
+  CHART_AXIS_WIDTH,
   CHART_DOT,
   CHART_GRID_STROKE,
   CHART_MARGIN,
@@ -78,7 +79,10 @@ export const DashboardVisitsChart = ({
             dataKey='label'
             tick={CHART_TICK}
             tickLine={false}
-            axisLine={{ stroke: CHART_AXIS_STROKE }}
+            axisLine={{
+              stroke: CHART_AXIS_STROKE,
+              strokeWidth: CHART_AXIS_WIDTH
+            }}
             padding={CHART_X_PADDING}
             interval='preserveStartEnd'
             minTickGap={12}

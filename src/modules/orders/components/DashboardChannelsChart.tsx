@@ -90,8 +90,8 @@ export const DashboardChannelsChart = ({
               innerRadius='58%'
               outerRadius='92%'
               paddingAngle={2}
-              stroke='var(--color-text)'
-              strokeWidth={1}
+              stroke='var(--color-bg)'
+              strokeWidth={4}
               animationDuration={DURATION_MS.slow}
             >
               {rows.map((row, index) => (

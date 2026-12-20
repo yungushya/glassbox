@@ -24,6 +24,7 @@ import {
 import { DASHBOARD_CHART_HEIGHT } from '@/modules/orders/constants/dashboard';
 import {
   CHART_AXIS_STROKE,
+  CHART_AXIS_WIDTH,
   CHART_BAR_SIZE,
   CHART_MARGIN,
   CHART_TICK_STRONG,
@@ -82,7 +83,10 @@ export const DashboardTopicsChart = ({
             width={CHART_Y_AXIS_WIDTH}
             tick={CHART_TICK_STRONG}
             tickLine={false}
-            axisLine={{ stroke: CHART_AXIS_STROKE }}
+            axisLine={{
+              stroke: CHART_AXIS_STROKE,
+              strokeWidth: CHART_AXIS_WIDTH
+            }}
           />
 
           <Tooltip
@@ -114,7 +118,7 @@ export const DashboardTopicsChart = ({
             dataKey='value'
             barSize={CHART_BAR_SIZE}
             stroke='var(--color-text)'
-            strokeWidth={1}
+            strokeWidth={2}
             animationDuration={DURATION_MS.slow}
           >
             {rows.map((row, index) => (

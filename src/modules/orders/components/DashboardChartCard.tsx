@@ -41,7 +41,7 @@ export const DashboardChartCard = ({
     >
       <Typography
         as='h3'
-        variant='label'
+        variant='item'
         id={`${id}-title`}
       >
         {title}

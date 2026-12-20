@@ -94,7 +94,7 @@ export const ChartSwatch = ({ index }: IChartSwatchProps) => {
       aria-hidden='true'
       width='20'
       height='20'
-      className='shrink-0 rounded-full border border-text'
+      className='shrink-0 rounded-full border-2 border-text'
     >
       <defs>
         <ChartPatterns prefix={prefix} />
@@ -128,7 +128,7 @@ export const ChartTooltipBox = ({
 }: IChartTooltipBoxProps) => (
   <div
     className={cn(
-      'grid gap-1 rounded-sm border border-border-strong bg-raised px-3 py-2 shadow-edge',
+      'grid gap-1 rounded-sm frame-control border-border-strong bg-raised px-3 py-2 shadow-hard',
       className
     )}
   >
