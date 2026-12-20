@@ -10,8 +10,10 @@ import { cn } from '@/lib/cn';
 import { useUrlSearch } from '@/hooks/useUrlSearch';
 
 import {
-  buttonVariants,
+  buttonFaceVariants,
+  buttonShellVariants,
   iconButtonClassName,
+  iconButtonFaceClassName,
   Typography
 } from '@/components/ui';
 
@@ -37,18 +39,23 @@ export const LanguageSwitch = () => {
         router.replace(`${href}${window.location.hash}`, { scroll: false });
       }}
       aria-label={t(`layout.language.switchTo.${target}`)}
-      className={cn(
-        buttonVariants({ variant: 'secondary' }),
-        iconButtonClassName,
-        'px-2 no-underline'
-      )}
+      className={cn(buttonShellVariants(), iconButtonClassName, 'no-underline')}
     >
-      <Typography
-        as='span'
-        variant='label'
+      <span
+        data-button-face=''
+        className={cn(
+          buttonFaceVariants({ variant: 'secondary' }),
+          iconButtonFaceClassName,
+          'px-2'
+        )}
       >
-        {t(`layout.language.short.${target}`)}
-      </Typography>
+        <Typography
+          as='span'
+          variant='label'
+        >
+          {t(`layout.language.short.${target}`)}
+        </Typography>
+      </span>
     </Link>
   );
 };

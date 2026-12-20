@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { buttonVariants } from './Button';
+import { buttonFaceVariants } from './Button';
 
-describe('buttonVariants', () => {
+describe('buttonFaceVariants', () => {
   for (const variant of ['primary', 'secondary', 'link'] as const) {
     it(`gives the ${variant} variant horizontal padding from the scale`, () => {
-      const classes = buttonVariants({ variant }).split(' ');
+      const classes = buttonFaceVariants({ variant }).split(' ');
 
       expect(classes.some((name) => /^px-\d+(\.\d+)?$/.test(name))).toBe(true);
       expect(classes).not.toContain('px-0');

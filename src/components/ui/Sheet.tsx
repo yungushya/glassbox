@@ -9,8 +9,14 @@ import { cn } from '@/lib/cn';
 
 import { useSettleScroll } from '@/hooks/useSettleScroll';
 
-import { buttonVariants } from '@/components/ui/Button';
-import { iconButtonClassName } from '@/components/ui/IconButton';
+import {
+  buttonFaceVariants,
+  buttonShellVariants
+} from '@/components/ui/Button';
+import {
+  iconButtonClassName,
+  iconButtonFaceClassName
+} from '@/components/ui/IconButton';
 import { Typography } from '@/components/ui/Typography';
 
 export const Sheet = DialogPrimitive.Root;
@@ -112,16 +118,20 @@ export const SheetClose = ({
   <DialogPrimitive.Close
     aria-label={label}
     data-icon-button=''
-    className={cn(
-      buttonVariants({ variant: 'secondary' }),
-      iconButtonClassName,
-      className
-    )}
+    className={cn(buttonShellVariants(), iconButtonClassName, className)}
     {...props}
   >
-    <X
-      aria-hidden='true'
-      className='size-5'
-    />
+    <span
+      data-button-face=''
+      className={cn(
+        buttonFaceVariants({ variant: 'secondary' }),
+        iconButtonFaceClassName
+      )}
+    >
+      <X
+        aria-hidden='true'
+        className='size-5'
+      />
+    </span>
   </DialogPrimitive.Close>
 );

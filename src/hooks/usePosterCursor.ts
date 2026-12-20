@@ -7,6 +7,7 @@ import {
   CURSOR_HOT_SELECTOR,
   CURSOR_SETTLE_PX,
   FINE_POINTER_QUERY,
+  MAGNET_LAYER_SELECTOR,
   MAGNET_PULL,
   MAGNET_REACH,
   MAGNET_SELECTOR
@@ -70,7 +71,11 @@ export const usePosterCursor = () => {
           const reach = Math.max(box.width, box.height) * MAGNET_REACH;
           const isNear = Math.hypot(dx, dy) < reach;
 
-          item.style.transform = isNear
+          const layer = item.querySelector<HTMLElement>(MAGNET_LAYER_SELECTOR);
+
+          if (!layer) return;
+
+          layer.style.transform = isNear
             ? `translate(${dx * MAGNET_PULL}px, ${dy * MAGNET_PULL}px)`
             : '';
         });

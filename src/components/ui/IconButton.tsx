@@ -2,7 +2,10 @@ import type { ComponentProps } from 'react';
 
 import { cn } from '@/lib/cn';
 
-import { buttonVariants } from '@/components/ui/Button';
+import {
+  buttonFaceVariants,
+  buttonShellVariants
+} from '@/components/ui/Button';
 
 interface IIconButtonProps extends Omit<ComponentProps<'button'>, 'children'> {
   'aria-label': string;
@@ -11,11 +14,14 @@ interface IIconButtonProps extends Omit<ComponentProps<'button'>, 'children'> {
 }
 
 export const iconButtonClassName =
-  'size-11 min-h-11 min-w-11 flex-none aspect-square px-0';
+  'size-11 min-h-11 min-w-11 flex-none aspect-square';
+
+export const iconButtonFaceClassName = 'min-h-0 px-0';
 
 export const IconButton = ({
   isPressed,
   className,
+  children,
   type = 'button',
   ...props
 }: IIconButtonProps) => (
@@ -23,11 +29,17 @@ export const IconButton = ({
     type={type}
     data-icon-button=''
     aria-pressed={isPressed}
-    className={cn(
-      buttonVariants({ variant: isPressed ? 'primary' : 'secondary' }),
-      iconButtonClassName,
-      className
-    )}
+    className={cn(buttonShellVariants(), iconButtonClassName, className)}
     {...props}
-  />
+  >
+    <span
+      data-button-face=''
+      className={cn(
+        buttonFaceVariants({ variant: isPressed ? 'primary' : 'secondary' }),
+        iconButtonFaceClassName
+      )}
+    >
+      {children}
+    </span>
+  </button>
 );
