@@ -3,17 +3,14 @@ import { headers } from 'next/headers';
 
 import { routing } from '@/contexts/intl/routing';
 
-import { THEME_COLORS } from '@/constants/site';
+import { THEME_COLOR } from '@/constants/site';
 
 import { buildRootMetadata, NotFoundScreen, RootShell } from '@/screens';
 
 const LOCALE_HEADER = 'x-next-intl-locale';
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: THEME_COLORS.light },
-    { media: '(prefers-color-scheme: dark)', color: THEME_COLORS.dark }
-  ]
+  themeColor: THEME_COLOR
 };
 
 export const generateMetadata = async (): Promise<Metadata> =>

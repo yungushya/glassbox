@@ -37,11 +37,7 @@ for (const width of WIDTHS) {
     });
 
     expect(slabs.map((slab) => slab.id)).toEqual(['intro', 'glass', 'how']);
-    expect(slabs.map((slab) => slab.surface)).toEqual([
-      'cobalt',
-      'dark',
-      'lime'
-    ]);
+    expect(slabs.map((slab) => slab.surface)).toEqual(['cobalt', null, 'lime']);
     expect(slabs.every((slab) => slab.isFlush)).toBe(true);
     expect(slabs.map((slab) => slab.mark)).toEqual(['1', '2', '3']);
     expect(slabs.every((slab) => slab.isMarkShown)).toBe(width >= 768);

@@ -4,13 +4,11 @@ import { ChevronDown, ScanLine, X } from 'lucide-react';
 
 import { IntlText, useIntl } from '@/contexts/intl';
 
-import { ThemeToggle } from '@/components/layout';
 import {
   Button,
   Card,
   Field,
   IconButton,
-  SectionMark,
   StatusBadge,
   Switch,
   Tabs,
@@ -207,25 +205,6 @@ export const UiSection = () => {
       </div>
 
       <div
-        className='grid justify-items-start gap-4'
-        data-reveal-target
-      >
-        <Typography variant='h3'>
-          <IntlText path='design.ui.marksTitle' />
-        </Typography>
-
-        <Typography variant='body'>
-          <IntlText path='design.ui.marksHint' />
-        </Typography>
-
-        <div className='flex gap-4'>
-          <SectionMark>1</SectionMark>
-
-          <SectionMark isActive>2</SectionMark>
-        </div>
-      </div>
-
-      <div
         className='grid max-w-md gap-4'
         data-reveal-target
       >
@@ -246,21 +225,6 @@ export const UiSection = () => {
             <IntlText path='design.ui.cardMeta' />
           </Typography>
         </Card>
-      </div>
-
-      <div
-        className='grid justify-items-start gap-4'
-        data-reveal-target
-      >
-        <Typography variant='h3'>
-          <IntlText path='design.ui.themeTitle' />
-        </Typography>
-
-        <Typography variant='body'>
-          <IntlText path='design.ui.themeHint' />
-        </Typography>
-
-        <ThemeToggle />
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import {
 } from '../src/constants/glass';
 import { NAV_RAIL_MIN_PX, RAIL_WIDTH_PX } from '../src/constants/header';
 
-export const SCHEMES = ['light', 'dark'] as const;
+export const SCHEMES = ['dark'] as const;
 
 export const LOCALES = [
   { name: 'ru', prefix: '' },
@@ -51,15 +51,15 @@ const [RU, EN] = LOCALES;
 
 export const GLASS_CASES: IGlassCase[] = [
   ...BEHAVIOR_WIDTHS.map((width) => ({
-    colorScheme: 'light' as const,
+    colorScheme: 'dark' as const,
     locale: RU,
     path: '/',
     width
   })),
-  { colorScheme: 'light', locale: RU, path: '/orders/table', width: 375 },
-  { colorScheme: 'light', locale: RU, path: '/orders/table', width: 1440 },
+  { colorScheme: 'dark', locale: RU, path: '/orders/table', width: 375 },
+  { colorScheme: 'dark', locale: RU, path: '/orders/table', width: 1440 },
   { colorScheme: 'dark', locale: RU, path: '/', width: 1440 },
-  { colorScheme: 'light', locale: EN, path: '/', width: 1440 }
+  { colorScheme: 'dark', locale: EN, path: '/', width: 1440 }
 ];
 
 export const NARROW_PX = 375;

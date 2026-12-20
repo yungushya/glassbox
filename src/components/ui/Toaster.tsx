@@ -1,7 +1,5 @@
 'use client';
 
-import { useTheme as useNextTheme } from 'next-themes';
-
 import { CircleAlert, CircleCheck } from 'lucide-react';
 import { Toaster as SonnerToaster } from 'sonner';
 
@@ -11,12 +9,11 @@ const TOAST_DURATION_MS = 5000;
 
 export const Toaster = () => {
   const { t } = useIntl();
-  const { resolvedTheme } = useNextTheme();
 
   return (
     <SonnerToaster
       position='bottom-center'
-      theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
+      theme='dark'
       duration={TOAST_DURATION_MS}
       visibleToasts={1}
       closeButton={false}

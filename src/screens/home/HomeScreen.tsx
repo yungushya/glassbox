@@ -15,7 +15,7 @@ import { BleedMain } from '@/components/layout';
 import { useHomeScreen } from '@/screens/home/hooks/useHomeScreen';
 
 export const HomeScreen = () => {
-  const { rootRef, activeId } = useHomeScreen();
+  const { rootRef } = useHomeScreen();
 
   return (
     <div
@@ -24,23 +24,14 @@ export const HomeScreen = () => {
     >
       <BleedMain>
         <XRayBlock id={XRAY_IDS.hero}>
-          <HeroSection
-            id={SECTION_IDS.intro}
-            isActive={activeId === SECTION_IDS.intro}
-          />
+          <HeroSection id={SECTION_IDS.intro} />
         </XRayBlock>
 
         <Marquee />
 
-        <GlassIntroSection
-          id={SECTION_IDS.glass}
-          isActive={activeId === SECTION_IDS.glass}
-        />
+        <GlassIntroSection id={SECTION_IDS.glass} />
 
-        <HowSection
-          id={SECTION_IDS.how}
-          isActive={activeId === SECTION_IDS.how}
-        />
+        <HowSection id={SECTION_IDS.how} />
       </BleedMain>
     </div>
   );

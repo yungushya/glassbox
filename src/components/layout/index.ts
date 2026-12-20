@@ -8,4 +8,3 @@ export * from './SiteFooter';
 export * from './SiteHeader';
 export * from './SkipLink';
 export * from './SmoothScroll';
-export * from './ThemeToggle';

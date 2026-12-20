@@ -14,7 +14,6 @@ export * from './IconDefaults';
 export * from './Input';
 export * from './JournalNote';
 export * from './RouteLink';
-export * from './SectionMark';
 export * from './Segmented';
 export * from './Select';
 export * from './SelectField';

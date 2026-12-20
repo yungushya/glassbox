@@ -204,7 +204,7 @@ const AXE_CASES = [
 ] as const;
 
 for (const { path, label } of AXE_CASES) {
-  for (const colorScheme of ['light', 'dark'] as const) {
+  for (const colorScheme of ['dark'] as const) {
     test(`open menu on ${path} has no axe violations in ${colorScheme} theme`, async ({
       page
     }) => {

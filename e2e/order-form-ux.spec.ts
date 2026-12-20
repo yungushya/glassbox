@@ -32,7 +32,7 @@ const submit = (page: Page) =>
 
 for (const width of MOBILE_WIDTHS) {
   test.describe(`order form at ${width}px`, () => {
-    test.use({ colorScheme: 'light', viewport: { width, height: 900 } });
+    test.use({ colorScheme: 'dark', viewport: { width, height: 900 } });
 
     test('submits without a description and says it was not provided', async ({
       page

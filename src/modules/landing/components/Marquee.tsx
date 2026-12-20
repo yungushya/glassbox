@@ -11,7 +11,6 @@ export const Marquee = () => (
   <div
     aria-hidden='true'
     data-marquee=''
-    data-surface='dark'
     className='group/marquee overflow-hidden border-y-(length:--border-width-control) border-accent bg-bg text-accent-text'
   >
     <div className='flex w-max animate-run group-focus-within/marquee:[animation-play-state:paused] group-hover/marquee:[animation-play-state:paused]'>

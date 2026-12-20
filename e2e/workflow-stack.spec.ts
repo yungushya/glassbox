@@ -456,7 +456,7 @@ test('stack areas answer for backend and database honestly', async ({
   ).toHaveText('Нет.');
 });
 
-for (const colorScheme of ['light', 'dark'] as const) {
+for (const colorScheme of ['dark'] as const) {
   for (const route of [WORKFLOW_PATH, STACK_PATH, ENTRY_PATH]) {
     test(`${route} has no axe violations in ${colorScheme} theme`, async ({
       page

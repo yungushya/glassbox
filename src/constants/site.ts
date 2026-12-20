@@ -8,7 +8,4 @@ export const OG_IMAGE = {
   height: 630
 } as const;
 
-export const THEME_COLORS = {
-  light: '#eef0ff',
-  dark: '#0a0c24'
-} as const;
+export const THEME_COLOR = '#0a0c24';

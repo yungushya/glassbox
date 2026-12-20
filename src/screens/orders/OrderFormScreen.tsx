@@ -12,10 +12,8 @@ import { ButtonLink } from '@/components/ui';
 
 import { useOrdersScreen } from '@/screens/orders/hooks/useOrdersScreen';
 
-const SECTION_IDS = ['order-brief', 'order-form'] as const;
-
 export const OrderFormScreen = () => {
-  const { rootRef, activeId } = useOrdersScreen(SECTION_IDS);
+  const { rootRef } = useOrdersScreen();
 
   return (
     <div
@@ -26,10 +24,8 @@ export const OrderFormScreen = () => {
         <XRayBlock id={XRAY_IDS.orderBrief}>
           <Section
             id='order-brief'
-            mark={1}
             title='orders.form.title'
             titleVariant='h1'
-            isActive={activeId === 'order-brief'}
             className='pt-16 md:pt-24'
           >
             <OrderBrief
@@ -52,9 +48,7 @@ export const OrderFormScreen = () => {
         <XRayBlock id={XRAY_IDS.orderForm}>
           <Section
             id='order-form'
-            mark={2}
             title='orders.form.work.title'
-            isActive={activeId === 'order-form'}
           >
             <OrderForm />
           </Section>

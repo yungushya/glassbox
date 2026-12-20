@@ -130,9 +130,9 @@ const CASES = [
   ...PATHS.map((path) => ({
     path,
     prefix: '',
-    colorScheme: 'light' as const
+    colorScheme: 'dark' as const
   })),
-  { path: '/', prefix: '/en', colorScheme: 'light' as const },
+  { path: '/', prefix: '/en', colorScheme: 'dark' as const },
   { path: '/orders/table', prefix: '', colorScheme: 'dark' as const }
 ];
 

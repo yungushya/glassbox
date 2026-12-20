@@ -1,39 +1,37 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @custom-variant rail-short (@media (min-width: 64rem) and (max-height: 40rem));
 
 @theme static {
   --color-*: initial;
-  --color-bg: #eef0ff;
-  --color-surface: #f8f9ff;
-  --color-raised: #ffffff;
-  --color-text: var(--palette-ink);
-  --color-muted: #454a75;
-  --color-border: #c3c8f4;
-  --color-border-strong: var(--palette-ink);
-  --color-accent: var(--palette-cobalt);
-  --color-accent-text: var(--palette-cobalt);
+  --color-bg: var(--palette-ink);
+  --color-surface: #12153d;
+  --color-raised: #1a1e4f;
+  --color-text: #f4f5ff;
+  --color-muted: #b6baf0;
+  --color-border: #2d3282;
+  --color-border-strong: #8189e8;
+  --color-accent: var(--palette-lime);
+  --color-accent-text: var(--palette-lime);
   --color-accent-fill: var(--palette-lime);
   --color-on-accent-fill: var(--palette-ink);
-  --color-focus: var(--palette-cobalt);
-  --color-error: #b3140a;
+  --color-focus: var(--palette-lime);
+  --color-error: #ff7466;
   --color-accepted: #a8eebb;
   --color-fixed: #ffb450;
   --color-rewritten: #9aaaff;
   --color-on-status: var(--palette-ink);
-  --color-inverse: var(--palette-ink);
-  --color-on-inverse: #eef0ff;
-  --color-scrim: rgb(10 12 36 / 0.12);
+  --color-inverse: #f4f5ff;
+  --color-on-inverse: var(--palette-ink);
+  --color-scrim: rgb(0 0 0 / 0.5);
   --color-dim: var(--palette-ink);
   --color-scan: var(--palette-lime);
   --color-numeral: var(--palette-blue);
   --color-scan-flip: var(--palette-white);
   --color-scan-edge: var(--palette-lime);
   --color-cursor: var(--palette-white);
-  --color-shadow: var(--palette-ink);
-  --color-shadow-accent: var(--palette-cobalt);
+  --color-shadow: var(--palette-blue);
+  --color-shadow-accent: var(--palette-lime);
   --color-mark-band: var(--palette-cobalt);
   --color-mark-glass: var(--palette-white);
 
@@ -51,8 +49,8 @@
   --shadow-annotation: 0.5rem 0.5rem 0 var(--palette-lime);
   --shadow-sheet: 0 -0.5rem 0 var(--palette-lime);
   --shadow-scan:
-    0 0 0.1875rem color-mix(in srgb, var(--color-accent) 60%, transparent),
-    0 0 0.5rem color-mix(in srgb, var(--color-accent) 22%, transparent);
+    0 0 0.375rem var(--color-accent),
+    0 0 1rem color-mix(in srgb, var(--color-accent) 55%, transparent);
 
   --spacing: 0.25rem;
   --gutter: clamp(1rem, 4vw, 3rem);
@@ -87,7 +85,6 @@
   --line: 0.375rem;
   --line-x: 1rem;
   --indent: 3rem;
-  --mark-size: 2.25rem;
 
   --border-width-block: 1px;
   --border-width-segment: 2px;
@@ -290,30 +287,6 @@
   --palette-white: #ffffff;
 }
 
-.dark,
-[data-surface='dark'] {
-  --color-bg: var(--palette-ink);
-  --color-surface: #12153d;
-  --color-raised: #1a1e4f;
-  --color-text: #f4f5ff;
-  --color-muted: #b6baf0;
-  --color-border: #2d3282;
-  --color-border-strong: #8189e8;
-  --color-accent: var(--palette-lime);
-  --color-accent-text: var(--palette-lime);
-  --color-accent-fill: var(--palette-lime);
-  --color-focus: var(--palette-lime);
-  --color-error: #ff7466;
-  --color-inverse: #f4f5ff;
-  --color-on-inverse: var(--palette-ink);
-  --color-scrim: rgb(0 0 0 / 0.5);
-  --color-shadow: var(--palette-blue);
-  --color-shadow-accent: var(--palette-lime);
-  --shadow-scan:
-    0 0 0.375rem var(--color-accent),
-    0 0 1rem color-mix(in srgb, var(--color-accent) 55%, transparent);
-}
-
 [data-surface='cobalt'] {
   --color-bg: var(--palette-cobalt);
   --color-surface: #1a2cd9;
@@ -368,18 +341,13 @@
 
   html {
     background-color: var(--color-bg);
-    color-scheme: light;
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
     scroll-padding-top: var(--header-height);
     scrollbar-color: var(--color-accent) var(--color-bg);
     scrollbar-width: thin;
-  }
-
-  html.dark,
-  [data-surface='dark'] {
-    color-scheme: dark;
   }
 
   [data-surface] {

@@ -10,14 +10,12 @@ import { Typography } from '@/components/ui';
 
 import { useOrdersScreen } from '@/screens/orders/hooks/useOrdersScreen';
 
-const SECTION_IDS = ['stack-areas', 'stack-table'] as const;
-
 interface IStackScreenProps {
   rows: readonly IStackRow[];
 }
 
 export const StackScreen = ({ rows }: IStackScreenProps) => {
-  const { rootRef, activeId } = useOrdersScreen(SECTION_IDS);
+  const { rootRef } = useOrdersScreen();
 
   return (
     <div
@@ -28,10 +26,8 @@ export const StackScreen = ({ rows }: IStackScreenProps) => {
         <XRayBlock id={XRAY_IDS.stackAreas}>
           <Section
             id='stack-areas'
-            mark={1}
             title='stack.title'
             titleVariant='h1'
-            isActive={activeId === 'stack-areas'}
             className='pt-16 md:pt-24'
           >
             <Typography variant='lead'>
@@ -45,9 +41,7 @@ export const StackScreen = ({ rows }: IStackScreenProps) => {
         <XRayBlock id={XRAY_IDS.stackTable}>
           <Section
             id='stack-table'
-            mark={2}
             title='stack.groupsTitle'
-            isActive={activeId === 'stack-table'}
           >
             <Typography variant='lead'>
               <IntlText path='stack.tableLead' />

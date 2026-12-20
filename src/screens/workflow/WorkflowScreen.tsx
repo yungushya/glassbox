@@ -31,19 +31,18 @@ import { Typography } from '@/components/ui';
 
 import { useOrdersScreen } from '@/screens/orders/hooks/useOrdersScreen';
 
-const SECTION_IDS = [
-  'workflow-stats',
-  'workflow-tools',
-  'workflow-integrations',
-  'workflow-roles',
-  'workflow-process',
-  'workflow-rules',
-  'workflow-prompts',
-  'workflow-verification',
-  'workflow-mistakes',
-  'workflow-stages',
-  'workflow-tokens'
-] as const;
+type TSectionId =
+  | 'workflow-stats'
+  | 'workflow-tools'
+  | 'workflow-integrations'
+  | 'workflow-roles'
+  | 'workflow-process'
+  | 'workflow-rules'
+  | 'workflow-prompts'
+  | 'workflow-verification'
+  | 'workflow-mistakes'
+  | 'workflow-stages'
+  | 'workflow-tokens';
 
 interface IWorkflowScreenProps {
   data: IWorkflowData;
@@ -53,7 +52,7 @@ interface IWorkflowScreenProps {
 }
 
 interface ISectionSpec {
-  id: Exclude<(typeof SECTION_IDS)[number], 'workflow-stats'>;
+  id: Exclude<TSectionId, 'workflow-stats'>;
   xray: string;
   title: TMessagePath;
   lead: TMessagePath;
@@ -128,7 +127,7 @@ export const WorkflowScreen = ({
   measurements,
   period
 }: IWorkflowScreenProps) => {
-  const { rootRef, activeId } = useOrdersScreen(SECTION_IDS);
+  const { rootRef } = useOrdersScreen();
   const { stats, keyPrompts, notes } = data;
 
   const bodies = {
@@ -170,10 +169,8 @@ export const WorkflowScreen = ({
         <XRayBlock id={XRAY_IDS.workflowStats}>
           <Section
             id='workflow-stats'
-            mark={1}
             title='workflow.title'
             titleVariant='h1'
-            isActive={activeId === 'workflow-stats'}
             className='pt-16 md:pt-24'
           >
             <Typography variant='lead'>
@@ -195,16 +192,14 @@ export const WorkflowScreen = ({
           </Section>
         </XRayBlock>
 
-        {SECTIONS.map((section, index) => (
+        {SECTIONS.map((section) => (
           <XRayBlock
             key={section.id}
             id={section.xray}
           >
             <Section
               id={section.id}
-              mark={index + 2}
               title={section.title}
-              isActive={activeId === section.id}
             >
               <Typography variant='lead'>
                 <IntlText path={section.lead} />

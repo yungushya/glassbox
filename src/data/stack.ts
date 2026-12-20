@@ -129,15 +129,6 @@ export const STACK_ITEMS = [
     why: 'stack.items.lenis.why'
   },
   {
-    id: 'nextThemes',
-    group: 'ui',
-    name: 'next-themes',
-    pkg: 'next-themes',
-    covers: [],
-    where: 'stack.items.nextThemes.where',
-    why: 'stack.items.nextThemes.why'
-  },
-  {
     id: 'nextIntl',
     group: 'ui',
     name: 'next-intl',

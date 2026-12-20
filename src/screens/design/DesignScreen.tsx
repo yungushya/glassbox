@@ -28,10 +28,8 @@ export const DesignScreen = () => {
         <XRayBlock id={XRAY_IDS.designStart}>
           <Section
             id='design-start'
-            mark={1}
             title='design.title'
             titleVariant='h1'
-            isActive={activeId === 'design-start'}
           >
             <Typography variant='lead'>
               <IntlText path='design.lead' />
@@ -64,9 +62,7 @@ export const DesignScreen = () => {
         <XRayBlock id={XRAY_IDS.designTokens}>
           <Section
             id='design-tokens'
-            mark={2}
             title='design.sections.tokens'
-            isActive={activeId === 'design-tokens'}
           >
             <TokensSection />
           </Section>
@@ -75,9 +71,7 @@ export const DesignScreen = () => {
         <XRayBlock id={XRAY_IDS.designType}>
           <Section
             id='design-type'
-            mark={3}
             title='design.sections.type'
-            isActive={activeId === 'design-type'}
           >
             <TypeSection />
           </Section>
@@ -86,9 +80,7 @@ export const DesignScreen = () => {
         <XRayBlock id={XRAY_IDS.designUi}>
           <Section
             id='design-ui'
-            mark={4}
             title='design.sections.ui'
-            isActive={activeId === 'design-ui'}
           >
             <UiSection />
           </Section>
@@ -97,9 +89,7 @@ export const DesignScreen = () => {
         <XRayBlock id={XRAY_IDS.designGlass}>
           <Section
             id='design-glass'
-            mark={5}
             title='design.sections.glass'
-            isActive={activeId === 'design-glass'}
           >
             <GlassDemo />
           </Section>

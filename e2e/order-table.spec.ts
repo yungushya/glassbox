@@ -318,7 +318,7 @@ test('on a narrow screen the table scrolls inside its own frame', async ({
   await expect(region).toBeFocused();
 });
 
-for (const colorScheme of ['light', 'dark'] as const) {
+for (const colorScheme of ['dark'] as const) {
   test(`table page has no axe violations in ${colorScheme} theme`, async ({
     page
   }) => {

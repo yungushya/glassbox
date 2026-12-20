@@ -19,34 +19,13 @@ const open = async (page: Page, path: string, width = CARDS_PX) => {
 };
 
 test.describe('toggle button', () => {
-  test('is a pressed button next to the theme button', async ({ page }) => {
+  test('is a pressed button in the site header', async ({ page }) => {
     await open(page, '/');
 
     const toggle = glassToggle(page);
 
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
     await expect(toggle).toHaveAttribute('data-icon-button', '');
-
-    const isNextToTheme = await page.evaluate(() => {
-      const buttons = Array.from(
-        document.querySelectorAll('[data-site-header] [data-icon-button]')
-      )
-        .filter((button) => button.getClientRects().length > 0)
-        .sort(
-          (a, b) =>
-            a.getBoundingClientRect().left - b.getBoundingClientRect().left
-        );
-      const theme = buttons.findIndex((button) =>
-        /тем/i.test(button.getAttribute('aria-label') ?? '')
-      );
-      const glass = buttons.findIndex((button) =>
-        button.hasAttribute('aria-pressed')
-      );
-
-      return theme >= 0 && Math.abs(theme - glass) === 1;
-    });
-
-    expect(isNextToTheme).toBe(true);
 
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
@@ -294,7 +273,7 @@ test.describe('dimmed content is unavailable', () => {
     }
   });
 
-  test('card, theme and glass buttons keep working', async ({ page }) => {
+  test('card and glass buttons keep working', async ({ page }) => {
     await open(page, '/');
     await glassToggle(page).click();
     await waitScanDone(page);
@@ -306,16 +285,6 @@ test.describe('dimmed content is unavailable', () => {
     await expect(chevron).toHaveAttribute('aria-expanded', 'true');
     await chevron.click();
     await expect(chevron).toHaveAttribute('aria-expanded', 'false');
-
-    const isDark = () =>
-      page.evaluate(() => document.documentElement.classList.contains('dark'));
-    const before = await isDark();
-
-    await page
-      .locator('[data-site-header]')
-      .getByRole('button', { name: /тем/i })
-      .click();
-    await expect.poll(isDark).toBe(!before);
 
     await glassToggle(page).click();
     await expect(page.locator('[data-glass-layer]')).toHaveCount(0);

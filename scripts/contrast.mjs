@@ -145,13 +145,9 @@ const readColors = (block, palette) => {
 
 export const readThemes = (css) => {
   const palette = readPalette(css);
-  const light = readColors(readBlock(css, '@theme static'), palette);
-  const dark = {
-    ...light,
-    ...readColors(readBlock(css, ".dark,\n[data-surface='dark'] {"), palette)
-  };
+  const dark = readColors(readBlock(css, '@theme static'), palette);
 
-  return { light, dark };
+  return { dark };
 };
 
 const SURFACES = ['cobalt', 'lime'];

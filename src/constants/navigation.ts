@@ -12,12 +12,6 @@ export const SECTION_IDS = {
   how: 'how'
 } as const;
 
-export const LANDING_SECTION_IDS = [
-  SECTION_IDS.intro,
-  SECTION_IDS.glass,
-  SECTION_IDS.how
-] as const;
-
 interface INavItem {
   id: string;
   href: string;

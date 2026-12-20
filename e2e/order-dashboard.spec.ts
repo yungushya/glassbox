@@ -292,7 +292,7 @@ for (const width of BEHAVIOR_WIDTHS) {
   });
 }
 
-for (const colorScheme of ['light', 'dark'] as const) {
+for (const colorScheme of ['dark'] as const) {
   test(`dashboard has no axe violations in ${colorScheme} theme`, async ({
     page
   }) => {

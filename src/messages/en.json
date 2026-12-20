@@ -90,9 +90,6 @@
     },
     "journalNote": "The journal is kept in the original language (Russian). Texts are shortened and neutralized for display."
   },
-  "theme": {
-    "toggle": "Toggle theme"
-  },
   "glass": {
     "switch": {
       "label": "Glass mode"
@@ -208,7 +205,7 @@
       "ms": "{value} ms",
       "px": "{value} px",
       "colorsTitle": "Role colors",
-      "colorsHint": "Each role is defined once and overridden for the dark theme. Text and background pairs are checked by pnpm contrast.",
+      "colorsHint": "Each role is defined once. Text and background pairs are checked by pnpm contrast.",
       "spacingTitle": "Spacing",
       "spacingHint": "One scale with a 4 pixel step, and the values grow along it.",
       "radiusTitle": "Radii",
@@ -269,10 +266,6 @@
       "tabResultBody": "A working result you can touch.",
       "tabLogBody": "Who made each block and how.",
       "badgesTitle": "Statuses",
-      "marksTitle": "Section marks",
-      "marksHint": "The active mark is filled with the inverse fill.",
-      "themeTitle": "Theme",
-      "themeHint": "One button switches to the opposite theme: from dark to light and back. There is no return to the system theme, and after the first press the choice is saved. The switch runs as a circle from the press point, and with the “reduce motion” setting the theme changes at once.",
       "cardKicker": "Order 01",
       "cardTitle": "Request form",
       "cardText": "Field validation, clear errors, sending and success states right on the screen.",
@@ -608,10 +601,6 @@
         "where": "Smooth scroll",
         "why": "Turned off with reduced-motion and on touch devices"
       },
-      "nextThemes": {
-        "where": "Theme",
-        "why": "Light, dark and system themes without a flash on load"
-      },
       "nextIntl": {
         "where": "Interface texts",
         "why": "All strings live in the message files"
@@ -650,7 +639,7 @@
       },
       "axe": {
         "where": "Accessibility checks",
-        "why": "Pages in both themes and with Glass mode"
+        "why": "Pages and Glass mode"
       },
       "eslint": {
         "where": "Linter",
@@ -695,7 +684,7 @@
         "libraries": {
           "title": "Frameworks and libraries",
           "what": "The table below: name, version from package.json, where it is used and why.",
-          "why": "Each dependency is there for a specific task: forms, table, charts, animations, theme, language. Simple things are written in the project's own code."
+          "why": "Each dependency is there for a specific task: forms, table, charts, animations, language. Simple things are written in the project's own code."
         },
         "ai": {
           "title": "AI models and development environment",
@@ -772,7 +761,7 @@
         },
         "checks": {
           "title": "Automatic checks",
-          "text": "Before a push, lint, typecheck, format check, tests, the build and e2e with axe in both themes all pass."
+          "text": "Before a push, lint, typecheck, format check, tests, the build and e2e with axe all pass."
         },
         "review": {
           "title": "Review",
@@ -916,7 +905,7 @@
       "items": {
         "tdd": "Logic with a clear input and output is written through tests: a red test first, then the code.",
         "commands": "On commit, the Lefthook hook runs eslint and prettier, and commitlint checks the message. On every push, CI runs lint, typecheck, tests and the build. The full set with the format check and e2e is run manually at the end of a stage before the push.",
-        "e2e": "Playwright end-to-end tests check that there is no horizontal scroll at the key widths 375, 1024 and 1440 and around the 1023 and 1024px threshold, including with Glass mode, and axe looks for accessibility violations in the light and dark themes.",
+        "e2e": "Playwright end-to-end tests check that there is no horizontal scroll at the key widths 375, 1024 and 1440 and around the 1023 and 1024px threshold, including with Glass mode, and axe looks for accessibility violations.",
         "reviewer": "The reviewer agent looks at the changes in a fresh context, one pass per group of commits. Findings are split into important, minor and old ones.",
         "owner": "The owner looks at the result after a stage and writes comments. Rounds of revision follow from them."
       },

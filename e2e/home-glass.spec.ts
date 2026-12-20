@@ -23,7 +23,7 @@ const sectionOrder = (page: Page) =>
 for (const width of MOBILE_WIDTHS) {
   test.describe(`home glass blocks at ${width}px`, () => {
     test.use({
-      colorScheme: 'light',
+      colorScheme: 'dark',
       viewport: { width, height: HEIGHT_PX }
     });
 
@@ -90,7 +90,7 @@ test('route markers are hidden and the indent is zero at 375px', async ({
   page
 }) => {
   await page.setViewportSize({ width: NARROW_PX, height: HEIGHT_PX });
-  await page.emulateMedia({ colorScheme: 'light' });
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
   await revealAll(page);
 
@@ -122,7 +122,7 @@ test('route markers are hidden and the indent is zero at 375px', async ({
 
 test('route markers stay visible at 1440px', async ({ page }) => {
   await page.setViewportSize({ width: WIDE_PX, height: HEIGHT_PX });
-  await page.emulateMedia({ colorScheme: 'light' });
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
   await revealAll(page);
 

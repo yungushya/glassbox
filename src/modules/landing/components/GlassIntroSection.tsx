@@ -11,18 +11,11 @@ import { Typography } from '@/components/ui';
 
 interface IGlassIntroSectionProps {
   id: string;
-  isActive: boolean;
 }
 
-export const GlassIntroSection = ({
-  id,
-  isActive
-}: IGlassIntroSectionProps) => (
+export const GlassIntroSection = ({ id }: IGlassIntroSectionProps) => (
   <PosterSlab
     id={id}
-    mark={2}
-    surface='dark'
-    isActive={isActive}
     heading={
       <div className='grid items-end gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-12'>
         <Typography

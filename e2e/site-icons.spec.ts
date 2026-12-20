@@ -31,10 +31,7 @@ test('metadata links the icon set and theme colors', async ({
       }))
     );
 
-  expect(themeColors).toEqual([
-    { media: '(prefers-color-scheme: light)', content: '#eef0ff' },
-    { media: '(prefers-color-scheme: dark)', content: '#0a0c24' }
-  ]);
+  expect(themeColors).toEqual([{ media: null, content: '#0a0c24' }]);
 
   const manifest = await (await request.get('/manifest.webmanifest')).json();
   const sources = (manifest.icons as { src: string; purpose?: string }[]).map(

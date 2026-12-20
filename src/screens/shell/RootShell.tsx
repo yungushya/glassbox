@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 
 import { IntlProvider } from '@/contexts/intl';
 import { getDictionary } from '@/contexts/intl/helpers/getDictionary';
-import { ThemeProvider } from '@/contexts/theme';
 
 import { cn } from '@/lib/cn';
 import { FONT_VARIABLES } from '@/lib/fonts';
@@ -50,27 +49,25 @@ export const RootShell = async ({ locale, children }: IRootShellProps) => {
           locale={locale}
           messages={messages}
         >
-          <ThemeProvider>
-            <IconDefaults>
-              <SmoothScroll />
+          <IconDefaults>
+            <SmoothScroll />
 
-              <PosterCursor />
+            <PosterCursor />
 
-              <GlassRoot />
+            <GlassRoot />
 
-              <SkipLink />
+            <SkipLink />
 
-              <SiteHeader actions={<GlassToggle />} />
+            <SiteHeader actions={<GlassToggle />} />
 
-              {children}
+            {children}
 
-              <GlassLayer annotations={annotations} />
+            <GlassLayer annotations={annotations} />
 
-              <Toaster />
+            <Toaster />
 
-              <SiteFooter />
-            </IconDefaults>
-          </ThemeProvider>
+            <SiteFooter />
+          </IconDefaults>
         </IntlProvider>
       </body>
     </html>

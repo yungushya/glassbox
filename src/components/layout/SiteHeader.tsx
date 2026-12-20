@@ -15,7 +15,6 @@ import { BrandMark } from '@/components/layout/BrandMark';
 import { Header } from '@/components/layout/Header';
 import { LanguageSwitch } from '@/components/layout/LanguageSwitch';
 import { SiteNav } from '@/components/layout/SiteNav';
-import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { Collapse, IconButton, Typography } from '@/components/ui';
 
 interface ISiteHeaderProps {
@@ -85,8 +84,6 @@ export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
 
             <div className='flex items-center gap-2 rail:order-4 rail:flex-col'>
               <LanguageSwitch />
-
-              <ThemeToggle />
             </div>
           </div>
         </Collapse>

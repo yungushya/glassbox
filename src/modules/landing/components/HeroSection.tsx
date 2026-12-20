@@ -13,7 +13,6 @@ import { Typography } from '@/components/ui';
 
 interface IHeroSectionProps {
   id: string;
-  isActive: boolean;
 }
 
 const splitTitle = (title: string) => {
@@ -22,7 +21,7 @@ const splitTitle = (title: string) => {
   return match ? [match[1]?.trimEnd() ?? title, match[2] ?? ''] : [title, ''];
 };
 
-export const HeroSection = ({ id, isActive }: IHeroSectionProps) => {
+export const HeroSection = ({ id }: IHeroSectionProps) => {
   const { t } = useIntl();
   const titleRef = useScrollWeight();
   const [first, rest] = splitTitle(t('landing.hero.title'));
@@ -30,10 +29,7 @@ export const HeroSection = ({ id, isActive }: IHeroSectionProps) => {
   return (
     <PosterSlab
       id={id}
-      mark={1}
       surface='cobalt'
-      isActive={isActive}
-      isMarkAtTop
       className='min-h-[min(92vh,820px)] content-end pt-[clamp(5rem,9vw,7rem)]'
       heading={
         <Typography

@@ -10,10 +10,8 @@ import { Typography } from '@/components/ui';
 
 import { useOrdersScreen } from '@/screens/orders/hooks/useOrdersScreen';
 
-const SECTION_IDS = ['orders-list'] as const;
-
 export const OrdersScreen = () => {
-  const { rootRef, activeId } = useOrdersScreen(SECTION_IDS);
+  const { rootRef } = useOrdersScreen();
 
   return (
     <div
@@ -24,10 +22,8 @@ export const OrdersScreen = () => {
         <XRayBlock id={XRAY_IDS.ordersList}>
           <Section
             id='orders-list'
-            mark={1}
             title='orders.title'
             titleVariant='h1'
-            isActive={activeId === 'orders-list'}
           >
             <Typography variant='lead'>
               <IntlText path='orders.lead' />

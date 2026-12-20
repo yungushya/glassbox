@@ -14,15 +14,12 @@ import { Typography } from '@/components/ui';
 
 interface IHowSectionProps {
   id: string;
-  isActive: boolean;
 }
 
-export const HowSection = ({ id, isActive }: IHowSectionProps) => (
+export const HowSection = ({ id }: IHowSectionProps) => (
   <PosterSlab
     id={id}
-    mark={3}
     surface='lime'
-    isActive={isActive}
     heading={
       <div className='grid gap-6'>
         <Typography

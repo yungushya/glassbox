@@ -21,7 +21,7 @@ test('design page is not linked from the navigation', async ({ page }) => {
   await expect(page.locator('a[href$="/design"]')).toHaveCount(0);
 });
 
-for (const colorScheme of ['light', 'dark'] as const) {
+for (const colorScheme of ['dark'] as const) {
   test(`design page has no axe violations in ${colorScheme} theme`, async ({
     page
   }) => {

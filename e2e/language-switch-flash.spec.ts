@@ -65,7 +65,6 @@ for (const path of ['/', '/orders']) {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(path);
     await revealAll(page);
-    await expect(page.locator('html')).toHaveClass(/dark/);
 
     let loads = 0;
 
@@ -80,7 +79,6 @@ for (const path of ['/', '/orders']) {
 
       await page.locator('header a[hreflang]:visible').click();
       await expect(page.locator('html')).toHaveAttribute('lang', next);
-      await expect(page.locator('html')).toHaveClass(/dark/);
     }
 
     const report = await stopSampling(page);

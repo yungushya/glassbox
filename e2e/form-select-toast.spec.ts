@@ -30,7 +30,7 @@ const readCounterColor = (page: Page, text: string) =>
 
 for (const width of MOBILE_WIDTHS) {
   test.describe(`form textarea and select at ${width}px`, () => {
-    test.use({ colorScheme: 'light', viewport: { width, height: 900 } });
+    test.use({ colorScheme: 'dark', viewport: { width, height: 900 } });
 
     test('textarea does not accept or paste more than the limit and the counter reacts', async ({
       page
