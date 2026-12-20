@@ -135,6 +135,10 @@ test('the menu opens as a right drawer with a scrim and locks page scroll', asyn
   expect(box?.width).toBeLessThanOrEqual(360);
   expect(box?.x ?? 0).toBeGreaterThan(0);
 
+  await expect
+    .poll(() => page.evaluate(() => getComputedStyle(document.body).overflow))
+    .toBe('hidden');
+
   const before = await page.evaluate(() => window.scrollY);
 
   await page.mouse.move(100, 400);

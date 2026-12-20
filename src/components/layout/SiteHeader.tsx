@@ -25,8 +25,7 @@ interface ISiteHeaderProps {
 
 export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
   const { t } = useIntl();
-  const { buttonRef, isOpen, isDesktop, isPanelOpen, close, toggle } =
-    useSiteMenu();
+  const { buttonRef, isOpen, isPanelOpen, close, toggle } = useSiteMenu();
 
   return (
     <Header>
@@ -86,9 +85,9 @@ export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
         <Collapse
           id={HEADER_MENU_ID}
           isOpen={isPanelOpen}
-          role={isDesktop ? undefined : 'dialog'}
-          aria-modal={isDesktop ? undefined : true}
-          aria-label={isDesktop ? undefined : t('layout.menu')}
+          role={isOpen ? 'dialog' : undefined}
+          aria-modal={isOpen ? true : undefined}
+          aria-label={isOpen ? t('layout.menu') : undefined}
           className='max-rail:fixed max-rail:inset-y-0 max-rail:right-0 max-rail:z-2 max-rail:w-[min(86vw,22.5rem)] max-rail:grid-rows-[1fr] max-rail:border-l-(length:--border-width-control) max-rail:border-accent max-rail:bg-bg max-rail:transition-[translate,opacity,visibility] max-rail:data-[collapse=closed]:translate-x-full motion-reduce:max-rail:translate-x-0 rail:visible rail:contents'
           innerClassName='max-rail:overflow-y-auto rail:contents'
         >
