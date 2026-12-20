@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-import { LOCALES, toLocalePath } from './matrix';
+import { LOCALES, REMOVED_PATHS, toLocalePath } from './matrix';
 
 const MISSING_PATHS = ['/nope', '/stack'] as const;
 
@@ -63,14 +63,22 @@ for (const locale of LOCALES) {
   });
 }
 
-test('hidden and unknown addresses look the same', async ({ page }) => {
+test('removed and unknown addresses look the same', async ({ page }) => {
   await page.goto('/nope');
 
   const unknown = await page.locator('main').innerText();
 
-  await page.goto('/stack');
+  for (const path of REMOVED_PATHS) {
+    await page.goto(path);
 
-  expect(await page.locator('main').innerText()).toBe(unknown);
+    expect(await page.locator('main').innerText()).toBe(unknown);
+
+    await page.goto(`/en${path}`);
+
+    await expect(
+      page.getByRole('heading', { name: TEXT.en.title })
+    ).toBeVisible();
+  }
 });
 
 test('404 page has no console errors', async ({ page }) => {

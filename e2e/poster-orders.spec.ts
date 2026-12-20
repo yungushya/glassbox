@@ -243,7 +243,7 @@ for (const locale of [
   });
 }
 
-test('hidden addresses look the same as missing ones', async ({ page }) => {
+test('removed addresses look the same as missing ones', async ({ page }) => {
   await page.goto('/nope');
 
   const missing = await page.locator('main').innerText();

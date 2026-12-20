@@ -6,7 +6,6 @@ import { settleAnimations } from './settleAnimations';
 
 export const NOTE_SELECTOR = 'article[id^="glass-note-"]';
 export const SCAN_TIMEOUT_MS = 15_000;
-export const WORKFLOW_PATH = '/ai-workflow';
 
 export const enableGlass = async (page: Page) => {
   await page
@@ -31,18 +30,4 @@ export const openPage = async (page: Page, path: string, width = CARDS_PX) => {
   await page.setViewportSize({ width, height: 900 });
   await page.goto(path);
   await revealAll(page);
-};
-
-export const findEntryPath = async (page: Page) => {
-  await page.goto(WORKFLOW_PATH);
-  await revealAll(page);
-
-  const href = await page
-    .locator('a[href^="/ai-workflow/entries/"]')
-    .first()
-    .getAttribute('href');
-
-  expect(href).toBeTruthy();
-
-  return href ?? '';
 };

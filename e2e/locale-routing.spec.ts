@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { enableGlass } from './helpers/glass';
 import { revealAll } from './helpers/revealAll';
 
-const HIDDEN_ROUTES = ['/design', '/ai-workflow', '/stack'];
+const REMOVED_ROUTES = ['/design', '/ai-workflow', '/stack'];
 
 const ROUTES = [
   '/',
@@ -142,7 +142,7 @@ test('sitemap lists every route in both languages with alternates', async ({
 
   expect(xml).not.toContain('/ru/');
 
-  for (const route of HIDDEN_ROUTES) {
+  for (const route of REMOVED_ROUTES) {
     expect(xml).not.toContain(route);
   }
 });

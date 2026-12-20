@@ -69,4 +69,4 @@ export const DESKTOP_WIDTHS = [THRESHOLD_PX, WIDE_PX] as const;
 
 export const MOBILE_WIDTHS = [NARROW_PX, WIDE_PX] as const;
 
-export const HIDDEN_PATHS = ['/stack', '/ai-workflow', '/design'] as const;
+export const REMOVED_PATHS = ['/stack', '/ai-workflow', '/design'] as const;
