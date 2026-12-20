@@ -1,4 +1,4 @@
-import type { SortingState, Updater } from '@tanstack/react-table';
+import type { SortingState } from '@tanstack/react-table';
 import { useTable } from '@tanstack/react-table';
 
 import { useIntl } from '@/contexts/intl';
@@ -9,7 +9,6 @@ import { getOrderRows } from '@/data/orders';
 
 import {
   ORDER_PAGE_SIZE,
-  ORDER_SORT_KEYS,
   ORDER_TABLE_DEFAULT,
   ORDER_TABLE_FEATURES
 } from '@/modules/orders/constants/table';
@@ -28,9 +27,6 @@ import type {
   TOrderSortKey
 } from '@/modules/orders/types/orderTable.types';
 
-const isSortKey = (value: string): value is TOrderSortKey =>
-  ORDER_SORT_KEYS.some((key) => key === value);
-
 export const useOrderTable = () => {
   const { t, locale } = useIntl();
   const search = useUrlSearch();
@@ -39,7 +35,8 @@ export const useOrderTable = () => {
     getOrderRows(locale),
     state,
     ORDER_PAGE_SIZE,
-    locale
+    locale,
+    (topic) => t(`orders.form.topics.${topic}`)
   );
   const columns = useOrderColumns();
 
@@ -51,16 +48,12 @@ export const useOrderTable = () => {
     replaceUrlSearch(serializeOrderTableState({ ...state, ...patch }));
   };
 
-  const onSortingChange = (updater: Updater<SortingState>) => {
-    const next = typeof updater === 'function' ? updater(sorting) : updater;
-    const first = next[0];
+  const onSortChange = (key: TOrderSortKey) => {
+    const isActive = state.sort.key === key;
+    const direction =
+      isActive && state.sort.direction === 'asc' ? 'desc' : 'asc';
 
-    if (!first || !isSortKey(first.id)) return;
-
-    commit({
-      sort: { key: first.id, direction: first.desc ? 'desc' : 'asc' },
-      page: 1
-    });
+    commit({ sort: { key, direction }, page: 1 });
   };
 
   const table = useTable<typeof ORDER_TABLE_FEATURES, IOrderRow>({
@@ -69,7 +62,6 @@ export const useOrderTable = () => {
     data: [...view.rows],
     getRowId: (row) => String(row.id),
     state: { sorting },
-    onSortingChange,
     manualSorting: true,
     enableSortingRemoval: false,
     enableMultiSort: false,
@@ -84,6 +76,7 @@ export const useOrderTable = () => {
     resultsText: t('orders.table.results', {
       count: view.total
     }),
+    onSortChange,
     onQueryChange: (query: string) => commit({ query, page: 1 }),
     onStatusChange: (status: IOrderTableState['status']) =>
       commit({ status, page: 1 }),

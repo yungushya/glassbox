@@ -296,6 +296,10 @@
         "title": "Nothing found",
         "text": "No requests match these conditions. Change the query or reset the filters."
       },
+      "sortBy": {
+        "asc": "{column}: sort ascending",
+        "desc": "{column}: sort descending"
+      },
       "reset": "Reset filters",
       "resetShort": "Reset",
       "pager": {

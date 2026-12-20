@@ -1,6 +1,7 @@
 import type { TLocale } from '@/types/intl';
 
 import { ORDER_STATUSES } from '@/modules/orders/constants/table';
+import type { TOrderTopic } from '@/modules/orders/types/order.types';
 import type {
   IOrderRow,
   IOrderSort,
@@ -37,15 +38,25 @@ export const filterRows = (
       (state.topic === 'all' || row.topic === state.topic)
   );
 
+type TTopicLabel = (topic: TOrderTopic) => string;
+
+const keepTopic: TTopicLabel = (topic) => topic;
+
 const compareByKey = (
   a: IOrderRow,
   b: IOrderRow,
   key: IOrderSort['key'],
-  locale: TLocale
+  locale: TLocale,
+  getTopicLabel: TTopicLabel
 ) => {
   switch (key) {
     case 'client':
       return a.client.localeCompare(b.client, locale);
+    case 'topic':
+      return getTopicLabel(a.topic).localeCompare(
+        getTopicLabel(b.topic),
+        locale
+      );
     case 'status':
       return (
         ORDER_STATUSES.indexOf(a.status) - ORDER_STATUSES.indexOf(b.status)
@@ -62,12 +73,14 @@ const compareByKey = (
 export const sortRows = (
   rows: readonly IOrderRow[],
   sort: IOrderSort,
-  locale: TLocale = 'ru'
+  locale: TLocale = 'ru',
+  getTopicLabel: TTopicLabel = keepTopic
 ) => {
   const sign = sort.direction === 'asc' ? 1 : -1;
 
   return [...rows].sort(
-    (a, b) => compareByKey(a, b, sort.key, locale) * sign || a.id - b.id
+    (a, b) =>
+      compareByKey(a, b, sort.key, locale, getTopicLabel) * sign || a.id - b.id
   );
 };
 
@@ -91,10 +104,11 @@ export const getOrderTableView = (
   rows: readonly IOrderRow[],
   state: IOrderTableState,
   pageSize: number,
-  locale: TLocale = 'ru'
+  locale: TLocale = 'ru',
+  getTopicLabel: TTopicLabel = keepTopic
 ): IOrderTableView => {
   const filtered = filterRows(rows, state);
-  const sorted = sortRows(filtered, state.sort, locale);
+  const sorted = sortRows(filtered, state.sort, locale, getTopicLabel);
 
   return {
     ...paginateRows(sorted, state.page, pageSize),

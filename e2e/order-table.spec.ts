@@ -265,7 +265,7 @@ test('the table can be reached and used with the keyboard only', async ({
   await expect(page).toHaveURL(/q=/);
 
   await page.keyboard.press('Tab');
-  await expect(page.getByLabel('Статус')).toBeFocused();
+  await expect(page.getByLabel('Статус', { exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByLabel('Тип задачи')).toBeFocused();
 });
@@ -384,4 +384,84 @@ test('sort icon stands to the right of the title in every sortable header', asyn
       geometry.labelRight - 1
     );
   }
+});
+
+const SORT_COLUMNS = [
+  { name: 'Номер', index: 0 },
+  { name: 'Заказчик', index: 1 },
+  { name: 'Тип', index: 2 },
+  { name: 'Статус', index: 3 },
+  { name: 'Срок', index: 4 },
+  { name: 'Бюджет', index: 5 }
+] as const;
+
+test('every column sorts asc then desc with a matching icon', async ({
+  page
+}) => {
+  await openTable(page);
+
+  const collator = new Intl.Collator('ru');
+
+  for (const column of SORT_COLUMNS) {
+    const header = page.locator('thead th').nth(column.index);
+    const button = header.getByRole('button');
+
+    for (const direction of ['asc', 'desc'] as const) {
+      await expect(button).toHaveAccessibleName(
+        new RegExp(direction === 'asc' ? 'по возрастанию' : 'по убыванию')
+      );
+      await button.click();
+      await expect(header).toHaveAttribute(
+        'aria-sort',
+        direction === 'asc' ? 'ascending' : 'descending'
+      );
+      await expect(button.locator('svg')).toHaveClass(
+        direction === 'asc' ? /arrow-up/ : /arrow-down/
+      );
+
+      const cells = await page
+        .locator(`tbody tr td:nth-child(${column.index + 1})`)
+        .allInnerTexts();
+
+      if (column.name === 'Заказчик' || column.name === 'Тип') {
+        const sorted = [...cells].sort(collator.compare);
+
+        expect(cells).toEqual(
+          direction === 'asc' ? sorted : [...sorted].reverse()
+        );
+      }
+
+      if (column.name === 'Номер') {
+        const ids = cells.map((cell) => Number(cell.replace(/\D/g, '')));
+        const sorted = [...ids].sort((a, b) => a - b);
+
+        expect(ids).toEqual(
+          direction === 'asc' ? sorted : [...sorted].reverse()
+        );
+      }
+    }
+
+    for (const other of SORT_COLUMNS) {
+      if (other.index === column.index) continue;
+
+      await expect(
+        page.locator('thead th').nth(other.index).locator('svg')
+      ).toHaveClass(/chevrons-up-down/);
+    }
+  }
+});
+
+test('only the sorted column is highlighted and starts from id desc', async ({
+  page
+}) => {
+  await openTable(page);
+
+  const buttons = page.locator('thead th button');
+
+  await expect(buttons.nth(0)).toHaveClass(/text-accent-fill/);
+  await expect(buttons.nth(0).locator('svg')).toHaveClass(/arrow-down/);
+
+  await buttons.nth(2).click();
+  await expect(buttons.nth(0)).not.toHaveClass(/text-accent-fill/);
+  await expect(buttons.nth(2)).toHaveClass(/text-accent-fill/);
 });

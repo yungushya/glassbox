@@ -26,7 +26,6 @@ export const useOrderColumns = () => {
     }),
     columnHelper.accessor('topic', {
       header: t('orders.table.columns.topic'),
-      enableSorting: false,
       cell: (info) => t(`orders.form.topics.${info.getValue()}`)
     }),
     columnHelper.accessor('status', {

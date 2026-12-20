@@ -126,6 +126,33 @@ describe('sortRows', () => {
     expect(SAMPLE.map((item) => item.id)).toEqual(before);
   });
 
+  it('sorts topics by localized label and breaks ties by number', () => {
+    const labels = {
+      site: 'Яблоко',
+      app: 'Арбуз',
+      redesign: 'Берёза',
+      other: 'Яблоня'
+    } as const;
+    const rows = [
+      row({ id: 1, topic: 'site' }),
+      row({ id: 2, topic: 'app' }),
+      row({ id: 3, topic: 'redesign' }),
+      row({ id: 4, topic: 'app' })
+    ];
+    const label = (topic: keyof typeof labels) => labels[topic];
+
+    expect(
+      sortRows(rows, { key: 'topic', direction: 'asc' }, 'ru', label).map(
+        (item) => item.id
+      )
+    ).toEqual([2, 4, 3, 1]);
+    expect(
+      sortRows(rows, { key: 'topic', direction: 'desc' }, 'ru', label).map(
+        (item) => item.id
+      )
+    ).toEqual([1, 3, 2, 4]);
+  });
+
   it('sorts by due date', () => {
     const sorted = sortRows(
       [row({ id: 1, due: '2026-12-20' }), row({ id: 2, due: '2026-12-02' })],

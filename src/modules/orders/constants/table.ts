@@ -7,6 +7,7 @@ export const ORDER_STATUSES = ['new', 'progress', 'done'] as const;
 export const ORDER_SORT_KEYS = [
   'id',
   'client',
+  'topic',
   'status',
   'due',
   'budget'

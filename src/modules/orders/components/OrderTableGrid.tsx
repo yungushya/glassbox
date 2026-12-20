@@ -7,9 +7,15 @@ import { cn } from '@/lib/cn';
 
 import {
   ORDER_COLUMN_WIDTHS,
+  ORDER_SORT_KEYS,
   type ORDER_TABLE_FEATURES
 } from '@/modules/orders/constants/table';
-import type { IOrderRow } from '@/modules/orders/types/orderTable.types';
+import type {
+  IOrderRow,
+  IOrderSort,
+  TOrderSortDirection,
+  TOrderSortKey
+} from '@/modules/orders/types/orderTable.types';
 
 import { Typography } from '@/components/ui';
 
@@ -19,11 +25,16 @@ type TOrderHeader = Header<typeof ORDER_TABLE_FEATURES, IOrderRow>;
 
 interface IOrderTableGridProps {
   table: TOrderTable;
+  sort: IOrderSort;
+  onSortChange: (key: TOrderSortKey) => void;
 }
 
 const SORT_ICONS = { asc: ArrowUp, desc: ArrowDown } as const;
 
 const ARIA_SORT = { asc: 'ascending', desc: 'descending' } as const;
+
+const isSortKey = (value: string): value is TOrderSortKey =>
+  ORDER_SORT_KEYS.some((key) => key === value);
 
 const NUMERIC_COLUMNS = ['budget'];
 
@@ -34,25 +45,34 @@ const getColumnWidth = (id: string) =>
     ? ORDER_COLUMN_WIDTHS[id as keyof typeof ORDER_COLUMN_WIDTHS]
     : undefined;
 
-const SortHeader = ({ header }: { header: TOrderHeader }) => {
-  const sorted = header.column.getIsSorted();
-  const Icon = sorted ? SORT_ICONS[sorted] : ChevronsUpDown;
+interface ISortHeaderProps {
+  header: TOrderHeader;
+  direction: TOrderSortDirection | null;
+  nextDirection: TOrderSortDirection;
+  sortKey: TOrderSortKey;
+  onSort: () => void;
+}
 
-  if (!header.column.getCanSort()) {
-    return (
-      <span className='inline-flex min-h-11 items-center'>
-        <FlexRender header={header} />
-      </span>
-    );
-  }
+const SortHeader = ({
+  header,
+  direction,
+  nextDirection,
+  sortKey,
+  onSort
+}: ISortHeaderProps) => {
+  const { t } = useIntl();
+  const Icon = direction ? SORT_ICONS[direction] : ChevronsUpDown;
 
   return (
     <button
       type='button'
-      onClick={header.column.getToggleSortingHandler()}
+      onClick={onSort}
+      aria-label={t(`orders.table.sortBy.${nextDirection}`, {
+        column: t(`orders.table.columns.${sortKey}`)
+      })}
       className={cn(
         'group/sort -mx-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill px-2 font-semibold outline-bg transition-swap hover:bg-bg/15',
-        sorted && 'text-accent-fill'
+        direction && 'text-accent-fill'
       )}
     >
       <FlexRender header={header} />
@@ -61,22 +81,18 @@ const SortHeader = ({ header }: { header: TOrderHeader }) => {
         aria-hidden='true'
         className={cn(
           'size-4 shrink-0 transition-swap',
-          !sorted && 'opacity-60 group-hover/sort:opacity-100'
+          !direction && 'opacity-60 group-hover/sort:opacity-100'
         )}
       />
     </button>
   );
 };
 
-const getAriaSort = (header: TOrderHeader) => {
-  if (!header.column.getCanSort()) return undefined;
-
-  const sorted = header.column.getIsSorted();
-
-  return sorted ? ARIA_SORT[sorted] : 'none';
-};
-
-export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
+export const OrderTableGrid = ({
+  table,
+  sort,
+  onSortChange
+}: IOrderTableGridProps) => {
   const { t } = useIntl();
 
   return (
@@ -101,25 +117,46 @@ export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
         <thead>
           {table.getHeaderGroups().map((group) => (
             <tr key={group.id}>
-              {group.headers.map((header) => (
-                <th
-                  key={header.id}
-                  scope='col'
-                  aria-sort={getAriaSort(header)}
-                  className={cn(
-                    'bg-text px-5 py-1 align-middle whitespace-nowrap text-bg',
-                    NUMERIC_COLUMNS.includes(header.column.id) && 'text-right'
-                  )}
-                >
-                  <Typography
-                    as='span'
-                    variant='label'
-                    className='font-heading text-caption text-current'
+              {group.headers.map((header) => {
+                const key = header.column.id;
+                const sortKey = isSortKey(key) ? key : null;
+                const direction =
+                  sortKey && sort.key === sortKey ? sort.direction : null;
+
+                return (
+                  <th
+                    key={header.id}
+                    scope='col'
+                    aria-sort={
+                      sortKey
+                        ? direction
+                          ? ARIA_SORT[direction]
+                          : 'none'
+                        : undefined
+                    }
+                    className={cn(
+                      'bg-text px-5 py-1 align-middle whitespace-nowrap text-bg',
+                      NUMERIC_COLUMNS.includes(header.column.id) && 'text-right'
+                    )}
                   >
-                    <SortHeader header={header} />
-                  </Typography>
-                </th>
-              ))}
+                    <Typography
+                      as='span'
+                      variant='label'
+                      className='font-heading text-caption text-current'
+                    >
+                      {sortKey && (
+                        <SortHeader
+                          header={header}
+                          direction={direction}
+                          nextDirection={direction === 'asc' ? 'desc' : 'asc'}
+                          sortKey={sortKey}
+                          onSort={() => onSortChange(sortKey)}
+                        />
+                      )}
+                    </Typography>
+                  </th>
+                );
+              })}
             </tr>
           ))}
         </thead>
@@ -128,7 +165,7 @@ export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
           {table.getRowModel().rows.map((row) => (
             <tr
               key={row.id}
-              className='border-t-2 border-border transition-swap first:border-t-0 hover:bg-text/5'
+              className='border-t-2 border-border transition-swap first:border-t-0 hover:bg-text/5 motion-safe:transition-colors'
             >
               {row.getAllCells().map((cell) => (
                 <td

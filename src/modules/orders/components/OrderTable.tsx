@@ -28,6 +28,7 @@ export const OrderTable = () => {
     onStatusChange,
     onTopicChange,
     onReset,
+    onSortChange,
     onPageChange
   } = useOrderTable();
 
@@ -112,7 +113,11 @@ export const OrderTable = () => {
         </Card>
       ) : (
         <>
-          <OrderTableGrid table={table} />
+          <OrderTableGrid
+            table={table}
+            sort={state.sort}
+            onSortChange={onSortChange}
+          />
 
           <OrderTablePager
             page={view.page}
