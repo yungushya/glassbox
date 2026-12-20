@@ -65,3 +65,18 @@ test('hovering an invalid field casts the same shadow as a valid one', async ({
     valid.replace(/rgba?\([^)]*\)/g, '')
   );
 });
+
+test('closed hint and error blocks take no space', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await openOrderForm(page);
+    await settleAnimations(page);
+
+    const heights = await page
+      .locator('main form [data-collapse="closed"]')
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+
+    expect(heights.length).toBeGreaterThan(3);
+    for (const height of heights) expect(height).toBe(0);
+  }
+});

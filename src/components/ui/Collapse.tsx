@@ -5,12 +5,14 @@ import { cn } from '@/lib/cn';
 interface ICollapseProps extends ComponentProps<'div'> {
   isOpen: boolean;
   innerClassName?: string;
+  contentClassName?: string;
 }
 
 export const Collapse = ({
   isOpen,
   className,
   innerClassName,
+  contentClassName,
   children,
   ...props
 }: ICollapseProps) => (
@@ -27,7 +29,11 @@ export const Collapse = ({
     {...props}
   >
     <div className={cn('min-h-0 overflow-hidden', innerClassName)}>
-      {children}
+      {contentClassName ? (
+        <div className={contentClassName}>{children}</div>
+      ) : (
+        children
+      )}
     </div>
   </div>
 );

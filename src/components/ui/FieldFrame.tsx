@@ -65,7 +65,7 @@ export const FieldFrame = ({
       {(hint || counter) && (
         <Collapse
           isOpen={isHintOpen}
-          innerClassName='pt-2'
+          contentClassName='pt-2'
         >
           <div className='flex justify-between gap-3'>
             {hint && (
@@ -93,7 +93,7 @@ export const FieldFrame = ({
 
       <Collapse
         isOpen={Boolean(error)}
-        innerClassName='pt-2'
+        contentClassName='pt-2'
       >
         <FieldError id={errorId}>{heldError}</FieldError>
       </Collapse>

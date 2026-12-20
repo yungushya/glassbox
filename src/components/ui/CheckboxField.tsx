@@ -67,7 +67,7 @@ export const CheckboxField = ({
 
       <Collapse
         isOpen={Boolean(error)}
-        innerClassName='pt-2'
+        contentClassName='pt-2'
       >
         <FieldError id={errorId}>{heldError}</FieldError>
       </Collapse>
