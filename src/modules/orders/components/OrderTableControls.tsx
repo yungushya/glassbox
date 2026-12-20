@@ -81,6 +81,7 @@ export const OrderTableControls = ({
       {hasFilters && (
         <Button
           variant='secondary'
+          size='compact'
           onClick={onReset}
           className='sm:col-span-2 lg:col-span-1 lg:mt-8'
         >

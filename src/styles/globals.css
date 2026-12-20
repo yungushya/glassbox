@@ -304,6 +304,16 @@
     box-shadow var(--duration-base) var(--ease-base);
 }
 
+@utility transition-field {
+  transition:
+    translate var(--duration-base) var(--ease-base),
+    color var(--duration-base) var(--ease-base),
+    background-color var(--duration-base) var(--ease-base),
+    border-color var(--duration-fast) var(--ease-base),
+    box-shadow var(--duration-fast) var(--ease-base),
+    outline-color var(--duration-base) var(--ease-base);
+}
+
 @theme inline {
   --font-heading: var(--font-unbounded), 'Arial Black', sans-serif;
   --font-body: var(--font-jost), sans-serif;

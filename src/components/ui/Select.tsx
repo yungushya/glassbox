@@ -117,10 +117,11 @@ export const Select = ({
         ref={listRef}
         id={listId}
         role='listbox'
+        data-surface='paper'
         aria-labelledby={id}
         onMouseDown={(event) => event.preventDefault()}
         onMouseUp={onListClick}
-        className='relative m-0 grid min-h-0 list-none gap-1 overflow-y-auto overscroll-contain rounded-md frame-card border-border-strong bg-raised p-1.5 shadow-hard'
+        className='relative m-0 grid min-h-0 list-none gap-1 overflow-y-auto overscroll-contain rounded-md frame-card border-border-strong bg-raised p-1.5 text-text shadow-hard-echo'
       >
         {options.map((option, index) => (
           <li
@@ -131,8 +132,8 @@ export const Select = ({
             data-index={index}
             onMouseEnter={() => onHover(index)}
             className={cn(
-              'flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-sm px-3 transition-swap',
-              index === activeIndex && 'bg-surface text-accent-text'
+              'flex min-h-13 cursor-pointer items-center justify-between gap-3 rounded-sm px-3 transition-swap',
+              index === activeIndex && 'bg-accent text-bg'
             )}
           >
             <Typography

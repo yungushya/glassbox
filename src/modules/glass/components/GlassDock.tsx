@@ -44,6 +44,7 @@ export const GlassDock = ({
       >
         <Button
           variant='secondary'
+          size='compact'
           onClick={toggleNotes}
         >
           <IntlText
@@ -54,6 +55,7 @@ export const GlassDock = ({
         {canCollapse && (
           <Button
             variant='secondary'
+            size='compact'
             onClick={() =>
               isAllCollapsed ? expandAll() : collapseAll(groupIds)
             }

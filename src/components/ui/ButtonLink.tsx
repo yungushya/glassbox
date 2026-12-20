@@ -19,6 +19,7 @@ interface IButtonLinkProps
 
 export const ButtonLink = ({
   variant,
+  size,
   className,
   children,
   ...props
@@ -26,7 +27,7 @@ export const ButtonLink = ({
   <Link
     data-magnet={variant === 'link' ? undefined : ''}
     className={cn(
-      buttonShellVariants({ variant }),
+      buttonShellVariants({ variant, size }),
       variant !== 'link' && 'no-underline',
       className
     )}

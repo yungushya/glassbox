@@ -8,14 +8,23 @@ export const buttonShellVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'min-h-11',
-        secondary: 'min-h-11',
+        primary: '',
+        secondary: '',
         link: 'min-h-6 rounded-sm',
         inline: 'min-h-6 rounded-sm'
+      },
+      size: {
+        md: '',
+        compact: ''
       }
     },
+    compoundVariants: [
+      { variant: ['primary', 'secondary'], size: 'md', class: 'min-h-14' },
+      { variant: ['primary', 'secondary'], size: 'compact', class: 'min-h-11' }
+    ],
     defaultVariants: {
-      variant: 'primary'
+      variant: 'primary',
+      size: 'md'
     }
   }
 );
@@ -47,6 +56,7 @@ interface IButtonProps
 
 export const Button = ({
   variant,
+  size,
   className,
   children,
   type = 'button',
@@ -55,7 +65,7 @@ export const Button = ({
   <button
     type={type}
     data-magnet={variant === 'link' || variant === 'inline' ? undefined : ''}
-    className={cn(buttonShellVariants({ variant }), className)}
+    className={cn(buttonShellVariants({ variant, size }), className)}
     {...props}
   >
     <span

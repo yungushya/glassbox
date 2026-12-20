@@ -59,6 +59,7 @@ export const DashboardChartCard = ({
       <div className='grid justify-items-start gap-3'>
         <Button
           variant='secondary'
+          size='compact'
           aria-expanded={isOpen}
           aria-controls={`${id}-data`}
           onClick={onToggle}

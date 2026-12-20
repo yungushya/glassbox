@@ -45,5 +45,6 @@ export const THEME_TOKENS = {
 export const CUSTOM_TRANSITIONS = [
   'transition-lift',
   'transition-swap',
+  'transition-field',
   'transition-pop'
 ] as const;

@@ -33,6 +33,7 @@ export const OrderTablePager = ({
       <div className='flex gap-3'>
         <Button
           variant='secondary'
+          size='compact'
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
         >
@@ -46,6 +47,7 @@ export const OrderTablePager = ({
 
         <Button
           variant='secondary'
+          size='compact'
           disabled={page >= pageCount}
           onClick={() => onPageChange(page + 1)}
         >
