@@ -38,6 +38,7 @@ describe('useGlassScan', () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     useGlassStore.getState().deactivate();
   });
 
@@ -75,6 +76,10 @@ describe('useGlassScan', () => {
     mockReducedMotion(false);
     ticker.add.mockClear();
 
+    let now = 1000;
+
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+
     const { result } = renderHook(() =>
       useGlassScan(RECTS, { current: null }, false)
     );
@@ -84,24 +89,25 @@ describe('useGlassScan', () => {
 
     await waitFor(() => expect(ticker.add).toHaveBeenCalled());
 
-    const tick = ticker.add.mock.calls[0]?.[0] as (
-      time: number,
-      delta: number
-    ) => void;
+    const tick = ticker.add.mock.calls[0]?.[0] as VoidFunction;
+    const advance = (deltaMs: number) => {
+      now += deltaMs;
+      act(() => tick());
+    };
 
-    act(() => tick(0, 50));
+    advance(50);
     expect(result.current.reachedIds).toEqual(['a']);
     expect(result.current.passedIds).toEqual([]);
 
-    act(() => tick(0, 50));
+    advance(50);
     expect(result.current.reachedIds).toEqual(['a']);
     expect(result.current.passedIds).toEqual(['a']);
 
-    act(() => tick(0, 70));
+    advance(70);
     expect(result.current.reachedIds).toEqual(['a', 'b']);
     expect(result.current.passedIds).toEqual(['a']);
 
-    act(() => tick(0, 500));
+    advance(500);
     expect(result.current.passedIds).toEqual(['a', 'b']);
     expect(useGlassStore.getState().phase).toBe('ready');
   });

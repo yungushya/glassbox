@@ -82,7 +82,14 @@ export const useGlassScan = (
         syncScanLabel(line);
       };
 
-      const tick = (_time: number, deltaMs: number) => {
+      let lastAt = performance.now();
+
+      const tick = () => {
+        const now = performance.now();
+        const deltaMs = now - lastAt;
+
+        lastAt = now;
+
         const blocks = itemsRef.current ?? [];
         const end = Math.max(
           ...blocks.map((block) => block.top + block.height)

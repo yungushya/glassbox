@@ -468,3 +468,7 @@
     z-index: 1;
   }
 }
+
+html[data-glass='on'] :is(.animate-run, .animate-spin-slow) {
+  animation-play-state: paused;
+}

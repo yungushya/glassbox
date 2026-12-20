@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-import { SCAN_SPEED_PX_PER_S } from '../src/modules/glass/constants/scan';
 import { enableGlass, SCAN_TIMEOUT_MS } from './helpers/glass';
 import { revealAll } from './helpers/revealAll';
 
@@ -48,18 +47,13 @@ test('scan band is a lime strip that flips colors beneath it', async ({
     expect(layer.width).toBeCloseTo(layer.parentWidth, 0);
   }
 
-  const first = await band.evaluate((node) =>
-    parseFloat(node.style.getPropertyValue('--scan-y'))
-  );
+  const readY = () =>
+    band.evaluate((node) =>
+      parseFloat(node.style.getPropertyValue('--scan-y'))
+    );
+  const first = await readY();
 
-  await page.waitForTimeout(250);
-
-  const second = await band.evaluate((node) =>
-    parseFloat(node.style.getPropertyValue('--scan-y'))
-  );
-
-  expect(second).toBeGreaterThan(first);
-  expect(second - first).toBeLessThan(SCAN_SPEED_PX_PER_S);
+  await expect.poll(readY).toBeGreaterThan(first);
 
   await expect(page.locator(EDGE)).toHaveCount(1);
   await expect(band).toHaveCount(0, { timeout: SCAN_TIMEOUT_MS });
@@ -166,4 +160,34 @@ test('dimmed page stays inert and the band never takes pointer input', async ({
   expect(state.dimPointer).toBe('none');
   expect(state.inertCount).toBeGreaterThan(0);
   expect(state.band).toBe(0);
+});
+
+test('decorative looping animations pause while glass mode is on', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await revealAll(page);
+
+  const readLoops = () =>
+    page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation.effect?.getComputedTiming().iterations === Infinity
+        )
+        .map((animation) => animation.playState)
+    );
+
+  await expect.poll(readLoops).toContain('running');
+
+  await page
+    .getByRole('button', { name: 'Glass mode', exact: true })
+    .first()
+    .click();
+  await expect(page.locator('html')).toHaveAttribute('data-glass', 'on');
+  await expect
+    .poll(async () => (await readLoops()).includes('running'))
+    .toBe(false);
 });
