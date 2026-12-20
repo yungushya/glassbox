@@ -6,10 +6,10 @@ import { cn } from '@/lib/cn';
 const blockFrameVariants = cva('', {
   variants: {
     status: {
-      none: 'frame-block border-border',
-      accepted: 'border-2 border-solid border-accepted',
-      fixed: 'border-2 border-dashed border-fixed',
-      rewritten: 'border-4 border-double border-rewritten'
+      none: 'border-2 border-solid border-border-strong',
+      accepted: 'border-3 border-solid border-accepted',
+      fixed: 'border-3 border-dashed border-fixed',
+      rewritten: 'border-6 border-double border-rewritten'
     }
   },
   defaultVariants: {

@@ -52,7 +52,7 @@ export const SheetContent = ({
     <DialogPrimitive.Content
       data-settle-scope=''
       className={cn(
-        'fixed inset-x-0 bottom-0 z-(--z-sheet) flex max-h-[80dvh] flex-col rounded-t-md border-t-2 border-accent bg-raised data-[state=closed]:animate-sheet-out data-[state=open]:animate-sheet-in',
+        'fixed inset-x-0 bottom-0 z-(--z-sheet) flex max-h-[80dvh] flex-col rounded-t-md border-t-(length:--border-width-control) border-border-strong bg-raised shadow-sheet data-[state=closed]:animate-sheet-out data-[state=open]:animate-sheet-in',
         className
       )}
       {...props}

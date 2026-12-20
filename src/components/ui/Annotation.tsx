@@ -20,7 +20,7 @@ export const AnnotationCard = ({
   <Tag
     data-pending={isPending ? '' : undefined}
     className={cn(
-      'group/annotation grid content-start gap-3 rounded-md border-2 border-accent bg-raised p-6 shadow-annotation data-pending:animate-none motion-safe:animate-enter md:motion-safe:animate-enter-x',
+      'group/annotation grid content-start gap-3 rounded-md frame-control border-border-strong bg-raised p-6 shadow-annotation data-pending:animate-none motion-safe:animate-enter md:motion-safe:animate-enter-x',
       className
     )}
     {...props}
