@@ -189,7 +189,7 @@ test('empty result explains itself and reset brings rows back', async ({
   await expect(page).not.toHaveURL(/[?&]q=/);
 });
 
-test('reset button is inert until filters apply, then clears them and focuses search', async ({
+test('reset button is inert until filters apply and mouse reset leaves search unfocused', async ({
   page
 }) => {
   await openTable(page);
@@ -221,7 +221,8 @@ test('reset button is inert until filters apply, then clears them and focuses se
     'Все'
   );
   await expect(reset).toHaveJSProperty('inert', true);
-  await expect(page.getByRole('searchbox')).toBeFocused();
+  await expect(page.getByRole('searchbox')).not.toBeFocused();
+  await expect(page.locator('input:focus')).toHaveCount(0);
 });
 
 test('state in the address bar restores the table and survives reload', async ({
@@ -497,7 +498,7 @@ test('pager sits at the left edge with a 20px gap and no magnet', async ({
   await expect(nav.locator('[data-magnet]')).toHaveCount(0);
 });
 
-for (const width of [360, 375, 1440]) {
+for (const width of [320, 360, 375, 1440]) {
   test(`pager stays on one row at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await openTable(page);
@@ -539,4 +540,38 @@ test('results pill is as tall as the reset button', async ({ page }) => {
 
   expect(pillBox?.height).toBe(44);
   expect(resetBox?.height).toBe(44);
+});
+
+test('keyboard reset moves focus to the results line without a ring', async ({
+  page
+}) => {
+  await openTable(page);
+  await page.getByRole('searchbox').fill('zzz');
+
+  const reset = page
+    .getByTestId('order-table')
+    .locator('button[aria-label="Сбросить фильтры"]');
+  const results = page.getByTestId('order-table-results');
+
+  await expect(reset).toHaveJSProperty('inert', false);
+  await reset.focus();
+  await page.keyboard.press('Enter');
+
+  await expect(results).toBeFocused();
+  await expect(results).toHaveAttribute('tabindex', '-1');
+  await expect(results).toHaveCSS('outline-style', 'none');
+  await expect(page.getByRole('searchbox')).toHaveValue('');
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Фильтры сброшены' })
+  ).toHaveCount(1);
+});
+
+test('pager uses icon buttons with names and titles', async ({ page }) => {
+  await openTable(page);
+
+  const next = page.getByRole('button', { name: 'Вперед' });
+
+  await expect(next).toHaveAttribute('title', 'Вперед');
+  expect(await next.boundingBox()).toMatchObject({ width: 44, height: 44 });
+  await expect(next).toHaveText('');
 });

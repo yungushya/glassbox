@@ -1,6 +1,8 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
 import { useIntl } from '@/contexts/intl';
 
-import { Button, Typography } from '@/components/ui';
+import { IconButton, Typography } from '@/components/ui';
 
 interface IOrderTablePagerProps {
   page: number;
@@ -18,37 +20,40 @@ export const OrderTablePager = ({
   return (
     <nav
       aria-label={t('orders.table.pager.label')}
-      className='flex flex-wrap items-center justify-start gap-x-2.5 gap-y-2 min-[440px]:gap-x-5'
+      className='flex items-center justify-start gap-2.5 min-[440px]:gap-5'
     >
-      <Button
-        variant='secondary'
-        size='compact'
-        data-magnet={undefined}
+      <IconButton
+        aria-label={t('orders.table.pager.prev')}
+        title={t('orders.table.pager.prev')}
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
-        className='[&_[data-button-face]]:px-2.5 min-[440px]:[&_[data-button-face]]:px-6'
       >
-        {t('orders.table.pager.prev')}
-      </Button>
+        <ChevronLeft
+          aria-hidden='true'
+          strokeWidth={3}
+          className='size-5'
+        />
+      </IconButton>
 
       <Typography
         variant='label'
         aria-hidden='true'
-        className='max-[359px]:order-first max-[359px]:basis-full'
       >
         {t('orders.table.pager.current', { page, pages: pageCount })}
       </Typography>
 
-      <Button
-        variant='secondary'
-        size='compact'
-        data-magnet={undefined}
+      <IconButton
+        aria-label={t('orders.table.pager.next')}
+        title={t('orders.table.pager.next')}
         disabled={page >= pageCount}
         onClick={() => onPageChange(page + 1)}
-        className='[&_[data-button-face]]:px-2.5 min-[440px]:[&_[data-button-face]]:px-6'
       >
-        {t('orders.table.pager.next')}
-      </Button>
+        <ChevronRight
+          aria-hidden='true'
+          strokeWidth={3}
+          className='size-5'
+        />
+      </IconButton>
     </nav>
   );
 };

@@ -302,6 +302,7 @@
       },
       "reset": "Reset filters",
       "resetShort": "Reset",
+      "resetDone": "Filters reset",
       "pager": {
         "label": "Pages",
         "prev": "Back",

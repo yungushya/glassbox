@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { type MouseEvent, useRef, useState } from 'react';
 
 import { RotateCcw, SearchX } from 'lucide-react';
 
@@ -32,11 +32,19 @@ export const OrderTable = () => {
     onPageChange
   } = useOrderTable();
 
-  const onResetClick = () => {
+  const [isResetAnnounced, setIsResetAnnounced] = useState(false);
+
+  const onResetClick = (event: MouseEvent<HTMLButtonElement>) => {
+    const isKeyboard = event.detail === 0;
+
+    if (isKeyboard) {
+      rootRef.current
+        ?.querySelector<HTMLElement>('[data-testid="order-table-results"]')
+        ?.focus();
+    }
+
+    setIsResetAnnounced(true);
     onReset();
-    rootRef.current
-      ?.querySelector<HTMLInputElement>('input[type="search"]')
-      ?.focus();
   };
 
   return (
@@ -57,10 +65,18 @@ export const OrderTable = () => {
           variant='label'
           role='status'
           data-testid='order-table-results'
-          className='inline-flex min-h-11 w-fit items-center rounded-pill frame-control border-border-strong bg-accent-fill px-4 py-1 font-heading text-caption text-on-accent-fill'
+          tabIndex={-1}
+          className='inline-flex min-h-11 w-fit items-center rounded-pill frame-control border-border-strong bg-accent-fill px-4 py-1 font-heading text-caption text-on-accent-fill outline-none'
         >
           {resultsText}
         </Typography>
+
+        <span
+          role='status'
+          className='sr-only'
+        >
+          {isResetAnnounced && !hasFilters ? t('orders.table.resetDone') : ''}
+        </span>
 
         <Button
           variant='ink'
