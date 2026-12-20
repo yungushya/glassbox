@@ -305,7 +305,7 @@ test('long fields can be expanded and cards stay apart', async ({ page }) => {
     page.getByRole('button', { name: 'Свернуть' }).first()
   ).toBeVisible();
 
-  expect(await readContent()).toBeGreaterThan(before);
+  await expect.poll(readContent).toBeGreaterThan(before);
 
   await settleAnimations(page);
 

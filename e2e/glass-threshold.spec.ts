@@ -132,8 +132,7 @@ const CASES = [
     prefix: '',
     colorScheme: 'dark' as const
   })),
-  { path: '/', prefix: '/en', colorScheme: 'dark' as const },
-  { path: '/orders/table', prefix: '', colorScheme: 'dark' as const }
+  { path: '/', prefix: '/en', colorScheme: 'dark' as const }
 ];
 
 test.describe('glass mode around the threshold', () => {

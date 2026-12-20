@@ -49,7 +49,7 @@ for (const width of WIDTHS) {
 
     await page.getByRole('button', { name: 'Меню', exact: true }).click();
     await expect(page.locator('#site-menu')).not.toHaveAttribute('inert', '');
-    await expectSquares(page, 4);
+    await expectSquares(page, 3);
     await page.getByRole('button', { name: 'Меню', exact: true }).click();
 
     await page

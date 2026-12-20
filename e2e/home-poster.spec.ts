@@ -7,7 +7,7 @@ const MARQUEE = '[data-marquee]';
 const CURSOR = '[data-poster-cursor]';
 
 for (const width of WIDTHS) {
-  test(`home slabs are full-bleed and numbered at ${width}px`, async ({
+  test(`home slabs are full-bleed without number marks at ${width}px`, async ({
     page
   }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -21,7 +21,6 @@ for (const width of WIDTHS) {
       return Array.from(document.querySelectorAll('main section')).map(
         (section) => {
           const rect = section.getBoundingClientRect();
-          const mark = section.querySelector('[data-active]');
 
           return {
             id: section.id,
@@ -29,8 +28,7 @@ for (const width of WIDTHS) {
             isFlush:
               Math.abs(rect.left - (mainRect?.left ?? 0)) <= 1 &&
               Math.abs(rect.right - (mainRect?.right ?? 0)) <= 1,
-            mark: mark?.textContent ?? null,
-            isMarkShown: mark ? mark.checkVisibility() : false
+            marks: section.querySelectorAll('[data-active]').length
           };
         }
       );
@@ -39,8 +37,7 @@ for (const width of WIDTHS) {
     expect(slabs.map((slab) => slab.id)).toEqual(['intro', 'glass', 'how']);
     expect(slabs.map((slab) => slab.surface)).toEqual(['cobalt', null, 'lime']);
     expect(slabs.every((slab) => slab.isFlush)).toBe(true);
-    expect(slabs.map((slab) => slab.mark)).toEqual(['1', '2', '3']);
-    expect(slabs.every((slab) => slab.isMarkShown)).toBe(width >= 768);
+    expect(slabs.map((slab) => slab.marks)).toEqual([0, 0, 0]);
   });
 }
 

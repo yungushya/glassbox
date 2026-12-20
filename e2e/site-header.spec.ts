@@ -47,7 +47,7 @@ for (const width of BURGER_WIDTHS) {
     ).toBeVisible();
     await expect(
       page.getByRole('button', { name: 'Переключить тему' })
-    ).toBeVisible();
+    ).toHaveCount(0);
     await expect(
       page.getByRole('button', { name: /Glass mode/i }).first()
     ).toBeVisible();
@@ -255,7 +255,7 @@ test('rail link is current on its page and reachable by keyboard', async ({
   }
 
   expect(order.slice(0, 4)).toEqual(['rail', 'rail', 'rail', 'rail']);
-  await expect(header.locator('a:visible, button:visible')).toHaveCount(5);
+  await expect(header.locator('a:visible, button:visible')).toHaveCount(4);
 });
 
 for (const width of [1024, 1107, 1108, 1920]) {

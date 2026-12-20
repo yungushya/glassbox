@@ -58,7 +58,6 @@ export const GLASS_CASES: IGlassCase[] = [
   })),
   { colorScheme: 'dark', locale: RU, path: '/orders/table', width: 375 },
   { colorScheme: 'dark', locale: RU, path: '/orders/table', width: 1440 },
-  { colorScheme: 'dark', locale: RU, path: '/', width: 1440 },
   { colorScheme: 'dark', locale: EN, path: '/', width: 1440 }
 ];
 

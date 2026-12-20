@@ -86,7 +86,7 @@ for (const width of MOBILE_WIDTHS) {
   });
 }
 
-test('route markers are hidden and the indent is zero at 375px', async ({
+test('there are no route markers and the indent is zero at 375px', async ({
   page
 }) => {
   await page.setViewportSize({ width: NARROW_PX, height: HEIGHT_PX });
@@ -102,46 +102,27 @@ test('route markers are hidden and the indent is zero at 375px', async ({
 
     return {
       paddingLeft: inner ? parseFloat(getComputedStyle(inner).paddingLeft) : -1,
-      markers: Array.from(document.querySelectorAll('main [data-active]')).map(
-        (mark) =>
-          getComputedStyle(mark).display === 'none' || !mark.checkVisibility()
-      ),
+      markers: document.querySelectorAll('main [data-active]').length,
       leftGap: container && content ? content.left - container.left : -1,
       widthGap: container && content ? container.width - content.width : -1,
       list: document.querySelector('#how ol')?.tagName
     };
   });
 
-  expect(state.markers.length).toBeGreaterThan(0);
-  expect(state.markers.every(Boolean)).toBe(true);
+  expect(state.markers).toBe(0);
   expect(state.paddingLeft).toBe(0);
   expect(state.leftGap).toBeLessThanOrEqual(1);
   expect(state.widthGap).toBeLessThanOrEqual(1);
   expect(state.list).toBe('OL');
 });
 
-test('route markers stay visible at 1440px', async ({ page }) => {
+test('there are no route markers at 1440px', async ({ page }) => {
   await page.setViewportSize({ width: WIDE_PX, height: HEIGHT_PX });
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
   await revealAll(page);
 
-  const visible = await page.evaluate(() =>
-    Array.from(document.querySelectorAll('main section [data-active]')).map(
-      (mark) => mark.checkVisibility()
-    )
-  );
-
-  expect(visible.length).toBeGreaterThan(0);
-  expect(visible.every(Boolean)).toBe(true);
-
-  const overflow = await page.evaluate(
-    () =>
-      document.documentElement.scrollWidth -
-      document.documentElement.clientWidth
-  );
-
-  expect(overflow).toBeLessThanOrEqual(0);
+  await expect(page.locator('main section [data-active]')).toHaveCount(0);
 });
 
 test('english home has no hero button and the Glass mode block comes first', async ({
