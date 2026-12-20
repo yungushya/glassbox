@@ -1,13 +1,9 @@
 export const ROUTES = {
   home: '/',
-  design: '/design',
   orders: '/orders',
   orderForm: '/orders/form',
   orderTable: '/orders/table',
-  orderDashboard: '/orders/dashboard',
-  workflow: '/ai-workflow',
-  workflowEntries: '/ai-workflow/entries',
-  stack: '/stack'
+  orderDashboard: '/orders/dashboard'
 } as const;
 
 export const SITEMAP_ROUTES = [

@@ -26,11 +26,11 @@ describe('IntlText', () => {
   it('substitutes values', () => {
     renderText(
       <IntlText
-        path='design.tokens.ms'
-        values={{ value: 90 }}
+        path='landing.how.step'
+        values={{ number: 3 }}
       />
     );
 
-    expect(screen.getByText('90 мс')).toBeInTheDocument();
+    expect(screen.getByText('Шаг 3')).toBeInTheDocument();
   });
 });
