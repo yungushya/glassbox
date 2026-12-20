@@ -195,7 +195,8 @@ test('burger label is english on the english version', async ({ page }) => {
 test('footer has no tagline', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.locator('footer p')).toHaveCount(1);
+  await expect(page.locator('footer p')).toHaveCount(0);
+  await expect(page.locator('footer a[aria-label]')).toContainText('Glassbox');
 });
 
 const AXE_CASES = [
