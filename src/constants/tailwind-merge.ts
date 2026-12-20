@@ -1,5 +1,17 @@
 export const THEME_TOKENS = {
-  text: ['caption', 'button', 'body', 'lead', 'h1', 'h2', 'h3'],
+  text: [
+    'caption',
+    'button',
+    'body',
+    'lead',
+    'h1',
+    'h2',
+    'h3',
+    'display',
+    'giant',
+    'item',
+    'marquee'
+  ],
   shadow: [
     'hard',
     'hard-lift',
@@ -7,6 +19,7 @@ export const THEME_TOKENS = {
     'hard-echo-lift',
     'edge',
     'annotation',
+    'sheet',
     'scan'
   ],
   radius: ['sm', 'md', 'pill'],
@@ -19,14 +32,17 @@ export const THEME_TOKENS = {
     'sheet-out',
     'dim-in',
     'glass-out',
-    'row'
+    'row',
+    'run',
+    'spin-slow'
   ],
   container: ['lead'],
-  tracking: ['heading', 'eyebrow'],
+  tracking: ['heading', 'display', 'eyebrow'],
   font: ['heading', 'body', 'mono']
 } as const;
 
 export const CUSTOM_TRANSITIONS = [
   'transition-lift',
-  'transition-swap'
+  'transition-swap',
+  'transition-pop'
 ] as const;

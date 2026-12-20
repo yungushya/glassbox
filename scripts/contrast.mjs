@@ -46,6 +46,27 @@ export const SCRIM_PAIRS = [
   ['accent-text', 'raised', AA_TEXT]
 ];
 
+export const SURFACE_PAIRS = [
+  ['text', 'bg', AA_TEXT],
+  ['muted', 'bg', AA_TEXT],
+  ['accent-text', 'bg', AA_TEXT],
+  ['on-accent-fill', 'accent-fill', AA_TEXT],
+  ['focus', 'bg', AA_NON_TEXT],
+  ['accent', 'bg', AA_NON_TEXT],
+  ['border-strong', 'bg', AA_NON_TEXT]
+];
+
+export const BAND_PAIRS = [
+  ['text', 'bg', AA_TEXT],
+  ['muted', 'bg', AA_TEXT],
+  ['accent-text', 'bg', AA_TEXT],
+  ['text', 'surface', AA_TEXT],
+  ['muted', 'surface', AA_TEXT],
+  ['text', 'raised', AA_TEXT],
+  ['muted', 'raised', AA_TEXT],
+  ['accent-text', 'raised', AA_TEXT]
+];
+
 export const parseColor = (value) => {
   const hex = /^#([0-9a-f]{6})$/i.exec(value.trim());
   if (hex) {
@@ -133,6 +154,50 @@ export const readThemes = (css) => {
   return { light, dark };
 };
 
+const SURFACES = ['cobalt', 'lime'];
+
+export const readSurfaces = (css) => {
+  const palette = readPalette(css);
+  const base = readColors(readBlock(css, '@theme static'), palette);
+
+  return Object.fromEntries(
+    SURFACES.map((name) => [
+      name,
+      {
+        ...base,
+        ...readColors(readBlock(css, `[data-surface='${name}'] {`), palette)
+      }
+    ])
+  );
+};
+
+export const applyBand = (color, scan) => ({
+  r: ((255 - color.r) * scan.r) / 255,
+  g: ((255 - color.g) * scan.g) / 255,
+  b: ((255 - color.b) * scan.b) / 255,
+  a: 1
+});
+
+export const checkSurface = (colors, name) =>
+  [
+    ...SURFACE_PAIRS,
+    ...(name === 'cobalt' ? [] : [['numeral', 'bg', AA_NON_TEXT]])
+  ].map(([fg, bg, min]) => {
+    const ratio = contrastRatio(colors[fg], colors[bg]);
+
+    return { label: 'slab', fg, bg, min, ratio, ok: ratio >= min };
+  });
+
+export const checkBand = (colors, scan) =>
+  BAND_PAIRS.map(([fg, bg, min]) => {
+    const ratio = contrastRatio(
+      applyBand(colors[fg], scan),
+      applyBand(colors[bg], scan)
+    );
+
+    return { label: 'band', fg, bg, min, ratio, ok: ratio >= min };
+  });
+
 export const checkTheme = (colors) => {
   const results = [];
   const check = (fg, bg, min, label) => {
@@ -186,11 +251,34 @@ const print = (line) =>
 const run = () => {
   const css = readFileSync(CSS_PATH, 'utf8');
   const themes = readThemes(css);
+  const surfaces = readSurfaces(css);
+  const scan = parseColor(readPalette(css).lime);
   let failed = 0;
 
   for (const [name, colors] of Object.entries(themes)) {
     print(`\n${name}`);
     for (const r of checkTheme(colors)) {
+      if (!r.ok) failed += 1;
+      print(
+        `${r.ok ? 'ok  ' : 'FAIL'} ${r.label.padEnd(5)} ${r.fg} on ${r.bg}: ${r.ratio.toFixed(2)} (min ${r.min})`
+      );
+    }
+  }
+
+  const extra = [
+    ...Object.entries(surfaces).map(([name, colors]) => [
+      `surface ${name}`,
+      [...checkSurface(colors, name), ...checkBand(colors, scan)]
+    ]),
+    ...Object.entries(themes).map(([name, colors]) => [
+      `band ${name}`,
+      checkBand(colors, scan)
+    ])
+  ];
+
+  for (const [name, results] of extra) {
+    print(`\n${name}`);
+    for (const r of results) {
       if (!r.ok) failed += 1;
       print(
         `${r.ok ? 'ok  ' : 'FAIL'} ${r.label.padEnd(5)} ${r.fg} on ${r.bg}: ${r.ratio.toFixed(2)} (min ${r.min})`

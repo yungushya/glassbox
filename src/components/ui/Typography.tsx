@@ -6,6 +6,12 @@ import { cn } from '@/lib/cn';
 const typographyVariants = cva('m-0', {
   variants: {
     variant: {
+      display:
+        'font-heading text-display [font-weight:var(--w,900)] tracking-display text-balance',
+      numeral:
+        'font-heading text-giant font-extrabold tracking-display text-numeral',
+      item: 'font-heading text-item font-bold tracking-heading text-balance hyphens-auto',
+      marquee: 'font-heading text-marquee font-bold',
       h1: 'font-heading text-h1 font-extrabold tracking-heading text-balance',
       h2: 'font-heading text-h2 font-bold tracking-heading text-balance',
       h3: 'font-heading text-h3 font-bold tracking-heading text-balance',
@@ -40,6 +46,10 @@ const typographyVariants = cva('m-0', {
 type TVariant = NonNullable<VariantProps<typeof typographyVariants>['variant']>;
 
 const DEFAULT_TAGS = {
+  display: 'p',
+  numeral: 'p',
+  item: 'h3',
+  marquee: 'p',
   h1: 'h1',
   h2: 'h2',
   h3: 'h3',

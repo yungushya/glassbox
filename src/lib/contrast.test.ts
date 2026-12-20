@@ -2,10 +2,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import {
+  checkBand,
+  checkSurface,
   checkTheme,
   composite,
   contrastRatio,
   parseColor,
+  readSurfaces,
   readThemes
 } from '../../scripts/contrast.mjs';
 
@@ -53,5 +56,33 @@ describe('design tokens', () => {
     const failed = checkTheme(colors).filter((result) => !result.ok);
 
     expect(failed).toEqual([]);
+  });
+});
+
+describe('poster surfaces and scan band', () => {
+  const css = readFileSync('src/styles/globals.css', 'utf8');
+  const themes = readThemes(css);
+  const surfaces = readSurfaces(css);
+  const scan = parseColor('#d6ff3a');
+
+  it.each(Object.entries(surfaces))('%s surface passes AA', (name, colors) => {
+    const failed = checkSurface(colors, name).filter((result) => !result.ok);
+
+    expect(failed).toEqual([]);
+  });
+
+  it.each([...Object.entries(themes), ...Object.entries(surfaces)])(
+    'text keeps AA under the scan band on %s',
+    (_name, colors) => {
+      const failed = checkBand(colors, scan).filter((result) => !result.ok);
+
+      expect(failed).toEqual([]);
+    }
+  );
+
+  it('keeps big numerals visible on the dark theme', () => {
+    expect(
+      contrastRatio(themes.dark.numeral, themes.dark.bg)
+    ).toBeGreaterThanOrEqual(3);
   });
 });

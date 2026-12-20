@@ -26,6 +26,12 @@
   --color-inverse: var(--palette-ink);
   --color-on-inverse: #eef0ff;
   --color-scrim: rgb(10 12 36 / 0.12);
+  --color-dim: var(--palette-ink);
+  --color-scan: var(--palette-lime);
+  --color-numeral: var(--palette-blue);
+  --color-scan-flip: var(--palette-white);
+  --color-scan-edge: var(--palette-lime);
+  --color-cursor: var(--palette-white);
   --color-shadow: var(--palette-ink);
   --color-shadow-accent: var(--palette-cobalt);
   --color-mark-band: var(--palette-cobalt);
@@ -42,7 +48,8 @@
   --shadow-hard-echo: 0.25rem 0.25rem 0 var(--color-shadow);
   --shadow-hard-echo-lift: 0.375rem 0.375rem 0 var(--color-shadow);
   --shadow-edge: inset 0.25rem 0 0 var(--color-accent);
-  --shadow-annotation: 0.5rem 0.5rem 0 var(--color-accent);
+  --shadow-annotation: 0.5rem 0.5rem 0 var(--palette-lime);
+  --shadow-sheet: 0 -0.5rem 0 var(--palette-lime);
   --shadow-scan:
     0 0 0.1875rem color-mix(in srgb, var(--color-accent) 60%, transparent),
     0 0 0.5rem color-mix(in srgb, var(--color-accent) 22%, transparent);
@@ -65,7 +72,13 @@
     35rem
   );
   --glass-frame-inset: 0.75rem;
-  --glass-dim: 0.7;
+  --glass-dim: 0.74;
+  --scan-band: clamp(3.5rem, 7vw, 6.5rem);
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  --z-scan: 9;
+  --z-cursor: 50;
+  --marquee-duration: 36s;
+  --sticker-size: clamp(8.5rem, 14vw, 12rem);
   --glass-clamp-lines: 6;
   --measure: 62ch;
   --table-min: 68rem;
@@ -93,11 +106,20 @@
   --text-lead--line-height: 1.35;
   --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
   --text-h3--line-height: 1.15;
-  --text-h2: clamp(1.75rem, 1.2rem + 2.2vw, 3.5rem);
+  --text-h2: clamp(1.75rem, 1.2rem + 3.4vw, 4.75rem);
   --text-h2--line-height: 1.05;
   --text-h1: clamp(2.25rem, 1.2rem + 5.2vw, 6.5rem);
   --text-h1--line-height: 1;
+  --text-display: clamp(2.6rem, 0.8rem + 9.1vw, 11rem);
+  --text-display--line-height: 0.98;
+  --text-giant: clamp(4.5rem, 2rem + 8vw, 11rem);
+  --text-giant--line-height: 0.85;
+  --text-marquee: clamp(1.4rem, 1rem + 2vw, 2.6rem);
+  --text-marquee--line-height: 1.1;
+  --text-item: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-item--line-height: 1.2;
   --tracking-heading: -0.03em;
+  --tracking-display: -0.04em;
   --tracking-eyebrow: 0.08em;
 
   --duration-press: 90ms;
@@ -108,7 +130,7 @@
   --duration-scan: 1400ms;
   --duration-step: 90ms;
   --reveal-shift: 1rem;
-  --scan-thickness: 2px;
+  --scan-thickness: 4px;
   --ease-*: initial;
   --ease-base: cubic-bezier(0.3, 0, 0.1, 1);
   --ease-hard: cubic-bezier(0.6, 0, 0.1, 1);
@@ -116,6 +138,8 @@
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-scan: scan var(--duration-scan) linear both;
+  --animate-run: run var(--marquee-duration) linear infinite;
+  --animate-spin-slow: spin-slow 22s linear infinite;
   --animate-enter: enter var(--duration-reveal) var(--ease-reveal) both;
   --animate-enter-x: enter-x var(--duration-reveal) var(--ease-reveal) both;
   --animate-sheet-in: sheet-in var(--duration-slow) var(--ease-reveal) both;
@@ -138,6 +162,18 @@
     100% {
       opacity: 0;
       transform: translateY(calc(100% - var(--scan-thickness)));
+    }
+  }
+
+  @keyframes run {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
     }
   }
 
@@ -212,6 +248,18 @@
     color var(--duration-base) var(--ease-base);
 }
 
+@utility transition-pop {
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    scale var(--duration-slow) var(--ease-spring),
+    rotate var(--duration-slow) var(--ease-spring),
+    translate var(--duration-press) var(--ease-hard),
+    box-shadow var(--duration-press) var(--ease-hard),
+    border-color var(--duration-fast) var(--ease-base),
+    background-color var(--duration-base) var(--ease-base),
+    color var(--duration-base) var(--ease-base);
+}
+
 @utility glass-pending {
   visibility: hidden;
   opacity: 0;
@@ -265,6 +313,44 @@
     0 0 1rem color-mix(in srgb, var(--color-accent) 55%, transparent);
 }
 
+[data-surface='cobalt'] {
+  --color-bg: var(--palette-cobalt);
+  --color-surface: #1a2cd9;
+  --color-raised: #1a2cd9;
+  --color-text: var(--palette-white);
+  --color-muted: #e1e5ff;
+  --color-border: #7f8dff;
+  --color-border-strong: var(--palette-white);
+  --color-accent: var(--palette-lime);
+  --color-accent-text: var(--palette-lime);
+  --color-accent-fill: var(--palette-lime);
+  --color-focus: var(--palette-lime);
+  --color-inverse: var(--palette-white);
+  --color-on-inverse: var(--palette-ink);
+  --color-shadow: var(--palette-ink);
+  --color-shadow-accent: var(--palette-lime);
+}
+
+[data-surface='lime'] {
+  --color-bg: var(--palette-lime);
+  --color-surface: #e6ff7d;
+  --color-raised: #f2ffb8;
+  --color-text: var(--palette-ink);
+  --color-muted: #2a2f62;
+  --color-border: #7e9a12;
+  --color-border-strong: var(--palette-ink);
+  --color-accent: var(--palette-cobalt);
+  --color-accent-text: var(--palette-cobalt);
+  --color-accent-fill: var(--palette-ink);
+  --color-on-accent-fill: var(--palette-lime);
+  --color-numeral: var(--palette-cobalt);
+  --color-focus: var(--palette-cobalt);
+  --color-inverse: var(--palette-ink);
+  --color-on-inverse: var(--palette-lime);
+  --color-shadow: var(--palette-ink);
+  --color-shadow-accent: var(--palette-cobalt);
+}
+
 @layer base {
   @media (min-width: 48rem) {
     :root {
@@ -297,6 +383,11 @@
 
   [data-surface] {
     color: var(--color-text);
+  }
+
+  [data-surface='cobalt'],
+  [data-surface='lime'] {
+    color-scheme: normal;
   }
 
   html::-webkit-scrollbar {
