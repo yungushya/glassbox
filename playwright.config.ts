@@ -28,7 +28,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'pnpm start',
+    command: 'node scripts/ensure-build.mjs && pnpm start',
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false
   }

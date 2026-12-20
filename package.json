@@ -16,6 +16,8 @@
     "gen:commits": "node scripts/gen-commits.mjs",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "e2e:affected": "node scripts/e2e-affected.mjs",
+    "check": "node scripts/check.mjs",
     "prepare": "lefthook install"
   },
   "dependencies": {
