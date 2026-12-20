@@ -25,6 +25,8 @@
   --color-rewritten: #9aaaff;
   --color-on-status: var(--palette-ink);
   --color-inverse: #f4f5ff;
+  --color-disabled: #9aa0cc;
+  --color-disabled-edge: #5a609a;
   --color-on-inverse: var(--palette-ink);
   --color-scrim: rgb(0 0 0 / 0.5);
   --color-dim: var(--palette-ink);
@@ -372,6 +374,8 @@
 }
 
 [data-surface='paper'] {
+  --color-disabled: #565b78;
+  --color-disabled-edge: #8a8da6;
   --color-bg: var(--palette-white);
   --color-surface: var(--palette-white);
   --color-raised: var(--palette-white);

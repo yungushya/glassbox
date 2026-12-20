@@ -45,7 +45,7 @@ export const OrderTableControls = ({
     <div
       role='search'
       aria-label={t('orders.table.controlsLabel')}
-      className='grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]'
+      className='grid grid-cols-[minmax(0,1fr)] items-start gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]'
     >
       <Field
         type='search'

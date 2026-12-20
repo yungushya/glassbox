@@ -32,6 +32,7 @@ export const OrderTableScreen = () => {
 
         <OrderWorkSlab
           id='order-table-work'
+          surface='paper'
           xrayId={XRAY_IDS.orderTableWork}
           title='orders.table.work.title'
         >

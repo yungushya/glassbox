@@ -17,7 +17,7 @@ interface IOrderWorkSlabProps {
   id: string;
   xrayId?: string;
   title: TMessagePath;
-  surface?: 'cobalt' | 'lime';
+  surface?: 'cobalt' | 'lime' | 'paper';
   children: ReactNode;
 }
 

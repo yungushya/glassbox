@@ -28,7 +28,7 @@ export const OrderTable = () => {
 
   return (
     <div
-      className='grid min-w-0 gap-6'
+      className='grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6'
       data-testid='order-table'
     >
       <OrderTableControls
@@ -44,7 +44,7 @@ export const OrderTable = () => {
         variant='label'
         role='status'
         data-testid='order-table-results'
-        className='w-fit rounded-pill frame-control border-border-strong px-4 py-1 font-heading text-caption'
+        className='w-fit rounded-pill frame-control border-border-strong bg-accent-fill px-4 py-1 font-heading text-caption text-on-accent-fill'
       >
         {resultsText}
       </Typography>

@@ -50,13 +50,19 @@ const SortHeader = ({ header }: { header: TOrderHeader }) => {
     <button
       type='button'
       onClick={header.column.getToggleSortingHandler()}
-      className='-mx-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm px-2 font-semibold underline-offset-4 outline-on-accent-fill hover:underline'
+      className={cn(
+        'group/sort -mx-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill px-2 font-semibold outline-bg transition-swap hover:bg-bg/15',
+        sorted && 'text-accent-fill'
+      )}
     >
       <FlexRender header={header} />
 
       <Icon
         aria-hidden='true'
-        className={cn('size-4 shrink-0', !sorted && 'opacity-60')}
+        className={cn(
+          'size-4 shrink-0 transition-swap',
+          !sorted && 'opacity-60 group-hover/sort:opacity-100'
+        )}
       />
     </button>
   );
@@ -78,7 +84,7 @@ export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
       role='region'
       tabIndex={0}
       aria-label={t('orders.table.scrollLabel')}
-      className='max-w-full min-w-0 overflow-x-auto rounded-md frame-control border-border-strong bg-raised outline-offset-4'
+      className='max-w-full min-w-0 overflow-x-auto rounded-lg frame-control border-border-strong bg-raised outline-offset-4'
     >
       <table className='w-full min-w-(--table-min) table-fixed border-collapse text-left'>
         <caption className='sr-only'>{t('orders.table.caption')}</caption>
@@ -101,15 +107,14 @@ export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
                   scope='col'
                   aria-sort={getAriaSort(header)}
                   className={cn(
-                    'border-b-(length:--border-width-control) border-border-strong bg-accent-fill px-4 py-1 align-middle whitespace-nowrap text-on-accent-fill',
+                    'bg-text px-5 py-1 align-middle whitespace-nowrap text-bg',
                     NUMERIC_COLUMNS.includes(header.column.id) && 'text-right'
                   )}
                 >
                   <Typography
                     as='span'
                     variant='label'
-                    tone='onAccentFill'
-                    className='font-heading text-caption'
+                    className='font-heading text-caption text-current'
                   >
                     <SortHeader header={header} />
                   </Typography>
@@ -123,13 +128,15 @@ export const OrderTableGrid = ({ table }: IOrderTableGridProps) => {
           {table.getRowModel().rows.map((row) => (
             <tr
               key={row.id}
-              className='border-b-2 border-border transition-swap last:border-b-0 hover:bg-accent-fill hover:text-on-accent-fill'
+              className='border-t-2 border-border transition-swap first:border-t-0 hover:bg-text/5'
             >
               {row.getAllCells().map((cell) => (
                 <td
                   key={cell.id}
                   className={cn(
-                    'px-4 py-3 align-middle text-body',
+                    'px-5 py-4 align-middle text-body',
+                    cell.column.id === 'id' && 'font-heading font-bold',
+                    cell.column.id === 'budget' && 'font-semibold',
                     !WRAPPING_COLUMNS.includes(cell.column.id) &&
                       'whitespace-nowrap',
                     NUMERIC_COLUMNS.includes(cell.column.id) &&

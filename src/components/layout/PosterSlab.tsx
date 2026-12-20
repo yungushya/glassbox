@@ -9,7 +9,8 @@ const slabVariants = cva(
     variants: {
       surface: {
         cobalt: '',
-        lime: ''
+        lime: '',
+        paper: ''
       }
     }
   }

@@ -20,45 +20,45 @@ export const OrderTablePager = ({
   return (
     <nav
       aria-label={t('orders.table.pager.label')}
-      className='flex flex-wrap items-center justify-between gap-4'
+      className='grid grid-cols-2 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]'
     >
+      <Button
+        variant='secondary'
+        size='compact'
+        disabled={page <= 1}
+        onClick={() => onPageChange(page - 1)}
+        className='justify-self-start'
+      >
+        <ChevronLeft
+          aria-hidden='true'
+          className='size-5'
+        />
+
+        {t('orders.table.pager.prev')}
+      </Button>
+
       <Typography
         variant='label'
         aria-hidden='true'
-        className='font-heading text-caption'
+        className='order-first col-span-2 text-center sm:order-none sm:col-span-1'
       >
         {t('orders.table.pager.current', { page, pages: pageCount })}
       </Typography>
 
-      <div className='flex gap-3'>
-        <Button
-          variant='secondary'
-          size='compact'
-          disabled={page <= 1}
-          onClick={() => onPageChange(page - 1)}
-        >
-          <ChevronLeft
-            aria-hidden='true'
-            className='size-5'
-          />
+      <Button
+        variant='secondary'
+        size='compact'
+        disabled={page >= pageCount}
+        onClick={() => onPageChange(page + 1)}
+        className='justify-self-end'
+      >
+        {t('orders.table.pager.next')}
 
-          {t('orders.table.pager.prev')}
-        </Button>
-
-        <Button
-          variant='secondary'
-          size='compact'
-          disabled={page >= pageCount}
-          onClick={() => onPageChange(page + 1)}
-        >
-          {t('orders.table.pager.next')}
-
-          <ChevronRight
-            aria-hidden='true'
-            className='size-5'
-          />
-        </Button>
-      </div>
+        <ChevronRight
+          aria-hidden='true'
+          className='size-5'
+        />
+      </Button>
     </nav>
   );
 };
