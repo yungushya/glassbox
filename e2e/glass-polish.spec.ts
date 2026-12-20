@@ -411,6 +411,20 @@ test.describe('text link button', () => {
     await glassToggle(page).click();
     await waitScanDone(page);
 
+    await page
+      .locator('article[data-glass-note] h3 button')
+      .first()
+      .evaluate((element) => {
+        const section = element
+          .closest('article')
+          ?.querySelectorAll('h3 button');
+
+        section?.forEach((button) => {
+          if (button.getAttribute('aria-expanded') === 'false')
+            (button as HTMLElement).click();
+        });
+      });
+
     const link = page
       .locator('article[data-glass-note] button')
       .filter({ hasText: /Показать (полностью|все)/ })

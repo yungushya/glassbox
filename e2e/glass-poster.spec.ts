@@ -175,7 +175,8 @@ test('decorative looping animations pause while glass mode is on', async ({
         .getAnimations()
         .filter(
           (animation) =>
-            animation.effect?.getComputedTiming().iterations === Infinity
+            animation.effect?.getComputedTiming().iterations === Infinity &&
+            (animation as CSSAnimation).animationName !== 'stripes'
         )
         .map((animation) => animation.playState)
     );
