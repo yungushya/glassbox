@@ -60,7 +60,7 @@ export const OrderForm = () => {
       noValidate
       aria-label={t('orders.form.formLabel')}
       onSubmit={onSubmit}
-      className='mt-2 grid max-w-4xl gap-8 md:grid-cols-2 md:gap-x-10'
+      className='mt-2 grid max-w-4xl gap-form-row md:grid-cols-2 md:gap-x-form-col'
     >
       <Field
         label={t('orders.form.fields.name.label')}
@@ -125,12 +125,12 @@ export const OrderForm = () => {
         {...register('consent')}
       />
 
-      <div className='grid gap-4 md:col-span-2'>
+      <div className='grid md:col-span-2'>
         <Collapse isOpen={isSummaryOpen}>
           <Typography
             variant='caption'
             tone='onError'
-            className='w-fit rounded-pill bg-error px-3 py-0.5 font-medium'
+            className='mb-form-row w-fit rounded-pill bg-error px-3 py-0.5 font-medium'
             role='status'
           >
             {summaryCount !== null && (

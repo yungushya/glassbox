@@ -119,6 +119,8 @@
   --text-caption--line-height: 1.4;
   --text-button: 0.8125rem;
   --text-button--line-height: 1.2;
+  --spacing-form-row: 1.25rem;
+  --spacing-form-col: 1.5rem;
   --text-field: 1.25rem;
   --text-field--line-height: 1.2;
   --text-body: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
