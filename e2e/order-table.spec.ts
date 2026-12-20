@@ -496,3 +496,47 @@ test('pager sits at the left edge with a 20px gap and no magnet', async ({
   expect((items[2]?.left ?? 0) - (items[1]?.right ?? 0)).toBeCloseTo(20, 0);
   await expect(nav.locator('[data-magnet]')).toHaveCount(0);
 });
+
+for (const width of [360, 375, 1440]) {
+  test(`pager stays on one row at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await openTable(page);
+
+    const tops = await page
+      .getByRole('navigation', { name: 'Страницы' })
+      .evaluate((node) =>
+        [...node.children].map((child) => {
+          const box = child.getBoundingClientRect();
+
+          return Math.round(box.top + box.height / 2);
+        })
+      );
+
+    expect(new Set(tops).size).toBe(1);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth
+      )
+    ).toBe(false);
+  });
+}
+
+test('results pill is as tall as the reset button', async ({ page }) => {
+  await openTable(page);
+  await page.getByRole('searchbox').fill('zzz');
+
+  const reset = page
+    .getByTestId('order-table')
+    .locator('button[aria-label="Сбросить фильтры"]');
+  const pill = page.getByTestId('order-table-results');
+
+  await expect(reset).toHaveJSProperty('inert', false);
+
+  const [pillBox, resetBox] = await Promise.all([
+    pill.boundingBox(),
+    reset.boundingBox()
+  ]);
+
+  expect(pillBox?.height).toBe(44);
+  expect(resetBox?.height).toBe(44);
+});

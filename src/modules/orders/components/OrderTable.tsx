@@ -57,7 +57,7 @@ export const OrderTable = () => {
           variant='label'
           role='status'
           data-testid='order-table-results'
-          className='w-fit rounded-pill frame-control border-border-strong bg-accent-fill px-4 py-1 font-heading text-caption text-on-accent-fill'
+          className='inline-flex min-h-11 w-fit items-center rounded-pill frame-control border-border-strong bg-accent-fill px-4 py-1 font-heading text-caption text-on-accent-fill'
         >
           {resultsText}
         </Typography>
@@ -76,6 +76,7 @@ export const OrderTable = () => {
         >
           <RotateCcw
             aria-hidden='true'
+            strokeWidth={3}
             className='size-4 text-accent-fill'
           />
 
