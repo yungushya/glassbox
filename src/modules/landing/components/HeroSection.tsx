@@ -4,11 +4,12 @@ import { IntlText, useIntl } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
+import { SLAB_BODY } from '@/constants/poster';
+
 import { HeroSticker } from '@/modules/landing/components/HeroSticker';
-import { PosterSlab } from '@/modules/landing/components/PosterSlab';
-import { SLAB_BODY } from '@/modules/landing/constants/poster';
 import { useScrollWeight } from '@/modules/landing/hooks/useScrollWeight';
 
+import { PosterSlab } from '@/components/layout';
 import { Typography } from '@/components/ui';
 
 interface IHeroSectionProps {

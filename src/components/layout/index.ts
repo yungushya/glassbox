@@ -2,6 +2,7 @@ export * from './BleedMain';
 export * from './Container';
 export * from './Header';
 export * from './PosterCursor';
+export * from './PosterSlab';
 export * from './RouteMain';
 export * from './Section';
 export * from './SiteFooter';

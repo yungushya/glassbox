@@ -17,7 +17,8 @@ const slabVariants = cva(
 
 interface IPosterSlabProps extends VariantProps<typeof slabVariants> {
   id: string;
-  heading: ReactNode;
+  heading?: ReactNode;
+  label?: string;
   children: ReactNode;
   className?: string;
   innerClassName?: string;
@@ -26,6 +27,7 @@ interface IPosterSlabProps extends VariantProps<typeof slabVariants> {
 export const PosterSlab = ({
   id,
   heading,
+  label,
   surface,
   children,
   className,
@@ -33,19 +35,22 @@ export const PosterSlab = ({
 }: IPosterSlabProps) => (
   <section
     id={id}
-    aria-labelledby={`${id}-title`}
+    aria-labelledby={label ? undefined : `${id}-title`}
+    aria-label={label}
     data-surface={surface}
     className={cn(slabVariants({ surface }), className)}
   >
-    <div
-      data-reveal-target
-      className={cn(
-        'mx-auto flex w-full max-w-(--poster-max) items-start gap-5',
-        innerClassName
-      )}
-    >
-      <div className='min-w-0 flex-1'>{heading}</div>
-    </div>
+    {heading && (
+      <div
+        data-reveal-target
+        className={cn(
+          'mx-auto flex w-full max-w-(--poster-max) items-start gap-5',
+          innerClassName
+        )}
+      >
+        <div className='min-w-0 flex-1'>{heading}</div>
+      </div>
+    )}
 
     {children}
   </section>

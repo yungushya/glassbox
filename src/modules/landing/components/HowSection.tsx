@@ -2,14 +2,13 @@ import { IntlText } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import { XRAY_IDS, XRayBlock } from '@/modules/glass';
-import { PosterSlab } from '@/modules/landing/components/PosterSlab';
-import { HOW_STEPS } from '@/modules/landing/constants/how';
-import {
-  HOW_STAIR_CLASSES,
-  SLAB_BODY
-} from '@/modules/landing/constants/poster';
+import { SLAB_BODY } from '@/constants/poster';
 
+import { XRAY_IDS, XRayBlock } from '@/modules/glass';
+import { HOW_STEPS } from '@/modules/landing/constants/how';
+import { HOW_STAIR_CLASSES } from '@/modules/landing/constants/poster';
+
+import { PosterSlab } from '@/components/layout';
 import { Typography } from '@/components/ui';
 
 interface IHowSectionProps {

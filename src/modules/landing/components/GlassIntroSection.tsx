@@ -2,11 +2,12 @@ import { IntlText } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import { XRAY_IDS, XRayBlock } from '@/modules/glass';
-import { PosterSlab } from '@/modules/landing/components/PosterSlab';
-import { GLASS_INTRO_ITEMS } from '@/modules/landing/constants/glassIntro';
-import { SLAB_BODY } from '@/modules/landing/constants/poster';
+import { SLAB_BODY } from '@/constants/poster';
 
+import { XRAY_IDS, XRayBlock } from '@/modules/glass';
+import { GLASS_INTRO_ITEMS } from '@/modules/landing/constants/glassIntro';
+
+import { PosterSlab } from '@/components/layout';
 import { Typography } from '@/components/ui';
 
 interface IGlassIntroSectionProps {
