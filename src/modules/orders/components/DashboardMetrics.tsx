@@ -60,7 +60,7 @@ export const DashboardMetrics = ({ metrics }: IDashboardMetricsProps) => {
           <li
             key={metric.key}
             data-metric={metric.key}
-            className={cn('group min-w-0', TILE_SPANS[index])}
+            className={cn('group @container min-w-0', TILE_SPANS[index])}
           >
             <div
               className={cn(
@@ -79,8 +79,7 @@ export const DashboardMetrics = ({ metrics }: IDashboardMetricsProps) => {
               <div className='grid gap-2'>
                 <Typography
                   as='p'
-                  variant='h3'
-                  className='[font-weight:800] tabular-nums'
+                  variant='metric'
                 >
                   <CountUp
                     value={metric.value}
