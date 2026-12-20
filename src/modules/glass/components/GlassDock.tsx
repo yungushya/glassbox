@@ -35,7 +35,7 @@ export const GlassDock = ({
   })();
 
   return (
-    <div className='pointer-events-none fixed inset-x-0 bottom-4 flex justify-center px-4'>
+    <div className='pointer-events-none fixed inset-x-0 bottom-4 flex justify-center px-4 rail:left-(--rail-width)'>
       <div
         role='group'
         data-glass-dock=''

@@ -72,7 +72,7 @@ export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
         <Collapse
           id={HEADER_MENU_ID}
           isOpen={isPanelOpen}
-          className='max-rail:absolute max-rail:inset-x-0 max-rail:top-full max-rail:border-b-(length:--border-width-control) max-rail:border-accent max-rail:bg-bg rail:visible rail:contents'
+          className='max-rail:absolute max-rail:inset-x-0 max-rail:top-[calc(100%+var(--border-width-control))] max-rail:border-b-(length:--border-width-control) max-rail:border-accent max-rail:bg-bg rail:visible rail:contents'
           innerClassName='rail:contents'
         >
           <div className='max-rail:grid max-rail:gap-5 max-rail:px-(--gutter) max-rail:py-5 rail:contents'>

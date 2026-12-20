@@ -22,7 +22,7 @@ export const CountUp = ({
   return (
     <span
       ref={ref}
-      className={cn('inline-grid tabular-nums', className)}
+      className={cn('inline-grid font-body tabular-nums', className)}
       {...props}
     >
       <span

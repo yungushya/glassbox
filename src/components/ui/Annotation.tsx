@@ -46,7 +46,7 @@ export const AnnotationRow = ({
   <div
     style={{ animationDelay: `${index * DURATION_MS.step}ms`, ...style }}
     className={cn(
-      'border-t border-border py-3 group-data-pending/annotation:animate-none first:border-t-0 motion-safe:animate-row',
+      'border-t border-border py-2.5 group-data-pending/annotation:animate-none first:border-t-0 motion-safe:animate-row',
       className
     )}
     {...props}
