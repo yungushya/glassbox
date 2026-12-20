@@ -21,6 +21,8 @@ const typographyVariants = cva('m-0', {
       label: 'text-body font-semibold',
       eyebrow:
         'font-heading text-caption font-semibold tracking-eyebrow text-accent-text uppercase tabular-nums',
+      metric:
+        'font-heading text-metric font-extrabold tracking-heading tabular-nums',
       code: 'font-mono text-[0.875em]'
     },
     tone: {
@@ -59,6 +61,7 @@ const DEFAULT_TAGS = {
   caption: 'p',
   label: 'span',
   eyebrow: 'p',
+  metric: 'p',
   code: 'code'
 } as const satisfies Record<TVariant, ElementType>;
 

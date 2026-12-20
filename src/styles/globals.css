@@ -105,6 +105,8 @@
   --text-lead--line-height: 1.35;
   --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
   --text-h3--line-height: 1.15;
+  --text-metric: clamp(1.1rem, 9.5cqw, 2.25rem);
+  --text-metric--line-height: 1;
   --text-h2: clamp(1.75rem, 1.2rem + 3.4vw, 4.75rem);
   --text-h2--line-height: 1.05;
   --text-h1: clamp(2.25rem, 1.2rem + 5.2vw, 6.5rem);
