@@ -10,7 +10,8 @@ export const THEME_TOKENS = {
     'display',
     'giant',
     'item',
-    'marquee'
+    'marquee',
+    'metric'
   ],
   shadow: [
     'hard',
