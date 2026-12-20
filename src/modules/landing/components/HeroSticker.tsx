@@ -1,0 +1,55 @@
+'use client';
+
+import { IntlText, Link, useIntl } from '@/contexts/intl';
+
+import { SECTION_IDS } from '@/constants/navigation';
+
+import { STICKER_PATH_ID } from '@/modules/landing/constants/poster';
+
+import { Typography } from '@/components/ui';
+
+const CIRCLE_LENGTH = 508;
+
+export const HeroSticker = () => {
+  const { t } = useIntl();
+  const word = t('landing.hero.title');
+
+  return (
+    <Link
+      href={`#${SECTION_IDS.how}`}
+      data-magnet=''
+      className='relative z-10 grid size-(--sticker-size) shrink-0 place-items-center justify-self-start rounded-full bg-accent-fill text-on-accent-fill no-underline transition-pop hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-inverse hover:text-on-inverse hover:shadow-hard-echo md:absolute md:top-[clamp(2rem,8vw,6rem)] md:right-[clamp(1.25rem,7vw,8rem)] md:justify-self-auto'
+    >
+      <svg
+        aria-hidden='true'
+        viewBox='0 0 200 200'
+        className='absolute inset-0 size-full animate-spin-slow overflow-visible'
+      >
+        <defs>
+          <path
+            id={STICKER_PATH_ID}
+            d='M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0'
+          />
+        </defs>
+
+        <text
+          textLength={CIRCLE_LENGTH}
+          lengthAdjust='spacing'
+          className='fill-current font-heading text-[12.5px] font-semibold'
+        >
+          <textPath href={`#${STICKER_PATH_ID}`}>
+            {`${word} ${word} ${word} `}
+          </textPath>
+        </text>
+      </svg>
+
+      <Typography
+        as='span'
+        variant='label'
+        className='max-w-24 text-center font-heading text-button leading-tight font-bold'
+      >
+        <IntlText path='landing.hero.ctaHow' />
+      </Typography>
+    </Link>
+  );
+};

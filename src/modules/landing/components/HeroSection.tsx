@@ -1,35 +1,65 @@
-import { IntlText } from '@/contexts/intl';
+'use client';
+
+import { IntlText, useIntl } from '@/contexts/intl';
+
+import { cn } from '@/lib/cn';
 
 import { SECTION_IDS } from '@/constants/navigation';
 
-import { Section } from '@/components/layout';
-import { ButtonLink, Typography } from '@/components/ui';
+import { HeroSticker } from '@/modules/landing/components/HeroSticker';
+import { PosterSlab } from '@/modules/landing/components/PosterSlab';
+import { SLAB_BODY } from '@/modules/landing/constants/poster';
+import { useScrollWeight } from '@/modules/landing/hooks/useScrollWeight';
+
+import { Typography } from '@/components/ui';
 
 interface IHeroSectionProps {
   id: string;
   isActive: boolean;
 }
 
-export const HeroSection = ({ id, isActive }: IHeroSectionProps) => (
-  <Section
-    id={id}
-    mark={1}
-    title='landing.hero.title'
-    titleVariant='h1'
-    isActive={isActive}
-    className='pt-16 md:pt-24'
-  >
-    <Typography variant='lead'>
-      <IntlText path='landing.hero.lead' />
-    </Typography>
+const splitTitle = (title: string) => {
+  const match = /^(\S*?[\s-])(.+)$/.exec(title);
 
-    <div className='flex flex-wrap gap-4 pb-2'>
-      <ButtonLink
-        href={`#${SECTION_IDS.how}`}
-        variant='primary'
-      >
-        <IntlText path='landing.hero.ctaHow' />
-      </ButtonLink>
-    </div>
-  </Section>
-);
+  return match ? [match[1]?.trimEnd() ?? title, match[2] ?? ''] : [title, ''];
+};
+
+export const HeroSection = ({ id, isActive }: IHeroSectionProps) => {
+  const { t } = useIntl();
+  const titleRef = useScrollWeight();
+  const [first, rest] = splitTitle(t('landing.hero.title'));
+
+  return (
+    <PosterSlab
+      id={id}
+      mark={1}
+      surface='cobalt'
+      isActive={isActive}
+      isMarkAtTop
+      className='min-h-[min(92vh,820px)] content-end pt-[clamp(5rem,9vw,7rem)]'
+      heading={
+        <Typography
+          ref={titleRef}
+          id={`${id}-title`}
+          as='h1'
+          variant='display'
+        >
+          <span className='block'>{`${first} `}</span>
+
+          <span className='block text-accent-text md:pl-[7vw]'>{rest}</span>
+        </Typography>
+      }
+    >
+      <div className={cn(SLAB_BODY, 'grid gap-8')}>
+        <Typography
+          variant='lead'
+          className='max-w-[30rem] text-[length:clamp(1.2rem,1.05rem+0.5vw,1.4rem)]'
+        >
+          <IntlText path='landing.hero.lead' />
+        </Typography>
+
+        <HeroSticker />
+      </div>
+    </PosterSlab>
+  );
+};
