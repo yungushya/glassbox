@@ -55,7 +55,15 @@ const readGlass = (page: Page) =>
     const footerTop = footer
       ? footer.getBoundingClientRect().top + scrollY
       : Infinity;
-    const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+    const headerRect = header?.getBoundingClientRect();
+    const isRail = header
+      ? getComputedStyle(header).position === 'fixed'
+      : false;
+    const headerBottom = isRail ? 0 : (headerRect?.bottom ?? 0);
+    const railRight = isRail ? (headerRect?.right ?? 0) : 0;
+    const cardLefts = Array.from(
+      document.querySelectorAll('article[data-glass-note]')
+    ).map((card) => card.getBoundingClientRect().left);
     const topAt = (element: Element | null) => {
       if (!element) return null;
 
@@ -75,6 +83,7 @@ const readGlass = (page: Page) =>
       frames: document.querySelectorAll('[data-glass-frame]').length,
       holes: document.querySelectorAll('[data-glass-dim] mask rect').length - 1,
       onFooter: cards.filter((card) => card.bottom > footerTop + 1).length,
+      onRail: cardLefts.filter((left) => left < railRight).length,
       underHeader: cards.filter((card) => card.top < headerBottom - 1).length,
       headerOnTop: Boolean(topAt(header)?.closest('[data-site-header]')),
       dockOnTop: dock
@@ -178,6 +187,7 @@ test.describe('glass mode around the threshold', () => {
           expect(glass.dots, label).toBe(0);
           expect(glass.onFooter, label).toBe(0);
           expect(glass.underHeader, label).toBe(0);
+          expect(glass.onRail, label).toBe(0);
         } else {
           expect(glass.cards, label).toBe(0);
           expect(glass.dots, label).toBe(glass.blocks);

@@ -304,9 +304,17 @@ for (const width of MOBILE_WIDTHS) {
         Math.abs((box?.x ?? 0) + (box?.width ?? 0) / 2 - width / 2)
       ).toBeLessThan(2);
       expect((box?.y ?? 0) + (box?.height ?? 0)).toBeGreaterThan(900 * 0.5);
-      expect(box?.y ?? 0).toBeGreaterThan(
-        (header?.y ?? 0) + (header?.height ?? 0)
-      );
+      const isRail = (header?.height ?? 0) >= 900;
+
+      if (isRail) {
+        expect(box?.x ?? 0).toBeGreaterThanOrEqual(
+          (header?.x ?? 0) + (header?.width ?? 0)
+        );
+      } else {
+        expect(box?.y ?? 0).toBeGreaterThan(
+          (header?.y ?? 0) + (header?.height ?? 0)
+        );
+      }
       expect(await hasNoHorizontalScroll(page)).toBe(true);
 
       await page.mouse.move(0, 0);

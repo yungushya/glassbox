@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
-import { BEHAVIOR_WIDTHS, NARROW_PX, SITE_PATHS, toLocalePath } from './matrix';
+import { NARROW_PX, OVERFLOW_WIDTHS, SITE_PATHS, toLocalePath } from './matrix';
 
 const SCAN_TIMEOUT_MS = 15_000;
 
@@ -37,7 +37,7 @@ const readOverflow = (page: Page) =>
 
 for (const glass of [false, true]) {
   for (const route of SITE_PATHS) {
-    for (const width of glass ? [NARROW_PX] : BEHAVIOR_WIDTHS) {
+    for (const width of glass ? [NARROW_PX] : OVERFLOW_WIDTHS) {
       test(`${route} has no horizontal page scroll at ${width}px ${glass ? 'with' : 'without'} glass mode`, async ({
         page
       }) => {

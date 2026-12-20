@@ -1,3 +1,9 @@
+import {
+  GLASS_CARDS_MIN_PX,
+  GLASS_CONTENT_MIN_PX
+} from '../src/constants/glass';
+import { NAV_RAIL_MIN_PX, RAIL_WIDTH_PX } from '../src/constants/header';
+
 export const SCHEMES = ['light', 'dark'] as const;
 
 export const LOCALES = [
@@ -5,13 +11,21 @@ export const LOCALES = [
   { name: 'en', prefix: '/en' }
 ] as const;
 
-export const BEHAVIOR_WIDTHS = [375, 1024, 1440] as const;
+export const RAIL_MIN_PX = NAV_RAIL_MIN_PX;
+
+export const RAIL_PX = RAIL_WIDTH_PX;
+
+export const GLASS_CONTENT_PX = GLASS_CONTENT_MIN_PX;
+
+export const BEHAVIOR_WIDTHS = [375, 1108, 1440] as const;
+
+export const OVERFLOW_WIDTHS = [320, 375, 768, 1024, 1280, 1920] as const;
 
 export const TABLE_WIDTHS = [375, 768, 1024, 1440] as const;
 
-export const THRESHOLD_BELOW_PX = 1023;
+export const THRESHOLD_BELOW_PX = GLASS_CARDS_MIN_PX - 1;
 
-export const THRESHOLD_PX = 1024;
+export const THRESHOLD_PX = GLASS_CARDS_MIN_PX;
 
 export const GLASS_PATHS = ['/', '/orders/table'] as const;
 

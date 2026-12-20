@@ -47,9 +47,11 @@ for (const { path, width, height } of CASES) {
         const lineTop =
           inner.getBoundingClientRect().top + parseFloat(line.top);
         const lineBottom = lineTop + parseFloat(line.height);
+        const isRail = getComputedStyle(header).position === 'fixed';
+        const start = isRail ? 0 : header.getBoundingClientRect().bottom;
 
         return Math.max(
-          Math.abs(lineTop - header.getBoundingClientRect().bottom),
+          Math.abs(lineTop - start),
           Math.abs(footer.getBoundingClientRect().top - lineBottom)
         );
       });

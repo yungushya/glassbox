@@ -2,7 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
 const BURGER_WIDTHS = [375, 768, 1023] as const;
-const DESKTOP_WIDTHS = [1024, 1440] as const;
+const DESKTOP_WIDTHS = [1024, 1440, 1920] as const;
+const RAIL_WIDTH = 84;
 const HEIGHT = 800;
 const MENU_ID = 'site-menu';
 
@@ -63,7 +64,7 @@ for (const width of BURGER_WIDTHS) {
 }
 
 for (const width of DESKTOP_WIDTHS) {
-  test(`header at ${width}px shows inline navigation without a burger`, async ({
+  test(`at ${width}px the left rail replaces the header and does not overlap content`, async ({
     page
   }) => {
     await page.setViewportSize({ width, height: HEIGHT });
@@ -77,13 +78,39 @@ for (const width of DESKTOP_WIDTHS) {
     await expect(page.locator(`#${MENU_ID}`)).not.toHaveAttribute('inert', '');
     expect(await hasHorizontalScroll(page)).toBe(false);
 
-    const heights = await page.evaluate(() => {
+    const layout = await page.evaluate(() => {
       const header = document.querySelector('[data-site-header]');
+      const main = document.querySelector('main');
+      const rect = header?.getBoundingClientRect();
 
-      return header?.getBoundingClientRect().height ?? 0;
+      return {
+        left: rect?.left ?? -1,
+        width: rect?.width ?? 0,
+        height: rect?.height ?? 0,
+        position: header ? getComputedStyle(header).position : '',
+        mainLeft: main?.getBoundingClientRect().left ?? 0,
+        scrollY: window.scrollY
+      };
     });
 
-    expect(heights).toBe(64);
+    expect(layout.position).toBe('fixed');
+    expect(layout.left).toBe(0);
+    expect(layout.width).toBe(RAIL_WIDTH);
+    expect(layout.height).toBe(HEIGHT);
+    expect(layout.mainLeft).toBeGreaterThanOrEqual(RAIL_WIDTH);
+
+    await page.mouse.wheel(0, 600);
+    await page.waitForTimeout(300);
+
+    const stays = await page.evaluate(() => {
+      const rect = document
+        .querySelector('[data-site-header]')
+        ?.getBoundingClientRect();
+
+      return { top: rect?.top ?? -1, left: rect?.left ?? -1 };
+    });
+
+    expect(stays).toEqual({ top: 0, left: 0 });
   });
 }
 
@@ -197,4 +224,55 @@ for (const { path, label } of AXE_CASES) {
       expect(results.violations).toEqual([]);
     });
   }
+}
+
+test('rail link is current on its page and reachable by keyboard', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 1280, height: HEIGHT });
+  await page.goto('/orders');
+
+  const nav = page.getByRole('navigation', { name: 'Основная навигация' });
+
+  await expect(nav.getByRole('link', { name: 'Заказы' })).toHaveAttribute(
+    'aria-current',
+    'page'
+  );
+
+  const header = page.locator('[data-site-header]');
+  const order: string[] = [];
+
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+
+  for (let index = 0; index < 5; index += 1) {
+    const inRail = await page.evaluate(() =>
+      Boolean(document.activeElement?.closest('[data-site-header]'))
+    );
+
+    order.push(inRail ? 'rail' : 'other');
+    await page.keyboard.press('Tab');
+  }
+
+  expect(order.slice(0, 4)).toEqual(['rail', 'rail', 'rail', 'rail']);
+  await expect(header.locator('a:visible, button:visible')).toHaveCount(5);
+});
+
+for (const width of [1024, 1107, 1108, 1920]) {
+  test(`rail does not scroll horizontally and header has no overflow at ${width}px`, async ({
+    page
+  }) => {
+    await page.setViewportSize({ width, height: HEIGHT });
+    await page.goto('/');
+
+    expect(await hasHorizontalScroll(page)).toBe(false);
+
+    const overflow = await page.evaluate(() => {
+      const header = document.querySelector<HTMLElement>('[data-site-header]');
+
+      return header ? header.scrollWidth > header.clientWidth : true;
+    });
+
+    expect(overflow).toBe(false);
+  });
 }

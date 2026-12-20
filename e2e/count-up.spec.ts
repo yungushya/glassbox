@@ -14,6 +14,12 @@ const installSampler = (page: Page) =>
 
     (window as unknown as { __traces: typeof traces }).__traces = traces;
 
+    let fontsReady = false;
+
+    void document.fonts.ready.then(() => {
+      fontsReady = true;
+    });
+
     const tick = () => {
       for (const metric of document.querySelectorAll<HTMLElement>(
         '[data-metric]'
@@ -21,7 +27,7 @@ const installSampler = (page: Page) =>
         const key = metric.dataset.metric ?? '';
         const live = metric.querySelector<HTMLElement>('[data-count-live]');
 
-        if (!live) continue;
+        if (!live || !fontsReady) continue;
 
         const trace = (traces[key] ??= { widths: [], texts: [] });
         const width = (live.parentElement ?? live).getBoundingClientRect()

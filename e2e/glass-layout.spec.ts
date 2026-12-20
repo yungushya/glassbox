@@ -3,7 +3,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { CARDS_PX, DESKTOP_MIN_PX, waitScanDone } from './helpers/glassPolish';
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
-import { SITE_PATHS } from './matrix';
+import { RAIL_PX, SITE_PATHS } from './matrix';
 
 const SCAN_TIMEOUT_MS = 15_000;
 const NOTE_SELECTOR = 'article[id^="glass-note-"]';
@@ -390,7 +390,10 @@ for (const width of [DESKTOP_MIN_PX, 1440]) {
     expect(result.isOpaque).toBe(true);
     expect(result.widths.length).toBeGreaterThan(0);
 
-    const expected = Math.min(560, Math.max(340, 340 + (width - 1024) * 0.24));
+    const expected = Math.min(
+      560,
+      Math.max(340, 340 + (width - RAIL_PX - 1024) * 0.24)
+    );
 
     for (const cardWidth of result.widths) {
       expect(Math.abs(cardWidth - expected)).toBeLessThanOrEqual(2);
