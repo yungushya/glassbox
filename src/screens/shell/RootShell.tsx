@@ -11,6 +11,7 @@ import type { TLocale } from '@/types/intl';
 import {
   buildAnnotations,
   GlassLayer,
+  GlassMenuToggle,
   GlassRoot,
   GlassToggle
 } from '@/modules/glass';
@@ -58,7 +59,10 @@ export const RootShell = async ({ locale, children }: IRootShellProps) => {
 
             <SkipLink />
 
-            <SiteHeader actions={<GlassToggle />} />
+            <SiteHeader
+              actions={<GlassToggle />}
+              menuActions={<GlassMenuToggle />}
+            />
 
             {children}
 

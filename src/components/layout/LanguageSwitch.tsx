@@ -1,13 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 
-import { getPathname, routing, useIntl, usePathname } from '@/contexts/intl';
+import { routing, useIntl } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
 
-import { useUrlSearch } from '@/hooks/useUrlSearch';
+import { useLanguageLink } from '@/hooks/useLanguageLink';
 
 import {
   buttonFaceVariants,
@@ -19,14 +18,11 @@ import {
 
 export const LanguageSwitch = () => {
   const { t, locale } = useIntl();
-  const router = useRouter();
-  const pathname = usePathname();
-  const search = useUrlSearch();
   const index = routing.locales.indexOf(locale);
   const target =
     routing.locales[(index + 1) % routing.locales.length] ??
     routing.defaultLocale;
-  const href = `${getPathname({ href: pathname, locale: target })}${search}`;
+  const { href, onClick } = useLanguageLink(target);
 
   return (
     <Link
@@ -34,10 +30,7 @@ export const LanguageSwitch = () => {
       hrefLang={target}
       replace
       scroll={false}
-      onClick={(event) => {
-        event.preventDefault();
-        router.replace(`${href}${window.location.hash}`, { scroll: false });
-      }}
+      onClick={onClick}
       aria-label={t(`layout.language.switchTo.${target}`)}
       className={cn(buttonShellVariants(), iconButtonClassName, 'no-underline')}
     >

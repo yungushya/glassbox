@@ -7,5 +7,6 @@ export * from './RouteMain';
 export * from './Section';
 export * from './SiteFooter';
 export * from './SiteHeader';
+export * from './SiteMenuContext';
 export * from './SkipLink';
 export * from './SmoothScroll';
