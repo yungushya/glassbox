@@ -27,7 +27,7 @@
     "владелец попросил перенести оформление выбранного варианта на остальные страницы"
   ],
   "checks": [
-    "lint, typecheck, format:check, vitest (435 тестов), pnpm build без ошибок",
+    "lint, typecheck, format:check, vitest (436 тестов), pnpm build без ошибок",
     "scripts/contrast.mjs: все пары проходят, добавлены error и on-error на лаймовой поверхности",
     "дергание воспроизведено через Playwright MCP: до правки 16 переключений hover, после 0; e2e hover-stability",
     "Playwright MCP: страницы заказов и 404 против эталона на 1440 и 375, горизонтального скролла нет на 320-2560",
