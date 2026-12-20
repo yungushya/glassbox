@@ -81,8 +81,11 @@ describe('poster surfaces and scan band', () => {
   );
 
   it('keeps big numerals visible on the dark theme', () => {
-    expect(
-      contrastRatio(themes.dark.numeral, themes.dark.bg)
-    ).toBeGreaterThanOrEqual(3);
+    const numeral = checkSurface(themes.dark, 'dark').filter(
+      (result) => result.fg === 'numeral'
+    );
+
+    expect(numeral).toHaveLength(1);
+    expect(numeral.every((result) => result.ok)).toBe(true);
   });
 });
