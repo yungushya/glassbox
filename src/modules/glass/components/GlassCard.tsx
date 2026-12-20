@@ -122,12 +122,12 @@ export const GlassCard = ({
         id={bodyId}
         isOpen={!isCollapsed}
         className='min-h-0'
-        innerClassName='flex flex-col'
+        innerClassName='-mx-2 flex flex-col'
       >
         <div
           ref={scrollRef}
           data-lenis-prevent
-          className='min-h-0 overflow-y-auto overscroll-contain pt-3 data-settling:overflow-y-hidden'
+          className='min-h-0 overflow-x-hidden overflow-y-auto overscroll-contain px-2 py-3 data-settling:overflow-y-hidden'
         >
           <AnnotationTitleContext value={titleId}>
             <AnnotationBody annotation={group.annotation} />

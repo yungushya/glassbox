@@ -50,7 +50,7 @@ export const AnnotationSection = ({
             variant='caption'
             aria-hidden='true'
             className={cn(
-              'grid size-8 shrink-0 place-items-center rounded-pill font-heading font-semibold text-bg transition-swap group-hover/section:scale-110',
+              'grid size-8 shrink-0 place-items-center rounded-pill font-heading font-semibold text-bg transition-pop motion-safe:group-hover/section:scale-120 motion-safe:group-hover/section:-rotate-12',
               isOpen ? 'bg-accent' : 'bg-inverse'
             )}
           >
