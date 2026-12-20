@@ -103,12 +103,14 @@ export const GlassCard = ({
             {isCollapsed ? (
               <Plus
                 aria-hidden='true'
-                className='size-5 transition-transform duration-(--duration-slow) ease-spring group-hover/toggle:rotate-90'
+                strokeWidth={2.6}
+                className='size-7 transition-transform duration-(--duration-slow) ease-spring [stroke-linecap:butt] motion-safe:group-hover/toggle:scale-110 motion-safe:group-hover/toggle:rotate-90'
               />
             ) : (
               <Minus
                 aria-hidden='true'
-                className='size-5 transition-transform duration-(--duration-slow) ease-spring group-hover/toggle:rotate-180'
+                strokeWidth={2.6}
+                className='size-7 transition-transform duration-(--duration-slow) ease-spring [stroke-linecap:butt] motion-safe:group-hover/toggle:scale-110 motion-safe:group-hover/toggle:rotate-90'
               />
             )}
           </IconButton>
