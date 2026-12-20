@@ -46,12 +46,13 @@ export const LanguageSwitch = () => {
         className={cn(
           buttonFaceVariants({ variant: 'secondary' }),
           iconButtonFaceClassName,
-          'px-2'
+          'overflow-hidden rounded-full'
         )}
       >
         <Typography
           as='span'
           variant='label'
+          className='text-caption leading-none tracking-wide'
         >
           {t(`layout.language.short.${target}`)}
         </Typography>
