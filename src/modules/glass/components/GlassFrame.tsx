@@ -18,11 +18,11 @@ const FRAME_ICONS = {
 } as const;
 
 const chipVariants = cva(
-  'absolute top-0 left-2 grid size-6 -translate-y-1/2 place-items-center rounded-pill',
+  'absolute top-0 left-2 grid size-7 -translate-y-1/2 place-items-center rounded-pill border-2 border-on-status',
   {
     variants: {
       status: {
-        none: 'border border-border-strong bg-surface text-text',
+        none: 'border-border-strong bg-surface text-text',
         accepted: 'bg-accepted text-on-status',
         fixed: 'bg-fixed text-on-status',
         rewritten: 'bg-rewritten text-on-status'
@@ -53,7 +53,9 @@ export const GlassFrame = ({ block }: IGlassFrameProps) => {
       <BlockFrame
         data-glass-frame={block.id}
         status={block.status}
-        className={cn('absolute -inset-(--glass-frame-inset) rounded-sm')}
+        className={cn(
+          'absolute -inset-(--glass-frame-inset) rounded-sm motion-reduce:outline-4 motion-reduce:outline-offset-0 motion-reduce:outline-accent-fill'
+        )}
       >
         <span className={chipVariants({ status: block.status })}>
           <Icon

@@ -38,10 +38,12 @@ export const useGlassOverlay = (
 ) => {
   const measure = useBlockRects();
   const lineRef = useRef<HTMLDivElement>(null);
+  const bandRef = useRef<HTMLDivElement>(null);
   const { reachedIds, passedIds } = useGlassScan(
     measure?.items ?? null,
     lineRef,
-    isLeaving
+    isLeaving,
+    bandRef
   );
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const phase = useGlassStore((state) => state.phase);
@@ -151,6 +153,7 @@ export const useGlassOverlay = (
     frameInset,
     cardLeft,
     lineRef,
+    bandRef,
     blocks,
     groups,
     placements,

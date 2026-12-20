@@ -26,7 +26,8 @@ const isSameIds = (a: string[], b: string[]) =>
 export const useGlassScan = (
   items: IBlockRect[] | null,
   lineRef: RefObject<HTMLElement | null>,
-  isLeaving: boolean
+  isLeaving: boolean,
+  bandRef?: RefObject<HTMLElement | null>
 ): IScanProgress => {
   const phase = useGlassStore((state) => state.phase);
   const finishScan = useGlassStore((state) => state.finishScan);
@@ -71,6 +72,9 @@ export const useGlassScan = (
 
       const place = () => {
         const line = lineRef.current;
+        const band = bandRef?.current;
+
+        if (band) band.style.setProperty('--scan-y', `${y}px`);
 
         if (!line) return;
 
@@ -126,7 +130,7 @@ export const useGlassScan = (
       isDisposed = true;
       stop?.();
     };
-  }, [phase, isMeasured, isLeaving, finishScan, lineRef]);
+  }, [phase, isMeasured, isLeaving, finishScan, lineRef, bandRef]);
 
   if (phase === 'ready') {
     const ids = (items ?? []).map((item) => item.id);

@@ -44,7 +44,7 @@ export const GlassDim = ({ rects, inset, width, height }: IGlassDimProps) => (
       width={width}
       height={height}
       mask={`url(#${MASK_ID})`}
-      className='fill-bg'
+      className='fill-dim'
     />
   </svg>
 );

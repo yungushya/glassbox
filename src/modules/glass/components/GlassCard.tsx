@@ -1,4 +1,4 @@
-import { ChevronDown, Crosshair } from 'lucide-react';
+import { Crosshair, Minus, Plus } from 'lucide-react';
 
 import { useIntl } from '@/contexts/intl';
 
@@ -68,7 +68,12 @@ export const GlassCard = ({
     >
       <header className='grid shrink-0 gap-2'>
         <div className='flex items-center justify-between gap-2'>
-          <Typography variant='eyebrow'>{group.number}</Typography>
+          <Typography
+            variant='eyebrow'
+            className='grid size-9 place-items-center rounded-full bg-inverse text-caption text-on-inverse'
+          >
+            {group.number}
+          </Typography>
 
           <div className='flex gap-2'>
             <IconButton
@@ -86,19 +91,24 @@ export const GlassCard = ({
             <IconButton
               aria-expanded={!isCollapsed}
               aria-controls={bodyId}
+              className='group/toggle border-on-accent-fill bg-accent-fill text-on-accent-fill'
               aria-label={t(
                 isCollapsed ? 'glass.note.expand' : 'glass.note.collapse',
                 { title: firstBlockTitle }
               )}
               onClick={onToggle}
             >
-              <ChevronDown
-                aria-hidden='true'
-                className={cn(
-                  'size-5 transition-transform duration-(--duration-base) ease-base',
-                  !isCollapsed && 'rotate-180'
-                )}
-              />
+              {isCollapsed ? (
+                <Plus
+                  aria-hidden='true'
+                  className='size-5 transition-transform duration-(--duration-slow) ease-spring group-hover/toggle:rotate-90'
+                />
+              ) : (
+                <Minus
+                  aria-hidden='true'
+                  className='size-5 transition-transform duration-(--duration-slow) ease-spring group-hover/toggle:rotate-180'
+                />
+              )}
             </IconButton>
           </div>
         </div>

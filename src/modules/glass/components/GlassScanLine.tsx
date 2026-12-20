@@ -15,7 +15,7 @@ export const GlassScanLine = ({ lineRef }: IGlassScanLineProps) => (
     data-glass-scan-line=''
     className='absolute top-0 left-0 w-full'
   >
-    <div className='h-(--scan-thickness) bg-accent shadow-scan' />
+    <div className='h-(--scan-thickness) bg-scan-edge shadow-scan' />
 
     <Typography
       as='span'
@@ -23,7 +23,7 @@ export const GlassScanLine = ({ lineRef }: IGlassScanLineProps) => (
       variant='caption'
       tone='onAccentFill'
       weight='bold'
-      className='absolute top-2 left-(--gutter) rounded-pill bg-accent-fill px-3 leading-relaxed text-on-accent-fill'
+      className='absolute top-3 left-(--gutter) rounded-pill border-2 border-on-accent-fill bg-accent-fill px-3 leading-relaxed text-on-accent-fill rail:left-[calc(var(--rail-width)+var(--gutter))]'
     >
       <IntlText path='glass.scan' />
     </Typography>
