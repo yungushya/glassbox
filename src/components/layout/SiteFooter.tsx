@@ -7,7 +7,7 @@ import { Typography } from '@/components/ui';
 export const SiteFooter = () => (
   <Container
     as='footer'
-    className='border-t border-border bg-surface py-10'
+    className='border-t-(length:--border-width-control) border-accent bg-bg py-10'
     innerClassName='grid gap-8 md:grid-cols-[1fr_auto] md:items-center'
   >
     <Typography

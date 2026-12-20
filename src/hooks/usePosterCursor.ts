@@ -32,7 +32,7 @@ export const usePosterCursor = () => {
     const tick = () => {
       pos.x += (target.x - pos.x) * CURSOR_EASE;
       pos.y += (target.y - pos.y) * CURSOR_EASE;
-      node.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
+      node.style.translate = `${pos.x}px ${pos.y}px`;
 
       const isSettled =
         Math.abs(target.x - pos.x) < CURSOR_SETTLE_PX &&
