@@ -16,7 +16,7 @@ const typographyVariants = cva('m-0', {
       h2: 'font-heading text-h2 font-bold tracking-heading text-balance',
       h3: 'font-heading text-h3 font-bold tracking-heading text-balance',
       lead: 'max-w-lead text-lead text-pretty',
-      body: 'max-w-(--measure) text-body',
+      body: 'max-w-(--measure) text-body text-pretty',
       caption: 'text-caption text-muted',
       label: 'text-body font-semibold',
       eyebrow:

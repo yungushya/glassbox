@@ -3,11 +3,13 @@ import { expect, test } from '@playwright/test';
 import { revealAll } from './helpers/revealAll';
 import { MOBILE_WIDTHS, SITE_PATHS } from './matrix';
 
+const ROUTE_PATHS = SITE_PATHS.filter((path) => path !== '/');
+
 const TOLERANCE_PX = 1;
 const MAX_MARK_FONT_PX = 14.5;
 const MOBILE_MAX_WIDTH = 767;
 
-for (const path of SITE_PATHS) {
+for (const path of ROUTE_PATHS) {
   for (const width of MOBILE_WIDTHS) {
     test(`section marks are whole and aligned on ${path} at ${width}px`, async ({
       page

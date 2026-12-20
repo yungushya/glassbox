@@ -1,5 +1,7 @@
 import { IntlText } from '@/contexts/intl';
 
+import { cn } from '@/lib/cn';
+
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
 import { PosterSlab } from '@/modules/landing/components/PosterSlab';
 import { GLASS_INTRO_ITEMS } from '@/modules/landing/constants/glassIntro';
@@ -43,23 +45,23 @@ export const GlassIntroSection = ({
   >
     <XRayBlock
       id={XRAY_IDS.glassIntro}
-      className={SLAB_BODY}
+      className={cn(SLAB_BODY, '@container')}
     >
       <ol
         data-testid='glass-intro-items'
-        className='m-0 grid list-none gap-y-2 p-0 xl:grid-cols-5'
+        className='m-0 grid list-none gap-y-2 p-0 @5xl:grid-cols-5'
       >
         {GLASS_INTRO_ITEMS.map((item, index) => (
           <li
             key={item.id}
             data-reveal-target
-            className='grid grid-cols-[clamp(4rem,14vw,6rem)_1fr] content-start items-start gap-x-4 gap-y-2 border-l-(length:--border-width-control) border-numeral px-5 pt-2 pb-6 xl:grid-cols-1'
+            className='grid grid-cols-[clamp(4rem,14vw,6rem)_1fr] content-start items-start gap-x-4 gap-y-2 border-l-(length:--border-width-control) border-numeral px-5 pt-2 pb-6 @5xl:grid-cols-1'
           >
             <Typography
               as='span'
               variant='numeral'
               aria-hidden='true'
-              className='row-span-2 text-[length:clamp(3.5rem,6.5vw,6.5rem)] xl:row-span-1'
+              className='row-span-2 text-[length:clamp(3.5rem,6.5vw,6.5rem)] @5xl:row-span-1'
             >
               {index + 1}
             </Typography>
@@ -67,14 +69,14 @@ export const GlassIntroSection = ({
             <Typography
               as='h3'
               variant='item'
-              className='mt-0 xl:mt-4'
+              className='mt-0 @5xl:mt-4'
             >
               <IntlText path={item.title} />
             </Typography>
 
             <Typography
               variant='body'
-              className='text-muted xl:mt-1'
+              className='text-muted @5xl:mt-1'
             >
               <IntlText path={item.text} />
             </Typography>

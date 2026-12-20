@@ -3,9 +3,10 @@ import { expect, test } from '@playwright/test';
 const WIDTHS = [375, 1440, 2560] as const;
 const TOLERANCE_PX = 1;
 const MAX_LINE_CHARS = 68;
+const STACK_BELOW_PX = 768;
 
 for (const width of WIDTHS) {
-  test(`hero text and button share one left edge at ${width}px`, async ({
+  test(`hero text and sticker link follow the poster layout at ${width}px`, async ({
     page
   }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -22,14 +23,29 @@ for (const width of WIDTHS) {
       return {
         title: left(hero?.querySelector('h1')),
         paragraphs: paragraphs.map(left),
-        button: left(hero?.querySelector('a'))
+        button: left(hero?.querySelector('a')),
+        stickerRight:
+          hero?.querySelector('a')?.getBoundingClientRect().right ?? Number.NaN,
+        heroRight: hero?.getBoundingClientRect().right ?? Number.NaN,
+        href: hero?.querySelector('a')?.getAttribute('href')
       };
     });
 
     expect(edges.paragraphs.length).toBeGreaterThanOrEqual(1);
 
-    for (const edge of [...edges.paragraphs, edges.button]) {
+    const isStacked = width < STACK_BELOW_PX;
+
+    for (const edge of isStacked
+      ? [...edges.paragraphs, edges.button]
+      : edges.paragraphs) {
       expect(Math.abs(edge - edges.title)).toBeLessThanOrEqual(TOLERANCE_PX);
+    }
+
+    expect(edges.href).toBe('#how');
+
+    if (!isStacked) {
+      expect(edges.button).toBeGreaterThan(width / 2);
+      expect(edges.stickerRight).toBeLessThan(edges.heroRight);
     }
   });
 

@@ -1,4 +1,4 @@
-export const SLAB_BODY = 'mx-auto w-full max-w-(--container)';
+export const SLAB_BODY = 'mx-auto w-full max-w-(--poster-max)';
 
 export const STICKER_PATH_ID = 'sticker-circle';
 

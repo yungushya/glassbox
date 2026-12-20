@@ -23,7 +23,7 @@ export const HeroSticker = () => {
       <svg
         aria-hidden='true'
         viewBox='0 0 200 200'
-        className='absolute inset-0 size-full animate-spin-slow overflow-visible'
+        className='absolute inset-0 size-full overflow-visible'
       >
         <defs>
           <path
@@ -32,21 +32,23 @@ export const HeroSticker = () => {
           />
         </defs>
 
-        <text
-          textLength={CIRCLE_LENGTH}
-          lengthAdjust='spacing'
-          className='fill-current font-heading text-[12.5px] font-semibold'
-        >
-          <textPath href={`#${STICKER_PATH_ID}`}>
-            {`${word} ${word} ${word} `}
-          </textPath>
-        </text>
+        <g className='origin-center animate-spin-slow [transform-box:view-box]'>
+          <text
+            textLength={CIRCLE_LENGTH}
+            lengthAdjust='spacing'
+            className='fill-current font-heading text-[12.5px] font-semibold'
+          >
+            <textPath href={`#${STICKER_PATH_ID}`}>
+              {`${word} ${word} ${word} `}
+            </textPath>
+          </text>
+        </g>
       </svg>
 
       <Typography
         as='span'
         variant='label'
-        className='max-w-24 text-center font-heading text-button leading-tight font-bold'
+        className='relative max-w-24 text-center font-heading text-button leading-tight font-bold'
       >
         <IntlText path='landing.hero.ctaHow' />
       </Typography>

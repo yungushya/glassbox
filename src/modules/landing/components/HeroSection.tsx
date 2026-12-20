@@ -46,14 +46,14 @@ export const HeroSection = ({ id, isActive }: IHeroSectionProps) => {
         >
           <span className='block'>{`${first} `}</span>
 
-          <span className='block text-accent-text md:pl-[7vw]'>{rest}</span>
+          <span className='block pl-[7vw] text-accent-text'>{rest}</span>
         </Typography>
       }
     >
       <div className={cn(SLAB_BODY, 'grid gap-8')}>
         <Typography
           variant='lead'
-          className='max-w-[30rem] text-[length:clamp(1.2rem,1.05rem+0.5vw,1.4rem)]'
+          className='max-w-[30rem] text-[1.4rem] leading-[1.3]'
         >
           <IntlText path='landing.hero.lead' />
         </Typography>

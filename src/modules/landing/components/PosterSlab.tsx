@@ -49,7 +49,7 @@ export const PosterSlab = ({
     <div
       data-reveal-target
       className={cn(
-        'mx-auto flex w-full max-w-(--container) items-start gap-5',
+        'mx-auto flex w-full max-w-(--poster-max) items-start gap-5',
         innerClassName
       )}
     >

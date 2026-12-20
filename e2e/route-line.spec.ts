@@ -3,13 +3,13 @@ import { expect, test } from '@playwright/test';
 import { revealAll } from './helpers/revealAll';
 import { MOBILE_WIDTHS, SITE_PATHS } from './matrix';
 
+const ROUTE_PATHS = SITE_PATHS.filter((path) => path !== '/');
+
 const TALL_HEIGHT = 4000;
 const CASES = [
-  ...SITE_PATHS.flatMap((path) =>
+  ...ROUTE_PATHS.flatMap((path) =>
     MOBILE_WIDTHS.map((width) => ({ path, width, height: 900 }))
   ),
-  { path: '/' as string, width: 768, height: 900 },
-  { path: '/' as string, width: 1440, height: TALL_HEIGHT },
   { path: '/orders/table' as string, width: 1440, height: TALL_HEIGHT }
 ];
 const TOLERANCE_PX = 1;

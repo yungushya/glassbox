@@ -57,6 +57,7 @@
   --spacing: 0.25rem;
   --gutter: clamp(1rem, 4vw, 3rem);
   --container: 90rem;
+  --poster-max: 120rem;
   --header-height: 4rem;
   --rail-width: 5.25rem;
   --breakpoint-rail: 64rem;

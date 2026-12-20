@@ -15,7 +15,7 @@ export const GlassDim = ({ rects, inset, width, height }: IGlassDimProps) => (
     data-glass-dim=''
     width={width}
     height={height}
-    className='pointer-events-none absolute top-0 left-0 motion-safe:animate-dim-in'
+    className='pointer-events-none absolute top-0 left-0 max-w-full motion-safe:animate-dim-in'
     style={{ opacity: 'var(--glass-dim)' }}
   >
     <defs>
