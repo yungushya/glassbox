@@ -51,11 +51,13 @@ export const Button = ({
 }: IButtonProps) => (
   <button
     type={type}
+    data-magnet={variant === 'link' ? undefined : ''}
     className={cn(buttonShellVariants({ variant }), className)}
     {...props}
   >
     <span
       data-button-face=''
+      data-magnet-layer={variant === 'link' ? undefined : ''}
       className={cn(buttonFaceVariants({ variant }))}
     >
       {children}

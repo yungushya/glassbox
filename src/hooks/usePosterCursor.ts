@@ -1,16 +1,13 @@
 import { useEffect, useRef } from 'react';
 
+import { useMagnet } from '@/hooks/useMagnet';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 import {
   CURSOR_EASE,
   CURSOR_HOT_SELECTOR,
   CURSOR_SETTLE_PX,
-  FINE_POINTER_QUERY,
-  MAGNET_LAYER_SELECTOR,
-  MAGNET_PULL,
-  MAGNET_REACH,
-  MAGNET_SELECTOR
+  FINE_POINTER_QUERY
 } from '@/constants/cursor';
 import { REDUCED_MOTION_QUERY } from '@/constants/motion-queries';
 
@@ -19,6 +16,8 @@ export const usePosterCursor = () => {
   const isFine = useMediaQuery(FINE_POINTER_QUERY);
   const isReduced = useMediaQuery(REDUCED_MOTION_QUERY);
   const isEnabled = isFine && !isReduced;
+
+  useMagnet(isEnabled);
 
   useEffect(() => {
     const node = ref.current;
@@ -61,24 +60,6 @@ export const usePosterCursor = () => {
         source instanceof Element && source.closest(CURSOR_HOT_SELECTOR);
 
       node.dataset.hot = isHot ? 'true' : 'false';
-
-      document
-        .querySelectorAll<HTMLElement>(MAGNET_SELECTOR)
-        .forEach((item) => {
-          const box = item.getBoundingClientRect();
-          const dx = event.clientX - (box.left + box.width / 2);
-          const dy = event.clientY - (box.top + box.height / 2);
-          const reach = Math.max(box.width, box.height) * MAGNET_REACH;
-          const isNear = Math.hypot(dx, dy) < reach;
-
-          const layer = item.querySelector<HTMLElement>(MAGNET_LAYER_SELECTOR);
-
-          if (!layer) return;
-
-          layer.style.transform = isNear
-            ? `translate(${dx * MAGNET_PULL}px, ${dy * MAGNET_PULL}px)`
-            : '';
-        });
 
       if (!frame) frame = requestAnimationFrame(tick);
     };

@@ -24,6 +24,7 @@ export const ButtonLink = ({
   ...props
 }: IButtonLinkProps) => (
   <Link
+    data-magnet={variant === 'link' ? undefined : ''}
     className={cn(
       buttonShellVariants({ variant }),
       variant !== 'link' && 'no-underline',
@@ -33,6 +34,7 @@ export const ButtonLink = ({
   >
     <span
       data-button-face=''
+      data-magnet-layer={variant === 'link' ? undefined : ''}
       className={cn(buttonFaceVariants({ variant }))}
     >
       {children}
