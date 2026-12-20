@@ -155,12 +155,36 @@ test.describe('scan', () => {
     test(`speed is constant on ${path}`, async ({ page }) => {
       await open(page, path);
 
-      const startedAt = Date.now();
+      await page.evaluate(() => {
+        const marks = { appeared: 0, removed: 0 };
+        const lineSelector = '[data-glass-scan-line]';
+
+        const observer = new MutationObserver(() => {
+          const hasLine = !!document.querySelector(lineSelector);
+
+          if (hasLine && !marks.appeared) marks.appeared = performance.now();
+          if (!hasLine && marks.appeared && !marks.removed) {
+            marks.removed = performance.now();
+            observer.disconnect();
+          }
+        });
+
+        Object.assign(window, { __scanMarks: marks });
+        observer.observe(document.body, { childList: true, subtree: true });
+      });
 
       await glassToggle(page).click();
       await waitScanDone(page);
 
-      const seconds = (Date.now() - startedAt) / 1000;
+      const seconds = await page.evaluate(() => {
+        const marks = (
+          window as unknown as {
+            __scanMarks: { appeared: number; removed: number };
+          }
+        ).__scanMarks;
+
+        return (marks.removed - marks.appeared) / 1000;
+      });
       const extent = await page.evaluate(() => {
         const frames = Array.from(
           document.querySelectorAll<HTMLElement>('[data-glass-content]')
@@ -176,7 +200,7 @@ test.describe('scan', () => {
       const expected = extent / SCAN_SPEED_PX_PER_S;
 
       expect(seconds).toBeGreaterThan(expected * 0.7);
-      expect(seconds).toBeLessThan(expected * 1.4 + 1.5);
+      expect(seconds).toBeLessThan(expected * 1.4 + 0.5);
     });
   }
 

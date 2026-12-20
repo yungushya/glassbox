@@ -38,5 +38,26 @@ export const revealAll = async (page: Page) => {
         .map((animation) => animation.finished)
     )
   );
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        const FRAMES = 12;
+        let last = -1;
+        let steady = 0;
+
+        const tick = () => {
+          const height = document.documentElement.scrollHeight;
+
+          steady = height === last ? steady + 1 : 0;
+          last = height;
+
+          if (steady >= FRAMES) resolve();
+          else requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+      })
+  );
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 };
