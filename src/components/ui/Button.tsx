@@ -56,7 +56,7 @@ export const Button = ({
   >
     <span
       data-button-face=''
-      className={buttonFaceVariants({ variant })}
+      className={cn(buttonFaceVariants({ variant }))}
     >
       {children}
     </span>

@@ -33,7 +33,7 @@ export const ButtonLink = ({
   >
     <span
       data-button-face=''
-      className={buttonFaceVariants({ variant })}
+      className={cn(buttonFaceVariants({ variant }))}
     >
       {children}
     </span>
