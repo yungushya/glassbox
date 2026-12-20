@@ -4,6 +4,7 @@ import {
   MAGNET_EASE,
   MAGNET_EXIT_REACH,
   MAGNET_LAYER_SELECTOR,
+  MAGNET_MAX_PX,
   MAGNET_PULL,
   MAGNET_REACH,
   MAGNET_SELECTOR,
@@ -18,6 +19,9 @@ interface IMagnetState {
   targetY: number;
   isEngaged: boolean;
 }
+
+const clampPull = (value: number) =>
+  Math.max(-MAGNET_MAX_PX, Math.min(MAGNET_MAX_PX, value));
 
 export const useMagnet = (isEnabled: boolean) => {
   useEffect(() => {
@@ -86,8 +90,8 @@ export const useMagnet = (isEnabled: boolean) => {
           };
 
           state.isEngaged = isNear;
-          state.targetX = isNear ? dx * MAGNET_PULL : 0;
-          state.targetY = isNear ? dy * MAGNET_PULL : 0;
+          state.targetX = isNear ? clampPull(dx * MAGNET_PULL) : 0;
+          state.targetY = isNear ? clampPull(dy * MAGNET_PULL) : 0;
           states.set(item, state);
         });
 

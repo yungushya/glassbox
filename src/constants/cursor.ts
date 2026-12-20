@@ -11,6 +11,8 @@ export const MAGNET_SELECTOR = '[data-magnet]';
 
 export const MAGNET_PULL = 0.22;
 
+export const MAGNET_MAX_PX = 8;
+
 export const MAGNET_REACH = 0.9;
 
 export const MAGNET_EXIT_REACH = 1.15;

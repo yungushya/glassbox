@@ -4,7 +4,7 @@ import type { ComponentPropsWithoutRef } from 'react';
 import { cn } from '@/lib/cn';
 
 export const buttonShellVariants = cva(
-  'group/button relative inline-flex cursor-pointer rounded-pill disabled:pointer-events-none',
+  'group/button relative inline-flex cursor-pointer rounded-pill disabled:pointer-events-none data-magnet:before:absolute data-magnet:before:-inset-2 data-magnet:before:rounded-[inherit]',
   {
     variants: {
       variant: {
