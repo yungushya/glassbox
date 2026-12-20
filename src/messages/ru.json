@@ -105,8 +105,7 @@
       "orderDashboardMetrics": "Дашборд: период и карточки",
       "orderDashboardVisits": "Дашборд: график посетителей",
       "orderDashboardTopics": "Дашборд: график заказов",
-      "orderDashboardChannels": "Дашборд: график источников",
-      "landingProof": "Доказательства: цифры из журнала"
+      "orderDashboardChannels": "Дашборд: график источников"
     },
     "note": {
       "noData": "Нет данных",

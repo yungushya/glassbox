@@ -13,8 +13,7 @@ export const XRAY_IDS = {
   orderDashboardMetrics: 'order-dashboard-metrics',
   orderDashboardVisits: 'order-dashboard-visits',
   orderDashboardTopics: 'order-dashboard-topics',
-  orderDashboardChannels: 'order-dashboard-channels',
-  landingProof: 'landing-proof'
+  orderDashboardChannels: 'order-dashboard-channels'
 } as const;
 
 export const BLOCK_LABELS: Record<string, TMessagePath> = {
@@ -30,6 +29,5 @@ export const BLOCK_LABELS: Record<string, TMessagePath> = {
   [XRAY_IDS.orderDashboardMetrics]: 'glass.blocks.orderDashboardMetrics',
   [XRAY_IDS.orderDashboardVisits]: 'glass.blocks.orderDashboardVisits',
   [XRAY_IDS.orderDashboardTopics]: 'glass.blocks.orderDashboardTopics',
-  [XRAY_IDS.orderDashboardChannels]: 'glass.blocks.orderDashboardChannels',
-  [XRAY_IDS.landingProof]: 'glass.blocks.landingProof'
+  [XRAY_IDS.orderDashboardChannels]: 'glass.blocks.orderDashboardChannels'
 };

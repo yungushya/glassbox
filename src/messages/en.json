@@ -105,8 +105,7 @@
       "orderDashboardMetrics": "Dashboard: period and cards",
       "orderDashboardVisits": "Dashboard: visitors chart",
       "orderDashboardTopics": "Dashboard: orders chart",
-      "orderDashboardChannels": "Dashboard: sources chart",
-      "landingProof": "Proof: figures from the journal"
+      "orderDashboardChannels": "Dashboard: sources chart"
     },
     "note": {
       "noData": "No data",
