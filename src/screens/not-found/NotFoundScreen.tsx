@@ -1,46 +1,61 @@
 import { IntlText } from '@/contexts/intl';
 
+import { cn } from '@/lib/cn';
+
+import { SLAB_BODY } from '@/constants/poster';
 import { ROUTES } from '@/constants/routes';
 
-import { RouteMain } from '@/components/layout';
+import { BleedMain, PosterSlab } from '@/components/layout';
 import { ButtonLink, Typography } from '@/components/ui';
 
 export const NotFoundScreen = () => (
-  <RouteMain>
-    <section className='flex flex-col items-start gap-6 pt-16 md:pt-24'>
-      <Typography
-        variant='eyebrow'
-        aria-hidden='true'
-      >
-        <IntlText path='notFound.code' />
-      </Typography>
-
-      <Typography
-        as='h1'
-        variant='h1'
-      >
-        <IntlText path='notFound.title' />
-      </Typography>
-
-      <Typography variant='lead'>
-        <IntlText path='notFound.lead' />
-      </Typography>
-
-      <div className='flex flex-wrap gap-4 pb-2'>
-        <ButtonLink
-          href='/'
-          variant='primary'
+  <BleedMain>
+    <PosterSlab
+      id='not-found'
+      surface='cobalt'
+      className='min-h-[calc(100svh-var(--header-height))] content-center'
+    >
+      <div className={cn(SLAB_BODY, 'grid justify-items-start gap-6')}>
+        <Typography
+          variant='display'
+          aria-hidden='true'
+          className='[font-weight:900] text-accent-text'
         >
-          <IntlText path='notFound.home' />
-        </ButtonLink>
+          <IntlText path='notFound.code' />
+        </Typography>
 
-        <ButtonLink
-          href={ROUTES.orders}
-          variant='secondary'
+        <Typography
+          id='not-found-title'
+          as='h1'
+          variant='h1'
+          className='[font-weight:800]'
         >
-          <IntlText path='notFound.orders' />
-        </ButtonLink>
+          <IntlText path='notFound.title' />
+        </Typography>
+
+        <Typography
+          variant='lead'
+          className='max-w-[34rem]'
+        >
+          <IntlText path='notFound.lead' />
+        </Typography>
+
+        <div className='flex flex-wrap gap-4 pt-2'>
+          <ButtonLink
+            href='/'
+            variant='primary'
+          >
+            <IntlText path='notFound.home' />
+          </ButtonLink>
+
+          <ButtonLink
+            href={ROUTES.orders}
+            variant='secondary'
+          >
+            <IntlText path='notFound.orders' />
+          </ButtonLink>
+        </div>
       </div>
-    </section>
-  </RouteMain>
+    </PosterSlab>
+  </BleedMain>
 );
