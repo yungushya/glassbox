@@ -421,8 +421,6 @@ test.describe('text link button', () => {
 
     const before = await link.boundingBox();
     const style = await link.evaluate((element) => {
-      const css = getComputedStyle(element);
-
       const face = element.querySelector('[data-button-face]') ?? element;
       const faceCss = getComputedStyle(face);
 
