@@ -24,17 +24,17 @@ describe('scrollMemory', () => {
   });
 
   it('stores a rounded non-negative position per route', () => {
-    saveScrollPosition('/ai-workflow', 1234.6);
+    saveScrollPosition('/orders', 1234.6);
     saveScrollPosition('/stack', -20);
 
-    expect(readScrollPosition('/ai-workflow')).toBe(1235);
+    expect(readScrollPosition('/orders')).toBe(1235);
     expect(readScrollPosition('/stack')).toBe(0);
   });
 
   it('keeps the latest value for the same route', () => {
-    saveScrollPosition('/ai-workflow', 100);
-    saveScrollPosition('/ai-workflow', 900);
+    saveScrollPosition('/orders', 100);
+    saveScrollPosition('/orders', 900);
 
-    expect(readScrollPosition('/ai-workflow')).toBe(900);
+    expect(readScrollPosition('/orders')).toBe(900);
   });
 });

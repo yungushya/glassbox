@@ -24,7 +24,7 @@ src/
   types/          общие типы, файлы *.types.ts
   lib/            утилиты (cn и прочее)
   messages/       ru.json, en.json
-  data/           stack.ts и сгенерированные commits.json, snapshots.json
+  data/           статичные данные заказов и дашборда
   styles/         глобальные стили, токены
 worklog/          записи журнала
 ```
@@ -144,7 +144,7 @@ typescript-eslint, react-hooks, jsx-a11y, eslint-plugin-react только с п
 - Tailwind, cva, clsx и tailwind-merge (функция cn), Typography как единая типографика
 - Zustand, React Hook Form, Zod
 - Radix или shadcn: брать только нужные компоненты (Dialog, Popover, Tooltip, Switch, Slider, Tabs, DropdownMenu) и полностью перерабатывать под нашу дизайн-систему
-- Motion для переходов интерфейса, GSAP для таймлайна сканирования и сцен лендинга, оба грузить лениво. Перед использованием GSAP проверить актуальную лицензию
+- Motion для переходов интерфейса, GSAP для таймлайна сканирования, оба грузить лениво. Перед использованием GSAP проверить актуальную лицензию
 - Floating UI (@floating-ui/react-dom) для позиционирования списка Select и подсказок: список выбора не обрезается блоками с overflow и умещается в экран
 - Sonner для тостов (один Toaster, оформление под дизайн-систему через unstyled и classNames)
 - lucide-react для иконок (только используемые, никаких самодельных значков)
