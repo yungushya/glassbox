@@ -68,6 +68,7 @@
   "layout": {
     "skip": "Skip to content",
     "menu": "Menu",
+    "menuClose": "Close menu",
     "brand": "Glassbox, home",
     "language": {
       "switchTo": {

@@ -3,19 +3,72 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from '@/contexts/intl';
 
 import { FOCUSABLE_SELECTOR, getTrapTarget } from '@/lib/focusTrap';
+import { pauseSmoothScroll, resumeSmoothScroll } from '@/lib/smoothScroll';
 
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
-import { HEADER_MENU_ID, RAIL_QUERY } from '@/constants/header';
+import {
+  HEADER_MENU_ID,
+  MENU_SCRIM_ATTRIBUTE,
+  RAIL_QUERY
+} from '@/constants/header';
 
 const MAX_FOCUS_FRAMES = 12;
 
+const getPanel = () => document.getElementById(HEADER_MENU_ID);
+
 const getPanelItems = () =>
   Array.from(
-    document
-      .getElementById(HEADER_MENU_ID)
-      ?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? []
+    getPanel()?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? []
   );
+
+const makeBackgroundInert = (panel: HTMLElement) => {
+  const inerted: HTMLElement[] = [];
+  let node: HTMLElement | null = panel;
+
+  while (node && node !== document.body) {
+    const current: HTMLElement = node;
+
+    Array.from(current.parentElement?.children ?? []).forEach((sibling) => {
+      if (
+        sibling === current ||
+        !(sibling instanceof HTMLElement) ||
+        sibling.hasAttribute(MENU_SCRIM_ATTRIBUTE) ||
+        sibling.inert
+      )
+        return;
+
+      sibling.inert = true;
+      inerted.push(sibling);
+    });
+
+    node = current.parentElement;
+  }
+
+  return () => inerted.forEach((item) => (item.inert = false));
+};
+
+const lockScroll = () => {
+  const root = document.documentElement;
+  const gap = window.innerWidth - root.clientWidth;
+  const previous = {
+    rootOverflow: root.style.overflow,
+    bodyOverflow: document.body.style.overflow,
+    bodyPadding: document.body.style.paddingRight
+  };
+
+  root.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  if (gap > 0) document.body.style.paddingRight = `${gap}px`;
+  pauseSmoothScroll();
+
+  return () => {
+    root.style.overflow = previous.rootOverflow;
+    document.body.style.overflow = previous.bodyOverflow;
+    document.body.style.paddingRight = previous.bodyPadding;
+    resumeSmoothScroll();
+  };
+};
 
 export const useSiteMenu = () => {
   const pathname = usePathname();
@@ -23,19 +76,35 @@ export const useSiteMenu = () => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [state, setState] = useState({ path: pathname, isOpen: false });
 
-  if (state.path !== pathname) setState({ path: pathname, isOpen: false });
-
-  const isOpen = state.path === pathname && state.isOpen;
-
-  const close = () => {
+  if (state.path !== pathname || (isDesktop && state.isOpen))
     setState({ path: pathname, isOpen: false });
-    buttonRef.current?.focus();
-  };
+
+  const isOpen = state.path === pathname && state.isOpen && !isDesktop;
+
+  const close = () => setState({ path: pathname, isOpen: false });
 
   const toggle = () => setState({ path: pathname, isOpen: !isOpen });
 
   useEffect(() => {
-    if (!isOpen || isDesktop) return;
+    if (!isOpen) return;
+
+    const panel = getPanel();
+
+    if (!panel) return;
+
+    const restoreInert = makeBackgroundInert(panel);
+    const restoreScroll = lockScroll();
+    const button = buttonRef.current;
+
+    return () => {
+      restoreInert();
+      restoreScroll();
+      button?.focus();
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
 
     let frame = 0;
     let attempts = 0;
@@ -57,7 +126,7 @@ export const useSiteMenu = () => {
     frame = requestAnimationFrame(focusFirst);
 
     return () => cancelAnimationFrame(frame);
-  }, [isOpen, isDesktop]);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -65,15 +134,14 @@ export const useSiteMenu = () => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setState({ path: pathname, isOpen: false });
-        buttonRef.current?.focus();
 
         return;
       }
 
-      if (event.key !== 'Tab' || isDesktop || !buttonRef.current) return;
+      if (event.key !== 'Tab') return;
 
       const target = getTrapTarget(
-        [buttonRef.current, ...getPanelItems()],
+        getPanelItems(),
         document.activeElement,
         event.shiftKey
       );
@@ -87,7 +155,14 @@ export const useSiteMenu = () => {
     document.addEventListener('keydown', onKeyDown);
 
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, isDesktop, pathname]);
+  }, [isOpen, pathname]);
 
-  return { buttonRef, isOpen, isPanelOpen: isOpen || isDesktop, close, toggle };
+  return {
+    buttonRef,
+    isOpen,
+    isDesktop,
+    isPanelOpen: isOpen || isDesktop,
+    close,
+    toggle
+  };
 };

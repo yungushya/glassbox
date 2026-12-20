@@ -5,9 +5,11 @@ import type { ReactNode } from 'react';
 
 import { Link, useIntl } from '@/contexts/intl';
 
+import { cn } from '@/lib/cn';
+
 import { useSiteMenu } from '@/hooks/useSiteMenu';
 
-import { HEADER_MENU_ID } from '@/constants/header';
+import { HEADER_MENU_ID, MENU_SCRIM_ATTRIBUTE } from '@/constants/header';
 import { ROUTES } from '@/constants/routes';
 import { SITE_NAME } from '@/constants/site';
 
@@ -23,7 +25,8 @@ interface ISiteHeaderProps {
 
 export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
   const { t } = useIntl();
-  const { buttonRef, isOpen, isPanelOpen, close, toggle } = useSiteMenu();
+  const { buttonRef, isOpen, isDesktop, isPanelOpen, close, toggle } =
+    useSiteMenu();
 
   return (
     <Header>
@@ -68,13 +71,39 @@ export const SiteHeader = ({ actions }: ISiteHeaderProps) => {
           )}
         </IconButton>
 
+        <button
+          type='button'
+          tabIndex={-1}
+          aria-hidden='true'
+          {...{ [MENU_SCRIM_ATTRIBUTE]: '' }}
+          className={cn(
+            'fixed inset-0 z-1 cursor-default bg-scrim transition-opacity duration-(--duration-base) ease-base rail:hidden',
+            isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+          )}
+          onClick={close}
+        />
+
         <Collapse
           id={HEADER_MENU_ID}
           isOpen={isPanelOpen}
-          className='max-rail:absolute max-rail:inset-x-0 max-rail:top-[calc(100%+var(--border-width-control))] max-rail:border-b-(length:--border-width-control) max-rail:border-accent max-rail:bg-bg rail:visible rail:contents'
-          innerClassName='rail:contents'
+          role={isDesktop ? undefined : 'dialog'}
+          aria-modal={isDesktop ? undefined : true}
+          aria-label={isDesktop ? undefined : t('layout.menu')}
+          className='max-rail:fixed max-rail:inset-y-0 max-rail:right-0 max-rail:z-2 max-rail:w-[min(86vw,22.5rem)] max-rail:grid-rows-[1fr] max-rail:border-l-(length:--border-width-control) max-rail:border-accent max-rail:bg-bg max-rail:transition-[translate,opacity,visibility] max-rail:data-[collapse=closed]:translate-x-full motion-reduce:max-rail:translate-x-0 rail:visible rail:contents'
+          innerClassName='max-rail:overflow-y-auto rail:contents'
         >
-          <div className='max-rail:grid max-rail:gap-5 max-rail:px-(--gutter) max-rail:py-5 rail:contents'>
+          <div className='max-rail:grid max-rail:content-start max-rail:gap-5 max-rail:p-(--gutter) rail:contents'>
+            <IconButton
+              aria-label={t('layout.menuClose')}
+              className='justify-self-end rail:hidden'
+              onClick={close}
+            >
+              <X
+                aria-hidden='true'
+                className='size-5'
+              />
+            </IconButton>
+
             <SiteNav
               label='nav.label'
               variant='header'

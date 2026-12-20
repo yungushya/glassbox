@@ -10,6 +10,10 @@ export const registerLenis = (lenis: Lenis | null) => {
   instance = lenis;
 };
 
+export const pauseSmoothScroll = () => instance?.stop();
+
+export const resumeSmoothScroll = () => instance?.start();
+
 export const scrollToTarget = (target: HTMLElement) => {
   if (instance) {
     instance.scrollTo(target, { offset: -getHeaderHeight() });

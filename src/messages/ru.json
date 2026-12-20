@@ -68,6 +68,7 @@
   "layout": {
     "skip": "К содержимому",
     "menu": "Меню",
+    "menuClose": "Закрыть меню",
     "brand": "Glassbox, на главную",
     "language": {
       "switchTo": {

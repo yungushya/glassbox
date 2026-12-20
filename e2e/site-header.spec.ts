@@ -52,13 +52,17 @@ for (const width of BURGER_WIDTHS) {
       page.getByRole('button', { name: /Glass mode/i }).first()
     ).toBeVisible();
 
-    const box = await page.locator(`#${MENU_ID}`).boundingBox();
-    const header = await page.locator('[data-site-header]').boundingBox();
+    await expect
+      .poll(async () => {
+        const box = await page.locator(`#${MENU_ID}`).boundingBox();
 
-    expect(box?.width ?? 0).toBeLessThanOrEqual(width);
-    expect(box?.y ?? 0).toBeGreaterThanOrEqual(
-      (header?.y ?? 0) + (header?.height ?? 0) - 2
-    );
+        return box ? Math.round(box.x + box.width) : 0;
+      })
+      .toBe(width);
+
+    const box = await page.locator(`#${MENU_ID}`).boundingBox();
+
+    expect(box?.width ?? 0).toBeLessThanOrEqual(360);
     expect(await hasHorizontalScroll(page)).toBe(false);
   });
 }
@@ -125,10 +129,7 @@ test('burger opens, closes with Escape and returns focus', async ({ page }) => {
   await expect(page.locator(`#${MENU_ID}`)).not.toHaveAttribute('inert', '');
 
   await expect(
-    page
-      .getByRole('navigation', { name: 'Основная навигация' })
-      .getByRole('link')
-      .first()
+    page.getByRole('button', { name: 'Закрыть меню' })
   ).toBeFocused();
 
   await page.keyboard.press('Escape');
@@ -138,9 +139,7 @@ test('burger opens, closes with Escape and returns focus', async ({ page }) => {
   await expect(page.locator(`#${MENU_ID}`)).toHaveAttribute('inert', '');
 });
 
-test('burger toggles by a second click without layout shift', async ({
-  page
-}) => {
+test('close button closes the menu without layout shift', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: HEIGHT });
   await page.goto('/');
 
@@ -152,7 +151,7 @@ test('burger toggles by a second click without layout shift', async ({
 
   const during = await page.evaluate(() => document.body.scrollHeight);
 
-  await button.click();
+  await page.getByRole('button', { name: 'Закрыть меню' }).click();
   await expect(button).toHaveAttribute('aria-expanded', 'false');
 
   expect(during).toBe(before);
