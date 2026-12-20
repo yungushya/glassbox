@@ -50,7 +50,7 @@ export const AnnotationBody = ({
         <AnnotationRow
           term={<IntlText path='glass.note.author' />}
           index={0}
-          className='border-t-0 pt-0 pb-3'
+          className='border-t-0 pt-0 pb-2'
         >
           <IntlText path={`glass.note.authors.${annotation.author}`} />
         </AnnotationRow>

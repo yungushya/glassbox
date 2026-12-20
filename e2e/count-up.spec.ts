@@ -28,6 +28,8 @@ const installSampler = (page: Page) =>
         const live = metric.querySelector<HTMLElement>('[data-count-live]');
 
         if (!live || !fontsReady) continue;
+        if (document.fonts.status !== 'loaded' || document.fonts.size === 0)
+          continue;
 
         const trace = (traces[key] ??= { widths: [], texts: [] });
         const width = (live.parentElement ?? live).getBoundingClientRect()
