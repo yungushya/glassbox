@@ -1,15 +1,11 @@
 import { useEffect, useId, useRef } from 'react';
 
-import { scrollToTarget } from '@/lib/smoothScroll';
-
 import { useSettleScroll } from '@/hooks/useSettleScroll';
 
-import { XRAY_SELECTOR } from '@/modules/glass/constants/layout';
 import { useGlassStore } from '@/modules/glass/store/glassStore';
 
 export const useGlassCard = (
   groupId: string,
-  firstBlockId: string,
   onHeight: (id: string, height: number) => void,
   isVisible: boolean
 ) => {
@@ -67,14 +63,6 @@ export const useGlassCard = (
     toggleRef.current?.focus();
   };
 
-  const onToBlock = () => {
-    const target = Array.from(
-      document.querySelectorAll<HTMLElement>(XRAY_SELECTOR)
-    ).find((element) => element.dataset.xrayId === firstBlockId);
-
-    if (target) scrollToTarget(target);
-  };
-
   return {
     ref,
     collapseRef,
@@ -84,7 +72,6 @@ export const useGlassCard = (
     bodyId,
     isCollapsed,
     onToggle,
-    onCollapse,
-    onToBlock
+    onCollapse
   };
 };

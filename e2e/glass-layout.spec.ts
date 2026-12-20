@@ -286,6 +286,12 @@ test('long fields can be expanded and cards stay apart', async ({ page }) => {
   await page.goto('/');
   await enableGlass(page);
 
+  await page
+    .locator(NOTE_SELECTOR)
+    .first()
+    .getByRole('button', { name: 'Кратко' })
+    .click();
+
   const toggle = page
     .getByRole('button', { name: 'Показать полностью' })
     .first();
@@ -331,7 +337,7 @@ test('one journal record gives one card with a matching block count', async ({
   const cards = await page.locator(NOTE_SELECTOR).evaluateAll((nodes) =>
     nodes.map((node) => ({
       id: node.id,
-      text: node.textContent ?? '',
+      count: node.getAttribute('data-block-count'),
       linked: document.querySelectorAll(
         `[data-xray-id][aria-describedby="${node.id}"]`
       ).length
@@ -342,7 +348,7 @@ test('one journal record gives one card with a matching block count', async ({
 
   for (const card of cards) {
     expect(card.linked, card.id).toBeGreaterThan(0);
-    expect(card.text, card.id).toContain(`Блоки: ${card.linked}`);
+    expect(card.count, card.id).toBe(String(card.linked));
   }
 });
 

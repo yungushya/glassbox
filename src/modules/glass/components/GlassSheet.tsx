@@ -44,10 +44,7 @@ const GlassSheetContent = ({ group, total }: IGlassSheetContentProps) => {
           <SheetClose label={t('glass.note.close')} />
         </div>
 
-        <AnnotationBody
-          annotation={group.annotation}
-          blockIds={group.blockIds}
-        />
+        <AnnotationBody annotation={group.annotation} />
       </div>
     </SheetContent>
   );

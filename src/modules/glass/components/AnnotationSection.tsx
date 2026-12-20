@@ -17,20 +17,18 @@ export const AnnotationTitleContext = createContext<string | undefined>(
 interface IAnnotationSectionProps {
   number: number;
   term: ReactNode;
-  defaultOpen?: boolean;
   children: ReactNode;
 }
 
 export const AnnotationSection = ({
   number,
   term,
-  defaultOpen = false,
   children
 }: IAnnotationSectionProps) => {
   const cardTitleId = useContext(AnnotationTitleContext);
   const triggerId = useId();
   const panelId = useId();
-  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <li

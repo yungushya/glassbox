@@ -28,7 +28,6 @@ export const PromptField = ({ short, full, number }: IPromptFieldProps) => {
     <AnnotationSection
       number={number}
       term={<IntlText path={TERM} />}
-      defaultOpen
     >
       <div
         data-expanded={isExpanded}

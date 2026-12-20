@@ -1,4 +1,4 @@
-import { Crosshair, Minus, Plus } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 
 import { IntlText, useIntl } from '@/contexts/intl';
 
@@ -48,9 +48,8 @@ export const GlassCard = ({
     bodyId,
     isCollapsed,
     onToggle,
-    onCollapse,
-    onToBlock
-  } = useGlassCard(group.id, group.topBlock.id, onHeight, isVisible);
+    onCollapse
+  } = useGlassCard(group.id, onHeight, isVisible);
 
   return (
     <AnnotationCard
@@ -59,6 +58,8 @@ export const GlassCard = ({
       id={group.noteId}
       aria-labelledby={titleId}
       data-glass-note=''
+      data-group-number={group.number}
+      data-block-count={group.blockIds.length}
       data-settle-scope=''
       isPending={!isVisible}
       data-visible={isVisible}
@@ -73,14 +74,6 @@ export const GlassCard = ({
       <header className='flex shrink-0 items-start justify-between gap-3'>
         <div className='flex min-w-0 items-center gap-3'>
           <Typography
-            variant='caption'
-            tone='text'
-            className='grid size-8 shrink-0 place-items-center rounded-pill border-(length:--border-width-segment) border-border-strong font-heading font-semibold tabular-nums'
-          >
-            {group.number}
-          </Typography>
-
-          <Typography
             as='h2'
             variant='caption'
             tone='text'
@@ -88,23 +81,13 @@ export const GlassCard = ({
             className='font-heading text-item leading-snug font-bold'
             {...(group.annotation ? JOURNAL_ORIGINAL : {})}
           >
+            <span className='sr-only'>{`${group.number}. `}</span>
+
             {title}
           </Typography>
         </div>
 
         <div className='flex shrink-0 gap-2'>
-          <IconButton
-            aria-label={t('glass.note.toBlockLabel', {
-              title: firstBlockTitle
-            })}
-            onClick={onToBlock}
-          >
-            <Crosshair
-              aria-hidden='true'
-              className='size-5'
-            />
-          </IconButton>
-
           <IconButton
             ref={toggleRef}
             aria-expanded={!isCollapsed}
@@ -145,10 +128,7 @@ export const GlassCard = ({
           className='min-h-0 overflow-y-auto overscroll-contain pt-3 data-settling:overflow-y-hidden'
         >
           <AnnotationTitleContext value={titleId}>
-            <AnnotationBody
-              annotation={group.annotation}
-              blockIds={group.blockIds}
-            />
+            <AnnotationBody annotation={group.annotation} />
           </AnnotationTitleContext>
 
           <Button
