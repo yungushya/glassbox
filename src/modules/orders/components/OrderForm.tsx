@@ -60,7 +60,7 @@ export const OrderForm = () => {
       noValidate
       aria-label={t('orders.form.formLabel')}
       onSubmit={onSubmit}
-      className='grid max-w-4xl gap-8 md:grid-cols-2 md:gap-x-10'
+      className='mt-2 grid max-w-4xl gap-8 md:grid-cols-2 md:gap-x-10'
     >
       <Field
         label={t('orders.form.fields.name.label')}
@@ -130,7 +130,7 @@ export const OrderForm = () => {
           <Typography
             variant='caption'
             tone='onError'
-            className='w-fit rounded-pill bg-error px-3 py-1 font-semibold'
+            className='w-fit rounded-pill bg-error px-3 py-0.5 font-medium'
             role='status'
           >
             {summaryCount !== null && (

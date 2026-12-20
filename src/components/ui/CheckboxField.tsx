@@ -2,7 +2,7 @@
 
 import { useId } from 'react';
 
-import { Check, CircleAlert } from 'lucide-react';
+import { Check } from 'lucide-react';
 import type { ComponentPropsWithoutRef } from 'react';
 
 import { cn } from '@/lib/cn';
@@ -10,6 +10,7 @@ import { cn } from '@/lib/cn';
 import { useHeldValue } from '@/hooks/useHeldValue';
 
 import { Collapse } from '@/components/ui/Collapse';
+import { FieldError } from '@/components/ui/FieldError';
 import { Typography } from '@/components/ui/Typography';
 
 interface ICheckboxFieldProps extends Omit<
@@ -48,6 +49,9 @@ export const CheckboxField = ({
 
           <Check
             aria-hidden='true'
+            strokeWidth={3}
+            strokeLinecap='butt'
+            strokeLinejoin='miter'
             className='pointer-events-none absolute size-4 text-on-accent-fill opacity-0 peer-checked:opacity-100'
           />
         </span>
@@ -65,19 +69,7 @@ export const CheckboxField = ({
         isOpen={Boolean(error)}
         innerClassName='pt-2'
       >
-        <Typography
-          id={errorId}
-          variant='caption'
-          tone='onError'
-          className='inline-flex items-center gap-1.5 rounded-pill bg-error px-3 py-1 font-semibold'
-        >
-          <CircleAlert
-            aria-hidden='true'
-            className='size-4 shrink-0'
-          />
-
-          {heldError}
-        </Typography>
+        <FieldError id={errorId}>{heldError}</FieldError>
       </Collapse>
     </div>
   );

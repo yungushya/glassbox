@@ -63,7 +63,8 @@
   --shadow-hard-echo-lift: 0.375rem 0.375rem 0 var(--color-shadow);
   --shadow-edge: inset 0.25rem 0 0 var(--color-accent);
   --shadow-annotation: 0.75rem 0.75rem 0 var(--palette-cobalt);
-  --shadow-field-ring: 0 0 0 0.25rem var(--palette-lime);
+  --shadow-field-ring:
+    0 0 0 0.25rem var(--palette-lime), 0 0 0 0.4375rem var(--color-text);
   --shadow-annotation-sm: 0.375rem 0.375rem 0 var(--palette-cobalt);
   --shadow-sheet: 0 -0.5rem 0 var(--palette-lime);
   --shadow-scan:
@@ -118,6 +119,8 @@
   --text-caption--line-height: 1.4;
   --text-button: 0.8125rem;
   --text-button--line-height: 1.2;
+  --text-field: 1.25rem;
+  --text-field--line-height: 1.2;
   --text-body: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
   --text-body--line-height: 1.5;
   --text-lead: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
@@ -145,6 +148,7 @@
   --duration-press: 90ms;
   --duration-fast: 120ms;
   --duration-base: 240ms;
+  --duration-field: 250ms;
   --duration-slow: 360ms;
   --duration-reveal: 560ms;
   --duration-scan: 1400ms;
@@ -152,6 +156,7 @@
   --reveal-shift: 1rem;
   --scan-thickness: 4px;
   --ease-*: initial;
+  --ease-field: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-base: cubic-bezier(0.3, 0, 0.1, 1);
   --ease-hard: cubic-bezier(0.6, 0, 0.1, 1);
   --ease-reveal: cubic-bezier(0.2, 0, 0, 1);
@@ -321,12 +326,10 @@
 
 @utility transition-field {
   transition:
-    translate var(--duration-base) var(--ease-base),
-    color var(--duration-base) var(--ease-base),
-    background-color var(--duration-base) var(--ease-base),
+    color var(--duration-field) var(--ease-field),
+    background-color var(--duration-field) var(--ease-field),
     border-color var(--duration-fast) var(--ease-base),
-    box-shadow var(--duration-fast) var(--ease-base),
-    outline-color var(--duration-base) var(--ease-base);
+    box-shadow var(--duration-field) var(--ease-field);
 }
 
 @theme inline {
@@ -378,7 +381,7 @@
   --color-on-hover-fill: var(--palette-white);
   --color-numeral: var(--palette-cobalt);
   --color-focus: var(--palette-cobalt);
-  --color-error: #a8160c;
+  --color-error: #8f0c00;
   --color-on-error: var(--palette-white);
   --color-inverse: var(--palette-ink);
   --color-on-inverse: var(--palette-lime);
@@ -405,7 +408,7 @@
   --color-on-hover-fill: var(--palette-white);
   --color-numeral: var(--palette-cobalt);
   --color-focus: var(--palette-cobalt);
-  --color-error: #a8160c;
+  --color-error: #8f0c00;
   --color-on-error: var(--palette-white);
   --color-inverse: var(--palette-ink);
   --color-on-inverse: var(--palette-lime);

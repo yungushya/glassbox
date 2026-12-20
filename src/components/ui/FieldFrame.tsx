@@ -2,7 +2,6 @@
 
 import { useId } from 'react';
 
-import { CircleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
@@ -10,6 +9,7 @@ import { cn } from '@/lib/cn';
 import { useHeldValue } from '@/hooks/useHeldValue';
 
 import { Collapse } from '@/components/ui/Collapse';
+import { FieldError } from '@/components/ui/FieldError';
 import { Typography } from '@/components/ui/Typography';
 
 export interface IFieldControl {
@@ -42,8 +42,10 @@ export const FieldFrame = ({
   const counterId = `${id}-counter`;
   const errorId = `${id}-error`;
   const heldError = useHeldValue(error);
+  const isHintOpen = !error || Boolean(counter);
   const describedBy =
-    cn(error && errorId, hint && hintId, counter && counterId) || undefined;
+    cn(error && errorId, hint && isHintOpen && hintId, counter && counterId) ||
+    undefined;
 
   return (
     <div className={cn('grid', className)}>
@@ -52,13 +54,19 @@ export const FieldFrame = ({
           as='label'
           variant='label'
           htmlFor={id}
+          className='leading-snug'
         >
           {label}
         </Typography>
 
         {children({ id, describedBy, invalid: error ? true : undefined })}
+      </div>
 
-        {(hint || counter) && (
+      {(hint || counter) && (
+        <Collapse
+          isOpen={isHintOpen}
+          innerClassName='pt-2'
+        >
           <div className='flex justify-between gap-3'>
             {hint && (
               <Typography
@@ -80,26 +88,14 @@ export const FieldFrame = ({
               </Typography>
             )}
           </div>
-        )}
-      </div>
+        </Collapse>
+      )}
 
       <Collapse
         isOpen={Boolean(error)}
         innerClassName='pt-2'
       >
-        <Typography
-          id={errorId}
-          variant='caption'
-          tone='onError'
-          className='inline-flex items-center gap-1.5 rounded-pill bg-error px-3 py-1 font-semibold'
-        >
-          <CircleAlert
-            aria-hidden='true'
-            className='size-4 shrink-0'
-          />
-
-          {heldError}
-        </Typography>
+        <FieldError id={errorId}>{heldError}</FieldError>
       </Collapse>
     </div>
   );

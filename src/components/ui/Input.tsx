@@ -8,7 +8,7 @@ type TInputProps = ComponentPropsWithoutRef<'input'>;
 
 export const Input = ({ className, ...props }: TInputProps) => (
   <input
-    className={cn(fieldControlClassName, className)}
+    className={cn(fieldControlClassName, 'h-15', className)}
     {...props}
   />
 );

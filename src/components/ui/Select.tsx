@@ -184,6 +184,7 @@ export const Select = ({
         onBlur={onTriggerBlur}
         className={cn(
           fieldControlClassName,
+          'h-15',
           'flex cursor-pointer items-center justify-between gap-3 pr-4 text-left aria-expanded:border-accent',
           !selected && 'text-muted'
         )}

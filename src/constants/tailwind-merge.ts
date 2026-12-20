@@ -11,7 +11,8 @@ export const THEME_TOKENS = {
     'giant',
     'item',
     'marquee',
-    'metric'
+    'metric',
+    'field'
   ],
   shadow: [
     'hard',
@@ -26,7 +27,7 @@ export const THEME_TOKENS = {
     'scan'
   ],
   radius: ['sm', 'md', 'lg', 'pill'],
-  ease: ['base', 'hard', 'reveal', 'spring'],
+  ease: ['field', 'base', 'hard', 'reveal', 'spring'],
   animate: [
     'scan',
     'enter',
