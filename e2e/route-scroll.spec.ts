@@ -56,6 +56,7 @@ const checkBothDirections = async (page: Page) => {
   await scrollToBottom(page, 100);
 
   await page
+    .locator('[data-site-header]')
     .getByRole('link', { name: 'Glassbox, на главную' })
     .dispatchEvent('click');
   await page.waitForURL(/\/$/);

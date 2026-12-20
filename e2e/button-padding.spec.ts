@@ -31,11 +31,15 @@ const findTightButtons = (page: Page) =>
         const hasText = (element.textContent ?? '').trim().length > 0;
         const isFramed = parseFloat(style.borderTopWidth) > 0;
 
+        const box = element.getBoundingClientRect();
+        const isRound = Math.abs(box.width - box.height) <= 1;
+
         return (
           hasText &&
           isFramed &&
+          !isRound &&
           isVisible(element) &&
-          element.getBoundingClientRect().height >= 40
+          box.height >= 40
         );
       })
       .filter((element) => {
