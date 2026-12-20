@@ -84,6 +84,7 @@ export type TFrameStatus = TAnnotationStatus | 'none';
 
 export interface IGlassTokens {
   frameInset: number;
+  frameRadius: number;
   gutter: number;
   cardWidth: number;
   headerHeight: number;

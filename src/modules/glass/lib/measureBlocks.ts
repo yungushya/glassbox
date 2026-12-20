@@ -28,6 +28,7 @@ export function measureBlocks(body: HTMLElement): IBlocksMeasure {
     items,
     tokens: {
       frameInset: readTokenPx('--glass-frame-inset'),
+      frameRadius: readTokenPx('--glass-frame-radius'),
       gutter: readTokenPx('--gutter'),
       cardWidth: readTokenPx('--glass-card-width'),
       headerHeight: getHeaderHeight()

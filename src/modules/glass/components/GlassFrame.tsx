@@ -54,7 +54,7 @@ export const GlassFrame = ({ block }: IGlassFrameProps) => {
         data-glass-frame={block.id}
         status={block.status}
         className={cn(
-          'absolute -inset-(--glass-frame-inset) rounded-sm motion-reduce:outline-4 motion-reduce:outline-offset-0 motion-reduce:outline-accent-fill'
+          'absolute -inset-(--glass-frame-inset) rounded-(--glass-frame-radius) motion-reduce:outline-4 motion-reduce:outline-offset-0 motion-reduce:outline-accent-fill'
         )}
       >
         <span className={chipVariants({ status: block.status })}>

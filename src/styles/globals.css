@@ -72,6 +72,7 @@
     35rem
   );
   --glass-frame-inset: 0.75rem;
+  --glass-frame-radius: 1rem;
   --glass-dim: 0.74;
   --scan-band: clamp(3.5rem, 7vw, 6.5rem);
   --pad: clamp(1.25rem, 4vw, 4rem);

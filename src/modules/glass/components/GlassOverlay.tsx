@@ -26,6 +26,7 @@ export const GlassOverlay = ({
   const {
     measure,
     frameInset,
+    frameRadius,
     cardLeft,
     lineRef,
     bandRef,
@@ -60,6 +61,7 @@ export const GlassOverlay = ({
           <GlassDim
             rects={reachedBlocks.map((block) => block.rect)}
             inset={frameInset}
+            radius={frameRadius}
             width={measure.width}
             height={measure.height}
           />

@@ -60,3 +60,50 @@ for (const { path, width } of [
     await expectFramesInsideMain(page);
   });
 }
+
+for (const width of [CARDS_PX, 375]) {
+  test(`glass frames and dim cutouts share one corner radius at ${width}px`, async ({
+    page
+  }) => {
+    await openPage(page, '/', width);
+    await allowForScan(page);
+    await enableGlass(page);
+
+    const radii = await page.evaluate(() => {
+      const probe = document.createElement('div');
+
+      probe.style.paddingLeft = 'var(--glass-frame-radius)';
+      document.body.append(probe);
+
+      const token = parseFloat(getComputedStyle(probe).paddingLeft);
+
+      probe.remove();
+
+      const corners = [
+        'borderTopLeftRadius',
+        'borderTopRightRadius',
+        'borderBottomRightRadius',
+        'borderBottomLeftRadius'
+      ] as const;
+
+      return {
+        token,
+        frames: Array.from(
+          document.querySelectorAll('[data-glass-frame]')
+        ).flatMap((frame) =>
+          corners.map((corner) => parseFloat(getComputedStyle(frame)[corner]))
+        ),
+        cutouts: Array.from(
+          document.querySelectorAll('[data-glass-dim] mask rect[rx]')
+        ).map((rect) => parseFloat(rect.getAttribute('rx') ?? '0'))
+      };
+    });
+
+    expect(radii.token).toBeGreaterThan(0);
+    expect(radii.frames.length).toBeGreaterThan(0);
+    expect(radii.cutouts.length).toBeGreaterThan(0);
+
+    for (const value of [...radii.frames, ...radii.cutouts])
+      expect(value).toBe(radii.token);
+  });
+}

@@ -27,6 +27,7 @@ import type { IOverlayGroup } from '@/modules/glass/types/group.types';
 
 const EMPTY_TOKENS: IGlassTokens = {
   frameInset: 0,
+  frameRadius: 0,
   gutter: 0,
   cardWidth: 0,
   headerHeight: 0
@@ -112,6 +113,7 @@ export const useGlassOverlay = (
   useEffect(() => () => setNoteIds({}), [setNoteIds]);
 
   const frameInset = tokens.frameInset;
+  const frameRadius = tokens.frameRadius;
   const cardLeft = measure
     ? Math.max(0, measure.width - tokens.gutter - tokens.cardWidth)
     : 0;
@@ -151,6 +153,7 @@ export const useGlassOverlay = (
   return {
     measure,
     frameInset,
+    frameRadius,
     cardLeft,
     lineRef,
     bandRef,

@@ -66,7 +66,13 @@ describe('isSameMeasure', () => {
     height: 3000,
     contentBottom: 2800,
     obstacles: [{ top: 1, left: 2, width: 3, height: 4 }],
-    tokens: { frameInset: 12, gutter: 24, cardWidth: 368, headerHeight: 64 },
+    tokens: {
+      frameInset: 12,
+      frameRadius: 16,
+      gutter: 24,
+      cardWidth: 368,
+      headerHeight: 64
+    },
     items: [{ id: 'a', top: 1, left: 2, width: 3, height: 4 }]
   };
 
