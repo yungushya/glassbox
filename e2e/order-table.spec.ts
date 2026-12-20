@@ -465,3 +465,34 @@ test('only the sorted column is highlighted and starts from id desc', async ({
   await expect(buttons.nth(0)).not.toHaveClass(/text-accent-fill/);
   await expect(buttons.nth(2)).toHaveClass(/text-accent-fill/);
 });
+
+test('row turns lime on hover and keeps ink text', async ({ page }) => {
+  await openTable(page);
+
+  const row = page.locator('tbody tr').nth(1);
+
+  await row.hover();
+  await expect(row).toHaveCSS('background-color', 'rgb(214, 255, 58)');
+  await expect(row).toHaveCSS('color', 'rgb(10, 12, 36)');
+});
+
+test('pager sits at the left edge with a 20px gap and no magnet', async ({
+  page
+}) => {
+  await openTable(page);
+
+  const nav = page.getByRole('navigation', { name: 'Страницы' });
+  const box = await nav.boundingBox();
+  const items = await nav.evaluate((node) =>
+    [...node.children].map((child) => child.getBoundingClientRect())
+  );
+  const grid = await page
+    .locator('[role=region][aria-label^="Таблица заявок"]')
+    .boundingBox();
+
+  expect(box?.x).toBeCloseTo(grid?.x ?? -1, 0);
+  expect(items[0]?.left).toBeCloseTo(grid?.x ?? -1, 0);
+  expect((items[1]?.left ?? 0) - (items[0]?.right ?? 0)).toBeCloseTo(20, 0);
+  expect((items[2]?.left ?? 0) - (items[1]?.right ?? 0)).toBeCloseTo(20, 0);
+  await expect(nav.locator('[data-magnet]')).toHaveCount(0);
+});
