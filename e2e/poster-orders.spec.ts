@@ -22,18 +22,18 @@ test('order pages are built from poster layers', async ({ page }) => {
 
   await page.goto('/orders/dashboard');
   expect(await surfaceOf(page, 'order-dashboard-brief')).toBe('cobalt');
-  expect(await surfaceOf(page, 'order-dashboard-work')).toBe('lime');
+  expect(await surfaceOf(page, 'order-dashboard-work')).toBeNull();
   expect(await surfaceOf(page, 'order-dashboard-charts')).toBeNull();
 
   await page.goto('/orders/table');
-  expect(await surfaceOf(page, 'order-table-work')).toBeNull();
+  expect(await surfaceOf(page, 'order-table-work')).toBe('paper');
 
   const header = page.locator('thead th').first();
   const background = await header.evaluate(
     (node) => getComputedStyle(node).backgroundColor
   );
 
-  expect(background).toBe('rgb(214, 255, 58)');
+  expect(background).toBe('rgb(10, 12, 36)');
 });
 
 test('table keeps fixed columns, no wrapping except the client column', async ({
