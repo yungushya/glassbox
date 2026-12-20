@@ -14,15 +14,12 @@ const parseJson = (content: string): unknown => {
   }
 };
 
-export function parseAllWorklogFiles(files: IWorklogFile[]): IWorklogEntry[] {
+export function parseWorklogFiles(files: IWorklogFile[]): IWorklogEntry[] {
   return [...files]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((file) => parseWorklogEntry(parseJson(file.content)))
-    .filter((entry): entry is IWorklogEntry => entry !== null);
-}
-
-export function parseWorklogFiles(files: IWorklogFile[]): IWorklogEntry[] {
-  return parseAllWorklogFiles(files).filter(
-    (entry) => entry.blockIds.length > 0
-  );
+    .filter(
+      (entry): entry is IWorklogEntry =>
+        entry !== null && entry.blockIds.length > 0
+    );
 }

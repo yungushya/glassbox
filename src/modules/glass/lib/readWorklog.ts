@@ -1,10 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import {
-  parseAllWorklogFiles,
-  parseWorklogFiles
-} from '@/modules/glass/lib/parseWorklogFiles';
+import { parseWorklogFiles } from '@/modules/glass/lib/parseWorklogFiles';
 import type { IWorklogEntry } from '@/modules/glass/types/glass.types';
 
 import 'server-only';
@@ -25,8 +22,4 @@ const readFiles = async () => {
 
 export async function readWorklogEntries(): Promise<IWorklogEntry[]> {
   return parseWorklogFiles(await readFiles());
-}
-
-export async function readAllWorklogEntries(): Promise<IWorklogEntry[]> {
-  return parseAllWorklogFiles(await readFiles());
 }
