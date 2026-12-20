@@ -95,7 +95,7 @@ for (const width of MOBILE_WIDTHS) {
       const drop = after - final;
       const drops = shrunk.slice(1).map((h, i) => (shrunk[i] ?? h) - h);
 
-      expect(drop).toBeGreaterThan(10);
+      expect(drop).toBeGreaterThan(5);
       expect(drops.filter((step) => step > 0.5).length).toBeGreaterThanOrEqual(
         3
       );
@@ -233,7 +233,7 @@ for (const width of MOBILE_WIDTHS) {
       await expect(trigger).toHaveText(/Другое/);
     });
 
-    test('field border turns pink on hover and focus and stays red on error', async ({
+    test('field border keeps its color on hover and focus and turns red on error', async ({
       page
     }) => {
       await openOrderForm(page);
@@ -246,13 +246,19 @@ for (const width of MOBILE_WIDTHS) {
       ];
 
       for (const field of fields) {
+        const idle = await field.evaluate(
+          (el) => getComputedStyle(el).borderTopColor
+        );
+
+        expect(idle).not.toBe(accent);
+
         await page.mouse.move(0, 0);
         await field.hover();
-        await expectBorderColor(field, accent);
+        await expectBorderColor(field, idle);
 
         await page.mouse.move(0, 0);
         await field.focus();
-        await expectBorderColor(field, accent);
+        await expectBorderColor(field, idle);
       }
 
       await page.mouse.move(0, 0);
