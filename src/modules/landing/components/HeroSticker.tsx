@@ -22,7 +22,7 @@ export const HeroSticker = () => {
     >
       <span
         data-magnet-layer=''
-        className='pointer-events-none relative grid size-full place-items-center rounded-full bg-accent-fill text-on-accent-fill transition-pop group-hover/sticker:-translate-x-0.5 group-hover/sticker:-translate-y-0.5 group-hover/sticker:bg-inverse group-hover/sticker:text-on-inverse group-hover/sticker:shadow-hard-echo'
+        className='pointer-events-none relative grid size-full place-items-center rounded-full bg-accent-fill text-on-accent-fill transition-pop group-hover/sticker:bg-inverse group-hover/sticker:text-on-inverse'
       >
         <svg
           aria-hidden='true'

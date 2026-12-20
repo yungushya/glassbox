@@ -53,7 +53,7 @@ export const SiteNav = ({
               )}
             >
               {isHeader && (
-                <span className='grid size-11 place-items-center rounded-full frame-control border-border-strong transition-pop group-hover/nav:scale-110 group-hover/nav:border-inverse group-hover/nav:bg-inverse group-hover/nav:text-on-inverse group-aria-[current=page]/nav:border-accent-fill group-aria-[current=page]/nav:bg-accent-fill group-aria-[current=page]/nav:text-on-accent-fill'>
+                <span className='grid size-11 place-items-center rounded-full frame-control border-text transition-pop group-hover/nav:scale-112 group-hover/nav:border-inverse group-hover/nav:bg-inverse group-hover/nav:text-on-inverse group-aria-[current=page]/nav:border-accent-fill group-aria-[current=page]/nav:bg-accent-fill group-aria-[current=page]/nav:text-on-accent-fill rail:border-(length:--border-width-rail)'>
                   <item.icon
                     aria-hidden='true'
                     className='size-5'

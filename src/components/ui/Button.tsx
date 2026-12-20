@@ -25,9 +25,9 @@ export const buttonFaceVariants = cva(
     variants: {
       variant: {
         primary:
-          'border-on-accent-fill bg-accent-fill text-on-accent-fill shadow-hard-echo group-hover/button:-translate-x-0.5 group-hover/button:-translate-y-0.5 group-hover/button:shadow-hard-echo-lift group-active/button:translate-x-1 group-active/button:translate-y-1 group-active/button:shadow-none',
+          'border-on-accent-fill bg-accent-fill text-on-accent-fill group-hover/button:border-hover-fill group-hover/button:bg-hover-fill group-hover/button:text-on-hover-fill',
         secondary:
-          'border-border-strong bg-surface text-text group-hover/button:-translate-x-0.5 group-hover/button:-translate-y-0.5 group-hover/button:border-accent-text group-hover/button:shadow-hard group-active/button:translate-x-0 group-active/button:translate-y-0 group-active/button:shadow-none',
+          'border-border-strong bg-surface text-text group-hover/button:border-inverse group-hover/button:bg-inverse group-hover/button:text-on-inverse in-data-site-header:rail:border-(length:--border-width-rail) in-data-site-header:rail:border-text',
         link: 'min-h-6 border-transparent bg-transparent px-1.5 font-body text-body font-semibold text-accent-text underline decoration-3 underline-offset-[0.25em] group-hover/button:bg-accent-fill group-hover/button:text-on-accent-fill group-active/button:bg-accent-fill group-active/button:text-on-accent-fill'
       }
     },
