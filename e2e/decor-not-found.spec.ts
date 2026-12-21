@@ -267,7 +267,7 @@ for (const { path, home, root } of PAGES) {
       await expect(page).toHaveURL(new RegExp(`${root}$`));
     });
 
-    test('button runs from the mouse four times, then can be caught', async ({
+    test('button runs from the mouse twice, then can be caught', async ({
       page
     }) => {
       await page.goto(path);
@@ -281,7 +281,7 @@ for (const { path, home, root } of PAGES) {
       const cy = start.y + start.height / 2;
       const shifts: number[] = [];
 
-      for (let i = 0; i < 5; i += 1) {
+      for (let i = 0; i < 3; i += 1) {
         await page.mouse.move(cx + 260, cy);
         await page.mouse.move(cx + 20, cy, { steps: 14 });
         await page.waitForTimeout(600);
@@ -299,8 +299,8 @@ for (const { path, home, root } of PAGES) {
         await page.waitForTimeout(900);
       }
 
-      shifts.slice(0, 4).forEach((shift) => expect(shift).toBeGreaterThan(20));
-      expect(shifts[4]).toBeLessThan(5);
+      shifts.slice(0, 2).forEach((shift) => expect(shift).toBeGreaterThan(20));
+      expect(shifts[2]).toBeLessThan(5);
 
       await page.mouse.move(cx + 260, cy);
       await link.click({ timeout: 5000 });

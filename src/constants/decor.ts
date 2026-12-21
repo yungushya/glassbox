@@ -14,12 +14,14 @@ export const DOT_GRID = {
 
 export const NEAR_SCREEN_MARGIN = '240px 0px';
 
+export const RUNAWAY_ESCAPES = 2;
+
 export const RUNAWAY = {
   reach: 170,
   spring: 30,
   push: 9000,
   damping: 7,
-  maxFlees: 4
+  maxFlees: RUNAWAY_ESCAPES
 } as const;
 
 export const CIRCLE_BORDER = 2.4;
