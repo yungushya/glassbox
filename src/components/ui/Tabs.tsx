@@ -7,11 +7,7 @@ import type { ComponentPropsWithoutRef } from 'react';
 
 import { cn } from '@/lib/cn';
 
-import {
-  SegmentedGroup,
-  SegmentedItemContent,
-  segmentedItemVariants
-} from '@/components/ui/SegmentedParts';
+import { segmentedItemVariants } from '@/components/ui/SegmentedParts';
 
 const ActiveTabContext = createContext<string | undefined>(undefined);
 
@@ -31,13 +27,11 @@ export const Tabs = ({
 
   return (
     <ActiveTabContext.Provider value={activeValue}>
-      <SegmentedGroup>
-        <TabsPrimitive.Root
-          value={activeValue}
-          onValueChange={onChange}
-          {...props}
-        />
-      </SegmentedGroup>
+      <TabsPrimitive.Root
+        value={activeValue}
+        onValueChange={onChange}
+        {...props}
+      />
     </ActiveTabContext.Provider>
   );
 };
@@ -66,9 +60,7 @@ export const TabsTrigger = ({
       className={cn(segmentedItemVariants({ isActive }), className)}
       {...props}
     >
-      <SegmentedItemContent isActive={isActive}>
-        {children}
-      </SegmentedItemContent>
+      {children}
     </TabsPrimitive.Trigger>
   );
 };
