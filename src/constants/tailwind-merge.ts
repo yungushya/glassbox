@@ -37,7 +37,6 @@ export const THEME_TOKENS = {
     'dim-in',
     'glass-out',
     'row',
-    'run',
     'spin-slow',
     'stripes'
   ],

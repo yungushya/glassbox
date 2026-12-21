@@ -1,0 +1,26 @@
+{
+  "id": "scroll-marquee",
+  "stage": 62,
+  "blockIds": ["hero"],
+  "title": "Главный экран: бегущая строка следует за прокруткой",
+  "shortTitle": "Лента и скролл",
+  "author": "ai",
+  "review": "accepted",
+  "agents": [],
+  "tokens": null,
+  "startedAt": "2026-12-21T21:10:30+06:00",
+  "endedAt": "2026-12-21T21:16:00+06:00",
+  "commits": ["1f95fd1"],
+  "prompts": [
+    "Улучшить бегущую строку под героем, а не дублировать: быстрая прокрутка ускоряет ленту, прокрутка вверх разворачивает, лента наклоняется и затухает, в покое прежняя скорость. Учесть Lenis, в Glass mode пауза, при reduced-motion статично."
+  ],
+  "promptShort": "Бегущая строка под героем ускоряется и разворачивается от прокрутки страницы.",
+  "aiMistakes": [],
+  "ownerFixes": [],
+  "checks": [
+    "lint, typecheck и vitest без ошибок, тесты расчета скорости ленты",
+    "e2e home-poster: лента стоит при наведении и при reduced-motion",
+    "headless Chromium, 1440px: быстрая прокрутка с колесом, 60 кадров в секунду"
+  ],
+  "tools": ["Claude Code в VS Code", "Playwright", "модель Sonnet 5.5"]
+}
