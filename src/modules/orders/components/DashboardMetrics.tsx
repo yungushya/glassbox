@@ -36,6 +36,14 @@ const TILE_SPANS = [
   'max-md:col-span-2 md:col-span-3 xl:col-span-1'
 ] as const;
 
+const TILE_TONES = [
+  'border-tag-ink bg-tag-lime text-on-tag-lime',
+  'border-border-strong bg-tag-ink text-on-tag-ink',
+  'border-tag-ink bg-(--palette-white) text-tag-ink',
+  'border-tag-ink bg-tag-cobalt text-on-tag-cobalt',
+  'border-tag-ink bg-fixed text-on-status'
+] as const;
+
 export const DashboardMetrics = ({ metrics }: IDashboardMetricsProps) => {
   const { t } = useIntl();
 
@@ -55,9 +63,9 @@ export const DashboardMetrics = ({ metrics }: IDashboardMetricsProps) => {
             className={cn('group @container min-w-0', TILE_SPANS[index])}
           >
             <div
-              data-surface='paper'
               className={cn(
-                'grid h-full min-h-36 content-between gap-6 rounded-lg frame-control border-border-strong bg-raised p-4 text-text shadow-annotation-sm transition-pop group-hover:-translate-y-1.5 sm:min-h-44 sm:p-5 sm:shadow-annotation'
+                'grid h-full min-h-36 content-between gap-6 rounded-lg frame-control p-4 transition-[translate,rotate] duration-(--duration-slow) ease-spring motion-safe:group-hover:translate-y-(--tile-lift) motion-safe:group-hover:rotate-(--tile-tilt) sm:min-h-44 sm:p-5',
+                TILE_TONES[index]
               )}
             >
               <Typography
@@ -82,7 +90,7 @@ export const DashboardMetrics = ({ metrics }: IDashboardMetricsProps) => {
                 <Typography
                   as='p'
                   variant='caption'
-                  className='flex items-start gap-1 text-current'
+                  className='flex items-start gap-1 text-balance text-current'
                 >
                   <Icon
                     aria-hidden='true'

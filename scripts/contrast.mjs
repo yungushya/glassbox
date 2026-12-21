@@ -25,6 +25,8 @@ export const PAIRS = [
   ['on-tag-ink', 'tag-ink', AA_TEXT],
   ['on-tag-cobalt', 'tag-cobalt', AA_TEXT],
   ['on-tag-cobalt', 'tag-cobalt-stripe', AA_TEXT],
+  ['border-strong', 'tag-ink', AA_NON_TEXT],
+  ['on-hover-fill', 'hover-fill', AA_TEXT],
   ['on-inverse', 'inverse', AA_TEXT],
   ['on-error', 'error', AA_TEXT],
   ['error', 'bg', AA_TEXT],
