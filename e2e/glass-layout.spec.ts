@@ -488,6 +488,31 @@ for (const [width, height] of [
   });
 }
 
+const expandOverflowingCard = async (page: Page) => {
+  const cards = page.locator(NOTE_SELECTOR);
+  const count = await cards.count();
+
+  for (let index = 0; index < count; index += 1) {
+    const toggles = cards.nth(index).locator('button[aria-expanded="false"]');
+
+    for (let guard = 0; guard < 20 && (await toggles.count()) > 0; guard += 1) {
+      await toggles.first().click();
+    }
+  }
+
+  await settleAnimations(page);
+
+  const index = await cards.evaluateAll((nodes) =>
+    nodes.findIndex((node) => {
+      const body = node.querySelector<HTMLElement>('[data-lenis-prevent]');
+
+      return body ? body.scrollHeight > body.clientHeight : false;
+    })
+  );
+
+  return cards.nth(Math.max(index, 0));
+};
+
 test('an expanded card scrolls inside itself and stays within the page', async ({
   page
 }) => {
@@ -495,14 +520,7 @@ test('an expanded card scrolls inside itself and stays within the page', async (
   await page.goto('/');
   await enableGlass(page);
 
-  const card = page.locator(NOTE_SELECTOR).first();
-  const toggles = card.locator('button[aria-expanded="false"]');
-
-  for (let guard = 0; guard < 20 && (await toggles.count()) > 0; guard += 1) {
-    await toggles.first().click();
-  }
-
-  await settleAnimations(page);
+  const card = await expandOverflowingCard(page);
 
   const result = await card.evaluate((node) => {
     const body = node.querySelector<HTMLElement>('[data-lenis-prevent]');
@@ -520,6 +538,42 @@ test('an expanded card scrolls inside itself and stays within the page', async (
   expect(result.overflowY).toBe('auto');
   expect(result.overflow).toBeGreaterThan(0);
   expect(result.bottom).toBeLessThanOrEqual(result.mainBottom + 1);
+});
+
+test('an expanded card with a striped tag scrolls and stops settling', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: CARDS_PX, height: 900 });
+  await page.goto('/');
+  await enableGlass(page);
+
+  const card = await expandOverflowingCard(page);
+
+  const body = card.locator('[data-lenis-prevent]');
+
+  const hasStripes = await card.evaluate((node) =>
+    node
+      .getAnimations({ subtree: true })
+      .some(
+        (animation) =>
+          animation.effect?.getComputedTiming().iterations === Infinity
+      )
+  );
+
+  expect(hasStripes).toBe(true);
+
+  await expect
+    .poll(() => body.evaluate((node) => node.hasAttribute('data-settling')), {
+      timeout: 1000
+    })
+    .toBe(false);
+
+  await body.hover();
+  await page.mouse.wheel(0, 300);
+
+  await expect
+    .poll(() => body.evaluate((node) => node.scrollTop))
+    .toBeGreaterThan(0);
 });
 
 test('cards, frames and the sheet use the radius token', async ({ page }) => {
