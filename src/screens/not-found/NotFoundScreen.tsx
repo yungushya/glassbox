@@ -9,6 +9,8 @@ import { DecorTexture } from '@/components/decor';
 import { BleedMain, PosterSlab } from '@/components/layout';
 import { ButtonLink, Typography } from '@/components/ui';
 
+import { RunawayHome } from '@/screens/not-found/RunawayHome';
+
 export const NotFoundScreen = () => (
   <BleedMain>
     <PosterSlab
@@ -48,12 +50,7 @@ export const NotFoundScreen = () => (
         </Typography>
 
         <div className='flex flex-wrap gap-4 pt-2'>
-          <ButtonLink
-            href='/'
-            variant='primary'
-          >
-            <IntlText path='notFound.home' />
-          </ButtonLink>
+          <RunawayHome />
 
           <ButtonLink
             href={ROUTES.orders}

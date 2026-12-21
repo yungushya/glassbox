@@ -37,6 +37,5 @@ export const RUNAWAY = {
   spring: 30,
   push: 9000,
   damping: 7,
-  maxFlees: 4,
-  fleeGap: 450
+  maxFlees: 4
 } as const;
