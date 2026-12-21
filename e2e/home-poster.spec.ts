@@ -41,7 +41,7 @@ for (const width of WIDTHS) {
   });
 }
 
-test('marquee is decorative, hidden from assistive tech and pauses on hover', async ({
+test('marquee is decorative, hidden from assistive tech and holds on hover', async ({
   page
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -49,31 +49,46 @@ test('marquee is decorative, hidden from assistive tech and pauses on hover', as
 
   const marquee = page.locator(MARQUEE);
   const track = marquee.locator('> div');
-  const state = () =>
-    track.evaluate((node) => getComputedStyle(node).animationPlayState);
+  const position = () =>
+    track.evaluate(
+      (node) => new DOMMatrixReadOnly(getComputedStyle(node).transform).m41
+    );
 
   await expect(marquee).toHaveAttribute('aria-hidden', 'true');
   await expect(marquee.locator('a, button, input')).toHaveCount(0);
-  expect(await state()).toBe('running');
+  await expect(marquee).toHaveAttribute('data-state', 'running');
+  await expect.poll(position).toBeLessThan(-1);
 
   await marquee.hover();
+  await page.waitForTimeout(900);
 
-  await expect.poll(state).toBe('paused');
+  const held = await position();
+
+  await page.waitForTimeout(400);
+
+  expect(Math.abs((await position()) - held)).toBeLessThan(1);
 
   await page.mouse.move(5, 5);
 
-  await expect.poll(state).toBe('running');
+  await expect
+    .poll(async () => Math.abs((await position()) - held))
+    .toBeGreaterThan(5);
 });
 
 test('marquee stays still with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
 
-  const name = await page
-    .locator(`${MARQUEE} > div`)
-    .evaluate((node) => getComputedStyle(node).animationName);
+  const marquee = page.locator(MARQUEE);
 
-  expect(name).toBe('none');
+  await expect(marquee).toHaveAttribute('data-state', 'paused');
+  await page.waitForTimeout(500);
+
+  expect(
+    await marquee
+      .locator('> div')
+      .evaluate((node) => getComputedStyle(node).transform)
+  ).toBe('none');
 });
 
 test('hero title weight eases down while scrolling', async ({ page }) => {

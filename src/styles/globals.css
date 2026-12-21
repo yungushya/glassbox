@@ -98,7 +98,6 @@
   --pad: clamp(1.25rem, 4vw, 4rem);
   --z-scan: 9;
   --z-cursor: 50;
-  --marquee-duration: 36s;
   --sticker-size: clamp(8.5rem, 14vw, 12rem);
   --glass-clamp-lines: 6;
   --measure: 62ch;
@@ -167,7 +166,6 @@
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-scan: scan var(--duration-scan) linear both;
-  --animate-run: run var(--marquee-duration) linear infinite;
   --animate-spin-slow: spin-slow 22s linear infinite;
   --animate-stripes: stripes 1.2s linear infinite;
   --animate-enter: enter var(--duration-reveal) var(--ease-reveal) both;
@@ -192,12 +190,6 @@
     100% {
       opacity: 0;
       transform: translateY(calc(100% - var(--scan-thickness)));
-    }
-  }
-
-  @keyframes run {
-    to {
-      transform: translateX(-50%);
     }
   }
 
@@ -550,6 +542,6 @@
   }
 }
 
-html[data-glass='on'] :is(.animate-run, .animate-spin-slow) {
+html[data-glass='on'] .animate-spin-slow {
   animation-play-state: paused;
 }

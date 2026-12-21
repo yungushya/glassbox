@@ -147,3 +147,16 @@ export const ECHO = {
   rest: 0.5,
   restOffset: 0.2
 } as const;
+
+export const MARQUEE = {
+  baseSeconds: 36,
+  maxVelocity: 6000,
+  velocityEase: 7,
+  reverseAt: 150,
+  directionEase: 5,
+  gain: 0.5,
+  skewGain: 0.004,
+  maxSkew: 10,
+  skewEase: 9,
+  holdEase: 8
+} as const;
