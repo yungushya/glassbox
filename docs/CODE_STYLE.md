@@ -46,7 +46,7 @@ worklog/          записи журнала
 ## Контексты
 
 Каждый контекст это мини-модуль с `index.ts` и публичным API.
-- `contexts/intl`: `IntlProvider.tsx` (клиентская обертка), `useIntl.ts` (переэкспорт под тем же именем), `IntlText.tsx` (текст по типизированному ключу `TMessagePath`, values, html), `helpers/getDictionary.ts` (server-only, динамический import словаря), `index.ts`. Типы `TLocale` и `TMessagePath` в `@types/intl.d.ts`, ключи берутся из `ru.json`. Под капотом next-intl, снаружи API остается нашим
+- `contexts/intl`: `IntlProvider.tsx` (клиентская обертка), `useIntl.ts` (переэкспорт под тем же именем), `IntlText.tsx` (текст по типизированному ключу `TMessagePath`, values, html), `helpers/getDictionary.ts` (server-only, динамический import словаря), `index.ts`. Типы `TLocale` и `TMessagePath` в `@types/intl.d.ts`, ключи берутся из `ru.json`. Под капотом next-intl, снаружи API остается собственным
 - `contexts/intl` маршрутизация: `routing.ts` (defineRouting: список локалей, defaultLocale ru, localePrefix as-needed, без определения языка по заголовкам и cookie, чтобы адреса были статичными), `navigation.ts` (Link, usePathname, getPathname через createNavigation; useRouter и redirect добавлять при первом использовании), `request.ts` (конфигурация сервера для плагина в next.config.ts), `helpers/resolveLocale.ts` (проверка локали из params, notFound и setRequestLocale). Нативные Link и роутер Next не использовать, только из `@/contexts/intl`
 
 ## Именование и код
@@ -125,7 +125,7 @@ typescript-eslint, react-hooks, jsx-a11y, eslint-plugin-react только с п
 
 ## Тесты
 
-Тестируется только чувствительное: чистая логика, хуки с логикой, схемы Zod, сторы, алгоритмы (раскладка аннотаций, фильтры), несколько сквозных сценариев Playwright, axe на ключевых страницах. Не тестируются стили, анимации и тривиальные компоненты. Процент покрытия не цель. Логику пишем через TDD.
+Тестируется только чувствительное: чистая логика, хуки с логикой, схемы Zod, сторы, алгоритмы (раскладка аннотаций, фильтры), несколько сквозных сценариев Playwright, axe на ключевых страницах. Не тестируются стили, анимации и тривиальные компоненты. Процент покрытия не цель. Логика разрабатывается через TDD.
 ## Языки
 
 Страницы лежат один раз в `src/app/[locale]/`. Русский открывается без префикса (`/orders`), остальные языки с префиксом (`/en/orders`), `/ru/...` перенаправляет на адрес без префикса. Типы `TLocale` и списки языков берутся из `routing.locales`, жесткие условия вида `locale === 'ru'` в коде не пишутся: для исходного языка есть `DEFAULT_LOCALE`.
