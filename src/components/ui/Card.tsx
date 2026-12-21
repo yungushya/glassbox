@@ -9,8 +9,7 @@ const cardVariants = cva(
     variants: {
       tone: {
         surface: 'rounded-md bg-surface shadow-hard',
-        paper:
-          'rounded-lg bg-raised text-text shadow-annotation-sm sm:shadow-annotation'
+        paper: 'rounded-lg bg-raised text-text'
       }
     },
     defaultVariants: {
