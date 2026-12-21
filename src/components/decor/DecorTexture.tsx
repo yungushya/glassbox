@@ -4,7 +4,11 @@ import { useRef } from 'react';
 
 import dynamic from 'next/dynamic';
 
+import { cn } from '@/lib/cn';
+
 import { useNearScreen } from '@/hooks/useNearScreen';
+
+import { TEXTURE_PRESETS } from '@/constants/decor';
 
 import type { ITextureCanvasProps } from '@/components/decor/TextureCanvas';
 
@@ -25,7 +29,10 @@ export const DecorTexture = (props: ITextureCanvasProps) => {
       ref={ref}
       aria-hidden='true'
       data-decor='texture'
-      className='pointer-events-none absolute inset-0 -z-10 overflow-hidden'
+      className={cn(
+        'pointer-events-none absolute inset-0 -z-10 overflow-hidden',
+        TEXTURE_PRESETS[props.preset].layerClass
+      )}
     >
       {near && <TextureCanvas {...props} />}
     </div>

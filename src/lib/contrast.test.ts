@@ -89,3 +89,22 @@ describe('poster surfaces and scan band', () => {
     expect(numeral.every((result) => result.ok)).toBe(true);
   });
 });
+
+describe('decor layers', () => {
+  it('keeps text readable over the brightest texture point', async () => {
+    const { checkDecor, readPalette } =
+      await import('../../scripts/contrast.mjs');
+    const css = readFileSync('src/styles/globals.css', 'utf8');
+    const rows = checkDecor(
+      readThemes(css),
+      readSurfaces(css),
+      readPalette(css)
+    );
+
+    expect(rows.length).toBeGreaterThan(0);
+
+    for (const [, results] of rows) {
+      for (const r of results) expect(r.ok, `${r.fg} on ${r.bg}`).toBe(true);
+    }
+  });
+});

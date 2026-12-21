@@ -128,7 +128,7 @@ const readBlock = (css, opener) => {
   throw new Error(`Unclosed block: ${opener}`);
 };
 
-const readPalette = (css) => {
+export const readPalette = (css) => {
   const palette = {};
   for (const match of readBlock(css, ':root {').matchAll(
     /--palette-([a-z-]+):\s*([^;]+);/g
@@ -209,6 +209,53 @@ export const checkSurface = (colors, name) =>
     const ratio = contrastRatio(colors[fg], colors[bg]);
 
     return { label: 'slab', fg, bg, min, ratio, ok: ratio >= min };
+  });
+
+export const DECOR_LAYERS = [
+  { name: 'dashboard', surface: null, base: 'ink', top: 'cobalt', alpha: 0.7 },
+  {
+    name: 'hero dots',
+    surface: 'cobalt',
+    base: 'cobalt',
+    top: 'blue',
+    alpha: 0.5
+  },
+  {
+    name: 'not-found texture',
+    surface: 'cobalt',
+    base: 'ink',
+    top: 'cobalt',
+    alpha: 1
+  }
+];
+
+const DECOR_PAIRS = [
+  ['text', AA_TEXT],
+  ['muted', AA_TEXT],
+  ['accent-text', AA_TEXT]
+];
+
+export const checkDecor = (themes, surfaces, palette) =>
+  DECOR_LAYERS.map((layer) => {
+    const colors = layer.surface ? surfaces[layer.surface] : themes.dark;
+    const point = composite(
+      { ...parseColor(palette[layer.top]), a: layer.alpha },
+      parseColor(palette[layer.base])
+    );
+    const results = DECOR_PAIRS.map(([fg, min]) => {
+      const ratio = contrastRatio(colors[fg], point);
+
+      return {
+        label: 'decor',
+        fg,
+        bg: layer.name,
+        min,
+        ratio,
+        ok: ratio >= min
+      };
+    });
+
+    return [`decor ${layer.name}`, results];
   });
 
 export const checkBand = (colors, scan) =>
@@ -296,7 +343,8 @@ const run = () => {
     ...Object.entries(themes).map(([name, colors]) => [
       `band ${name}`,
       checkBand(colors, scan)
-    ])
+    ]),
+    ...checkDecor(themes, surfaces, readPalette(css))
   ];
 
   for (const [name, results] of extra) {

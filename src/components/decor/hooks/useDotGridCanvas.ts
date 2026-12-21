@@ -71,7 +71,7 @@ export const useDotGridCanvas = () => {
         }
       }
 
-      ctx.globalAlpha = hot ? DOT_GRID.hotAlpha : 1;
+      ctx.globalAlpha = hot ? DOT_GRID.hotAlpha : DOT_GRID.restAlpha;
       ctx.fillStyle = hot ? looksRef.current.hot : looksRef.current.rest;
       ctx.fill();
     }

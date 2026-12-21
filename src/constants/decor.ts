@@ -1,6 +1,7 @@
 export const TEXTURE_PRESETS = {
   calm: {
     ripples: false,
+    layerClass: 'opacity-70',
     gain: 0.42,
     speed: 0.4,
     cell: 6,
@@ -8,6 +9,7 @@ export const TEXTURE_PRESETS = {
   },
   ripple: {
     ripples: true,
+    layerClass: '',
     gain: 0.34,
     speed: 0.8,
     cell: 6,
@@ -26,7 +28,8 @@ export const DOT_GRID = {
   damping: 6.5,
   push: 2600,
   restColor: 'blue',
-  hotColor: 'white',
+  restAlpha: 0.5,
+  hotColor: 'blue',
   hotAlpha: 0.6
 } as const;
 
