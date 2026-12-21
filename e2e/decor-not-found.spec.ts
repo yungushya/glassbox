@@ -117,6 +117,64 @@ for (const { path, home, root } of PAGES) {
       expect(Math.min(...worst)).toBeGreaterThanOrEqual(0);
     });
 
+    test('click on the background pulses two circles and sends one ring', async ({
+      page
+    }) => {
+      await page.goto(path);
+      await page.waitForTimeout(500);
+
+      const widths = () =>
+        page
+          .locator(CIRCLES)
+          .evaluateAll((nodes) =>
+            nodes.map((node) => node.getBoundingClientRect().width)
+          );
+      const ring = page.locator('[data-decor-ring]');
+      const before = await widths();
+
+      await expect(ring).toHaveCSS('opacity', '0');
+      await page.mouse.click(1250, 300);
+
+      let peak = before.map(() => 1);
+
+      for (let i = 0; i < 12; i += 1) {
+        await page.waitForTimeout(40);
+
+        const now = await widths();
+
+        peak = peak.map((value, index) =>
+          Math.max(value, (now[index] ?? 0) / (before[index] ?? 1))
+        );
+      }
+
+      const grown = peak.filter((value) => value > 1.02);
+
+      expect(grown).toHaveLength(2);
+      grown.forEach((value) => {
+        expect(value).toBeGreaterThan(1.04);
+        expect(value).toBeLessThan(1.1);
+      });
+      expect(
+        await ring.evaluate((n) => Number(getComputedStyle(n).opacity))
+      ).toBeGreaterThan(0);
+
+      await page.waitForTimeout(1200);
+      await expect(ring).toHaveCSS('opacity', '0');
+      expect(
+        (await widths()).map((value, index) => value / (before[index] ?? 1))
+      ).toEqual(before.map(() => expect.closeTo(1, 2)));
+    });
+
+    test('click on the text column or the button gives no pulse', async ({
+      page
+    }) => {
+      await page.goto(path);
+      await page.waitForTimeout(400);
+      await page.mouse.click(400, 300);
+      await page.waitForTimeout(150);
+      await expect(page.locator('[data-decor-ring]')).toHaveCSS('opacity', '0');
+    });
+
     test('has no horizontal scroll', async ({ page }) => {
       await page.goto(path);
 
@@ -267,6 +325,10 @@ for (const { path, home, root } of PAGES) {
       await page.waitForTimeout(800);
 
       expect(travel(first, await centers(page))).toBeLessThan(0.5);
+
+      await page.mouse.click(1250, 300);
+      await page.waitForTimeout(150);
+      await expect(page.locator('[data-decor-ring]')).toHaveCSS('opacity', '0');
 
       const link = page.getByRole('link', { name: home, exact: true });
       const start = await link.boundingBox();
