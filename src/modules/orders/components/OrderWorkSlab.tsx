@@ -18,6 +18,7 @@ interface IOrderWorkSlabProps {
   xrayId?: string;
   title: TMessagePath;
   surface?: 'cobalt' | 'lime' | 'paper';
+  className?: string;
   children: ReactNode;
 }
 
@@ -28,6 +29,7 @@ export const OrderWorkSlab = ({
   xrayId,
   title,
   surface,
+  className,
   children
 }: IOrderWorkSlabProps) => {
   const content = (
@@ -51,6 +53,7 @@ export const OrderWorkSlab = ({
     <PosterSlab
       id={id}
       surface={surface}
+      className={className}
     >
       {xrayId ? (
         <XRayBlock

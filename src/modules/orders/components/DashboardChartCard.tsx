@@ -57,10 +57,11 @@ export const DashboardChartCard = ({
 
       <div className='min-w-0'>{children}</div>
 
-      <div className='grid justify-items-start gap-3'>
+      <div className='grid justify-items-start'>
         <Button
           variant='ink'
           size='compact'
+          hasMagnet={false}
           aria-expanded={isOpen}
           aria-controls={`${id}-data`}
           onClick={onToggle}
@@ -74,6 +75,7 @@ export const DashboardChartCard = ({
           id={`${id}-data`}
           isOpen={isOpen}
           className='w-full min-w-0'
+          contentClassName='pt-3'
         >
           <DashboardDataTable
             caption={caption}

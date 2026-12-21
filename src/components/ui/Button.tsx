@@ -62,26 +62,31 @@ export const buttonFaceVariants = cva(
 interface IButtonProps
   extends
     ComponentPropsWithoutRef<'button'>,
-    VariantProps<typeof buttonShellVariants> {}
+    VariantProps<typeof buttonShellVariants> {
+  hasMagnet?: boolean;
+}
 
 export const Button = ({
   variant,
   size,
   className,
   children,
+  hasMagnet = true,
   type = 'button',
   ...props
 }: IButtonProps) => (
   <button
     type={type}
-    data-magnet={variant === 'link' || variant === 'inline' ? undefined : ''}
+    data-magnet={
+      hasMagnet && variant !== 'link' && variant !== 'inline' ? '' : undefined
+    }
     className={cn(buttonShellVariants({ variant, size }), className)}
     {...props}
   >
     <span
       data-button-face=''
       data-magnet-layer={
-        variant === 'link' || variant === 'inline' ? undefined : ''
+        hasMagnet && variant !== 'link' && variant !== 'inline' ? '' : undefined
       }
       className={cn(buttonFaceVariants({ variant }))}
     >
