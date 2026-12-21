@@ -488,7 +488,7 @@ for (const [width, height] of [
   });
 }
 
-const expandOverflowingCard = async (page: Page) => {
+const expandOverflowingCard = async (page: Page, striped = false) => {
   const cards = page.locator(NOTE_SELECTOR);
   const count = await cards.count();
 
@@ -502,12 +502,24 @@ const expandOverflowingCard = async (page: Page) => {
 
   await settleAnimations(page);
 
-  const index = await cards.evaluateAll((nodes) =>
-    nodes.findIndex((node) => {
-      const body = node.querySelector<HTMLElement>('[data-lenis-prevent]');
+  const index = await cards.evaluateAll(
+    (nodes, withStripes) =>
+      nodes.findIndex((node) => {
+        const body = node.querySelector<HTMLElement>('[data-lenis-prevent]');
 
-      return body ? body.scrollHeight > body.clientHeight : false;
-    })
+        if (!body || body.scrollHeight <= body.clientHeight) return false;
+
+        return (
+          !withStripes ||
+          node
+            .getAnimations({ subtree: true })
+            .some(
+              (animation) =>
+                animation.effect?.getComputedTiming().iterations === Infinity
+            )
+        );
+      }),
+    striped
   );
 
   return cards.nth(Math.max(index, 0));
@@ -547,7 +559,7 @@ test('an expanded card with a striped tag scrolls and stops settling', async ({
   await page.goto('/');
   await enableGlass(page);
 
-  const card = await expandOverflowingCard(page);
+  const card = await expandOverflowingCard(page, true);
 
   const body = card.locator('[data-lenis-prevent]');
 

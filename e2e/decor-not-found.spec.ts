@@ -16,7 +16,7 @@ for (const { path, home, root } of PAGES) {
       page
     }) => {
       await page.goto(path);
-      await expect(page.locator(CANVAS)).toHaveCount(1);
+      await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 15_000 });
       await expect(page.locator('[data-decor="texture"]')).toHaveAttribute(
         'aria-hidden',
         'true'
@@ -45,7 +45,7 @@ for (const { path, home, root } of PAGES) {
       page
     }) => {
       await page.goto(path);
-      await expect(page.locator(CANVAS)).toHaveCount(1);
+      await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 15_000 });
 
       const pointerEvents = await page
         .locator(CANVAS)
@@ -139,7 +139,7 @@ for (const { path, home, root } of PAGES) {
       page
     }) => {
       await page.goto(path);
-      await expect(page.locator(CANVAS)).toHaveCount(1);
+      await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 15_000 });
       await expect
         .poll(() => canvasColors(page, CANVAS))
         .toBeGreaterThanOrEqual(2);

@@ -23,6 +23,7 @@ export const DecorDotGrid = () => {
       ref={ref}
       aria-hidden='true'
       data-decor='dots'
+      data-xray-ignore=''
       className='pointer-events-none absolute inset-0 -z-10 overflow-hidden'
     >
       {near && <DotGridCanvas />}

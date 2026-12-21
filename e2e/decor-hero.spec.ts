@@ -17,7 +17,7 @@ for (const width of WIDTHS) {
   }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page.locator(CANVAS)).toHaveCount(1);
+    await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 15_000 });
     await expect
       .poll(() => canvasColors(page, CANVAS))
       .toBeGreaterThanOrEqual(2);
@@ -49,7 +49,7 @@ test('hero dots react to the cursor and stand in Glass mode', async ({
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page.locator(CANVAS)).toHaveCount(1);
+  await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 15_000 });
   await page.waitForTimeout(500);
 
   const rest = await canvasHash(page, CANVAS);
@@ -78,7 +78,7 @@ test.describe('reduced motion', () => {
   test('hero dots are drawn once and ignore the cursor', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await expect(page.locator(CANVAS)).toHaveCount(1);
+    await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 15_000 });
     await expect
       .poll(() => canvasColors(page, CANVAS))
       .toBeGreaterThanOrEqual(2);

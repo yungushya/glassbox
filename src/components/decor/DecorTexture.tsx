@@ -29,6 +29,7 @@ export const DecorTexture = (props: ITextureCanvasProps) => {
       ref={ref}
       aria-hidden='true'
       data-decor='texture'
+      data-xray-ignore=''
       className={cn(
         'pointer-events-none absolute inset-0 -z-10 overflow-hidden',
         TEXTURE_PRESETS[props.preset].layerClass

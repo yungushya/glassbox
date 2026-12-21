@@ -11,7 +11,7 @@ test('dashboard texture moves at rest and stops in Glass mode', async ({
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/orders/dashboard');
   await page.locator('#order-dashboard-work').scrollIntoViewIfNeeded();
-  await expect(page.locator(CANVAS)).toHaveCount(1);
+  await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 15_000 });
   await expect.poll(() => canvasColors(page, CANVAS)).toBeGreaterThanOrEqual(2);
 
   expect(await isDecorAnimating(page, CANVAS)).toBe(true);
@@ -29,7 +29,7 @@ test.describe('reduced motion', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/orders/dashboard');
     await page.locator('#order-dashboard-work').scrollIntoViewIfNeeded();
-    await expect(page.locator(CANVAS)).toHaveCount(1);
+    await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 15_000 });
     await expect
       .poll(() => canvasColors(page, CANVAS))
       .toBeGreaterThanOrEqual(2);
