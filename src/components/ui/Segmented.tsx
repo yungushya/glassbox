@@ -29,7 +29,10 @@ export const SegmentedControl = <T extends string>({
 }: ISegmentedControlProps<T>) => (
   <div
     role='group'
-    className={cn('inline-flex flex-wrap gap-2', className)}
+    className={cn(
+      'inline-flex flex-wrap gap-1 min-[360px]:gap-1.5 min-[400px]:gap-2',
+      className
+    )}
     {...props}
   >
     {options.map((option) => {

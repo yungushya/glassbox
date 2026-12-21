@@ -33,7 +33,7 @@ const TILE_SPANS = [
   'md:col-span-2 xl:col-span-1',
   'md:col-span-2 xl:col-span-1',
   'md:col-span-3 xl:col-span-1',
-  'max-md:col-span-2 md:col-span-3 xl:col-span-1'
+  'sm:max-md:col-span-2 md:col-span-3 xl:col-span-1'
 ] as const;
 
 const TILE_TONES = [
@@ -51,7 +51,7 @@ export const DashboardMetrics = ({ metrics }: IDashboardMetricsProps) => {
     <ul
       aria-label={t('orders.dashboard.metricsLabel')}
       data-testid='dashboard-metrics'
-      className='m-0 grid list-none grid-cols-2 gap-3 sm:gap-4 md:grid-cols-6 xl:grid-cols-5'
+      className='m-0 grid list-none grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-6 xl:grid-cols-5'
     >
       {metrics.map((metric, index) => {
         const Icon = TREND_ICONS[metric.trend];

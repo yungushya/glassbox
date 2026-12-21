@@ -61,7 +61,7 @@ test('table keeps fixed columns, no wrapping except the client column', async ({
   );
 });
 
-for (const width of [320, 375, 768]) {
+for (const width of [768]) {
   test(`dashboard summary tiles fit at ${width}px without inner borders`, async ({
     page
   }) => {
@@ -100,15 +100,9 @@ for (const width of [320, 375, 768]) {
     expect(report.listBorder).toBe('0px');
     expect(report.tops[0]).toBe(report.tops[1]);
 
-    if (width < 768) {
-      expect(report.tops[2]).toBe(report.tops[3]);
-      expect(report.tops[4]).toBeGreaterThan(report.tops[3] ?? 0);
-      expect(report.widths[4]).toBeGreaterThan((report.widths[0] ?? 0) * 1.8);
-    } else {
-      expect(report.tops[1]).toBe(report.tops[2]);
-      expect(report.tops[3]).toBe(report.tops[4]);
-      expect(report.tops[3]).toBeGreaterThan(report.tops[2] ?? 0);
-    }
+    expect(report.tops[1]).toBe(report.tops[2]);
+    expect(report.tops[3]).toBe(report.tops[4]);
+    expect(report.tops[3]).toBeGreaterThan(report.tops[2] ?? 0);
   });
 }
 
@@ -253,3 +247,40 @@ test('removed addresses look the same as missing ones', async ({ page }) => {
   expect(await page.locator('main').innerText()).toBe(missing);
   expect(await surfaceOf(page, 'not-found')).toBe('cobalt');
 });
+
+for (const width of [320, 390]) {
+  test(`dashboard kpi is one column and period stays on one row at ${width}px`, async ({
+    page
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/orders/dashboard');
+    await revealAll(page);
+
+    const report = await page.evaluate(() => {
+      const rect = (node: Element) => node.getBoundingClientRect();
+      const tiles = [...document.querySelectorAll('[data-metric]')].map(rect);
+      const period = [
+        ...document.querySelectorAll(
+          '[aria-labelledby="dashboard-period-label"] button'
+        )
+      ].map(rect);
+
+      return {
+        lefts: tiles.map((box) => Math.round(box.left)),
+        tops: tiles.map((box) => Math.round(box.top)),
+        periodTops: period.map((box) => Math.round(box.top)),
+        periodRight: Math.max(...period.map((box) => box.right)),
+        periodHeights: period.map((box) => Math.round(box.height)),
+        width: window.innerWidth
+      };
+    });
+
+    expect(new Set(report.lefts).size).toBe(1);
+    expect(report.tops).toEqual([...report.tops].sort((a, b) => a - b));
+    expect(new Set(report.tops).size).toBe(report.tops.length);
+    expect(report.periodTops).toHaveLength(3);
+    expect(new Set(report.periodTops).size).toBe(1);
+    expect(report.periodRight).toBeLessThanOrEqual(report.width);
+    expect(Math.min(...report.periodHeights)).toBeGreaterThanOrEqual(44);
+  });
+}
