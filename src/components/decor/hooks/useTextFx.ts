@@ -101,10 +101,12 @@ export const useTextFx = (effect: TTextEffect) => {
       id = requestAnimationFrame(tick);
     };
 
-    node.addEventListener('pointerenter', run);
+    const host = node.parentElement ?? node;
+
+    host.addEventListener('pointerenter', run);
 
     return () => {
-      node.removeEventListener('pointerenter', run);
+      host.removeEventListener('pointerenter', run);
       stop();
     };
   }, [effect, enabled]);
