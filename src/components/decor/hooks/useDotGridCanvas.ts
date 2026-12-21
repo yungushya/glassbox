@@ -34,6 +34,7 @@ export const useDotGridCanvas = () => {
   const dprRef = useRef(1);
   const pointerRef = useRef<IDotPointer>({ x: -9999, y: -9999, on: false });
   const pausedRef = useRef(true);
+  const activeRef = useRef(false);
   const { paused, reduced } = useDecorMotion(containerRef);
 
   const draw = () => {
@@ -45,8 +46,9 @@ export const useDotGridCanvas = () => {
 
     const radius = Math.max(MIN_RADIUS, grid.gap * RADIUS_SHARE);
 
-    ctx.setTransform(dprRef.current, 0, 0, dprRef.current, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(dprRef.current, 0, 0, dprRef.current, 0, 0);
 
     for (let pass = 0; pass < 2; pass += 1) {
       const hot = pass === 1;
@@ -110,7 +112,11 @@ export const useDotGridCanvas = () => {
 
     const active = stepDotGrid(grid, pointerRef.current, DOT_GRID, step);
 
-    if (active || pointerRef.current.on) draw();
+    const wasActive = activeRef.current;
+
+    activeRef.current = active;
+
+    if (active || wasActive || pointerRef.current.on) draw();
   }, !paused);
 
   useEffect(() => {

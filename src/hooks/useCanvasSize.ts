@@ -1,12 +1,8 @@
 import { type RefObject, useEffect, useRef } from 'react';
 
-const MAX_DPR = 2;
+import { backingSize, type ICanvasSize, measureCanvas } from '@/lib/canvasSize';
 
-export interface ICanvasSize {
-  width: number;
-  height: number;
-  dpr: number;
-}
+export type { ICanvasSize };
 
 export const useCanvasSize = (
   canvasRef: RefObject<HTMLCanvasElement | null>,
@@ -24,21 +20,27 @@ export const useCanvasSize = (
     if (!canvas) return;
 
     const apply = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-      const rect = canvas.getBoundingClientRect();
-      const width = Math.max(1, Math.round(rect.width));
-      const height = Math.max(1, Math.round(rect.height));
+      const size = measureCanvas(
+        canvas.offsetWidth,
+        canvas.offsetHeight,
+        window.devicePixelRatio
+      );
+      const backing = backingSize(size);
 
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      resizeRef.current({ width, height, dpr });
+      canvas.width = backing.width;
+      canvas.height = backing.height;
+      resizeRef.current(size);
     };
 
     const observer = new ResizeObserver(apply);
 
     observer.observe(canvas);
+    window.addEventListener('resize', apply);
     apply();
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', apply);
+    };
   }, [canvasRef]);
 };
