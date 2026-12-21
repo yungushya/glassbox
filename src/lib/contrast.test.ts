@@ -103,7 +103,7 @@ describe('decor layers', () => {
 
     expect(rows.length).toBeGreaterThan(0);
 
-    for (const [, results] of rows) {
+    for (const { results } of rows) {
       for (const r of results) expect(r.ok, `${r.fg} on ${r.bg}`).toBe(true);
     }
   });

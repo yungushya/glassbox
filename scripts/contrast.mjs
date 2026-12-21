@@ -255,7 +255,7 @@ export const checkDecor = (themes, surfaces, palette) =>
       };
     });
 
-    return [`decor ${layer.name}`, results];
+    return { name: `decor ${layer.name}`, results };
   });
 
 export const checkBand = (colors, scan) =>
@@ -344,7 +344,9 @@ const run = () => {
       `band ${name}`,
       checkBand(colors, scan)
     ]),
-    ...checkDecor(themes, surfaces, readPalette(css))
+    ...checkDecor(themes, surfaces, readPalette(css)).map(
+      ({ name, results }) => [name, results]
+    )
   ];
 
   for (const [name, results] of extra) {
