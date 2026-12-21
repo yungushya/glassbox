@@ -1,8 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-import { canvasColors, isDecorAnimating } from './helpers/decor';
-
-const CANVAS = '[data-decor="texture"] canvas';
 const PAGES = [
   { path: '/nope', home: 'На главную', root: '/' },
   { path: '/en/nope', home: 'Home', root: '/en' }
@@ -11,56 +8,6 @@ const PAGES = [
 for (const { path, home, root } of PAGES) {
   test.describe(`404 ${path}`, () => {
     test.use({ viewport: { width: 1440, height: 900 } });
-
-    test('texture is drawn, moves at rest and stands in Glass mode', async ({
-      page
-    }) => {
-      await page.goto(path);
-      await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 15_000 });
-      await expect(page.locator('[data-decor="texture"]')).toHaveAttribute(
-        'aria-hidden',
-        'true'
-      );
-      await expect
-        .poll(() => canvasColors(page, CANVAS))
-        .toBeGreaterThanOrEqual(2);
-
-      expect(await isDecorAnimating(page, CANVAS)).toBe(true);
-
-      await page.evaluate(() => {
-        document.documentElement.dataset.glass = 'on';
-      });
-      await page.waitForTimeout(300);
-
-      expect(await isDecorAnimating(page, CANVAS)).toBe(false);
-
-      await page.evaluate(() => {
-        delete document.documentElement.dataset.glass;
-      });
-
-      await expect.poll(() => isDecorAnimating(page, CANVAS, 600)).toBe(true);
-    });
-
-    test('canvas does not catch the pointer and does not shift layout', async ({
-      page
-    }) => {
-      await page.goto(path);
-      await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 15_000 });
-
-      const pointerEvents = await page
-        .locator(CANVAS)
-        .evaluate((node) => getComputedStyle(node).pointerEvents);
-      const before = await page.locator('h1').boundingBox();
-
-      await page.evaluate(() =>
-        document.querySelectorAll('[data-decor]').forEach((n) => n.remove())
-      );
-
-      const after = await page.locator('h1').boundingBox();
-
-      expect(pointerEvents).toBe('none');
-      expect(before).toEqual(after);
-    });
 
     test('home button is reachable by keyboard and leads home', async ({
       page
@@ -135,16 +82,8 @@ for (const { path, home, root } of PAGES) {
       reducedMotion: 'reduce'
     });
 
-    test('texture is a still frame and the button stays put', async ({
-      page
-    }) => {
+    test('the button stays put', async ({ page }) => {
       await page.goto(path);
-      await expect(page.locator(CANVAS)).toHaveCount(1, { timeout: 15_000 });
-      await expect
-        .poll(() => canvasColors(page, CANVAS))
-        .toBeGreaterThanOrEqual(2);
-
-      expect(await isDecorAnimating(page, CANVAS)).toBe(false);
 
       const link = page.getByRole('link', { name: home, exact: true });
       const start = await link.boundingBox();

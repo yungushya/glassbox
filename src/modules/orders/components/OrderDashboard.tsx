@@ -19,7 +19,6 @@ import { DASHBOARD_PERIODS } from '@/modules/orders/constants/dashboard';
 import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
 import { useOrderDashboard } from '@/modules/orders/hooks/useOrderDashboard';
 
-import { DecorTexture } from '@/components/decor';
 import { PosterSlab } from '@/components/layout';
 import { SegmentedControl, Typography } from '@/components/ui';
 
@@ -39,13 +38,6 @@ export const OrderDashboard = () => {
         id='order-dashboard-work'
         title='orders.dashboard.work.title'
         className='pb-0'
-        decor={
-          <DecorTexture
-            preset='calm'
-            low='ink'
-            high='cobalt'
-          />
-        }
       >
         <XRayBlock
           id={XRAY_IDS.orderDashboardMetrics}

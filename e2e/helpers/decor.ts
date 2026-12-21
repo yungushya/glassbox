@@ -35,15 +35,3 @@ export const canvasColors = (page: Page, selector: string) =>
 
     return seen.size;
   }, selector);
-
-export const isDecorAnimating = async (
-  page: Page,
-  selector: string,
-  waitMs = 1000
-) => {
-  const first = await canvasHash(page, selector);
-
-  await page.waitForTimeout(waitMs);
-
-  return first !== (await canvasHash(page, selector));
-};

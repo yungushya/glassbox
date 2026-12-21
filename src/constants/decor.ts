@@ -1,24 +1,3 @@
-export const TEXTURE_PRESETS = {
-  calm: {
-    ripples: false,
-    layerClass: 'opacity-70',
-    gain: 0.42,
-    speed: 0.4,
-    cell: 6,
-    coarseCell: 10
-  },
-  ripple: {
-    ripples: true,
-    layerClass: '',
-    gain: 0.34,
-    speed: 0.8,
-    cell: 6,
-    coarseCell: 10
-  }
-} as const;
-
-export type TTexturePreset = keyof typeof TEXTURE_PRESETS;
-
 export const DOT_GRID = {
   gap: 30,
   coarseGap: 42,

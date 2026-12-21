@@ -212,20 +212,12 @@ export const checkSurface = (colors, name) =>
   });
 
 export const DECOR_LAYERS = [
-  { name: 'dashboard', surface: null, base: 'ink', top: 'cobalt', alpha: 0.7 },
   {
     name: 'hero dots',
     surface: 'cobalt',
     base: 'cobalt',
     top: 'blue',
     alpha: 0.5
-  },
-  {
-    name: 'not-found texture',
-    surface: 'cobalt',
-    base: 'ink',
-    top: 'cobalt',
-    alpha: 1
   }
 ];
 
