@@ -51,10 +51,10 @@ export const useRunaway = () => {
           homeY: rect.top + rect.height / 2 - state.y,
           halfW: rect.width / 2,
           halfH: rect.height / 2,
-          minX: bounds.left,
-          maxX: bounds.right,
-          minY: bounds.top,
-          maxY: bounds.bottom
+          minX: Math.max(bounds.left, 0),
+          maxX: Math.min(bounds.right, window.innerWidth),
+          minY: Math.max(bounds.top, 0),
+          maxY: Math.min(bounds.bottom, window.innerHeight)
         },
         RUNAWAY,
         dt,

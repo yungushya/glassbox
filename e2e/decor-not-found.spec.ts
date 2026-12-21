@@ -209,12 +209,11 @@ for (const { path, home, root } of PAGES) {
       await expect(page).toHaveURL(new RegExp(`${root}$`));
     });
 
-    test('mouse pushes the button away, then it can be caught', async ({
+    test('button runs from the mouse four times, then can be caught', async ({
       page
     }) => {
       await page.goto(path);
 
-      const wrapper = page.getByTestId('runaway-home');
       const link = page.getByRole('link', { name: home, exact: true });
       const start = await link.boundingBox();
 
@@ -222,34 +221,30 @@ for (const { path, home, root } of PAGES) {
 
       const cx = start.x + start.width / 2;
       const cy = start.y + start.height / 2;
+      const shifts: number[] = [];
 
-      await page.mouse.move(cx + 260, cy);
-      await page.mouse.move(cx + 20, cy, { steps: 12 });
-      await page.waitForTimeout(500);
+      for (let i = 0; i < 5; i += 1) {
+        await page.mouse.move(cx + 260, cy);
+        await page.mouse.move(cx + 20, cy, { steps: 14 });
+        await page.waitForTimeout(600);
 
-      const moved = await link.boundingBox();
+        const box = await link.boundingBox();
 
-      expect(
-        Math.hypot((moved?.x ?? 0) - start.x, (moved?.y ?? 0) - start.y)
-      ).toBeGreaterThan(40);
-
-      for (let i = 0; i < 6; i += 1) {
-        await page.mouse.move(cx + 900, cy + 300, { steps: 6 });
-        await page.waitForTimeout(700);
-
-        const home1 = await link.boundingBox();
-
-        if (!home1) throw new Error('button lost');
-
-        await page.mouse.move(home1.x + home1.width / 2 - 40, home1.y + 20, {
-          steps: 10
-        });
-        await page.waitForTimeout(250);
+        shifts.push(
+          Math.hypot((box?.x ?? 0) - start.x, (box?.y ?? 0) - start.y)
+        );
+        expect(box?.x).toBeGreaterThanOrEqual(0);
+        expect(box?.y).toBeGreaterThanOrEqual(0);
+        expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(1440);
+        expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(900);
+        await page.mouse.move(1300, 850, { steps: 6 });
+        await page.waitForTimeout(900);
       }
 
-      await page.mouse.move(cx + 900, cy + 300, { steps: 6 });
-      await page.waitForTimeout(900);
-      await expect(wrapper).toBeVisible();
+      shifts.slice(0, 4).forEach((shift) => expect(shift).toBeGreaterThan(20));
+      expect(shifts[4]).toBeLessThan(5);
+
+      await page.mouse.move(cx + 260, cy);
       await link.click({ timeout: 5000 });
       await expect(page).toHaveURL(new RegExp(`${root}$`));
     });
