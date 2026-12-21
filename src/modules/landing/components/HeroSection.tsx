@@ -9,6 +9,7 @@ import { SLAB_BODY } from '@/constants/poster';
 import { HeroSticker } from '@/modules/landing/components/HeroSticker';
 import { useScrollWeight } from '@/modules/landing/hooks/useScrollWeight';
 
+import { DecorDotGrid } from '@/components/decor';
 import { PosterSlab } from '@/components/layout';
 import { Typography } from '@/components/ui';
 
@@ -45,6 +46,8 @@ export const HeroSection = ({ id }: IHeroSectionProps) => {
         </Typography>
       }
     >
+      <DecorDotGrid />
+
       <div className={cn(SLAB_BODY, 'grid gap-8')}>
         <Typography
           variant='lead'
