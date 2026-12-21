@@ -1,11 +1,10 @@
 import { IntlText } from '@/contexts/intl';
 
 import { SLAB_BODY } from '@/constants/poster';
-import { ROUTES } from '@/constants/routes';
 
 import { DecorCircles } from '@/components/decor';
 import { BleedMain, PosterSlab } from '@/components/layout';
-import { ButtonLink, Typography } from '@/components/ui';
+import { Typography } from '@/components/ui';
 
 import { RunawayHome } from '@/screens/not-found/RunawayHome';
 
@@ -13,12 +12,15 @@ export const NotFoundScreen = () => (
   <BleedMain>
     <PosterSlab
       id='not-found'
-      className='min-h-[calc(100svh-var(--header-height))] content-center'
+      className='min-h-[calc(100svh-var(--header-height))] content-start lg:content-center'
     >
-      <DecorCircles />
+      <DecorCircles avoid='[data-decor-keepout]' />
 
       <div className={SLAB_BODY}>
-        <div className='grid w-fit max-w-full justify-items-start gap-6 bg-bg p-[clamp(1.25rem,3vw,2.5rem)] sm:max-w-208'>
+        <div
+          data-decor-keepout=''
+          className='grid w-fit max-w-full justify-items-start gap-6 sm:max-w-208'
+        >
           <Typography
             variant='display'
             aria-hidden='true'
@@ -43,15 +45,8 @@ export const NotFoundScreen = () => (
             <IntlText path='notFound.lead' />
           </Typography>
 
-          <div className='flex flex-wrap gap-4 pt-2'>
+          <div className='pt-2'>
             <RunawayHome />
-
-            <ButtonLink
-              href={ROUTES.orders}
-              variant='secondary'
-            >
-              <IntlText path='notFound.orders' />
-            </ButtonLink>
           </div>
         </div>
       </div>

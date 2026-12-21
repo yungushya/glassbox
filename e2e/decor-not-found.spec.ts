@@ -15,6 +15,32 @@ const centers = (page: Page) =>
     })
   );
 
+const overlap = (page: Page) =>
+  page.evaluate(() => {
+    const box = document
+      .querySelector('[data-decor-keepout]')
+      ?.getBoundingClientRect();
+
+    if (!box) throw new Error('text column not found');
+
+    let smallest = Infinity;
+
+    document
+      .querySelectorAll('[data-decor="circles"] [data-circle]')
+      .forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        const cx = rect.x + rect.width / 2;
+        const cy = rect.y + rect.height / 2;
+        const nearX = Math.min(box.right, Math.max(box.left, cx));
+        const nearY = Math.min(box.bottom, Math.max(box.top, cy));
+        const gap = Math.hypot(cx - nearX, cy - nearY) - rect.width / 2;
+
+        smallest = Math.min(smallest, gap);
+      });
+
+    return smallest;
+  });
+
 const travel = (a: number[][], b: number[][]) =>
   a.reduce(
     (sum, point, i) =>
@@ -61,6 +87,53 @@ for (const { path, home, root } of PAGES) {
       await page.waitForTimeout(800);
 
       expect(travel(still, await centers(page))).toBeLessThan(0.5);
+    });
+
+    test('circles never enter the text column while drifting and chasing the cursor', async ({
+      page
+    }) => {
+      await page.goto(path);
+      await page.waitForTimeout(500);
+
+      const worst: number[] = [];
+      const spots = [
+        [900, 120],
+        [1000, 450],
+        [900, 800],
+        [500, 880],
+        [150, 450],
+        [700, 40]
+      ] as const;
+
+      for (const [x, y] of spots) {
+        await page.mouse.move(x, y, { steps: 8 });
+
+        for (let i = 0; i < 4; i += 1) {
+          await page.waitForTimeout(250);
+          worst.push(await overlap(page));
+        }
+      }
+
+      expect(Math.min(...worst)).toBeGreaterThanOrEqual(0);
+    });
+
+    test('has no horizontal scroll', async ({ page }) => {
+      await page.goto(path);
+
+      for (const size of [
+        { width: 1440, height: 900 },
+        { width: 390, height: 844 }
+      ]) {
+        await page.setViewportSize(size);
+        await page.waitForTimeout(300);
+        expect(
+          await page.evaluate(
+            () =>
+              document.documentElement.scrollWidth -
+              document.documentElement.clientWidth
+          )
+        ).toBeLessThanOrEqual(0);
+      }
     });
 
     test('circles lean toward the cursor', async ({ page }) => {

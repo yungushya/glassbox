@@ -1,11 +1,15 @@
 'use client';
 
-import { DECOR_CIRCLES } from '@/constants/decor';
+import { CIRCLE_RING, DECOR_CIRCLES } from '@/constants/decor';
 
 import { useDecorCircles } from '@/components/decor/hooks/useDecorCircles';
 
-export const DecorCircles = () => {
-  const { containerRef, nodesRef, border } = useDecorCircles();
+interface IDecorCirclesProps {
+  avoid?: string;
+}
+
+export const DecorCircles = ({ avoid }: IDecorCirclesProps) => {
+  const { containerRef, nodesRef, ringRef, border } = useDecorCircles(avoid);
 
   return (
     <div
@@ -40,6 +44,19 @@ export const DecorCircles = () => {
           }
         />
       ))}
+
+      <div
+        ref={ringRef}
+        data-decor-ring=''
+        className='absolute top-0 left-0 rounded-full opacity-0 will-change-transform'
+        style={{
+          width: `${CIRCLE_RING.diameter}px`,
+          height: `${CIRCLE_RING.diameter}px`,
+          borderStyle: 'solid',
+          borderWidth: `${border}px`,
+          borderColor: 'var(--palette-lime)'
+        }}
+      />
     </div>
   );
 };
