@@ -1,13 +1,119 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
+const CIRCLES = '[data-decor="circles"] [data-circle]';
 const PAGES = [
   { path: '/nope', home: 'На главную', root: '/' },
   { path: '/en/nope', home: 'Home', root: '/en' }
 ] as const;
 
+const centers = (page: Page) =>
+  page.locator(CIRCLES).evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const rect = node.getBoundingClientRect();
+
+      return [rect.x + rect.width / 2, rect.y + rect.height / 2];
+    })
+  );
+
+const travel = (a: number[][], b: number[][]) =>
+  a.reduce(
+    (sum, point, i) =>
+      sum +
+      Math.hypot(
+        (b[i]?.[0] ?? 0) - (point[0] ?? 0),
+        (b[i]?.[1] ?? 0) - (point[1] ?? 0)
+      ),
+    0
+  );
+
 for (const { path, home, root } of PAGES) {
   test.describe(`404 ${path}`, () => {
     test.use({ viewport: { width: 1440, height: 900 } });
+
+    test('circles are drawn, drift at rest and stand in Glass mode', async ({
+      page
+    }) => {
+      await page.goto(path);
+      await expect(page.locator('[data-decor="circles"]')).toHaveAttribute(
+        'aria-hidden',
+        'true'
+      );
+
+      const count = await page.locator(CIRCLES).count();
+
+      expect(count).toBeGreaterThanOrEqual(4);
+      expect(count).toBeLessThanOrEqual(6);
+      await expect(page.locator('[data-ring="true"]').first()).toBeVisible();
+
+      const first = await centers(page);
+
+      await page.waitForTimeout(1500);
+
+      expect(travel(first, await centers(page))).toBeGreaterThan(1);
+
+      await page.evaluate(() => {
+        document.documentElement.dataset.glass = 'on';
+      });
+      await page.waitForTimeout(300);
+
+      const still = await centers(page);
+
+      await page.waitForTimeout(800);
+
+      expect(travel(still, await centers(page))).toBeLessThan(0.5);
+    });
+
+    test('circles lean toward the cursor', async ({ page }) => {
+      await page.goto(path);
+      await page.waitForTimeout(500);
+
+      const target = page.locator('[data-circle="white-medium"]');
+      const start = await target.boundingBox();
+
+      if (!start) throw new Error('circle not found');
+
+      const cy = start.y + start.height / 2;
+      const cx = start.x + start.width / 2;
+      const shift = async (pointerX: number) => {
+        const from = await target.boundingBox();
+
+        await page.mouse.move(pointerX, cy, { steps: 6 });
+        await page.waitForTimeout(1500);
+
+        const to = await target.boundingBox();
+
+        return (to?.x ?? 0) - (from?.x ?? 0);
+      };
+
+      const toLeft = await shift(cx - 220);
+      const toRight = await shift(cx + 220);
+
+      expect(toRight - toLeft).toBeGreaterThan(40);
+    });
+
+    test('circles do not catch the pointer and do not shift layout', async ({
+      page
+    }) => {
+      await page.goto(path);
+
+      const pointerEvents = await page
+        .locator('[data-decor="circles"]')
+        .evaluate((node) => getComputedStyle(node).pointerEvents);
+      const before = await page.locator('h1').boundingBox();
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth
+      );
+
+      await page.evaluate(() =>
+        document.querySelectorAll('[data-decor]').forEach((n) => n.remove())
+      );
+
+      expect(pointerEvents).toBe('none');
+      expect(overflow).toBeLessThanOrEqual(0);
+      expect(await page.locator('h1').boundingBox()).toEqual(before);
+    });
 
     test('home button is reachable by keyboard and leads home', async ({
       page
@@ -82,8 +188,17 @@ for (const { path, home, root } of PAGES) {
       reducedMotion: 'reduce'
     });
 
-    test('the button stays put', async ({ page }) => {
+    test('circles stand still and the button stays put', async ({ page }) => {
       await page.goto(path);
+      await page.waitForTimeout(500);
+
+      const first = await centers(page);
+
+      await page.mouse.move(700, 300);
+      await page.mouse.move(900, 500, { steps: 10 });
+      await page.waitForTimeout(800);
+
+      expect(travel(first, await centers(page))).toBeLessThan(0.5);
 
       const link = page.getByRole('link', { name: home, exact: true });
       const start = await link.boundingBox();
