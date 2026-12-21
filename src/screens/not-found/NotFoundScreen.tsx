@@ -5,6 +5,7 @@ import { cn } from '@/lib/cn';
 import { SLAB_BODY } from '@/constants/poster';
 import { ROUTES } from '@/constants/routes';
 
+import { DecorTexture } from '@/components/decor';
 import { BleedMain, PosterSlab } from '@/components/layout';
 import { ButtonLink, Typography } from '@/components/ui';
 
@@ -15,6 +16,12 @@ export const NotFoundScreen = () => (
       surface='cobalt'
       className='min-h-[calc(100svh-var(--header-height))] content-center'
     >
+      <DecorTexture
+        preset='ripple'
+        low='cobalt'
+        high='ink'
+      />
+
       <div className={cn(SLAB_BODY, 'grid justify-items-start gap-6')}>
         <Typography
           variant='display'
