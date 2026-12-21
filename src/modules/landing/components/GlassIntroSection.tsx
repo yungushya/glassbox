@@ -7,6 +7,7 @@ import { SLAB_BODY } from '@/constants/poster';
 import { XRAY_IDS, XRayBlock } from '@/modules/glass';
 import { GLASS_INTRO_ITEMS } from '@/modules/landing/constants/glassIntro';
 
+import { FxHeading } from '@/components/decor';
 import { PosterSlab } from '@/components/layout';
 import { Typography } from '@/components/ui';
 
@@ -19,14 +20,12 @@ export const GlassIntroSection = ({ id }: IGlassIntroSectionProps) => (
     id={id}
     heading={
       <div className='grid items-end gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-12'>
-        <Typography
+        <FxHeading
           id={`${id}-title`}
-          as='h2'
-          variant='h2'
+          path='landing.glass.title'
+          effect='reveal'
           className='[font-weight:800]'
-        >
-          <IntlText path='landing.glass.title' />
-        </Typography>
+        />
 
         <Typography
           variant='lead'

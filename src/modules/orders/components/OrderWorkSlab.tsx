@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { IntlText } from '@/contexts/intl';
-
 import { cn } from '@/lib/cn';
 
 import type { TMessagePath } from '@/types/intl';
@@ -10,8 +8,8 @@ import { SLAB_BODY } from '@/constants/poster';
 
 import { XRayBlock } from '@/modules/glass';
 
+import { FxHeading } from '@/components/decor';
 import { PosterSlab } from '@/components/layout';
-import { Typography } from '@/components/ui';
 
 interface IOrderWorkSlabProps {
   id: string;
@@ -35,14 +33,12 @@ export const OrderWorkSlab = ({
   const content = (
     <>
       <div data-reveal-target>
-        <Typography
+        <FxHeading
           id={`${id}-title`}
-          as='h2'
-          variant='h2'
+          path={title}
+          effect='reveal'
           className='[font-weight:800]'
-        >
-          <IntlText path={title} />
-        </Typography>
+        />
       </div>
 
       {children}

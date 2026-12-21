@@ -8,6 +8,7 @@ import { XRAY_IDS, XRayBlock } from '@/modules/glass';
 import { HOW_STEPS } from '@/modules/landing/constants/how';
 import { HOW_STAIR_CLASSES } from '@/modules/landing/constants/poster';
 
+import { FxHeading } from '@/components/decor';
 import { PosterSlab } from '@/components/layout';
 import { Typography } from '@/components/ui';
 
@@ -21,14 +22,12 @@ export const HowSection = ({ id }: IHowSectionProps) => (
     surface='lime'
     heading={
       <div className='grid gap-6'>
-        <Typography
+        <FxHeading
           id={`${id}-title`}
-          as='h2'
-          variant='h2'
+          path='landing.how.title'
+          effect='scramble'
           className='[font-weight:800]'
-        >
-          <IntlText path='landing.how.title' />
-        </Typography>
+        />
 
         <Typography
           variant='lead'
