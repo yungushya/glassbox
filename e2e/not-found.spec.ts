@@ -6,8 +6,8 @@ import { LOCALES, REMOVED_PATHS, toLocalePath } from './matrix';
 const MISSING_PATHS = ['/nope', '/stack'] as const;
 
 const TEXT = {
-  ru: { title: 'Страница не найдена', home: 'На главную', orders: 'К заказам' },
-  en: { title: 'Page not found', home: 'Home', orders: 'To orders' }
+  ru: { title: 'Страница не найдена', home: 'На главную' },
+  en: { title: 'Page not found', home: 'Home' }
 } as const;
 
 for (const locale of LOCALES) {
@@ -36,8 +36,9 @@ for (const locale of LOCALES) {
         page.getByRole('main').getByRole('link', { name: text.home })
       ).toHaveAttribute('href', locale.prefix || '/');
       await expect(
-        page.getByRole('main').getByRole('link', { name: text.orders })
-      ).toHaveAttribute('href', `${locale.prefix}/orders`);
+        page.getByRole('main').getByRole('link', { name: text.home })
+      ).toHaveCount(1);
+      await expect(page.getByRole('main').getByRole('link')).toHaveCount(1);
     });
   }
 
