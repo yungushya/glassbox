@@ -123,3 +123,15 @@ export const DECOR_CIRCLES = [
 ] as const;
 
 export type TDecorCircle = (typeof DECOR_CIRCLES)[number];
+
+export const TEXT_FX = {
+  revealStep: 0.045,
+  revealSpread: 0.6,
+  revealAmount: 0.6,
+  scrambleDuration: 650,
+  scrambleMinFrame: 40
+} as const;
+
+export type TTextEffect = 'reveal' | 'scramble';
+
+export const FINE_HOVER_QUERY = '(hover: hover) and (pointer: fine)';
