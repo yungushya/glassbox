@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn';
 
 import { SLAB_BODY } from '@/constants/poster';
 
+import { HeroEcho } from '@/modules/landing/components/HeroEcho';
 import { HeroSticker } from '@/modules/landing/components/HeroSticker';
 import { useScrollWeight } from '@/modules/landing/hooks/useScrollWeight';
 
@@ -26,7 +27,7 @@ const splitTitle = (title: string) => {
 export const HeroSection = ({ id }: IHeroSectionProps) => {
   const { t } = useIntl();
   const titleRef = useScrollWeight();
-  const [first, rest] = splitTitle(t('landing.hero.title'));
+  const [first = '', rest = ''] = splitTitle(t('landing.hero.title'));
 
   return (
     <PosterSlab
@@ -39,7 +40,13 @@ export const HeroSection = ({ id }: IHeroSectionProps) => {
           id={`${id}-title`}
           as='h1'
           variant='display'
+          className='relative'
         >
+          <HeroEcho
+            first={first}
+            rest={rest}
+          />
+
           <span className='block'>{`${first} `}</span>
 
           <span className='block pl-[7vw] text-accent-text'>{rest}</span>

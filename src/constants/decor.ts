@@ -135,3 +135,15 @@ export const TEXT_FX = {
 export type TTextEffect = 'reveal' | 'scramble';
 
 export const FINE_HOVER_QUERY = '(hover: hover) and (pointer: fine)';
+
+export const ECHO = {
+  count: 5,
+  spreadEm: 0.11,
+  stiffness: 70,
+  maxSpeed: 900,
+  pointerDecay: 6,
+  idleMs: 120,
+  scrollIdleMs: 180,
+  rest: 0.5,
+  restOffset: 0.2
+} as const;
