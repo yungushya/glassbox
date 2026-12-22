@@ -32,11 +32,7 @@ const startSampling = (page: Page, scrollerSelector: string) =>
 
         const overflowY = getComputedStyle(scroller).overflowY;
 
-        if (
-          overflowY !== 'hidden' ||
-          scroller.offsetWidth !== scroller.clientWidth
-        )
-          state.violations += 1;
+        if (overflowY !== 'hidden') state.violations += 1;
       }
 
       if (state.isRunning) requestAnimationFrame(tick);

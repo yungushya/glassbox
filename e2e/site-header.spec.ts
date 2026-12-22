@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
+import { settleAnimations } from './helpers/settleAnimations';
+
 const BURGER_WIDTHS = [375, 768, 1023] as const;
 const DESKTOP_WIDTHS = [1024, 1440, 1920] as const;
 const RAIL_WIDTH = 84;
@@ -219,7 +221,7 @@ for (const { path, label } of AXE_CASES) {
         'aria-expanded',
         'true'
       );
-      await page.waitForTimeout(400);
+      await settleAnimations(page);
 
       const results = await new AxeBuilder({ page }).analyze();
 

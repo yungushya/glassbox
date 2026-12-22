@@ -98,6 +98,10 @@ test('choosing a link closes the menu and Tab does not enter it', async ({
   ).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(
+    page.locator(MENU).getByRole('link', { name: 'Главная', exact: true })
+  ).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(
     page.locator(MENU).getByRole('link', { name: 'Заказы' })
   ).toBeFocused();
   await page.keyboard.press('Enter');
