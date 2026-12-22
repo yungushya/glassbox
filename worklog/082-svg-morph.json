@@ -1,0 +1,25 @@
+{
+  "id": "svg-morph",
+  "stage": 63,
+  "blockIds": ["order-table-work", "order-form"],
+  "title": "Пустая таблица и успех формы: SVG-морфинг",
+  "shortTitle": "SVG-морфинг",
+  "author": "ai",
+  "review": "accepted",
+  "agents": [],
+  "tokens": null,
+  "startedAt": "2026-12-22T06:30:00+06:00",
+  "endedAt": "2026-12-22T06:50:00+06:00",
+  "commits": ["cfa76dc"],
+  "prompts": [
+    "Добавить SVG-морфинг: в пустом состоянии таблицы плоская фигура перетекает между несколькими формами, при успешной отправке формы круг один раз превращается в галочку. Только токены, ink-рамка 2.4px, aria-hidden, пауза вне экрана и в Glass mode, при reduced-motion статичный вид."
+  ],
+  "promptShort": "Фигура в пустой таблице перетекает между формами, в успехе формы круг становится галочкой.",
+  "aiMistakes": [],
+  "ownerFixes": [],
+  "checks": [
+    "lint, typecheck и vitest без ошибок",
+    "headless Chromium, 390 и 1440px: пустая таблица и отправка формы, консоль без ошибок"
+  ],
+  "tools": ["Claude Code в VS Code", "Playwright", "модель Sonnet 5.5"]
+}
