@@ -5,11 +5,9 @@ import type { ReactNode } from 'react';
 
 import { Link, useIntl } from '@/contexts/intl';
 
-import { cn } from '@/lib/cn';
-
 import { useSiteMenu } from '@/hooks/useSiteMenu';
 
-import { HEADER_MENU_ID, MENU_SCRIM_ATTRIBUTE } from '@/constants/header';
+import { HEADER_MENU_ID } from '@/constants/header';
 import { ROUTES } from '@/constants/routes';
 import { SITE_NAME } from '@/constants/site';
 
@@ -74,29 +72,17 @@ export const SiteHeader = ({ actions, menuActions }: ISiteHeaderProps) => {
             )}
           </IconButton>
 
-          <button
-            type='button'
-            tabIndex={-1}
-            aria-hidden='true'
-            {...{ [MENU_SCRIM_ATTRIBUTE]: '' }}
-            className={cn(
-              'fixed inset-0 z-1 cursor-default bg-scrim transition-opacity duration-(--duration-base) ease-base rail:hidden',
-              isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
-            )}
-            onClick={close}
-          />
-
           <Collapse
             id={HEADER_MENU_ID}
             isOpen={isPanelOpen}
             role={isOpen ? 'dialog' : undefined}
             aria-modal={isOpen ? true : undefined}
             aria-label={isOpen ? t('layout.menu') : undefined}
-            className='max-rail:fixed max-rail:inset-y-0 max-rail:right-0 max-rail:z-2 max-rail:w-[min(86vw,22.5rem)] max-rail:grid-rows-[1fr] max-rail:border-l-(length:--border-width-control) max-rail:border-accent max-rail:bg-bg max-rail:transition-[translate,opacity,visibility] max-rail:data-[collapse=closed]:translate-x-full motion-reduce:max-rail:translate-x-0 rail:visible rail:contents'
-            innerClassName='max-rail:overflow-y-auto rail:contents'
+            className='group/menu max-rail:fixed max-rail:inset-0 max-rail:z-2 max-rail:grid-rows-[1fr] max-rail:bg-accent max-rail:opacity-100 max-rail:transition-[clip-path,visibility] max-rail:duration-(--duration-menu) max-rail:ease-hard max-rail:data-[collapse=closed]:delay-(--duration-fast) max-rail:data-[collapse=closed]:clip-menu-closed max-rail:data-[collapse=open]:clip-menu-open motion-reduce:max-rail:transition-none rail:visible rail:contents'
+            innerClassName='max-rail:overflow-y-auto max-rail:bg-bg max-rail:transition-[clip-path] max-rail:duration-(--duration-menu) max-rail:ease-hard max-rail:group-data-[collapse=closed]/menu:clip-menu-closed max-rail:group-data-[collapse=open]/menu:clip-menu-open max-rail:group-data-[collapse=open]/menu:delay-(--duration-fast) motion-reduce:max-rail:transition-none rail:contents'
           >
-            <div className='max-rail:grid max-rail:min-h-full max-rail:grid-rows-[auto_1fr_auto] max-rail:gap-6 max-rail:p-(--gutter) rail:contents'>
-              <div className='flex items-center justify-between gap-3 rail:hidden'>
+            <div className='max-rail:grid max-rail:min-h-full max-rail:grid-rows-[auto_1fr_auto] max-rail:gap-6 max-rail:px-(--gutter) max-rail:pb-(--gutter) rail:contents max-rail:[&>*]:transition-[opacity,translate] max-rail:[&>*]:duration-(--duration-slow) max-rail:[&>*]:ease-base max-rail:group-data-[collapse=closed]/menu:[&>*]:translate-y-6 max-rail:group-data-[collapse=closed]/menu:[&>*]:opacity-0 motion-reduce:max-rail:[&>*]:transition-none max-rail:group-data-[collapse=open]/menu:[&>:nth-child(1)]:delay-(--delay-menu-1) max-rail:group-data-[collapse=open]/menu:[&>:nth-child(2)]:delay-(--delay-menu-2) max-rail:group-data-[collapse=open]/menu:[&>:nth-child(3)]:delay-(--delay-menu-3)'>
+              <div className='flex items-center justify-between gap-3 max-rail:h-(--header-height) rail:hidden'>
                 <div className='flex items-center gap-3'>
                   <BrandMark />
 
