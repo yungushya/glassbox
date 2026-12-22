@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
+import { expectNoteCards } from './helpers/glass';
 import { CARDS_PX } from './helpers/glassPolish';
 import { revealAll } from './helpers/revealAll';
 import { settleAnimations } from './helpers/settleAnimations';
@@ -34,12 +35,7 @@ test.describe('desktop', () => {
     await enableGlass(page);
 
     await expect(page.locator('html')).toHaveAttribute('data-glass', 'on');
-    await expect(page.locator(NOTE_SELECTOR)).toHaveCount(
-      await page.locator('[data-xray-id]').count(),
-      {
-        timeout: SCAN_TIMEOUT_MS
-      }
-    );
+    await expectNoteCards(page);
 
     const hero = page.locator('[data-xray-id="hero"]');
     await expect(hero).toHaveAttribute('aria-describedby', 'glass-note-hero');
@@ -67,9 +63,7 @@ test.describe('desktop', () => {
     await expect(page.locator(NOTE_SELECTOR)).toHaveCount(0);
 
     await page.getByRole('button', { name: 'Показать аннотации' }).click();
-    await expect(page.locator(NOTE_SELECTOR)).toHaveCount(
-      await page.locator('[data-xray-id]').count()
-    );
+    await expectNoteCards(page);
 
     await page.keyboard.press('Escape');
     await expect(page.locator('html')).not.toHaveAttribute('data-glass', 'on');
@@ -188,11 +182,6 @@ test.describe('reduced motion', () => {
     await page.goto('/');
     await enableGlass(page);
 
-    await expect(page.locator(NOTE_SELECTOR)).toHaveCount(
-      await page.locator('[data-xray-id]').count(),
-      {
-        timeout: SCAN_TIMEOUT_MS
-      }
-    );
+    await expectNoteCards(page);
   });
 });

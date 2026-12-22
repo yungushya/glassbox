@@ -129,7 +129,7 @@ test.describe('scan', () => {
   });
 
   test('notes follow the line too', async ({ page }) => {
-    await open(page, '/orders/dashboard');
+    await open(page, '/');
     await glassToggle(page).click();
 
     await expect

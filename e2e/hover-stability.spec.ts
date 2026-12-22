@@ -12,7 +12,7 @@ const TARGETS: readonly ITarget[] = [
   {
     name: 'round sticker',
     path: '/',
-    locate: (page) => page.locator('[data-magnet]').first()
+    locate: (page) => page.locator('[data-magnet]:has(textPath)')
   },
   {
     name: 'primary button',

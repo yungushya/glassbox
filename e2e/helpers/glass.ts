@@ -7,6 +7,25 @@ import { settleAnimations } from './settleAnimations';
 export const NOTE_SELECTOR = 'article[id^="glass-note-"]';
 export const SCAN_TIMEOUT_MS = 15_000;
 
+export const expectNoteCards = (page: Page, timeout = SCAN_TIMEOUT_MS) =>
+  expect
+    .poll(
+      () =>
+        page.evaluate((selector) => {
+          const targets = Array.from(
+            document.querySelectorAll('[data-xray-id]')
+          ).map((block) => block.getAttribute('aria-describedby'));
+
+          return (
+            targets.length > 0 &&
+            targets.every(Boolean) &&
+            document.querySelectorAll(selector).length === new Set(targets).size
+          );
+        }, NOTE_SELECTOR),
+      { timeout }
+    )
+    .toBe(true);
+
 export const enableGlass = async (page: Page) => {
   await page
     .getByRole('button', { name: 'Glass mode', exact: true })

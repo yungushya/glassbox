@@ -3,7 +3,7 @@ import { type RefObject, useLayoutEffect } from 'react';
 export const SETTLING_ATTRIBUTE = 'data-settling';
 export const SETTLE_SCOPE_ATTRIBUTE = 'data-settle-scope';
 
-const SETTLE_LIMIT_MS = 600;
+const SETTLE_LIMIT_MS = 1200;
 const LAYOUT_PROPERTIES = ['grid-template-rows', 'max-height'];
 
 const isFiniteAnimation = (animation: Animation) =>
