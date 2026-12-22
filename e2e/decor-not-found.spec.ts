@@ -121,6 +121,10 @@ for (const { path, home, root } of PAGES) {
       page
     }) => {
       await page.goto(path);
+      await expect(page.locator(CIRCLES).first()).toHaveAttribute(
+        'style',
+        /translate3d/
+      );
       await page.waitForTimeout(500);
 
       const widths = () =>
@@ -133,20 +137,40 @@ for (const { path, home, root } of PAGES) {
       const before = await widths();
 
       await expect(ring).toHaveCSS('opacity', '0');
+
+      const sampling = page.evaluate(
+        ({ selector, base }) =>
+          new Promise<{ peak: number[]; ringOpacity: number }>((resolve) => {
+            const nodes = [...document.querySelectorAll(selector)];
+            const ringNode = document.querySelector('[data-decor-ring]');
+            const peak = base.map(() => 1);
+            let ringOpacity = 0;
+            const end = performance.now() + 600;
+
+            const tick = () => {
+              nodes.forEach((node, index) => {
+                const ratio =
+                  node.getBoundingClientRect().width / (base[index] ?? 1);
+
+                peak[index] = Math.max(peak[index] ?? 1, ratio);
+              });
+              ringOpacity = Math.max(
+                ringOpacity,
+                ringNode ? Number(getComputedStyle(ringNode).opacity) : 0
+              );
+
+              if (performance.now() < end) requestAnimationFrame(tick);
+              else resolve({ peak, ringOpacity });
+            };
+
+            tick();
+          }),
+        { selector: CIRCLES, base: before }
+      );
+
       await page.mouse.click(1250, 300);
 
-      let peak = before.map(() => 1);
-
-      for (let i = 0; i < 12; i += 1) {
-        await page.waitForTimeout(40);
-
-        const now = await widths();
-
-        peak = peak.map((value, index) =>
-          Math.max(value, (now[index] ?? 0) / (before[index] ?? 1))
-        );
-      }
-
+      const { peak, ringOpacity } = await sampling;
       const grown = peak.filter((value) => value > 1.02);
 
       expect(grown).toHaveLength(2);
@@ -154,9 +178,7 @@ for (const { path, home, root } of PAGES) {
         expect(value).toBeGreaterThan(1.04);
         expect(value).toBeLessThan(1.1);
       });
-      expect(
-        await ring.evaluate((n) => Number(getComputedStyle(n).opacity))
-      ).toBeGreaterThan(0);
+      expect(ringOpacity).toBeGreaterThan(0);
 
       await page.waitForTimeout(1200);
       await expect(ring).toHaveCSS('opacity', '0');

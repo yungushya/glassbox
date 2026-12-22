@@ -127,6 +127,8 @@ test('language switch is reachable by keyboard with a visible focus', async ({
 
   const toggle = page.getByRole('link', { name: 'Switch to Russian' });
 
+  await expect(page.locator('#site-menu')).not.toHaveAttribute('inert');
+
   await toggle.focus();
   await expect(toggle).toBeFocused();
 
