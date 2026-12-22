@@ -13,6 +13,7 @@ export * from './IconButton';
 export * from './IconDefaults';
 export * from './Input';
 export * from './JournalNote';
+export * from './MorphShape';
 export * from './RouteLink';
 export * from './Segmented';
 export * from './Select';

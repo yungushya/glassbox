@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react';
 
-import { CircleCheck } from 'lucide-react';
-
 import { IntlText, useIntl } from '@/contexts/intl';
+
+import { MORPH_CHECK, MORPH_CIRCLE } from '@/lib/morphShapes';
 
 import type { TOrderFormValues } from '@/modules/orders/lib/orderFormSchema';
 
-import { Button, Card, Typography } from '@/components/ui';
+import { Button, Card, MorphShape, Typography } from '@/components/ui';
+
+const SUCCESS_MORPH_SHAPES = [MORPH_CIRCLE, MORPH_CHECK] as const;
 
 interface IOrderFormSuccessProps {
   values: TOrderFormValues;
@@ -53,9 +55,11 @@ export const OrderFormSuccess = ({
         tabIndex={-1}
         className='flex items-center gap-3'
       >
-        <CircleCheck
-          aria-hidden='true'
-          className='size-7 shrink-0 text-accent-text'
+        <MorphShape
+          shapes={SUCCESS_MORPH_SHAPES}
+          holdMs={350}
+          morphMs={900}
+          className='w-9 shrink-0'
         />
 
         <IntlText path='orders.form.success.title' />

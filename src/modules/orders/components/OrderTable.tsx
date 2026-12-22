@@ -2,18 +2,21 @@
 
 import { type MouseEvent, useRef, useState } from 'react';
 
-import { RotateCcw, SearchX } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 
 import { useIntl } from '@/contexts/intl';
 
 import { cn } from '@/lib/cn';
+import { MORPH_CIRCLE, MORPH_STAR, MORPH_TRIANGLE } from '@/lib/morphShapes';
 
 import { OrderTableControls } from '@/modules/orders/components/OrderTableControls';
 import { OrderTableGrid } from '@/modules/orders/components/OrderTableGrid';
 import { OrderTablePager } from '@/modules/orders/components/OrderTablePager';
 import { useOrderTable } from '@/modules/orders/hooks/useOrderTable';
 
-import { Button, Card, Typography } from '@/components/ui';
+import { Button, Card, MorphShape, Typography } from '@/components/ui';
+
+const EMPTY_MORPH_SHAPES = [MORPH_CIRCLE, MORPH_STAR, MORPH_TRIANGLE] as const;
 
 export const OrderTable = () => {
   const { t } = useIntl();
@@ -106,9 +109,10 @@ export const OrderTable = () => {
           data-testid='order-table-empty'
           className='justify-items-start gap-4'
         >
-          <SearchX
-            aria-hidden='true'
-            className='size-8 text-accent-text'
+          <MorphShape
+            isLoop
+            shapes={EMPTY_MORPH_SHAPES}
+            className='w-40'
           />
 
           <Typography
