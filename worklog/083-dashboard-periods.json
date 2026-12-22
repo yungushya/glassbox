@@ -1,0 +1,32 @@
+{
+  "id": "dashboard-periods",
+  "stage": 66,
+  "blockIds": [
+    "order-dashboard-metrics",
+    "order-dashboard-visits",
+    "order-dashboard-topics",
+    "order-dashboard-channels"
+  ],
+  "title": "Дашборд: заметная разница периодов и запас по оси Y",
+  "shortTitle": "Периоды графиков",
+  "author": "ai",
+  "review": "fixed-after-review",
+  "agents": [],
+  "tokens": null,
+  "startedAt": "2026-12-22T21:32:19+06:00",
+  "endedAt": "2026-12-22T21:35:25+06:00",
+  "commits": ["b86a709"],
+  "prompts": [
+    "Данные за 7, 30 и 90 дней сделать заметно разными и подвижными, без случайных чисел при рендере, KPI, подписи и таблицы согласованы с графиками. Верх оси Y с запасом: при максимуме около 3000 верхнее деление 5000, одно правило для всех графиков."
+  ],
+  "promptShort": "Периоды графиков заметно различаются, у оси Y есть запас сверху.",
+  "aiMistakes": [],
+  "ownerFixes": [
+    "После проверки версии 2.1.0 владелец заметил, что периоды почти не отличаются и график упирается в потолок"
+  ],
+  "checks": [
+    "lint, typecheck и vitest без ошибок, тест правила оси Y",
+    "headless Chromium, 1440px: периоды 7, 30 и 90 дней, график с запасом сверху"
+  ],
+  "tools": ["Claude Code в VS Code", "Playwright", "модель Sonnet 5.5"]
+}
