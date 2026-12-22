@@ -1,0 +1,26 @@
+{
+  "id": "header-compact",
+  "stage": 66,
+  "blockIds": ["hero"],
+  "title": "Компактный мобильный хедер",
+  "shortTitle": "Хедер",
+  "author": "ai",
+  "review": "accepted",
+  "agents": [],
+  "tokens": null,
+  "startedAt": "2026-12-22T22:21:10+06:00",
+  "endedAt": "2026-12-22T22:21:10+06:00",
+  "commits": [],
+  "prompts": [
+    "Мобильный хедер до 1024px: высота 64px, логотип 32px, название мельче, кнопки визуально 36px при зоне нажатия 44px, те же размеры в шапке меню."
+  ],
+  "promptShort": "Мобильный хедер компактнее, зона нажатия 44px.",
+  "aiMistakes": [],
+  "ownerFixes": [],
+  "checks": [
+    "pnpm check без ошибок",
+    "headless Chromium, 390px: кнопки 36px внутри зоны 44px, высота хедера 64px",
+    "playwright: меню, хедер, иконки, 84 теста"
+  ],
+  "tools": ["Claude Code в VS Code", "Playwright", "модель Sonnet 5.5"]
+}

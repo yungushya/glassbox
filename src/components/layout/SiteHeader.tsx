@@ -37,13 +37,13 @@ export const SiteHeader = ({ actions, menuActions }: ISiteHeaderProps) => {
           aria-label={t('layout.brand')}
           className='inline-flex min-h-11 items-center gap-3 rounded-pill text-text no-underline rail:order-1 rail:grid rail:justify-items-center rail:gap-4'
         >
-          <BrandMark />
+          <BrandMark className='max-rail:size-8' />
 
           <Typography
             as='span'
             variant='h3'
             tone='accent'
-            className='rail:rotate-180 rail:[writing-mode:vertical-rl] rail-short:hidden'
+            className='max-rail:text-item rail:rotate-180 rail:[writing-mode:vertical-rl] rail-short:hidden'
           >
             {SITE_NAME}
           </Typography>
@@ -57,6 +57,7 @@ export const SiteHeader = ({ actions, menuActions }: ISiteHeaderProps) => {
             aria-label={t('layout.menu')}
             aria-expanded={isOpen}
             aria-controls={HEADER_MENU_ID}
+            isCompact
             className='rail:hidden'
             onClick={toggle}
           >
@@ -91,18 +92,20 @@ export const SiteHeader = ({ actions, menuActions }: ISiteHeaderProps) => {
                   onClick={close}
                   className='inline-flex min-h-11 items-center gap-3 rounded-pill text-text no-underline'
                 >
-                  <BrandMark />
+                  <BrandMark className='max-rail:size-8' />
 
                   <Typography
                     as='span'
                     variant='h3'
                     tone='accent'
+                    className='text-item'
                   >
                     {SITE_NAME}
                   </Typography>
                 </Link>
 
                 <IconButton
+                  isCompact
                   data-menu-initial-focus=''
                   aria-label={t('layout.menuClose')}
                   onClick={close}

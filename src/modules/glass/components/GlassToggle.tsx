@@ -16,6 +16,7 @@ export const GlassToggle = () => {
   return (
     <IconButton
       aria-label={t('glass.switch.label')}
+      isCompact
       isPressed={isActive}
       onClick={() => setActive(!isActive)}
     >
