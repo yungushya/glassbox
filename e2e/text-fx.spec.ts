@@ -152,6 +152,10 @@ test.describe('text effects with reduced motion', () => {
 
     await expect(page.locator(`${FX}[data-fx]`)).toHaveCount(0);
 
+    const restWeight = await page
+      .getByRole('heading', { name: ru.landing.how.title })
+      .evaluate((node) => getComputedStyle(node).fontWeight);
+
     await page.getByRole('heading', { name: ru.landing.how.title }).hover();
     await page.waitForTimeout(250);
 
@@ -164,6 +168,13 @@ test.describe('text effects with reduced motion', () => {
     await wiggle(page);
 
     expect(Math.max(...(await echoOpacities(page)))).toBe(0);
+    await expect
+      .poll(() =>
+        page
+          .getByRole('heading', { name: ru.landing.how.title })
+          .evaluate((node) => getComputedStyle(node).fontWeight)
+      )
+      .toBe(restWeight);
     await expect(page.locator('[data-marquee]')).toHaveAttribute(
       'data-state',
       'paused'
