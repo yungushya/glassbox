@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 
 import type { RefObject } from 'react';
 
+import { isLocaleSwitching } from '@/lib/localeSwitch';
+
 import { REDUCED_MOTION_QUERY } from '@/constants/motion-queries';
 import { REVEAL_TARGET_SELECTOR } from '@/constants/reveal';
 
@@ -11,6 +13,7 @@ export const useReveal = (rootRef: RefObject<HTMLElement | null>) => {
 
     if (!root) return;
     if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
+    if (isLocaleSwitching()) return;
 
     const targets = Array.from(
       root.querySelectorAll<HTMLElement>(REVEAL_TARGET_SELECTOR)

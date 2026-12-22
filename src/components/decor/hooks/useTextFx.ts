@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 
+import { isLocaleSwitching } from '@/lib/localeSwitch';
 import { proximityWeight } from '@/lib/textFx';
 
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -18,7 +19,7 @@ export const useTextFx = () => {
   useEffect(() => {
     const node = ref.current;
 
-    if (!node || !enabled || isGlass()) return;
+    if (!node || !enabled || isGlass() || isLocaleSwitching()) return;
     if (node.getBoundingClientRect().top < window.innerHeight) return;
 
     node.dataset.fx = 'armed';

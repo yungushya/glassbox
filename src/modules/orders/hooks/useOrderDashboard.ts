@@ -2,6 +2,10 @@ import { useState } from 'react';
 
 import { useIntl } from '@/contexts/intl';
 
+import { readLocaleState } from '@/lib/localeSwitch';
+
+import { useLocaleState } from '@/hooks/useLocaleState';
+
 import type { TLocale } from '@/types/intl';
 
 import { DASHBOARD_DAYS } from '@/data/dashboard';
@@ -19,6 +23,8 @@ import type {
   TDashboardPeriod
 } from '@/modules/orders/types/dashboard.types';
 
+const PERIOD_STATE_KEY = 'order-dashboard-period';
+
 const getRangeLabel = (start: string, end: string, locale: TLocale) =>
   start === end
     ? formatShortDate(start, locale)
@@ -34,8 +40,12 @@ export const useOrderDashboard = () => {
     formatShare
   } = useDashboardFormat();
   const [period, setPeriod] = useState<TDashboardPeriod>(
-    DASHBOARD_DEFAULT_PERIOD
+    () =>
+      readLocaleState<TDashboardPeriod>(PERIOD_STATE_KEY) ??
+      DASHBOARD_DEFAULT_PERIOD
   );
+
+  useLocaleState(PERIOD_STATE_KEY, period);
 
   const view = getDashboardView(DASHBOARD_DAYS, period);
   const { totals, previous } = view;

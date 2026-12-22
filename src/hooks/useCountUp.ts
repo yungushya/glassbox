@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { isLocaleSwitching } from '@/lib/localeSwitch';
+
 import { REDUCED_MOTION_QUERY } from '@/constants/motion-queries';
 
 export const COUNT_UP_DURATION_MS = 1000;
@@ -28,7 +30,10 @@ export const useCountUp = ({
 
   useEffect(() => {
     if (!node || hasPlayed.current) return;
-    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) {
+    if (
+      window.matchMedia(REDUCED_MOTION_QUERY).matches ||
+      isLocaleSwitching()
+    ) {
       hasPlayed.current = true;
 
       return;

@@ -1,4 +1,12 @@
-import { useEffect, useState } from 'react';
+import {
+  type Dispatch,
+  type SetStateAction,
+  useEffect,
+  useLayoutEffect,
+  useState
+} from 'react';
+
+import { isLocaleSwitching } from '@/lib/localeSwitch';
 
 import {
   RESIZABLE_CONTENT_SELECTOR,
@@ -8,8 +16,15 @@ import { isSameMeasure } from '@/modules/glass/lib/isSameMeasure';
 import { measureBlocks } from '@/modules/glass/lib/measureBlocks';
 import type { IBlocksMeasure } from '@/modules/glass/types/glass.types';
 
+const applyMeasure = (set: Dispatch<SetStateAction<IBlocksMeasure | null>>) =>
+  set(measureBlocks(document.body));
+
 export const useBlockRects = (): IBlocksMeasure | null => {
   const [measure, setMeasure] = useState<IBlocksMeasure | null>(null);
+
+  useLayoutEffect(() => {
+    if (isLocaleSwitching()) applyMeasure(setMeasure);
+  }, []);
 
   useEffect(() => {
     const body = document.body;

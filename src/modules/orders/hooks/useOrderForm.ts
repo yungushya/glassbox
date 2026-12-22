@@ -6,6 +6,10 @@ import { toast } from 'sonner';
 
 import { useIntl } from '@/contexts/intl';
 
+import { readLocaleState } from '@/lib/localeSwitch';
+
+import { useLocaleState } from '@/hooks/useLocaleState';
+
 import { ORDER_FORM_LIMITS } from '@/modules/orders/constants/form';
 import { getCounterTone } from '@/modules/orders/lib/getCounterTone';
 import {
@@ -23,6 +27,13 @@ const DEFAULT_VALUES: TOrderFormInput = {
   consent: false
 };
 
+interface IFormMemory {
+  values: TOrderFormInput;
+  submitted: TOrderFormValues | null;
+}
+
+const FORM_STATE_KEY = 'order-form';
+
 const TOAST_ID = 'order-sent';
 
 const LIMIT_VALUES = {
@@ -33,7 +44,10 @@ const LIMIT_VALUES = {
 
 export const useOrderForm = () => {
   const { t } = useIntl();
-  const [submitted, setSubmitted] = useState<TOrderFormValues | null>(null);
+  const [memory] = useState(() => readLocaleState<IFormMemory>(FORM_STATE_KEY));
+  const [submitted, setSubmitted] = useState<TOrderFormValues | null>(
+    memory?.submitted ?? null
+  );
   const shouldFocusNameRef = useRef(false);
 
   const {
@@ -46,10 +60,13 @@ export const useOrderForm = () => {
   } = useForm<TOrderFormInput, unknown, TOrderFormValues>({
     resolver: zodResolver(orderFormSchema),
     mode: 'onTouched',
-    defaultValues: DEFAULT_VALUES
+    defaultValues: memory?.values ?? DEFAULT_VALUES
   });
 
   const message = useWatch({ control, name: 'message' });
+  const values = useWatch({ control });
+
+  useLocaleState(FORM_STATE_KEY, { values, submitted });
 
   useEffect(() => {
     if (submitted || !shouldFocusNameRef.current) return;
