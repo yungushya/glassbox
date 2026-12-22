@@ -127,7 +127,7 @@ export const GlassCard = ({
         <div
           ref={scrollRef}
           data-lenis-prevent
-          className='min-h-0 overflow-x-hidden overflow-y-auto overscroll-contain px-2 py-3 data-settling:overflow-y-hidden'
+          className='min-h-0 [scrollbar-gutter:stable] overflow-x-hidden overflow-y-auto overscroll-contain px-2 py-3 data-settling:overflow-y-hidden'
         >
           <AnnotationTitleContext value={titleId}>
             <AnnotationBody annotation={group.annotation} />

@@ -65,6 +65,7 @@ describe('isSameMeasure', () => {
     width: 800,
     height: 3000,
     contentBottom: 2800,
+    viewportHeight: 900,
     obstacles: [{ top: 1, left: 2, width: 3, height: 4 }],
     tokens: {
       frameInset: 12,

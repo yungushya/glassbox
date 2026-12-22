@@ -96,6 +96,7 @@ export interface IBlocksMeasure {
   width: number;
   height: number;
   contentBottom: number;
+  viewportHeight: number;
   obstacles: IRect[];
 }
 

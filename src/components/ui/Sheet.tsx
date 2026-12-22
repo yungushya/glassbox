@@ -40,7 +40,7 @@ const SheetBody = ({ children }: ISheetBodyProps) => {
     <div
       ref={scrollRef}
       data-lenis-prevent
-      className='overflow-y-auto overscroll-contain p-(--gutter) data-settling:overflow-y-hidden'
+      className='[scrollbar-gutter:stable] overflow-y-auto overscroll-contain p-(--gutter) data-settling:overflow-y-hidden'
     >
       {children}
     </div>

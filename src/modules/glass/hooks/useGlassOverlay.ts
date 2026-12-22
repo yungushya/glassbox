@@ -122,7 +122,8 @@ export const useGlassOverlay = (
         count: groups.length,
         top: tokens.headerHeight + CARD_GAP_PX,
         bottom: measure.contentBottom,
-        gap: CARD_GAP_PX
+        gap: CARD_GAP_PX,
+        viewport: measure.viewportHeight - 2 * CARD_GAP_PX
       })
     : undefined;
   const placements: Record<string, ILayoutResult> = {};

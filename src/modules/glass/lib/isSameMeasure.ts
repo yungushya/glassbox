@@ -14,6 +14,7 @@ export function isSameMeasure(
   if (!a) return false;
   if (a.width !== b.width || a.height !== b.height) return false;
   if (a.contentBottom !== b.contentBottom) return false;
+  if (a.viewportHeight !== b.viewportHeight) return false;
   if (a.items.length !== b.items.length) return false;
   if (a.obstacles.length !== b.obstacles.length) return false;
   if (!a.obstacles.every((rect, index) => isSameRect(rect, b.obstacles[index])))

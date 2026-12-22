@@ -15,6 +15,27 @@ describe('getCardMaxHeight', () => {
     );
   });
 
+  it('never exceeds the viewport allowance', () => {
+    expect(
+      getCardMaxHeight({
+        count: 1,
+        top: 16,
+        bottom: 2800,
+        gap: 16,
+        viewport: 868
+      })
+    ).toBe(868);
+    expect(
+      getCardMaxHeight({
+        count: 2,
+        top: 16,
+        bottom: 800,
+        gap: 16,
+        viewport: 868
+      })
+    ).toBe(384);
+  });
+
   it('returns undefined without cards or room', () => {
     expect(
       getCardMaxHeight({ count: 0, top: 0, bottom: 100, gap: 16 })

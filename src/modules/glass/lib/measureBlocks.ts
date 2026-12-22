@@ -35,6 +35,7 @@ export function measureBlocks(body: HTMLElement): IBlocksMeasure {
     },
     width: body.clientWidth,
     height,
+    viewportHeight: window.innerHeight,
     contentBottom: mainRect ? mainRect.top + mainRect.height : height,
     obstacles: main ? getContentRects(main, body) : []
   };

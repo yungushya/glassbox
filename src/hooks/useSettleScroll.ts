@@ -30,7 +30,7 @@ export const useSettleScroll = (
     let isWaiting = false;
     let startedAt = 0;
 
-    const settle = () => {
+    const settle = (isMarked: boolean) => {
       const animations = scope
         .getAnimations({ subtree: true })
         .filter(isLayoutAnimation);
@@ -46,7 +46,8 @@ export const useSettleScroll = (
         return;
       }
 
-      target.setAttribute(SETTLING_ATTRIBUTE, '');
+      if (isMarked) target.setAttribute(SETTLING_ATTRIBUTE, '');
+
       isWaiting = true;
 
       const limit = new Promise<void>((resolve) => {
@@ -57,17 +58,17 @@ export const useSettleScroll = (
         Promise.allSettled(animations.map((item) => item.finished)),
         limit
       ]).then(() => {
-        if (!isCancelled) settle();
+        if (!isCancelled) settle(isMarked);
       });
     };
 
     const onAnimationStart = () => {
-      if (!isWaiting) settle();
+      if (!isWaiting) settle(false);
     };
 
     scope.addEventListener('animationstart', onAnimationStart);
     scope.addEventListener('transitionrun', onAnimationStart);
-    settle();
+    settle(true);
 
     return () => {
       isCancelled = true;
