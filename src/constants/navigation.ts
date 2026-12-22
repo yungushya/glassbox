@@ -1,4 +1,4 @@
-import { ClipboardList, type LucideIcon } from 'lucide-react';
+import { ClipboardList, House, type LucideIcon } from 'lucide-react';
 
 import type { TMessagePath } from '@/types/intl';
 
@@ -18,6 +18,13 @@ interface INavItem {
   label: TMessagePath;
   icon: LucideIcon;
 }
+
+export const HOME_NAV_ITEM = {
+  id: 'home',
+  href: ROUTES.home,
+  label: 'nav.home',
+  icon: House
+} as const satisfies INavItem;
 
 export const NAV_ITEMS = [
   {

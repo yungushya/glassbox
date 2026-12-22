@@ -8,7 +8,7 @@ export const BrandMark = ({ className }: IBrandMarkProps) => (
   <svg
     aria-hidden='true'
     viewBox='0 0 64 64'
-    className={cn('size-11 shrink-0', className)}
+    className={cn('size-10 shrink-0', className)}
   >
     <rect
       width='64'

@@ -19,6 +19,7 @@ export const GlassMenuToggle = () => {
     <Button
       variant={isActive ? 'secondary' : 'primary'}
       aria-pressed={isActive}
+      hasMagnet={false}
       className='w-full'
       onClick={() => {
         setActive(!isActive);

@@ -40,7 +40,8 @@ for (const width of BURGER_WIDTHS) {
     await button.click();
 
     await expect(button).toHaveAttribute('aria-expanded', 'true');
-    await expect(nav.getByRole('link')).toHaveCount(1);
+    await expect(nav.getByRole('link')).toHaveCount(2);
+    await expect(nav.getByRole('link', { name: 'Главная' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Заказы' })).toBeVisible();
     await expect(
       page.locator('[data-site-header]').getByRole('link', { name: /EN/ })

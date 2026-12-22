@@ -74,11 +74,33 @@ export const useSiteMenu = () => {
   if (state.path !== pathname || (isDesktop && state.isOpen))
     setState({ path: pathname, isOpen: false });
 
+  const [wasDesktop, setWasDesktop] = useState(isDesktop);
+  const [isInstant, setInstant] = useState(false);
+
+  if (wasDesktop !== isDesktop) {
+    setWasDesktop(isDesktop);
+    setInstant(true);
+  }
+
   const isOpen = state.path === pathname && state.isOpen && !isDesktop;
 
   const close = () => setState({ path: pathname, isOpen: false });
 
   const toggle = () => setState({ path: pathname, isOpen: !isOpen });
+
+  useEffect(() => {
+    if (!isInstant) return;
+
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setInstant(false));
+    });
+
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
+  }, [isInstant]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -156,6 +178,7 @@ export const useSiteMenu = () => {
     buttonRef,
     isOpen,
     isDesktop,
+    isInstant,
     isPanelOpen: isOpen || isDesktop,
     close,
     toggle

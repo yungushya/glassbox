@@ -8,7 +8,8 @@ import { cn } from '@/lib/cn';
 
 import type { TMessagePath } from '@/types/intl';
 
-import { NAV_ITEMS } from '@/constants/navigation';
+import { HOME_NAV_ITEM, NAV_ITEMS } from '@/constants/navigation';
+import { ROUTES } from '@/constants/routes';
 
 import { Typography } from '@/components/ui';
 
@@ -30,6 +31,7 @@ export const SiteNav = ({
   const { t } = useIntl();
   const pathname = usePathname();
   const isHeader = variant === 'header';
+  const items = isHeader ? [HOME_NAV_ITEM, ...NAV_ITEMS] : NAV_ITEMS;
 
   return (
     <nav
@@ -44,13 +46,18 @@ export const SiteNav = ({
           listClassName
         )}
       >
-        {NAV_ITEMS.map((item) => (
-          <li key={item.id}>
+        {items.map((item) => (
+          <li
+            key={item.id}
+            className={cn(item.id === HOME_NAV_ITEM.id && 'rail:hidden')}
+          >
             <Link
               href={item.href}
               onClick={onNavigate}
               aria-current={
-                pathname === item.href || pathname.startsWith(`${item.href}/`)
+                pathname === item.href ||
+                (item.href !== ROUTES.home &&
+                  pathname.startsWith(`${item.href}/`))
                   ? 'page'
                   : undefined
               }
