@@ -99,32 +99,6 @@ for (const { path, messages } of LOCALES) {
       await expect(fx).toHaveAttribute('data-fx', 'in');
     });
 
-    test('scramble on hover returns to the source text', async ({ page }) => {
-      await page.goto(path);
-
-      const heading = page.getByRole('heading', {
-        name: messages.landing.how.title
-      });
-
-      await heading.scrollIntoViewIfNeeded();
-
-      const before = await heading.boundingBox();
-
-      await heading.hover();
-      await page.waitForTimeout(250);
-
-      expect(await heading.innerText()).not.toBe(messages.landing.how.title);
-
-      await expect
-        .poll(() => heading.innerText(), { timeout: 3000 })
-        .toBe(messages.landing.how.title);
-
-      const after = await heading.boundingBox();
-
-      expect(after?.width).toBe(before?.width);
-      expect(after?.height).toBe(before?.height);
-    });
-
     test('hero echo follows the mouse and settles', async ({ page }) => {
       await page.goto(path);
       await wiggle(page);

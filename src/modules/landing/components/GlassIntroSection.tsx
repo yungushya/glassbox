@@ -23,8 +23,6 @@ export const GlassIntroSection = ({ id }: IGlassIntroSectionProps) => (
         <FxHeading
           id={`${id}-title`}
           path='landing.glass.title'
-          effect='reveal'
-          className='[font-weight:800]'
         />
 
         <Typography

@@ -2,24 +2,21 @@
 
 import { buildFxWords } from '@/lib/textFx';
 
-import type { TTextEffect } from '@/constants/decor';
-
 import { useTextFx } from '@/components/decor/hooks/useTextFx';
 
 interface ITextFxProps {
   text: string;
-  effect: TTextEffect;
 }
 
-export const TextFx = ({ text, effect }: ITextFxProps) => {
-  const { ref } = useTextFx(effect);
+export const TextFx = ({ text }: ITextFxProps) => {
+  const { ref } = useTextFx();
   const words = buildFxWords(text);
 
   return (
     <span
       ref={ref}
       aria-hidden='true'
-      data-text-fx={effect}
+      data-text-fx='reveal'
       className='group/fx'
     >
       {words.map((word, wordIndex) => (
@@ -31,11 +28,7 @@ export const TextFx = ({ text, effect }: ITextFxProps) => {
               <span
                 key={letter.key}
                 data-ch=''
-                style={
-                  effect === 'reveal'
-                    ? { animationDelay: `${letter.delay}s` }
-                    : undefined
-                }
+                style={{ animationDelay: `${letter.delay}s` }}
                 className='inline-block group-data-[fx=armed]/fx:opacity-0 group-data-[fx=in]/fx:animate-enter group-data-[fx=in]/fx:in-data-[glass=on]:animate-none'
               >
                 {letter.char}

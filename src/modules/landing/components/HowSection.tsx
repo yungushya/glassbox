@@ -25,8 +25,6 @@ export const HowSection = ({ id }: IHowSectionProps) => (
         <FxHeading
           id={`${id}-title`}
           path='landing.how.title'
-          effect='scramble'
-          className='[font-weight:800]'
         />
 
         <Typography

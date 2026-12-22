@@ -128,11 +128,10 @@ export const TEXT_FX = {
   revealStep: 0.045,
   revealSpread: 0.6,
   revealAmount: 0.6,
-  scrambleDuration: 650,
-  scrambleMinFrame: 40
+  weightRest: 800,
+  weightNear: 300,
+  weightReach: 220
 } as const;
-
-export type TTextEffect = 'reveal' | 'scramble';
 
 export const FINE_HOVER_QUERY = '(hover: hover) and (pointer: fine)';
 

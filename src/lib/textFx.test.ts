@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { revealDelay, scrambleFrame, splitWords } from '@/lib/textFx';
+import { proximityWeight, revealDelay, splitWords } from '@/lib/textFx';
 
 import { TEXT_FX } from '@/constants/decor';
 
@@ -30,33 +30,20 @@ describe('revealDelay', () => {
   });
 });
 
-describe('scrambleFrame', () => {
-  const chars = [...'Видно, 24'];
-  const random = () => 0.5;
-
-  it('shows the source text at full progress', () => {
-    expect(scrambleFrame(chars, 1, random)).toEqual(chars);
+describe('proximityWeight', () => {
+  it('keeps the rest weight far from the pointer', () => {
+    expect(proximityWeight(TEXT_FX.weightReach)).toBe(TEXT_FX.weightRest);
+    expect(proximityWeight(TEXT_FX.weightReach * 3)).toBe(TEXT_FX.weightRest);
   });
 
-  it('replaces letters but keeps punctuation, digits and spaces', () => {
-    const frame = scrambleFrame(chars, 0, random);
-
-    expect(frame[5]).toBe(',');
-    expect(frame[6]).toBe(' ');
-    expect(frame[7]).toBe('2');
-    expect(frame.slice(0, 5)).not.toEqual(chars.slice(0, 5));
+  it('reaches the lightest weight under the pointer', () => {
+    expect(proximityWeight(0)).toBe(TEXT_FX.weightNear);
   });
 
-  it('keeps the case of each letter', () => {
-    const frame = scrambleFrame(chars, 0, random);
+  it('changes smoothly in between', () => {
+    const mid = proximityWeight(TEXT_FX.weightReach / 2);
 
-    expect(frame[0]).toBe(frame[0]?.toUpperCase());
-    expect(frame[1]).toBe(frame[1]?.toLowerCase());
-  });
-
-  it('fixes letters from the start as progress grows', () => {
-    const frame = scrambleFrame(chars, 0.5, random);
-
-    expect(frame.slice(0, 4)).toEqual(chars.slice(0, 4));
+    expect(mid).toBeGreaterThan(TEXT_FX.weightNear);
+    expect(mid).toBeLessThan(TEXT_FX.weightRest);
   });
 });

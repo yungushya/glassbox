@@ -36,8 +36,6 @@ export const OrderWorkSlab = ({
         <FxHeading
           id={`${id}-title`}
           path={title}
-          effect='reveal'
-          className='[font-weight:800]'
         />
       </div>
 
