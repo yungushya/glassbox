@@ -34,6 +34,7 @@ export const GlassOverlay = ({
     blocks,
     groups,
     placements,
+    shifts,
     reachedIds,
     passedIds,
     isDesktop,
@@ -104,7 +105,11 @@ export const GlassOverlay = ({
                 <GlassCard
                   key={group.id}
                   group={group}
-                  top={placements[group.id]?.top ?? group.topBlock.rect.top}
+                  top={
+                    (placements[group.id]?.top ?? group.topBlock.rect.top) -
+                    (shifts[group.id] ?? 0)
+                  }
+                  shift={shifts[group.id] ?? 0}
                   maxHeight={cardMaxHeight}
                   isVisible={passedIds.includes(group.topBlock.id)}
                   onHeight={onCardHeight}

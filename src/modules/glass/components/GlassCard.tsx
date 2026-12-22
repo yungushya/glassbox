@@ -24,6 +24,7 @@ import {
 interface IGlassCardProps {
   group: IOverlayGroup;
   top: number;
+  shift: number;
   maxHeight: number | undefined;
   isVisible: boolean;
   onHeight: (id: string, height: number) => void;
@@ -32,6 +33,7 @@ interface IGlassCardProps {
 export const GlassCard = ({
   group,
   top,
+  shift,
   maxHeight,
   isVisible,
   onHeight
@@ -65,7 +67,7 @@ export const GlassCard = ({
       data-visible={isVisible}
       inert={!isVisible}
       aria-hidden={isVisible ? undefined : true}
-      style={{ top, maxHeight }}
+      style={{ top, marginTop: shift, maxHeight }}
       className={cn(
         'group/card absolute right-(--gutter) flex w-(--glass-card-width) flex-col gap-0 p-3 transition-[top] duration-(--duration-base) ease-base',
         isVisible ? 'pointer-events-auto' : 'glass-pending'

@@ -11,6 +11,8 @@ import {
 } from '@/modules/glass/constants/layout';
 import { useBlockRects } from '@/modules/glass/hooks/useBlockRects';
 import { useGlassScan } from '@/modules/glass/hooks/useGlassScan';
+import { useScrollY } from '@/modules/glass/hooks/useScrollY';
+import { fitCardsToViewport } from '@/modules/glass/lib/fitCardsToViewport';
 import { getCardMaxHeight } from '@/modules/glass/lib/getCardMaxHeight';
 import { getObstacleSpans } from '@/modules/glass/lib/getObstacleSpans';
 import { groupAnnotations } from '@/modules/glass/lib/groupAnnotations';
@@ -50,6 +52,7 @@ export const useGlassOverlay = (
   const phase = useGlassStore((state) => state.phase);
   const areNotesVisible = useGlassStore((state) => state.areNotesVisible);
   const setNoteIds = useGlassStore((state) => state.setNoteIds);
+  const scrollY = useScrollY(isDesktop);
   const [heights, setHeights] = useState<Record<string, number>>({});
 
   const onCardHeight = (id: string, height: number) =>
@@ -151,6 +154,51 @@ export const useGlassOverlay = (
     for (const result of results) placements[result.id] = result;
   }
 
+  const shifts: Record<string, number> = measure
+    ? fitCardsToViewport(
+        groups.flatMap((group) => {
+          const placement = placements[group.id];
+
+          if (!placement) return [];
+
+          const blockBottom = Math.max(
+            ...group.blocks.map((block) => block.rect.top + block.rect.height)
+          );
+
+          return [
+            {
+              id: group.id,
+              top: placement.top,
+              height: Math.min(
+                heights[group.id] ?? CARD_ESTIMATE_HEIGHT_PX,
+                cardMaxHeight ?? Infinity
+              ),
+              blockTop: group.topBlock.rect.top,
+              blockBottom
+            }
+          ];
+        }),
+        {
+          scrollY,
+          viewport: measure.viewportHeight,
+          margin: CARD_GAP_PX,
+          minTop: tokens.headerHeight,
+          attach: ATTACH_OFFSET_PX
+        }
+      )
+    : {};
+  const fittedPlacements: Record<string, ILayoutResult> = {};
+
+  for (const [id, placement] of Object.entries(placements)) {
+    const shift = shifts[id] ?? 0;
+
+    fittedPlacements[id] = {
+      ...placement,
+      top: placement.top + shift,
+      cardAnchorY: placement.cardAnchorY + shift
+    };
+  }
+
   return {
     measure,
     frameInset,
@@ -160,7 +208,8 @@ export const useGlassOverlay = (
     bandRef,
     blocks,
     groups,
-    placements,
+    placements: fittedPlacements,
+    shifts,
     reachedIds,
     passedIds,
     isDesktop,
