@@ -31,6 +31,7 @@ import {
   CHART_X_PADDING
 } from '@/modules/orders/constants/dashboardChart';
 import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
+import { getAxisScale } from '@/modules/orders/lib/dashboardAxis';
 
 interface IVisitsPoint {
   label: string;
@@ -52,6 +53,7 @@ export const DashboardVisitsChart = ({
   const { t } = useIntl();
   const { formatCount } = useDashboardFormat();
   const prefix = useChartPrefix();
+  const scale = getAxisScale(Math.max(...rows.map((row) => row.visits)));
 
   return (
     <div
@@ -90,6 +92,8 @@ export const DashboardVisitsChart = ({
 
           <YAxis
             width='auto'
+            domain={[0, scale.max]}
+            ticks={scale.ticks}
             tick={CHART_TICK}
             tickLine={false}
             axisLine={false}

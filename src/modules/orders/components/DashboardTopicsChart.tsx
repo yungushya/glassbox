@@ -31,6 +31,7 @@ import {
   CHART_Y_AXIS_WIDTH
 } from '@/modules/orders/constants/dashboardChart';
 import { useDashboardFormat } from '@/modules/orders/hooks/useDashboardFormat';
+import { getAxisScale } from '@/modules/orders/lib/dashboardAxis';
 
 interface ITopicsPoint {
   key: string;
@@ -53,6 +54,7 @@ export const DashboardTopicsChart = ({
   const { t } = useIntl();
   const { formatCount } = useDashboardFormat();
   const prefix = useChartPrefix();
+  const scale = getAxisScale(Math.max(...rows.map((row) => row.value)));
 
   return (
     <div
@@ -74,7 +76,7 @@ export const DashboardTopicsChart = ({
 
           <XAxis
             type='number'
-            domain={[0, (max: number) => Math.ceil(max * 1.25)]}
+            domain={[0, scale.max]}
             hide
           />
 
