@@ -62,7 +62,8 @@ for (const width of BURGER_WIDTHS) {
 
     const box = await page.locator(`#${MENU_ID}`).boundingBox();
 
-    expect(box?.width ?? 0).toBeLessThanOrEqual(360);
+    expect(box?.width).toBe(width);
+    expect(box?.x).toBe(0);
     expect(await hasHorizontalScroll(page)).toBe(false);
   });
 }

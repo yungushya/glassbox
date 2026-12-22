@@ -10,7 +10,7 @@ const readSquares = (page: Page) =>
   page.evaluate(() =>
     Array.from(
       document.querySelectorAll<HTMLElement>(
-        '[data-icon-button], [data-site-header] a[hreflang]'
+        '[data-icon-button], [data-site-header] a[hreflang]:not([data-language-pills] a)'
       )
     )
       .filter((element) => element.getClientRects().length > 0)
@@ -50,7 +50,8 @@ for (const width of WIDTHS) {
     await page.getByRole('button', { name: 'Меню', exact: true }).click();
     await expect(page.locator('#site-menu')).not.toHaveAttribute('inert', '');
     await expectSquares(page, 3);
-    await page.getByRole('button', { name: 'Меню', exact: true }).click();
+    await page.getByRole('button', { name: 'Закрыть меню' }).click();
+    await expect(page.locator('#site-menu')).toHaveAttribute('inert', '');
 
     await page
       .getByRole('button', { name: 'Glass mode', exact: true })

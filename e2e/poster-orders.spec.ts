@@ -213,7 +213,7 @@ for (const locale of [
   { prefix: '', home: 'На главную' },
   { prefix: '/en', home: 'Home' }
 ]) {
-  test(`404 keeps the side panel on poster layer ${locale.prefix || 'ru'}`, async ({
+  test(`404 is a flat ink layer with the side panel ${locale.prefix || 'ru'}`, async ({
     page
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -221,7 +221,7 @@ for (const locale of [
     const response = await page.goto(`${locale.prefix}/nope`);
 
     expect(response?.status()).toBe(404);
-    expect(await surfaceOf(page, 'not-found')).toBe('cobalt');
+    expect(await surfaceOf(page, 'not-found')).toBeNull();
 
     const header = page.locator('header[data-site-header]');
 
@@ -245,7 +245,7 @@ test('removed addresses look the same as missing ones', async ({ page }) => {
   await page.goto('/stack');
 
   expect(await page.locator('main').innerText()).toBe(missing);
-  expect(await surfaceOf(page, 'not-found')).toBe('cobalt');
+  expect(await surfaceOf(page, 'not-found')).toBeNull();
 });
 
 for (const width of [320, 390]) {

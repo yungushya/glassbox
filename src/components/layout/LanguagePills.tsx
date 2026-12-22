@@ -78,7 +78,10 @@ export const LanguagePills = () => {
   const { locale } = useIntl();
 
   return (
-    <div className='grid grid-cols-2 gap-2 rail:hidden'>
+    <div
+      data-language-pills=''
+      className='grid grid-cols-2 gap-2 rail:hidden'
+    >
       {routing.locales.map((target) => (
         <LanguagePill
           key={target}

@@ -7,11 +7,7 @@ import { pauseSmoothScroll, resumeSmoothScroll } from '@/lib/smoothScroll';
 
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
-import {
-  HEADER_MENU_ID,
-  MENU_SCRIM_ATTRIBUTE,
-  RAIL_QUERY
-} from '@/constants/header';
+import { HEADER_MENU_ID, RAIL_QUERY } from '@/constants/header';
 
 const MAX_FOCUS_FRAMES = 12;
 
@@ -20,7 +16,7 @@ const getPanel = () => document.getElementById(HEADER_MENU_ID);
 const getPanelItems = () =>
   Array.from(
     getPanel()?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? []
-  );
+  ).filter((item) => item.getClientRects().length > 0);
 
 const makeBackgroundInert = (panel: HTMLElement) => {
   const inerted: HTMLElement[] = [];
@@ -33,7 +29,6 @@ const makeBackgroundInert = (panel: HTMLElement) => {
       if (
         sibling === current ||
         !(sibling instanceof HTMLElement) ||
-        sibling.hasAttribute(MENU_SCRIM_ATTRIBUTE) ||
         sibling.inert
       )
         return;

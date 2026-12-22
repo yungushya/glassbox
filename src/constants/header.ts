@@ -13,5 +13,3 @@ export const HEADER_COMPACT_QUERY = `(max-width: ${NAV_RAIL_MIN_PX - 0.02}px)`;
 export const HEADER_SCROLL_DELTA_PX = 4;
 
 export const ACTIVE_LINE_SHARE = 0.33;
-
-export const MENU_SCRIM_ATTRIBUTE = 'data-menu-scrim';

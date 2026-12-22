@@ -11,9 +11,9 @@ const BURGER_MAX_PX = 1023;
 
 const getSwitchMetrics = (page: Page) =>
   page.evaluate(() => {
-    const link = document.querySelector<HTMLElement>(
-      '[data-site-header] a[hreflang]'
-    );
+    const link = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-site-header] a[hreflang]')
+    ).find((item) => item.getClientRects().length > 0);
     if (!link) return null;
 
     const box = link.getBoundingClientRect();
@@ -32,7 +32,7 @@ const getSwitchMetrics = (page: Page) =>
   });
 
 for (const width of SWITCH_WIDTHS) {
-  test(`language button is a circle with text inside at ${width}px`, async ({
+  test(`language control is ${width <= BURGER_MAX_PX ? 'a pill' : 'a circle'} with text inside at ${width}px`, async ({
     page
   }) => {
     await page.setViewportSize({ width, height: HEIGHT });
@@ -42,16 +42,20 @@ for (const width of SWITCH_WIDTHS) {
       await page.getByRole('button', { name: 'Меню', exact: true }).click();
     }
 
-    const link = page.locator('[data-site-header] a[hreflang]');
+    const link = page.locator('[data-site-header] a[hreflang]:visible');
 
     await expect(link).toBeVisible();
 
     const metrics = await getSwitchMetrics(page);
 
     expect(metrics).not.toBeNull();
-    expect(
-      Math.abs((metrics?.width ?? 0) - (metrics?.height ?? 1))
-    ).toBeLessThanOrEqual(SQUARE_TOLERANCE_PX);
+    if (width <= BURGER_MAX_PX) {
+      expect(metrics?.width).toBeGreaterThan(metrics?.height ?? 0);
+    } else {
+      expect(
+        Math.abs((metrics?.width ?? 0) - (metrics?.height ?? 1))
+      ).toBeLessThanOrEqual(SQUARE_TOLERANCE_PX);
+    }
     expect(metrics?.faceFits).toBe(true);
     expect(metrics?.textFits).toBe(true);
     await expect(link).toHaveAttribute('aria-label', /^EN,/);

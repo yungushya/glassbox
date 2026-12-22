@@ -13,7 +13,6 @@ const readFocus = (page: Page) =>
     const active = document.activeElement;
 
     return {
-      isBurger: active?.getAttribute('aria-controls') === 'site-menu',
       inMenu: !!active?.closest('#site-menu'),
       outline: active ? getComputedStyle(active).outlineStyle : 'none'
     };
@@ -40,7 +39,7 @@ test('opening the menu moves focus inside and Tab stays in the menu', async ({
 
     const focus = await readFocus(page);
 
-    expect(focus.isBurger || focus.inMenu).toBe(true);
+    expect(focus.inMenu).toBe(true);
     expect(focus.outline).not.toBe('none');
   }
 
@@ -49,7 +48,7 @@ test('opening the menu moves focus inside and Tab stays in the menu', async ({
 
     const focus = await readFocus(page);
 
-    expect(focus.isBurger || focus.inMenu).toBe(true);
+    expect(focus.inMenu).toBe(true);
   }
 });
 
@@ -112,7 +111,7 @@ test('choosing a link closes the menu and Tab does not enter it', async ({
   expect((await readFocus(page)).inMenu).toBe(false);
 });
 
-test('the menu opens as a right drawer with a scrim and locks page scroll', async ({
+test('the menu opens as a full-screen dialog and locks page scroll', async ({
   page
 }) => {
   await page.goto('/');
@@ -132,8 +131,8 @@ test('the menu opens as a right drawer with a scrim and locks page scroll', asyn
 
   const box = await panel.boundingBox();
 
-  expect(box?.width).toBeLessThanOrEqual(360);
-  expect(box?.x ?? 0).toBeGreaterThan(0);
+  expect(box?.width).toBe(375);
+  expect(box?.x).toBe(0);
 
   await expect
     .poll(() => page.evaluate(() => getComputedStyle(document.body).overflow))
@@ -154,24 +153,6 @@ test('the menu opens as a right drawer with a scrim and locks page scroll', asyn
       () => !!document.querySelector('main')?.closest('[inert]')
     )
   ).toBe(true);
-});
-
-test('a click on the scrim closes the menu and returns focus to the burger', async ({
-  page
-}) => {
-  await page.goto('/');
-  await burger(page).click();
-  await expect(burger(page)).toHaveAttribute('aria-expanded', 'true');
-
-  await page.mouse.click(30, 400);
-
-  await expect(burger(page)).toHaveAttribute('aria-expanded', 'false');
-  await expect(burger(page)).toBeFocused();
-  expect(
-    await page.evaluate(
-      () => !!document.querySelector('main')?.closest('[inert]')
-    )
-  ).toBe(false);
 });
 
 test('the open menu closes itself when the viewport reaches the rail width', async ({
