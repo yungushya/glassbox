@@ -556,7 +556,7 @@ test('an expanded card with a striped tag scrolls and stops settling', async ({
   page
 }) => {
   await page.setViewportSize({ width: CARDS_PX, height: 900 });
-  await page.goto('/orders/form');
+  await page.goto('/orders/table');
   await enableGlass(page);
 
   const card = await expandOverflowingCard(page, true);
