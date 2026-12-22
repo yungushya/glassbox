@@ -183,7 +183,8 @@ export const useGlassOverlay = (
           viewport: measure.viewportHeight,
           margin: CARD_GAP_PX,
           minTop: tokens.headerHeight,
-          attach: ATTACH_OFFSET_PX
+          attach: ATTACH_OFFSET_PX,
+          maxBottom: measure.contentBottom
         }
       )
     : {};

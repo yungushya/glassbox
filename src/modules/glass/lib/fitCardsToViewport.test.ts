@@ -23,6 +23,15 @@ describe('fitCardsToViewport', () => {
     expect(fitCardsToViewport([card], options)).toEqual({ a: -35 });
   });
 
+  it('never pushes a card below the content bottom', () => {
+    expect(
+      fitCardsToViewport(
+        [{ ...card, top: 300, height: 400, blockBottom: 1000 }],
+        { ...options, scrollY: 2000, maxBottom: 800 }
+      )
+    ).toEqual({ a: 100 });
+  });
+
   it('keeps a card that already fits', () => {
     expect(
       fitCardsToViewport([{ ...card, top: 40, height: 300 }], options)
