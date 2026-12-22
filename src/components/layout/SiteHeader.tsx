@@ -80,7 +80,7 @@ export const SiteHeader = ({ actions, menuActions }: ISiteHeaderProps) => {
             role={isOpen ? 'dialog' : undefined}
             aria-modal={isOpen ? true : undefined}
             aria-label={isOpen ? t('layout.menu') : undefined}
-            className='group/menu max-rail:fixed max-rail:inset-0 max-rail:z-2 max-rail:grid-rows-[1fr] max-rail:bg-accent max-rail:opacity-100 max-rail:transition-[clip-path,visibility] max-rail:duration-(--duration-menu) max-rail:ease-hard max-rail:data-[collapse=closed]:delay-(--duration-fast) max-rail:data-[collapse=closed]:clip-menu-closed max-rail:data-[collapse=open]:clip-menu-open max-rail:data-[instant=true]:transition-none max-rail:data-[instant=true]:delay-0 motion-reduce:max-rail:transition-none rail:visible rail:contents'
+            className='group/menu data-[instant=true]:transition-none data-[instant=true]:delay-0 max-rail:fixed max-rail:inset-0 max-rail:z-2 max-rail:grid-rows-[1fr] max-rail:bg-accent max-rail:opacity-100 max-rail:transition-[clip-path,visibility] max-rail:duration-(--duration-menu) max-rail:ease-hard max-rail:data-[collapse=closed]:delay-(--duration-fast) max-rail:data-[collapse=closed]:clip-menu-closed max-rail:data-[collapse=open]:clip-menu-open motion-reduce:max-rail:transition-none rail:visible rail:contents'
             innerClassName='max-rail:group-data-[instant=true]/menu:transition-none max-rail:group-data-[instant=true]/menu:delay-0 max-rail:overflow-y-auto max-rail:bg-bg max-rail:transition-[clip-path] max-rail:duration-(--duration-menu) max-rail:ease-hard max-rail:group-data-[collapse=closed]/menu:clip-menu-closed max-rail:group-data-[collapse=open]/menu:clip-menu-open max-rail:group-data-[collapse=open]/menu:delay-(--duration-fast) motion-reduce:max-rail:transition-none rail:contents'
           >
             <div className='max-rail:grid max-rail:min-h-full max-rail:grid-rows-[auto_1fr_auto] max-rail:gap-6 max-rail:px-(--gutter) max-rail:pb-(--gutter) rail:contents max-rail:[&>*]:transition-[opacity,translate] max-rail:[&>*]:duration-(--duration-slow) max-rail:[&>*]:ease-base max-rail:group-data-[collapse=closed]/menu:[&>*]:translate-y-6 max-rail:group-data-[collapse=closed]/menu:[&>*]:opacity-0 max-rail:group-data-[instant=true]/menu:[&>*]:transition-none motion-reduce:max-rail:[&>*]:transition-none max-rail:group-data-[collapse=open]/menu:[&>:nth-child(1)]:delay-(--delay-menu-1) max-rail:group-data-[collapse=open]/menu:[&>:nth-child(2)]:delay-(--delay-menu-2) max-rail:group-data-[collapse=open]/menu:[&>:nth-child(3)]:delay-(--delay-menu-3)'>
@@ -103,6 +103,7 @@ export const SiteHeader = ({ actions, menuActions }: ISiteHeaderProps) => {
                 </Link>
 
                 <IconButton
+                  data-menu-initial-focus=''
                   aria-label={t('layout.menuClose')}
                   onClick={close}
                 >

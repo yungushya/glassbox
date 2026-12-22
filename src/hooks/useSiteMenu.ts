@@ -136,7 +136,9 @@ export const useSiteMenu = () => {
     let attempts = 0;
 
     const focusFirst = () => {
-      const first = getPanelItems()[0];
+      const first =
+        getPanel()?.querySelector<HTMLElement>('[data-menu-initial-focus]') ??
+        getPanelItems()[0];
 
       first?.focus();
       attempts += 1;
