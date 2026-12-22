@@ -1,0 +1,25 @@
+{
+  "id": "rapid-language",
+  "stage": 66,
+  "blockIds": ["order-form"],
+  "title": "Быстрая смена языка не теряет состояние",
+  "shortTitle": "Быстрая смена",
+  "author": "ai",
+  "review": "accepted",
+  "agents": [],
+  "tokens": null,
+  "startedAt": "2026-12-22T22:21:10+06:00",
+  "endedAt": "2026-12-22T22:21:10+06:00",
+  "commits": [],
+  "prompts": [
+    "Частые переключения RU и EN не должны закрывать меню и очищать поля формы."
+  ],
+  "promptShort": "Быстрые переключения языка сохраняют меню и поля.",
+  "aiMistakes": [],
+  "ownerFixes": [],
+  "checks": [
+    "vitest: повторный снимок состояния и завершение предыдущего перехода",
+    "playwright 375 и 1280px: 12 быстрых переключений, меню открыто, поле и прокрутка на месте"
+  ],
+  "tools": ["Claude Code в VS Code", "Playwright", "модель Sonnet 5.5"]
+}

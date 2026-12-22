@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect } from 'react';
 
 import {
   endLocaleSwitch,
+  getLocaleSwitchGeneration,
   getLocaleSwitchScroll,
   isLocaleSwitching
 } from '@/lib/localeSwitch';
@@ -31,6 +32,7 @@ export const useLocaleSwitchSettle = () => {
     if (!isLocaleSwitching()) return;
 
     const top = getLocaleSwitchScroll();
+    const generation = getLocaleSwitchGeneration();
     const startedAt = performance.now();
     let frame = 0;
 
@@ -45,7 +47,7 @@ export const useLocaleSwitchSettle = () => {
         elapsed >= MIN_SETTLE_MS &&
         (!hasPendingNotes() || elapsed >= MAX_SETTLE_MS)
       ) {
-        endLocaleSwitch();
+        endLocaleSwitch(generation);
 
         return;
       }
